@@ -1,0 +1,6 @@
+# Versões conferidas em 20/11/2026 (Python 3.11). O [alignment] traz o onnx,
+# exigido por motor/teste_alinhamento.py (faltava no preparar.sh do Quase Disse).
+numpy==2.4.6
+imageio-ffmpeg==0.8.1
+piper-tts[alignment]==1.8.0
+faster-whisper==1.2.1

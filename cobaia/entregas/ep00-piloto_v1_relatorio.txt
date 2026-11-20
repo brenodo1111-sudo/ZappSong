@@ -1,0 +1,60 @@
+Alcance das mãos (px que faltaram; precisa ser 0):
+  segura o celular (mão dir): 0.0
+  segura o livro (mão esq): 0.0
+  segura o livro (mão dir): 0.0
+  segura o celular (em pé) (mão dir): 0.0
+Maior falta em qualquer quadro: 0.0 px
+
+Contatos (o som é posto no mesmo instante):
+  5.542 s  livro cai no cobertor
+  10.626 s  folha vira
+  11.126 s  folha vira
+  11.546 s  folha vira
+  11.899 s  folha vira
+  12.195 s  folha vira
+  12.444 s  folha vira
+  12.653 s  folha vira
+  12.829 s  folha vira
+  12.976 s  folha vira
+  13.100 s  folha vira
+  13.220 s  folha vira
+  13.340 s  folha vira
+  13.460 s  folha vira
+  13.580 s  folha vira
+  13.861 s  livro fecha
+  17.531 s  ponteiro 4:59
+  18.731 s  alarme toca
+  20.461 s  livro bate no chão
+  28.159 s  etiqueta DIA 1
+  29.571 s  pulo: pés no chão
+  33.517 s  peça "T" bate
+  33.627 s  peça "Ô" bate
+  33.737 s  peça "Ó" bate
+  33.847 s  peça "T" bate
+  33.957 s  peça "I" bate
+  34.067 s  peça "M" bate
+  34.177 s  peça "O" bate
+  40.302 s  alarme toca
+  40.502 s  etiqueta DIA 3
+  41.861 s  luva aperta o alarme
+  44.247 s  peça "Ó" bate
+  44.412 s  peça "M" bate
+  44.582 s  peça "O" bate
+  44.916 s  peça "I" bate
+  44.927 s  peça "T" bate
+  45.097 s  peça "Ô" bate
+  45.267 s  peça "T" bate
+  46.011 s  etiqueta DIA 7
+  47.477 s  luva aperta o alarme
+  50.108 s  peça "Ô" bate
+  50.160 s  peça "Ó" bate
+  50.211 s  peça "T" bate
+  50.285 s  peça "T" bate
+  50.433 s  peça "I" bate
+  50.610 s  peça "M" bate
+  50.991 s  peça "O" bate
+  72.679 s  o "O" escorrega e bate no chão
+  75.644 s  luva pega o relógio
+  77.142 s  relógio chega perto: ele acorda
+  78.319 s  ponteiros param nas 22:00
+  83.964 s  carimbo

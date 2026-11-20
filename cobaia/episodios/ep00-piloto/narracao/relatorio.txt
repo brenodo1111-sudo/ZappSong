@@ -1,0 +1,18 @@
+voz-guia pt_BR-faber-medium.onnx: tempos exatos pelos fonemas do Piper (sem reconhecimento)
+duração: 71.62 s
+L1: 1.81–5.39 s
+L2: 7.41–8.76 s
+L3: 10.77–12.21 s
+L4: 14.24–15.06 s
+L5: 17.10–21.07 s
+L6: 23.14–23.65 s
+L7: 25.70–27.25 s
+L8: 29.29–31.18 s
+L9: 33.24–34.99 s
+L10: 36.90–37.71 s
+L11: 39.80–40.67 s
+L12: 42.67–48.68 s
+L13: 50.73–57.54 s
+L14: 59.51–62.14 s
+L15: 64.18–66.39 s
+L16: 68.44–69.71 s

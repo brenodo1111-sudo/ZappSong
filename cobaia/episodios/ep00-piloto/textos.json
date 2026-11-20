@@ -1,0 +1,11 @@
+{
+  "idioma": "pt-BR",
+  "capa": ["ACORDE", "ÀS 5", "e mude sua vida"],
+  "otimo": "TÔ ÓTIMO",
+  "protocolo": ["EXPERIMENTO Nº 01", "Acordar às 5h da manhã", "Duração: 7 dias", "Resultado:"],
+  "estudo": ["Van Dongen et al., 2003", "48 adultos · 14 dias"],
+  "eixoX": "dias →",
+  "eixoY": "atenção",
+  "rotulos": ["8h", "6h", "= 2 noites sem dormir", "como eles se sentiam"],
+  "carimbo": ["FUNCIONA,", "MAS..."]
+}
