@@ -343,7 +343,12 @@ def guia(ep):
         y, inicios, fim_fala, sr = sintetizar(f['texto'], f.get('guia_lentidao', 1.08))
         pal = f['texto'].split()
         if len(inicios) != len(pal):
-            raise SystemExit(f"{f['id']}: Piper deu {len(inicios)} palavras para {len(pal)} no texto ({f['texto']})")
+            # o Piper às vezes junta duas palavras na fala ("que escurece" vira uma só): distribui pelas sílabas
+            print(f"aviso {f['id']}: Piper deu {len(inicios)} palavras para {len(pal)}; tempos por sílaba nesta fala")
+            s0, s1 = inicios[0], fim_fala
+            sil = [silabas(p) for p in pal]; tot, acc, inicios = sum(sil), 0, []
+            for s in sil:
+                inicios.append(int(s0 + (s1 - s0) * acc / tot)); acc += s
         ini = t + max(0, inicios[0] / sr - 0.04)
         fim = t + fim_fala / sr + 0.06
         palavras = []

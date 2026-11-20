@@ -64,3 +64,15 @@ A correção de +68 ms continua a melhor: testei 40 e 90 ms e as duas pioraram. 
 | 7 | Andar com passos (a Cobaia ainda não anda; nos dias ela já aparece no lugar) | Kiro |
 | 8 | Thumbnail do episódio 1 (plano planejado, rosto grande, 3 palavras) | Kiro |
 | 9 | Triagem de licenças do pacote de edição (pode liberar efeitos sonoros reais) | Kiro |
+
+## 20/11/2026 · episódio 1 e identidade do canal
+
+- **[DONO]** "gostei demais do primeiro piloto e quero que você preserve tudo o que já funcionou bem." Pedido: episódio 1 completo e toda a identidade do canal no YouTube.
+- **[DECIDIDO]** Nome definitivo **Cobaia Profissional**, `@cobaiaprofissional` (reserva: `@cobaiaprofissionaloficial`; os dois livres em 20/11). Existe "Cobaia Humana" (@cobaiahumana, desafios extremos com pessoa). Por isso o nome nunca é encurtado para "Cobaia".
+- **[DECIDIDO]** Tema do episódio 1: o próprio piloto, ampliado. O piloto vira o ato 1 sem cortes (preserva o que foi aprovado). Atos novos: a segunda tentativa que falha ("deitar às dez" ≠ dormir às dez), o relógio interno (genética, idade, celular), o acampamento dentro do terrário e o veredito. Roteiro: `episodios/ep01-acordar-5h/ROTEIRO.md`. Texto para gravar: `GRAVAR.md`. Fontes: `FONTES.md`.
+- **[DECIDIDO]** Identidade visual: azul da luva (`#3d8fd1`) como fundo da marca, contra o caramelo da Cobaia; logotipo "COBAIA" em Archivo Black com "profissional" à mão (Kalam) numa fita de laboratório; âmbar `#ffb347` só nas thumbnails. Artes geradas pelo mesmo código dos vídeos (`canal/gerar.js`), que também confere as medidas contra a Ajuda do YouTube.
+- **[DECIDIDO]** Thumbnail principal do ep01: A (dormindo em pé, "TÔ ÓTIMO" na cabeça, "5H"). B e C para o "Testar e comparar" do Studio.
+- **[TESTADO]** `repeticao.mjs` (Bovonel) no roteiro: de 6 para 4 avisos. Os que restam ("manhã", "cinco", "noite") são o tema do episódio, e "dois mil" são dois anos diferentes (2003 e 2013).
+- **[TESTADO]** Voz-guia: o Piper juntou "que escurece" numa palavra só no L37. O `voz.py guia` agora distribui os tempos por sílaba nesse caso, em vez de parar.
+- **[PENDENTE, dono]** Gravar `episodios/ep01-acordar-5h/GRAVAR.md`.
+- **[PENDENTE, Kiro]** Peças novas do motor listadas no fim do `ROTEIRO.md` (deitar, andar, raio X, barraca, variantes de idade, tela final). Produção depois da gravação, sobre os tempos da voz real.
