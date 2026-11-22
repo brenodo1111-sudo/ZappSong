@@ -1,0 +1,145 @@
+# Decisões e aprendizados · Cobaia Profissional
+
+Registro com data. A mais nova vale. Rótulos: **[TESTADO]** = medido no arquivo final; **[DECIDIDO]** = escolha da direção (Kiro, por delegação do dono); **[DONO]** = frase do dono; **[PENDENTE]**.
+
+## 20/11/2026 · início
+
+- **[DONO]** "Agora quero que você assuma a direção criativa, estratégica e técnica deste projeto." / "Só preciso que você converse comigo antes de mudanças irreversíveis, gastos adicionais, exclusão de materiais importantes ou alterações que dependam de uma escolha pessoal minha." / "Minha participação será fornecer a narração quando você precisar da minha voz e avaliar os resultados criativos."
+- **[DECIDIDO]** Direção: **Cobaia Profissional** (bíblia em `BIBLIA.md`). Mantive o núcleo da proposta "A Cobaia" do pacote anterior e corrigi três fraquezas que encontrei no diagnóstico:
+  1. **Honestidade.** Títulos nunca dizem "testei de verdade"; o veredito vem do estudo citado.
+  2. **Nome buscável.** "Cobaia" sozinho já é usado por vários canais (@cobaia e @acobaia existem). "Cobaia Profissional" estava livre.
+  3. **O narrador é personagem**, com uma mão física no mundo (a luva). Assim a voz do dono participa da ação, não só explica.
+- **[DECIDIDO]** Trabalho na pasta nova `cobaia/`, na branch `canal-cobaia`. Nada dos materiais originais foi movido ou alterado. O motor do Quase Disse foi copiado; o original segue intacto em `quase-disse/`.
+- **[DECIDIDO]** O piloto usa a voz-guia Piper `pt_BR-faber-medium` só para medir tempos. Licença conforme o cartão do modelo: dados CC0, ajuste fino a partir do modelo base `hifi_tts_92`. Não é para publicar; a narração final é a do dono.
+- **[DECIDIDO]** Nenhum som, imagem ou fonte do pacote de edição foi usado: as licenças não estão verificadas. Todo som do piloto é sintetizado em código. Fontes: só as OFL de `assets/fontes` (Archivo Black e Kalam no piloto).
+
+## Ferramentas novas ou corrigidas (todas [TESTADO] em 20/11/2026)
+
+| O quê | Arquivo | Resultado medido |
+|---|---|---|
+| Protagonista com rig: vira de frente a perfil (contínuo), costas, estica e achata preservando a área, braço de tamanho fixo (IK), topete com mola | `motor/cobaia.js` | Folha de modelo `entregas/cobaia_folha_de_modelo.png`; alcance de 0,0 px nos contatos do piloto |
+| Biblioteca de atuação: 12 expressões, gestos com antecipação (pulo, susto, nega, sim, tranco, cochilo, espreguiça, olhar para a câmera), piscar automático fora das reações, linha do tempo por personagem | `motor/atuacao.js` | O piloto inteiro foi atuado com ela (sem pose escrita à mão quadro a quadro) |
+| Câmera do Bovonel portada: quadros-chave com deriva + câmera viva (respiração e tremida em impactos) + camadas com paralaxe | `motor/camera.js` | Usada em todos os planos do piloto |
+| Luz, vinheta e grão saíram de dentro dos episódios | `motor/luz.js` | — |
+| Cinemática inversa saiu dos episódios; o relatório de alcance só conta mãos que tocam algo (`gesto` + `contatoMao`) | `motor/ik.js` | Antes, gestos livres (braços para cima no susto) apareciam como falta de 46 px |
+| Fala escrita generalizada: peças que aparecem, tremem, caem com g = 3000 px/s², quicam e assentam; um contato por peça | `motor/letras.js` | Contatos usados pelo som; o espaço não é peça |
+| Habitat (cenário fixo) com fundo e chão em cache | `motor/habitat.js` | 1080p em 1 min 43 s para 88 s de vídeo |
+| Kit do experimento: luva, despertador, livro, celular, etiqueta, escrita à mão, prancheta, carimbo | `motor/kit.js` | — |
+| **Voz-guia com tempos exatos** pelos fonemas do Piper (sem Whisper) | `motor/voz.py guia` | Antes, o Whisper fazia a fala L8 do piloto começar 0,5 s antes do fim da L7 |
+| **Alinhamento de gravação reescrito**: separa as falas pelos silêncios (programação dinâmica), roda o Whisper dentro de cada fala com o texto como dica e escreve números por extenso ("2003" → "dois mil e três") | `motor/voz.py alinhar`, `testes/teste_alinhamento.py` | Ver a tabela abaixo |
+| `requirements.txt` com versões fixas e `piper-tts[alignment]` (faltava; o teste de alinhamento do Quase Disse quebrava sem ele) | `requirements.txt`, `preparar.sh` | — |
+
+### Alinhamento: antes e depois (voz sintética, 3 vozes/ritmos, AAC 96k)
+
+Erro médio por palavra contra a referência exata do Piper. Antes = motor do Quase Disse (medido no diagnóstico). Depois = motor novo.
+
+| Texto | Antes | Depois | Pior palavra, depois |
+|---|---|---|---|
+| ep02 do Quase Disse | 61–69 ms | **36–54 ms** | 100–259 ms (antes 300–430) |
+| ep01 do Quase Disse | 44–54 ms | **38–48 ms** | 138–252 ms |
+| prova-bolo-3 (onde a correção foi calibrada) | 28–42 ms | 31–45 ms | 75–179 ms |
+| Piloto (com números) | — | **45–51 ms** | 159–185 ms |
+
+A correção de +68 ms continua a melhor: testei 40 e 90 ms e as duas pioraram. **[PENDENTE]** Calibrar com a voz real do dono.
+
+## Aprendizados de produção do piloto
+
+- **Pessoas pequenas no geral não atuam.** Com a Cobaia a 340 px de altura, a expressão não se lê. Regra: aproximar a câmera (z de 1,45 a 1,6) sempre que a gag depende do rosto.
+- **Letras de dias anteriores poluem o quadro.** Cada dia começa com o habitat limpo; só as letras do último dia ficam (na cabeça dela, acompanhando o balanço do corpo).
+- **Texto atrás de objeto não se lê.** O bebedouro foi para x = 1755 para a fala escrita do dia 1 caber à direita da Cobaia.
+- **Mixagem:** baques com só grave somem no celular (carimbo −6,9 dB, pés −17 dB relativos à voz). Com corpo entre 300 e 900 Hz: carimbo −0,1 dB e pés −8 dB. As letras baixaram 4 dB para não competir com a voz.
+- **Plano contínuo entre blocos:** a câmera usa o início do plano (`ini`), não do bloco. Senão a deriva recomeça e o quadro dá um pulo no meio da cena.
+- **Tamanho:** o master 1080p tem 10 Mbps (116 MB em 88 s; o grão encarece). No repositório vai uma cópia em 720p, CRF 25 (7 MB). O master pode ser refeito a qualquer momento com `node motor/render.js ep00-piloto --versao v1`.
+
+## Pendências
+
+| # | Pendência | Quem |
+|---|---|---|
+| 1 | Avaliar o piloto: o humor funciona? O ritmo? A Cobaia é carismática? | Dono |
+| 2 | Gravar a narração do piloto (`GRAVACAO.md`) | Dono |
+| 3 | Criar a conta do canal "Cobaia Profissional" (@cobaiaprofissional) | Dono |
+| 4 | Recalibrar o alinhamento com a voz real | Kiro, depois do 2 |
+| 5 | Episódio 1 completo (cronotipo, tentativa certa, veredito) | Kiro |
+| 6 | Conferência de texto (portar `qa.mjs` do Bovonel) e de ritmo | Kiro |
+| 7 | Andar com passos (a Cobaia ainda não anda; nos dias ela já aparece no lugar) | Kiro |
+| 8 | Thumbnail do episódio 1 (plano planejado, rosto grande, 3 palavras) | Kiro |
+| 9 | Triagem de licenças do pacote de edição (pode liberar efeitos sonoros reais) | Kiro |
+
+## 20/11/2026 · episódio 1 e identidade do canal
+
+- **[DONO]** "gostei demais do primeiro piloto e quero que você preserve tudo o que já funcionou bem." Pedido: episódio 1 completo e toda a identidade do canal no YouTube.
+- **[DECIDIDO]** Nome definitivo **Cobaia Profissional**, `@cobaiaprofissional` (reserva: `@cobaiaprofissionaloficial`; os dois livres em 20/11). Existe "Cobaia Humana" (@cobaiahumana, desafios extremos com pessoa). Por isso o nome nunca é encurtado para "Cobaia".
+- **[DECIDIDO]** Tema do episódio 1: o próprio piloto, ampliado. O piloto vira o ato 1 sem cortes (preserva o que foi aprovado). Atos novos: a segunda tentativa que falha ("deitar às dez" ≠ dormir às dez), o relógio interno (genética, idade, celular), o acampamento dentro do terrário e o veredito. Roteiro: `episodios/ep01-acordar-5h/ROTEIRO.md`. Texto para gravar: `GRAVAR.md`. Fontes: `FONTES.md`.
+- **[DECIDIDO]** Identidade visual: azul da luva (`#3d8fd1`) como fundo da marca, contra o caramelo da Cobaia; logotipo "COBAIA" em Archivo Black com "profissional" à mão (Kalam) numa fita de laboratório; âmbar `#ffb347` só nas thumbnails. Artes geradas pelo mesmo código dos vídeos (`canal/gerar.js`), que também confere as medidas contra a Ajuda do YouTube.
+- **[DECIDIDO]** Thumbnail principal do ep01: A (dormindo em pé, "TÔ ÓTIMO" na cabeça, "5H"). B e C para o "Testar e comparar" do Studio.
+- **[TESTADO]** `repeticao.mjs` (Bovonel) no roteiro: de 6 para 4 avisos. Os que restam ("manhã", "cinco", "noite") são o tema do episódio, e "dois mil" são dois anos diferentes (2003 e 2013).
+- **[TESTADO]** Voz-guia: o Piper juntou "que escurece" numa palavra só no L37. O `voz.py guia` agora distribui os tempos por sílaba nesse caso, em vez de parar.
+- **[PENDENTE, dono]** Gravar `episodios/ep01-acordar-5h/GRAVAR.md`.
+- **[PENDENTE, Kiro]** Peças novas do motor listadas no fim do `ROTEIRO.md` (deitar, andar, raio X, barraca, variantes de idade, tela final). Produção depois da gravação, sobre os tempos da voz real.
+
+## 21/11/2026 · episódio 1 produzido com a narração do dono
+
+- **[DONO]** Enviou `Narracaocobaia1.mp3` (na raiz da `main`): 4 min 26 s, 48 falas na ordem, sem regravações. Copiado para `cobaia/entrada/narracaocobaia1.mp3`; o original na `main` não foi mexido.
+- **[TESTADO]** A gravação real não tem pausas regulares (92 trechos de voz para 48 falas; quatro pares de falas colados). O alinhamento por pausas não serve. **Novo método** (`voz.py alinhar`, padrão): o Whisper transcreve o arquivo inteiro, o texto é casado com o roteiro, e o corte entre falas vai para o ponto de menor energia entre elas; depois o Whisper roda de novo dentro de cada fala, com o texto como dica. Resultado na gravação do dono: **530 de 540 palavras reconhecidas (98%)**. Voz sintética com falas coladas (0,12 s): erro médio de 55 ms. O método antigo continua com `VOZ_SEPARA=pausas`.
+- **[TESTADO]** A gravação chegou a −37 LUFS (21 dB abaixo da voz-guia). `voz.py` agora normaliza (compressor leve + loudnorm) para cerca de −20 LUFS; o episódio usa `ganhoVoz: 2`.
+- **[TESTADO]** Pico depois do AAC: o wav estava a −1,3 dBTP e o mp4 passou de 0 (+0,3). Corrigido no master com um limitador a −3 dBFS antes do AAC (mp4 final: −2,2 dBTP, −14,4 LUFS). `render.js` agora mira −2,5 dBTP.
+- **[DECIDIDO]** O piloto aprovado virou o ato 1 sem mudança de imagem (`ato1.js`, falas renumeradas); entrou só o L6 com os tapinhas da luva. Os atos 2 a 6 estão em `atos.js`. O episódio monta os dois (`episodio.js`).
+- **[TESTADO]** Ferramentas novas: `motor/sfx.js` (biblioteca de sons sintetizados), `motor/acampamento.js` (relógio interno, etiqueta de fábrica, barraca, fogueira, lâmpada "sol", caixa, calendário, cobertor de quem deita, óculos, adesivo), raio X por filtro de canvas, Cobaia deitada (o rig inteiro girado 90°), prancheta montada por dados (escrita, linhas, círculos, rabiscos, carimbo) com som automático para cada traço.
+- **[TESTADO]** Erro achado no piloto: a fonte Kalam não tem "→", "↑" nem "✓"; o "dias →" do gráfico saía com um quadrado. Trocado por texto sem seta; os ✓ agora são desenhados.
+- **Medidas da v5 (final):** 5 min 42 s; −14,4 LUFS; −1,6 dBTP no master, −1,8 no arquivo de publicação; correlação 0,99; alcance das mãos 0,0 px em todos os contatos; 86 contatos com som no mesmo instante; render 1080p em 5 min 52 s.
+- **[PENDENTE, dono]** Assistir à versão de revisão e publicar. Dois pontos para o seu ouvido: na L35 o Whisper ouviu "no fim **de** semana" (o roteiro diz "da semana"); na L48 você disse "ela não **tem** escolha" (o roteiro e a legenda foram ajustados para "tem").
+- **[PENDENTE, Kiro]** Andar com passos (ainda não usado: as trocas de lugar são feitas por corte); conferência automática de texto na tela; episódio 2 ("21 dias para criar um hábito").
+- **[TESTADO] v4/v5:** a etiqueta do dia ficava fora do quadro no acampamento (a câmera fica à direita); foi para o vidro perto da barraca. Os blocos que continuam um plano agora mantêm a câmera (antes o "contar" dava um pulo de zoom). Texto "APÓS 19H" cabia mal na caixa: fonte menor.
+- **[TESTADO] Entrega:** o GitHub deste ambiente não aceita anexar arquivos a releases (o upload passa por uma rota bloqueada). O master de 438 MB (10 Mbps) não cabe no repositório (limite de 100 MB por arquivo). Solução: arquivo de publicação em H.264 2 passagens a 1,95 Mbps (90 MB). Comparado ao master: as linhas e o texto ficam limpos; só o grão perde detalhe, e o próprio YouTube recomprime para uma taxa parecida. O master pode ser refeito com `node motor/render.js ep01-acordar-5h --versao v5`.
+
+## 22/11/2026 · episódio 1, versão 6 (retorno do dono)
+
+- **[DONO]** Retorno em 14 pontos sobre a v5, com narração nova (`Cobaiavideo1.mp3`, pausas de 1 a 2 s entre falas). Mandou manter o que não citou, igualar o resto do vídeo à qualidade dos 2 primeiros minutos, pôr mais câmera nas partes paradas e entregar em várias partes para subir a qualidade. Confirmou a L35 corrigida e o "**teve**" na L48 (falado rápido, não é erro).
+- **[TESTADO] Alinhamento híbrido** (`voz.py`, padrão novo): fronteiras pelo texto + silêncios, escolhidas por programação dinâmica. Na gravação nova: 534/536 palavras (100%), menor pausa entre falas 1,17 s. Só pausas não serve, porque a gravação tem pausas dentro das falas.
+- **[TESTADO] Reancoragem nas pausas internas** (`ancorar_nas_pausas`): o Whisper errava até 0,45 s a primeira palavra depois de uma pausa. Agora cada trecho de voz recebe o seu grupo de palavras. Medido com `testes/conferir_sincronia.py` (início marcado × início real da voz): erro médio de 92 para 30 ms; palavras com mais de 150 ms de erro: de 17 para 3 (as 3 restantes são respiração antes da palavra).
+- **[DECIDIDO] Cabeça esférica** (`cobaia.js`): virar a cabeça gira os olhos numa esfera e encurta o olho de trás. A ¾ e o perfil não ficam mais vesgos. A mão "aponta" usa o indicador na horizontal e os outros dedos fechados; antes parecia o dedo do meio.
+- **[DECIDIDO] Caderno como sistema** (`motor/caderno.js`): toda escrita senta numa linha pautada (`linha(n)`), a câmera segue a caneta e **nunca corta escrita**. Ela encaixa tudo o que já foi escrito, com 0,5 s de antecedência para o que vai ser escrito. Tem um dolly lento contínuo para a página não ficar parada. Correção: quando a vista era mais larga que a área permitida, a câmera prendia num lado e a folha saía deslocada (fim do Harvard).
+- **[TESTADO] Conferência automática de quadros** (`testes/qa_quadros.js`): acha PEDACINHO (objeto pequeno cortado na borda), BORDA (lasca fina de móvel), CORTADO (escrita cortada) e SOBREPOSTO (texto sobre texto ou carimbo). v6: sobram só 4 avisos, todos de objetos entrando ou saindo em movimento (barraca e fogueira caindo, lâmpada descendo, "Z" subindo). Corrigidos: livro no chão no susto, lasca da cama em "serve", "dia 1" e no acampamento, despertador "de fora" cortado no raio X (agora some suave).
+- **[DECIDIDO]** Câmera nova onde estava parado: cama (22h30 percorre o corpo, meia-noite empurra quando ela olha para a câmera, celular embaixo do cobertor aproxima e dá um passo a mais quando a tela acende), raio X (peito, despertador de fora, peito, três cobaias) e todas as páginas.
+- **[DECIDIDO]** Linha do tempo do acampamento: "da manhã" em cima, "da noite" embaixo e as horas duas linhas abaixo, sem encostar. Tela final sem a seta. "Inscrita" em vermelho. Fundo sonoro suave na tela final (acorde grave de dó maior + ar de sala, −31 dB, com eco de duas notas da vinheta).
+- **[TESTADO] Pico depois do AAC:** com 192 kb/s o AAC subia o pico de −2,0 para −1,0 dBTP. Com 320 kb/s fica em −1,9. `render.js` agora usa 320 kb/s.
+- **[DECIDIDO] Entrega em partes:** master 1080p a 10 Mbps (470 MB) dividido sem recompressão em 8 partes de 37 a 82 MB, cortadas em trocas de cena (quadros-chave) numa pausa da narração. Junção conferida: 363,0 s, −14,4 LUFS, igual ao master. Passo a passo para o dono: `entregas/ep01/COMO_JUNTAR.md`. A v5 de 1,95 Mbps saiu da pasta de entrega (continua no histórico do git).
+- **Medidas da v6:** 6 min 3 s; −14,4 LUFS; −1,9 dBTP; correlação 0,99; alcance das mãos 0,0 px; render 1080p em 7 min 13 s.
+
+## 22/11/2026 · episódio 1, versão 7 (final) e manual do canal
+
+- **[DONO]** Sobre a v6:
+  - Os gráficos ficaram "movimentados demais, principalmente por causa de alguns zooms muito fortes". De resto, "ficou ótimo", e ele gostou da entrega em partes.
+  - O final piorou: "detalhe estranho na orelha", "não ficou no mesmo canto" e "o texto acima dela ficou pior".
+  - Quer a voz melhor **sem mudar a identidade** e efeitos só com função.
+  - Deu liberdade criativa com responsabilidade: "não quero que você simplesmente execute tudo o que eu digo sem analisar".
+  - Pediu um espaço com todo o conhecimento do canal, autossuficiente e sempre atualizado.
+  - Considera o episódio 1 "praticamente pronto" e não quer ciclo de mudanças.
+- **[TESTADO] Causa da piora no final**, achada comparando v5 e v6 quadro a quadro (`git worktree` do commit 999aaf0):
+  - O código da tela final era o mesmo nas duas versões. Mudou o rig.
+  - Com a cabeça esférica, `vira 0.3` deslocava o rosto 66 px, contra 25 px no modelo antigo. A personagem parecia "mais para o lado".
+  - A orelha do lado do giro saía da cabeça, e a sobrancelha passava por cima dela.
+  - O logotipo estava idêntico, pixel a pixel. O texto "PRÓXIMO EXPERIMENTO" tinha recentralizado sem a seta.
+- **[DECIDIDO] Correções do final:**
+  - Tela final com `vira 0.15`, que põe o rosto no lugar da v5.
+  - Orelhas no modelo antigo até `|vira|` 0,45, passando para a esfera até 0,85. O perfil, que estava aprovado, não muda.
+  - O texto começa onde começava na v5, sem a seta.
+- **[DECIDIDO] Câmera dos gráficos:**
+  - Zoom máximo de 1,28 (era de 1,42 a 1,6).
+  - A câmera acompanha a caneta só pela metade do caminho, com média de 1,6 s (era 1 s).
+  - Deriva de ±1,2% de zoom e ±5 px (era ±3,5% e ±14 px).
+  - Raio X com zoom máximo de 1,5 (era 2,0).
+- **[TESTADO] Master:** da v3 à v6, o loudnorm "linear" passava sozinho para o modo **dinâmico** (controle automático de volume), porque o pico estouraria o teto.
+  - Agora: ganho fixo até −14 LUFS + limitador a 192 kHz (teto −2 dBFS).
+  - Carimbo baixou de +1 para −5 dB e alarme de −4 para −9 dB. Antes, o limitador os reduzia 10 dB e abaixava a voz junto.
+  - Resultado: limitador ativo em 1,0% do tempo, redução máxima de 4,9 dB.
+- **[TESTADO] Voz:** diagnóstico da gravação com `testes/analisar_voz.py`.
+  - Medido: −33,6 LUFS, 89% das pausas em silêncio digital (o app corta o ruído), fala/ruído de 39 dB, graves fortes e pouca energia de 2 a 5 kHz.
+  - Tratamento: só EQ leve (−2 dB em 250 Hz, +2 dB em 3 kHz, +1 dB de ar e de-esser suave) e envio de sala de 0,03 para a narração. Sem pitch, reverb ou redutor de ruído.
+  - Resultado: voz no celular simulado de −15,3 para −14,5 dB.
+- **[DECIDIDO] Efeitos de preenchimento removidos:**
+  - 41 riscos de caneta viraram só os traços visíveis (`d ≥ 0,5`, sem `semCamera`), a −27 dB.
+  - O tique saiu do acampamento, onde a fogueira já faz o espaço. Fica só na manhã em que o despertador importa.
+- **Medidas da v7:** 6 min 3 s; −14,0 LUFS; pico real −1,7 dBTP no mp4; alcance das mãos 0,0 px; sincronia de 30 ms de erro médio; QA com 5 avisos, todos de objetos em movimento entrando ou saindo. Entregue em 8 partes (35 a 79 MB) + 720p de 28 MB.
+- **[DECIDIDO] Manual do canal** em `cobaia/MANUAL/` (capítulos 00 a 13). A regra de manter o manual atualizado está no `00_COMECE_AQUI.md` e no steering `.kiro/steering/canal-cobaia.md`.
+- **[DONO] Autorizou juntar o PR #1 na `main`** ("pode", 22/11/2026). Juntado com merge commit, preservando o histórico. A `main` recebeu a pasta `cobaia/` e o steering; os materiais originais dele não foram alterados. Daqui em diante, cada trabalho novo sai de uma branch nova a partir da `main`.

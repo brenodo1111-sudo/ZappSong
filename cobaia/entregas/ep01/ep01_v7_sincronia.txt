@@ -1,0 +1,4 @@
+palavras depois de pausa: 97; erro médio 30 ms; mediana 25 ms; >150 ms: 3
+  L32 "uma" marcado 220.50 voz 220.15 (+350 ms)
+  L34 "Sem" marcado 245.50 voz 245.65 (-150 ms)
+  L41 "sozinho," marcado 303.61 voz 303.22 (+386 ms)

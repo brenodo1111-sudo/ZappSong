@@ -1,0 +1,11 @@
+{
+  "name": "cobaia-profissional",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Motor de animação por código do canal Cobaia Profissional (derivado do motor do Quase Disse)",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "@napi-rs/canvas": "1.1.1"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+.venv
+.venv/
+.tools
+.tools/
+saida/
+__pycache__/
+*.f32
+episodios/*/narracao/_guia/
+episodios/_teste_alinhamento/

@@ -1,0 +1,242 @@
+[
+ {
+  "id": "L1",
+  "texto": "Existe um livro famoso que promete mudar a sua vida com um único hábito.",
+  "guia_lentidao": 1.08
+ },
+ {
+  "id": "L2",
+  "texto": "Acordar às cinco da manhã.",
+  "guia_lentidao": 1.12
+ },
+ {
+  "id": "L3",
+  "texto": "A Cobaia leu o livro inteiro.",
+  "guia_lentidao": 1.08
+ },
+ {
+  "id": "L4",
+  "texto": "Em uma noite.",
+  "guia_lentidao": 1.15
+ },
+ {
+  "id": "L5",
+  "texto": "Experimento número um. Acordar às cinco, durante sete dias.",
+  "guia_lentidao": 1.08
+ },
+ {
+  "id": "L6",
+  "texto": "Se funcionar, a Cobaia muda de vida. Se não funcionar, bom, é pra isso que serve uma cobaia.",
+  "guia_lentidao": 1.08
+ },
+ {
+  "id": "L7",
+  "texto": "Dia um.",
+  "guia_lentidao": 1.1
+ },
+ {
+  "id": "L8",
+  "texto": "Ele não sentiu diferença nenhuma.",
+  "guia_lentidao": 1.08
+ },
+ {
+  "id": "L9",
+  "texto": "Mas continuava indo dormir às onze.",
+  "guia_lentidao": 1.08
+ },
+ {
+  "id": "L10",
+  "texto": "Seis horas de sono por noite.",
+  "guia_lentidao": 1.1
+ },
+ {
+  "id": "L11",
+  "texto": "Dia três.",
+  "guia_lentidao": 1.1
+ },
+ {
+  "id": "L12",
+  "texto": "Dia sete.",
+  "guia_lentidao": 1.15
+ },
+ {
+  "id": "L13",
+  "texto": "Em dois mil e três, um laboratório nos Estados Unidos fez esse teste de verdade, com quarenta e oito adultos.",
+  "guia_lentidao": 1.05
+ },
+ {
+  "id": "L14",
+  "texto": "Quem ficou nesse ritmo por duas semanas terminou tão lento quanto quem passou até duas noites inteiras acordado.",
+  "guia_lentidao": 1.05
+ },
+ {
+  "id": "L15",
+  "texto": "E o mais estranho: eles achavam que estavam bem.",
+  "guia_lentidao": 1.1
+ },
+ {
+  "id": "L16",
+  "texto": "Acordar às cinco só funciona de um jeito.",
+  "guia_lentidao": 1.08
+ },
+ {
+  "id": "L17",
+  "texto": "Indo dormir às dez.",
+  "guia_lentidao": 1.15
+ },
+ {
+  "id": "L18",
+  "texto": "Experimento número um, parte dois. Deitar às dez.",
+  "guia_lentidao": 1.08
+ },
+ {
+  "id": "L19",
+  "texto": "Dez horas. Luz apagada. Olhos fechados.",
+  "guia_lentidao": 1.15
+ },
+ {
+  "id": "L20",
+  "texto": "Dez e meia.",
+  "guia_lentidao": 1.15
+ },
+ {
+  "id": "L21",
+  "texto": "Meia noite.",
+  "guia_lentidao": 1.2
+ },
+ {
+  "id": "L22",
+  "texto": "Ir dormir cedo não é a mesma coisa que conseguir dormir cedo.",
+  "guia_lentidao": 1.08
+ },
+ {
+  "id": "L23",
+  "texto": "Dentro de você existe um relógio que não obedece despertador.",
+  "guia_lentidao": 1.08
+ },
+ {
+  "id": "L24",
+  "texto": "É ele que decide a hora em que o seu corpo começa a ficar com sono. E cada pessoa tem o seu.",
+  "guia_lentidao": 1.06
+ },
+ {
+  "id": "L25",
+  "texto": "Um estudo com o DNA de quase setecentas mil pessoas encontrou mais de trezentas regiões ligadas a ser uma pessoa da manhã.",
+  "guia_lentidao": 1.05
+ },
+ {
+  "id": "L26",
+  "texto": "Em parte, ser da manhã ou da noite já vem de fábrica.",
+  "guia_lentidao": 1.08
+ },
+ {
+  "id": "L27",
+  "texto": "E a idade mexe nesse relógio.",
+  "guia_lentidao": 1.08
+ },
+ {
+  "id": "L28",
+  "texto": "Numa pesquisa com vinte e cinco mil pessoas, ele foi atrasando até perto dos vinte anos. Só depois começou a adiantar.",
+  "guia_lentidao": 1.05
+ },
+ {
+  "id": "L29",
+  "texto": "Se você tem uns vinte anos, o seu relógio está no horário mais atrasado da sua vida.",
+  "guia_lentidao": 1.06
+ },
+ {
+  "id": "L30",
+  "texto": "E tem o celular.",
+  "guia_lentidao": 1.12
+ },
+ {
+  "id": "L31",
+  "texto": "Num estudo de Harvard, quem leu num tablet na cama demorou mais pra pegar no sono, produziu menos melatonina e acordou menos alerta do que quando leu um livro de papel.",
+  "guia_lentidao": 1.04
+ },
+ {
+  "id": "L32",
+  "texto": "Pro seu relógio, uma tela acesa na cara à meia noite é um pedacinho de sol.",
+  "guia_lentidao": 1.08
+ },
+ {
+  "id": "L33",
+  "texto": "Então eu mudei o protocolo.",
+  "guia_lentidao": 1.1
+ },
+ {
+  "id": "L34",
+  "texto": "Em dois mil e treze, pesquisadores levaram oito pessoas pra acampar por uma semana. Sem lanterna, sem celular. Só o sol e a fogueira.",
+  "guia_lentidao": 1.05
+ },
+ {
+  "id": "L35",
+  "texto": "No fim da semana, o relógio interno deles tinha adiantado cerca de duas horas. E a diferença entre quem era da manhã e quem era da noite diminuiu muito.",
+  "guia_lentidao": 1.05
+ },
+ {
+  "id": "L36",
+  "texto": "Eu não podia levar a Cobaia pra acampar. Então trouxe o acampamento pra ela.",
+  "guia_lentidao": 1.08
+ },
+ {
+  "id": "L37",
+  "texto": "Luz forte de manhã. Nada de tela depois que escurece. E deitar quando o sono chegasse.",
+  "guia_lentidao": 1.1
+ },
+ {
+  "id": "L38",
+  "texto": "Dia um.",
+  "guia_lentidao": 1.1
+ },
+ {
+  "id": "L39",
+  "texto": "Dia quatro.",
+  "guia_lentidao": 1.1
+ },
+ {
+  "id": "L40",
+  "texto": "Dia sete.",
+  "guia_lentidao": 1.15
+ },
+ {
+  "id": "L41",
+  "texto": "Ele não acordou às cinco. Acordou às seis, sozinho, antes do despertador.",
+  "guia_lentidao": 1.08
+ },
+ {
+  "id": "L42",
+  "texto": "E dessa vez, era verdade.",
+  "guia_lentidao": 1.15
+ },
+ {
+  "id": "L43",
+  "texto": "Então, acordar às cinco da manhã muda a sua vida?",
+  "guia_lentidao": 1.1
+ },
+ {
+  "id": "L44",
+  "texto": "A hora do despertador é o que menos importa. O que faz diferença é dormir pelo menos sete horas, pegar luz forte de manhã e largar a tela antes de deitar.",
+  "guia_lentidao": 1.06
+ },
+ {
+  "id": "L45",
+  "texto": "Se o seu relógio é da noite, tudo bem. Talvez as suas cinco da manhã sejam às sete.",
+  "guia_lentidao": 1.08
+ },
+ {
+  "id": "L46",
+  "texto": "No próximo experimento: dizem que são vinte e um dias pra criar um hábito.",
+  "guia_lentidao": 1.08
+ },
+ {
+  "id": "L47",
+  "texto": "A Cobaia já começou a contar.",
+  "guia_lentidao": 1.12
+ },
+ {
+  "id": "L48",
+  "texto": "Se quiser acompanhar os próximos experimentos, se inscreve. A Cobaia já está inscrita. Ela não teve escolha.",
+  "guia_lentidao": 1.08
+ }
+]

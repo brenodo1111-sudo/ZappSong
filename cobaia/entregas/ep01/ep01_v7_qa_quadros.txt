@@ -1,0 +1,6 @@
+BORDA      4:11.4–4:11.6  trouxe     barraca  (à vista: 3%)
+PEDACINHO  4:13.4–4:13.8  trouxe     fogueira  (à vista: 12%)
+PEDACINHO  4:14.5–4:14.8  trouxe     lâmpada  (à vista: 17%)
+PEDACINHO  4:35.4–4:35.6  acamp7     letra  (à vista: 57%)
+BORDA      4:43.6–4:43.9  acordou    bebedouro  (à vista: 1%)
+5 problema(s)

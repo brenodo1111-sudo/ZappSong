@@ -1,0 +1,102 @@
+{
+ "idioma": "pt-BR",
+ "capa": [
+  "ACORDE",
+  "ÀS 5",
+  "e mude sua vida"
+ ],
+ "otimo": "TÔ ÓTIMO",
+ "protocolo": [
+  "EXPERIMENTO Nº 01",
+  "Acordar às 5h da manhã",
+  "Duração: 7 dias",
+  "Resultado:"
+ ],
+ "estudo": [
+  "Van Dongen et al., 2003",
+  "48 adultos · 14 dias"
+ ],
+ "eixoX": "dias",
+ "eixoY": "atenção",
+ "rotulos": [
+  "8h",
+  "6h",
+  "= 2 noites sem dormir",
+  "como eles se sentiam"
+ ],
+ "carimbo": [
+  "FUNCIONA,",
+  "MAS..."
+ ],
+ "parte2": [
+  "PARTE 2",
+  "Deitar às 22h"
+ ],
+ "etiqParte2": "PARTE 2",
+ "horasInternas": [
+  "21h30",
+  "23h",
+  "1h"
+ ],
+ "despertadorFora": "lá fora: 22h",
+ "dna": [
+  "Jones et al., 2019",
+  "697.828 pessoas",
+  "351 regiões",
+  "ligadas a ser \"da manhã\""
+ ],
+ "fabrica": [
+  "MODELO: CORUJA",
+  "de fábrica · lote 2007"
+ ],
+ "idade": [
+  "Roenneberg et al., 2004",
+  "idade (anos)",
+  "dorme mais tarde",
+  "VOCÊ?",
+  "25 mil pessoas"
+ ],
+ "harvard": [
+  "Chang et al., 2015 · Harvard",
+  "pegar no sono",
+  "demorou mais",
+  "melatonina",
+  "menos",
+  "de manhã",
+  "menos alerta",
+  "normal"
+ ],
+ "novo": "PROTOCOLO NOVO",
+ "acampar": [
+  "Wright et al., 2013",
+  "8 pessoas · 1 semana",
+  "sem lanterna, sem celular",
+  "−2 h",
+  "da manhã",
+  "da noite"
+ ],
+ "horas": [
+  "20h",
+  "22h",
+  "0h",
+  "2h"
+ ],
+ "caixa": "APÓS 19H",
+ "receita": [
+  "7 h de sono ou mais",
+  "luz forte de manhã",
+  "tela longe da cama"
+ ],
+ "etiq21": "DIA 1/21",
+ "calendario": "21 DIAS",
+ "ficha": [
+  "FICHA DE INSCRIÇÃO",
+  "Canal: Cobaia Profissional",
+  "Inscrita: a Cobaia"
+ ],
+ "semEscolha": [
+  "SEM",
+  "ESCOLHA"
+ ],
+ "proximoCard": "PRÓXIMO EXPERIMENTO"
+}

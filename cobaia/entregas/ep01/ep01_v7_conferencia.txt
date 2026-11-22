@@ -1,0 +1,160 @@
+trilhas: Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1920x1080, 9820 kb/s, 24 fps, 24 tbr, 12288 tbn (default) | Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 278 kb/s (default)
+duração: 00:06:03.04
+loudness integrada: -14.0 LUFS estéreo · -17.0 LUFS somado em mono · pico real -1.7 dBTP
+correlação L/R: 1.00 (perto de 1 = seguro em mono; negativo = cancela)
+
+celular simulado (mono, 300 Hz–7 kHz): voz = -14.5 dB (referência)
+evento | instante | nível relativo à voz no celular | nível relativo, faixa cheia
+tique do despertador (a cada 1 s; rápido quando o tempo co |   0.30 s |  -33.5 dB |  -35.3 dB
+luva solta o livro (látex)                                 |   5.68 s |   -1.5 dB |   -1.7 dB | sob a voz: medida inclui a fala
+livro cai no cobertor                                      |   6.16 s |   -9.3 dB |   -0.7 dB | sob a voz: medida inclui a fala
+folhas virando (cada vez mais rápido)                      |  12.09 s |   +0.3 dB |   -0.8 dB | sob a voz: medida inclui a fala
+livro fecha                                                |  16.10 s |   -2.9 dB |   -1.2 dB
+ponteiro pula para 4:59                                    |  20.16 s |   -7.6 dB |   -9.5 dB
+ALARME (corte seco no corte de plano)                      |  21.36 s |   +1.8 dB |   -0.8 dB
+susto: ar                                                  |  22.43 s |   +1.8 dB |   -0.8 dB
+livro bate na maravalha                                    |  23.09 s |   +1.6 dB |   -0.3 dB
+VINHETA do experimento (3 notas)                           |  24.96 s |   +1.1 dB |   -1.5 dB | sob a voz: medida inclui a fala
+caneta escreve o título                                    |  25.60 s |   -2.1 dB |   -1.1 dB | sob a voz: medida inclui a fala
+caneta escreve o protocolo                                 |  27.97 s |   +0.2 dB |   -1.5 dB | sob a voz: medida inclui a fala
+luva: tapinha na cabeça                                    |  42.22 s |   -2.0 dB |   -1.3 dB | sob a voz: medida inclui a fala
+luva: tapinha na cabeça                                    |  42.54 s |   -8.0 dB |   -6.4 dB | sob a voz: medida inclui a fala
+etiqueta presa no vidro (fita)                             |  44.29 s |   -9.8 dB |  -11.3 dB
+pulo: pés na maravalha                                     |  45.95 s |  -10.1 dB |   -3.6 dB
+letra "T" bate                                             |  50.82 s |   -7.3 dB |   -9.9 dB
+letra "Ô" bate                                             |  50.93 s |   -6.9 dB |   -9.6 dB
+letra "Ó" bate                                             |  51.04 s |   -6.6 dB |   -9.4 dB
+letra "T" bate                                             |  51.15 s |   -7.3 dB |  -10.1 dB
+letra "I" bate                                             |  51.26 s |   -7.2 dB |   -9.9 dB
+letra "M" bate                                             |  51.37 s |   -7.2 dB |  -10.0 dB
+letra "O" bate                                             |  51.48 s |   -7.0 dB |   -9.7 dB
+alarme do dia 3                                            |  58.40 s |   +2.1 dB |   +0.2 dB | sob a voz: medida inclui a fala
+etiqueta presa no vidro (fita)                             |  58.60 s |   +0.9 dB |   -1.7 dB
+luva aperta o botão do alarme                              |  60.46 s |   -5.8 dB |   -5.2 dB
+letra "Ó" bate (no cobertor)                               |  62.85 s |  -12.5 dB |  -15.1 dB
+letra "M" bate                                             |  63.01 s |   -6.3 dB |   -9.1 dB
+letra "O" bate                                             |  63.18 s |   -7.7 dB |  -10.4 dB
+letra "I" bate                                             |  63.52 s |   -5.5 dB |   -8.3 dB
+letra "T" bate (no cobertor)                               |  63.53 s |   -7.5 dB |  -10.2 dB
+letra "Ô" bate (no cobertor)                               |  63.70 s |  -12.2 dB |  -14.8 dB
+letra "T" bate (no cobertor)                               |  63.87 s |  -12.1 dB |  -14.7 dB
+alarme do dia 7 (ele não acorda)                           |  64.41 s |   +0.5 dB |   +0.0 dB | sob a voz: medida inclui a fala
+etiqueta presa no vidro (fita)                             |  64.61 s |   +0.5 dB |   -2.0 dB
+luva aperta o botão do alarme                              |  66.58 s |   -5.7 dB |   -4.8 dB
+letra "Ô" bate (na cabeça)                                 |  69.21 s |   -4.4 dB |   -2.4 dB
+letra "Ó" bate (na cabeça)                                 |  69.26 s |   -4.3 dB |   -2.4 dB
+letra "T" bate                                             |  69.31 s |   -4.9 dB |   -5.5 dB
+letra "T" bate (na cabeça)                                 |  69.39 s |   -6.5 dB |   -4.2 dB
+letra "I" bate (na cabeça)                                 |  69.54 s |   -7.4 dB |   -5.5 dB
+letra "M" bate (na cabeça)                                 |  69.71 s |   -7.5 dB |   -5.1 dB
+letra "O" bate                                             |  70.09 s |   -6.5 dB |   -9.2 dB
+ronco (assobio)                                            |  70.68 s |  -12.1 dB |  -13.8 dB
+caneta: título do estudo                                   |  72.70 s |   -1.4 dB |   -0.4 dB | sob a voz: medida inclui a fala
+marcador: eixos                                            |  74.40 s |   -0.1 dB |   -1.5 dB | sob a voz: medida inclui a fala
+marcador: linha das 8 h                                    |  79.50 s |   -4.1 dB |   -0.4 dB | sob a voz: medida inclui a fala
+marcador: linha das 6 h                                    |  80.12 s |   -7.5 dB |   -1.3 dB | sob a voz: medida inclui a fala
+marcador: como eles se sentiam                             |  89.75 s |   -1.3 dB |   -1.1 dB | sob a voz: medida inclui a fala
+o "O" cai da cabeça                                        |  93.59 s |   -0.9 dB |   -3.6 dB
+ronco (assobio)                                            |  94.14 s |  -10.1 dB |  -11.8 dB
+luva pega o relógio                                        |  97.98 s |   +1.0 dB |   +0.5 dB | sob a voz: medida inclui a fala
+ponteiros travam nas 22:00                                 | 100.62 s |   -2.5 dB |   -0.8 dB | sob a voz: medida inclui a fala
+susto: ar                                                  | 100.86 s |   -2.5 dB |   -5.1 dB | sob a voz: medida inclui a fala
+vinheta do experimento (parte 2)                           | 105.67 s |   -4.9 dB |   -7.5 dB
+prancheta (parte2): txt                                    | 108.95 s |  -18.8 dB |  -20.3 dB | sob a voz: medida inclui a fala
+prancheta (parte2): txt                                    | 111.81 s |   -3.2 dB |   -1.4 dB | sob a voz: medida inclui a fala
+tique do despertador (quarto e acampamento)                | 114.77 s |  -31.0 dB |  -30.1 dB
+interruptor do abajur                                      | 116.91 s |   -0.7 dB |   -1.5 dB | sob a voz: medida inclui a fala
+olhos abrem (plop)                                         | 119.59 s |   -5.7 dB |   -8.5 dB
+cobertor: ela se vira                                      | 120.54 s |   -1.1 dB |   -0.7 dB | sob a voz: medida inclui a fala
+cobertor: ela se vira                                      | 123.14 s |   -0.9 dB |   -0.0 dB | sob a voz: medida inclui a fala
+celular acende                                             | 128.32 s |   -3.4 dB |   -0.8 dB | sob a voz: medida inclui a fala
+varredura do raio X                                        | 130.76 s |   -5.6 dB |   -0.1 dB
+relógio interno (abafado, por dentro do corpo)             | 131.26 s |   -5.9 dB |   -0.3 dB
+mais duas cobaias aparecem                                 | 142.24 s |   -0.8 dB |   -0.9 dB | sob a voz: medida inclui a fala
+prancheta (dna): txt                                       | 145.07 s |   -4.4 dB |   -2.2 dB | sob a voz: medida inclui a fala
+prancheta (dna): desenho                                   | 145.87 s |   -2.4 dB |   -0.9 dB | sob a voz: medida inclui a fala
+prancheta (dna): txt                                       | 146.73 s |   -3.2 dB |   -1.5 dB | sob a voz: medida inclui a fala
+prancheta (dna): txt                                       | 149.83 s |   -3.1 dB |   -1.3 dB | sob a voz: medida inclui a fala
+prancheta (dna): circ                                      | 150.59 s |   -8.3 dB |   -3.6 dB | sob a voz: medida inclui a fala
+prancheta (dna): txt                                       | 152.83 s |   -6.3 dB |   -2.3 dB | sob a voz: medida inclui a fala
+etiqueta de fábrica bate                                   | 157.26 s |   +0.2 dB |   -0.0 dB | sob a voz: medida inclui a fala
+prancheta (idade): linha                                   | 160.08 s |   -0.7 dB |   -1.7 dB | sob a voz: medida inclui a fala
+prancheta (idade): txt                                     | 161.10 s |   -0.7 dB |   -0.4 dB | sob a voz: medida inclui a fala
+prancheta (idade): txt                                     | 161.38 s |   -2.9 dB |   -2.4 dB | sob a voz: medida inclui a fala
+prancheta (idade): txt                                     | 162.73 s |   -3.3 dB |   -1.0 dB | sob a voz: medida inclui a fala
+prancheta (idade): txt                                     | 163.91 s |   -8.8 dB |   -1.3 dB | sob a voz: medida inclui a fala
+prancheta (idade): linha                                   | 166.09 s |   -0.2 dB |   -2.1 dB | sob a voz: medida inclui a fala
+Cobaia de outra idade aparece no gráfico                   | 166.19 s |   -0.2 dB |   -2.1 dB | sob a voz: medida inclui a fala
+Cobaia de outra idade aparece no gráfico                   | 168.29 s |   -2.6 dB |   -2.6 dB | sob a voz: medida inclui a fala
+prancheta (idade): linha                                   | 169.40 s |   -1.9 dB |   -1.5 dB | sob a voz: medida inclui a fala
+Cobaia de outra idade aparece no gráfico                   | 170.57 s |   -0.9 dB |   -2.4 dB | sob a voz: medida inclui a fala
+prancheta (idade): circ                                    | 172.64 s |   -2.0 dB |   -1.3 dB | sob a voz: medida inclui a fala
+prancheta (idade): txt                                     | 176.30 s |   -1.8 dB |   -2.1 dB | sob a voz: medida inclui a fala
+prancheta (harvard): txt                                   | 182.26 s |   -5.1 dB |   -3.3 dB | sob a voz: medida inclui a fala
+prancheta (harvard): desenho                               | 183.84 s |   -2.7 dB |   -1.9 dB | sob a voz: medida inclui a fala
+prancheta (harvard): txt                                   | 185.17 s |   -4.2 dB |   -0.9 dB | sob a voz: medida inclui a fala
+prancheta (harvard): txt                                   | 185.66 s |   -2.6 dB |   -1.2 dB | sob a voz: medida inclui a fala
+prancheta (harvard): txt                                   | 191.18 s |   -2.3 dB |   -0.9 dB | sob a voz: medida inclui a fala
+prancheta (harvard): txt                                   | 191.78 s |   -8.5 dB |   -2.2 dB | sob a voz: medida inclui a fala
+prancheta (harvard): txt                                   | 195.43 s |   -3.0 dB |   -0.7 dB | sob a voz: medida inclui a fala
+prancheta (harvard): txt                                   | 196.27 s |   -0.0 dB |   -1.4 dB | sob a voz: medida inclui a fala
+prancheta (harvard): desenho                               | 198.41 s |   -0.5 dB |   -1.9 dB | sob a voz: medida inclui a fala
+a tela vira um pedacinho de sol                            | 208.52 s |   +1.7 dB |   +1.5 dB | sob a voz: medida inclui a fala
+vinheta do experimento (protocolo novo)                    | 211.24 s |   -4.9 dB |   +0.2 dB | sob a voz: medida inclui a fala
+prancheta (mudei): risca                                   | 212.76 s |   -3.9 dB |   -0.6 dB | sob a voz: medida inclui a fala
+prancheta (mudei): txt                                     | 213.48 s |   -5.3 dB |   -3.1 dB | sob a voz: medida inclui a fala
+prancheta (acampar): txt                                   | 215.46 s |   -3.9 dB |   -1.6 dB | sob a voz: medida inclui a fala
+prancheta (acampar): txt                                   | 220.52 s |   +0.5 dB |   +0.7 dB | sob a voz: medida inclui a fala
+prancheta (acampar): desenho                               | 221.61 s |   -3.3 dB |   -1.5 dB | sob a voz: medida inclui a fala
+prancheta (acampar): txt                                   | 226.16 s |   -4.2 dB |   -1.8 dB | sob a voz: medida inclui a fala
+prancheta (acampar): linha                                 | 232.51 s |   -4.1 dB |   -0.5 dB | sob a voz: medida inclui a fala
+pontos "da manhã" e "da noite"                             | 234.09 s |   -1.6 dB |   -0.2 dB | sob a voz: medida inclui a fala
+prancheta (acampar): txt                                   | 237.18 s |   -3.4 dB |   -1.8 dB | sob a voz: medida inclui a fala
+barraca caindo (ar)                                        | 251.70 s |   -2.5 dB |   +0.9 dB | sob a voz: medida inclui a fala
+barraca cai no terrário                                    | 252.15 s |   +0.6 dB |   +0.9 dB | sob a voz: medida inclui a fala
+fogueira pousa                                             | 253.99 s |   -7.3 dB |   -1.3 dB
+presilha da lâmpada no vidro                               | 255.14 s |   -7.6 dB |   -6.0 dB
+lâmpada "sol" acende                                       | 255.99 s |   -0.6 dB |   +1.4 dB | sob a voz: medida inclui a fala
+luva pega o celular                                        | 259.16 s |   -2.9 dB |   -2.1 dB | sob a voz: medida inclui a fala
+lâmpada apaga                                              | 259.78 s |   -8.2 dB |   -2.7 dB | sob a voz: medida inclui a fala
+celular cai na caixa                                       | 260.28 s |   -4.1 dB |   -3.4 dB | sob a voz: medida inclui a fala
+tampa da caixa fecha                                       | 260.73 s |   -5.0 dB |   -2.8 dB | sob a voz: medida inclui a fala
+fogueira (chiado e estalos)                                | 262.72 s |   -4.6 dB |   -1.7 dB | sob a voz: medida inclui a fala
+fogueira acende (fuuu)                                     | 262.72 s |   -4.6 dB |   -1.7 dB | sob a voz: medida inclui a fala
+espreguiçada (roupa)                                       | 263.53 s |   -3.9 dB |   -3.8 dB | sob a voz: medida inclui a fala
+fogueira (chiado e estalos)                                | 265.12 s |   -8.0 dB |   -1.8 dB | sob a voz: medida inclui a fala
+etiqueta DIA 1 (fita)                                      | 265.37 s |   -8.0 dB |   -9.6 dB
+fogueira (chiado e estalos)                                | 268.29 s |   -5.4 dB |   -2.2 dB | sob a voz: medida inclui a fala
+etiqueta DIA 4 (fita)                                      | 268.54 s |   -8.0 dB |   -9.7 dB | sob a voz: medida inclui a fala
+fogueira (chiado e estalos)                                | 271.88 s |   -5.2 dB |   -3.2 dB | sob a voz: medida inclui a fala
+etiqueta DIA 7 (fita)                                      | 272.13 s |   -8.0 dB |   -9.7 dB | sob a voz: medida inclui a fala
+ronco dentro da barraca                                    | 272.68 s |   -1.6 dB |   -1.2 dB | sob a voz: medida inclui a fala
+lâmpada "sol" acende (manhã)                               | 279.86 s |   -3.4 dB |   -1.8 dB | sob a voz: medida inclui a fala
+barraca abre                                               | 280.31 s |   -5.5 dB |   -7.5 dB | sob a voz: medida inclui a fala
+pulinho para fora (pés no chão)                            | 280.85 s |   -2.0 dB |   -3.3 dB | sob a voz: medida inclui a fala
+ELA aperta o despertador (só um "tlin")                    | 283.75 s |   -3.6 dB |   -1.8 dB | sob a voz: medida inclui a fala
+as letras ficam (nota quente)                              | 289.24 s |   -7.4 dB |  -10.0 dB
+vinheta do experimento (resultado)                         | 291.54 s |   -4.8 dB |   -7.4 dB | sob a voz: medida inclui a fala
+prancheta (pergunta): txt                                  | 296.82 s |   -1.9 dB |   +0.6 dB | sob a voz: medida inclui a fala
+CARIMBO do veredito (silêncio antes)                       | 298.97 s |   -3.8 dB |   -1.3 dB
+prancheta (pergunta): linha                                | 308.18 s |   -0.8 dB |   -0.9 dB | sob a voz: medida inclui a fala
+prancheta (pergunta): txt                                  | 308.43 s |   -1.1 dB |   -1.3 dB | sob a voz: medida inclui a fala
+prancheta (pergunta): linha                                | 310.02 s |   -1.8 dB |   -2.5 dB | sob a voz: medida inclui a fala
+prancheta (pergunta): txt                                  | 310.27 s |   -2.4 dB |   -2.1 dB | sob a voz: medida inclui a fala
+prancheta (pergunta): linha                                | 312.26 s |  -10.0 dB |   -8.7 dB | sob a voz: medida inclui a fala
+prancheta (pergunta): txt                                  | 312.51 s |   -5.9 dB |   -1.8 dB | sob a voz: medida inclui a fala
+adesivo "7" no livro                                       | 323.93 s |   -4.0 dB |   -4.9 dB | sob a voz: medida inclui a fala
+pulinho de alegria (pés no chão)                           | 324.77 s |  -13.4 dB |   -5.5 dB
+etiqueta 1/21                                              | 330.35 s |   -4.6 dB |   +0.4 dB | sob a voz: medida inclui a fala
+calendário chega                                           | 332.26 s |   +0.3 dB |   -1.1 dB | sob a voz: medida inclui a fala
+giz de cera: X no dia 1                                    | 334.46 s |   -1.1 dB |   -0.5 dB | sob a voz: medida inclui a fala
+prancheta (inscreve): txt                                  | 337.55 s |   -3.4 dB |   -2.2 dB | sob a voz: medida inclui a fala
+prancheta (inscreve): txt                                  | 338.22 s |   +0.4 dB |   -0.4 dB | sob a voz: medida inclui a fala
+prancheta (inscreve): txt                                  | 345.50 s |   -2.3 dB |   -1.8 dB | sob a voz: medida inclui a fala
+prancheta (inscreve): linha                                | 346.55 s |  -20.5 dB |  -22.7 dB | sob a voz: medida inclui a fala
+carimbo "sem escolha"                                      | 349.46 s |   +0.8 dB |   +1.0 dB | sob a voz: medida inclui a fala
+VINHETA final (4 notas)                                    | 351.33 s |   -2.6 dB |   -5.2 dB
+eco da vinheta (uma nota)                                  | 354.53 s |  -20.1 dB |  -18.7 dB
+
+pausa · escuro de abertura 0.2-0.9 s: -33.5 dB no celular
+pausa · entre falas 4.0-4.2 s: -2.6 dB no celular

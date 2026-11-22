@@ -1,0 +1,18 @@
+[
+  { "id": "L1", "texto": "Existe um livro famoso que promete mudar a sua vida com um único hábito.", "guia_lentidao": 1.08 },
+  { "id": "L2", "texto": "Acordar às cinco da manhã.", "guia_lentidao": 1.12 },
+  { "id": "L3", "texto": "A Cobaia leu o livro inteiro.", "guia_lentidao": 1.08 },
+  { "id": "L4", "texto": "Em uma noite.", "guia_lentidao": 1.15 },
+  { "id": "L5", "texto": "Experimento número um. Acordar às cinco, durante sete dias.", "guia_lentidao": 1.08 },
+  { "id": "L6", "texto": "Dia um.", "guia_lentidao": 1.1 },
+  { "id": "L7", "texto": "Ele não sentiu diferença nenhuma.", "guia_lentidao": 1.08 },
+  { "id": "L8", "texto": "Mas continuava indo dormir às onze.", "guia_lentidao": 1.08 },
+  { "id": "L9", "texto": "Seis horas de sono por noite.", "guia_lentidao": 1.1 },
+  { "id": "L10", "texto": "Dia três.", "guia_lentidao": 1.1 },
+  { "id": "L11", "texto": "Dia sete.", "guia_lentidao": 1.15 },
+  { "id": "L12", "texto": "Em dois mil e três, um laboratório nos Estados Unidos fez esse teste de verdade, com quarenta e oito adultos.", "guia_lentidao": 1.05 },
+  { "id": "L13", "texto": "Quem dormiu seis horas por noite, durante duas semanas, terminou tão lento quanto quem passou até duas noites inteiras sem dormir.", "guia_lentidao": 1.05 },
+  { "id": "L14", "texto": "E o mais estranho: eles achavam que estavam bem.", "guia_lentidao": 1.1 },
+  { "id": "L15", "texto": "Acordar às cinco só funciona de um jeito.", "guia_lentidao": 1.08 },
+  { "id": "L16", "texto": "Indo dormir às dez.", "guia_lentidao": 1.15 }
+]
