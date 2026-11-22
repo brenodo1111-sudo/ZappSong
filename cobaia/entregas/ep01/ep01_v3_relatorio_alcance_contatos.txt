@@ -1,0 +1,98 @@
+Alcance das mãos (px que faltaram; precisa ser 0):
+  segura o celular (mão dir): 0.0
+  segura o livro (mão esq): 0.0
+  segura o livro (mão dir): 0.0
+  segura o celular (em pé) (mão dir): 0.0
+  abraça o travesseiro (mão esq): 0.0
+  abraça o travesseiro (mão dir): 0.0
+  aperta o despertador (mão esq): 0.0
+  risca o calendário (mão dir): 0.0
+Maior falta em qualquer quadro: 0.0 px
+
+Contatos (o som é posto no mesmo instante):
+  6.149 s  livro cai no cobertor
+  12.160 s  folha vira
+  12.660 s  folha vira
+  13.080 s  folha vira
+  13.433 s  folha vira
+  13.729 s  folha vira
+  13.978 s  folha vira
+  14.187 s  folha vira
+  14.363 s  folha vira
+  14.510 s  folha vira
+  14.634 s  folha vira
+  14.754 s  folha vira
+  14.874 s  folha vira
+  14.994 s  folha vira
+  15.114 s  folha vira
+  15.234 s  folha vira
+  15.354 s  folha vira
+  15.474 s  folha vira
+  15.594 s  folha vira
+  15.714 s  folha vira
+  15.834 s  folha vira
+  15.954 s  folha vira
+  16.250 s  livro fecha
+  20.310 s  ponteiro 4:59
+  21.510 s  alarme toca
+  23.240 s  livro bate no chão
+  39.118 s  luva: tapinha na cabeça
+  39.438 s  luva: tapinha na cabeça
+  41.220 s  etiqueta DIA 1
+  43.718 s  pulo: pés no chão
+  48.631 s  peça "T" bate
+  48.741 s  peça "Ô" bate
+  48.851 s  peça "Ó" bate
+  48.961 s  peça "T" bate
+  49.071 s  peça "I" bate
+  49.181 s  peça "M" bate
+  49.291 s  peça "O" bate
+  56.250 s  alarme toca
+  56.450 s  etiqueta DIA 3
+  58.290 s  luva aperta o alarme
+  60.676 s  peça "Ó" bate
+  60.841 s  peça "M" bate
+  61.011 s  peça "O" bate
+  61.345 s  peça "I" bate
+  61.356 s  peça "T" bate
+  61.526 s  peça "Ô" bate
+  61.696 s  peça "T" bate
+  62.440 s  etiqueta DIA 7
+  64.460 s  luva aperta o alarme
+  67.091 s  peça "Ô" bate
+  67.143 s  peça "Ó" bate
+  67.194 s  peça "T" bate
+  67.268 s  peça "T" bate
+  67.416 s  peça "I" bate
+  67.593 s  peça "M" bate
+  67.974 s  peça "O" bate
+  91.210 s  o "O" escorrega e bate no chão
+  95.118 s  luva pega o relógio
+  96.680 s  relógio chega perto: ele acorda
+  99.018 s  ponteiros param nas 22:00
+  113.008 s  luva apaga o abajur
+  115.740 s  olhos abrem de novo (plop)
+  116.740 s  ela se vira na cama
+  119.330 s  ela se vira na cama
+  125.883 s  celular acende embaixo do cobertor
+  127.620 s  varredura do raio X
+  154.138 s  etiqueta de fábrica bate
+  235.418 s  barraca cai no terrário
+  237.440 s  fogueira pousa
+  238.590 s  lâmpada presa no vidro
+  239.435 s  lâmpada "sol" acende
+  242.518 s  luva pega o celular
+  243.198 s  lâmpada apaga
+  243.698 s  celular cai na caixa
+  244.148 s  tampa da caixa fecha
+  246.008 s  fogueira acende
+  248.930 s  etiqueta DIA 1
+  252.200 s  etiqueta DIA 4
+  256.700 s  etiqueta DIA 7
+  264.528 s  lâmpada "sol" acende (manhã)
+  264.978 s  barraca abre
+  268.328 s  ela aperta o despertador antes de tocar
+  282.270 s  carimbo
+  307.058 s  adesivo "7" no livro
+  313.498 s  etiqueta 1/21
+  328.128 s  carimbo pequeno: sem escolha

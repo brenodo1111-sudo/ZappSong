@@ -1,4 +1,6 @@
-# Episódio 1 · "Acordar às 5 da manhã" · roteiro de produção (v1)
+# Episódio 1 · "Acordar às 5 da manhã" · roteiro de produção
+
+**Como ficou (v3, 21/11/2026):** 5 min 42 s com a narração do dono. Diferenças em relação ao plano abaixo: a Cobaia não anda (troca de lugar por corte); no dia 7 do acampamento a barraca fica fechada com os "Z" saindo; no L45 a luva cola um adesivo "7" sobre o "5" da capa do livro; a tela final tem 12 s.
 
 **Duração prevista:** 5 a 5,5 min. A voz-guia dá 3 min de fala, mais as ações sem narração.
 **Base:** o piloto aprovado ("gostei demais do primeiro piloto") vira o ato 1 sem cortes. As falas L1 a L17 são as mesmas do piloto, e o L6 é novo.

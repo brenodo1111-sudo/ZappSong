@@ -85,10 +85,15 @@ def gravar_wav(caminho, x, sr=SR):
         w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
 
 
-def para_48k(origem, destino):
-    # filtro leve: corta ronco abaixo de 70 Hz; mantém o resto como foi gravado
-    subprocess.run([FF, '-y', '-v', 'error', '-i', origem, '-ac', '1', '-ar', str(SR),
-                    '-af', 'highpass=f=70', '-c:a', 'pcm_s16le', destino], check=True)
+def para_48k(origem, destino, normalizar=False):
+    # filtro leve: corta ronco abaixo de 70 Hz; mantém o resto como foi gravado.
+    # normalizar (gravação real): leva a voz ao nível da voz-guia (~ -16 LUFS), com que a mixagem foi
+    # calibrada. A gravação do ep01 chegou a -37 LUFS (mono), 21 dB abaixo.
+    af = 'highpass=f=70'
+    if normalizar:
+        af += ',acompressor=threshold=-30dB:ratio=2.5:attack=5:release=90:makeup=1,loudnorm=I=-16:TP=-2:LRA=9'
+    subprocess.run([FF, '-y', '-v', 'error', '-i', origem, '-ac', '1', '-af', af, '-ar', str(SR),
+                    '-c:a', 'pcm_s16le', destino], check=True)
 
 
 def db_10ms(x):
@@ -253,28 +258,76 @@ def casar(texto, ouvido, ini, fim):
     return tempo, casados
 
 
+def separar_falas_global(x, caminho, falas):
+    """Fronteiras das falas pelo texto (20/11/2026, gravação real do ep01): a gravação do dono não
+    tem pausas regulares (falas coladas: 96 trechos de voz para 48 falas). O Whisper transcreve o
+    arquivo inteiro, o texto é casado com o roteiro, e cada corte entre falas vai para o ponto de
+    menor energia entre a última palavra de uma e a primeira da seguinte."""
+    os.environ.setdefault('HF_HOME', os.path.join(RAIZ, '.tools/hf'))
+    segs, _ = whisper().transcribe(caminho, language='pt', word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+    ouvido = []
+    for s in segs:
+        for w in s.words:
+            partes = expandir(w.word)
+            d = (w.end - w.start) / max(1, len(partes))
+            for k, p in enumerate(partes):
+                ouvido.append((p, w.start + k * d, w.start + (k + 1) * d))
+    texto = ' '.join(f['texto'] for f in falas)
+    tempo, casados = casar(texto, ouvido, 0.0, len(x) / SR)
+    # índice da primeira e última palavra de cada fala
+    idx, k = [], 0
+    for f in falas:
+        n = len(f['texto'].split()); idx.append((k, k + n - 1)); k += n
+    db = db_10ms(x)
+    lim = db.max() - 42
+    cortes = []
+    for i in range(len(falas) - 1):
+        b = tempo[idx[i][1]][1]           # fim da última palavra desta fala
+        a = tempo[idx[i + 1][0]][0]       # início da primeira da próxima
+        j0, j1 = int(min(a, b) / 0.01) - 15, int(max(a, b) / 0.01) + 15
+        j0, j1 = max(0, j0), min(len(db) - 1, max(j1, j0 + 1))
+        # o corte fica no meio do trecho mais silencioso (média móvel de 60 ms)
+        janela = np.convolve(db[j0:j1 + 1], np.ones(6) / 6, mode='same')
+        jc = j0 + int(np.argmin(janela))
+        jc = max(0, jc - 6) + int(np.argmin(db[max(0, jc - 6):jc + 7]))  # o ponto mais baixo de verdade, a até 60 ms
+        cortes.append(jc * 0.01)
+    bordas = [0.0] + cortes + [len(x) / SR]
+    seg = []
+    for i in range(len(falas)):
+        c0, c1 = bordas[i], bordas[i + 1]
+        a = int(c0 / 0.01); b = min(int(c1 / 0.01), len(db) - 1)
+        while a < b and db[a] < lim: a += 1
+        while b > a and db[b] < lim: b -= 1
+        seg.append((max(c0, a * 0.01 - 0.05), min(c1, b * 0.01 + 0.09)))
+    taxa = sum(1 for c in casados if c is True) / max(1, len(casados))
+    return seg, taxa, ouvido
+
+
 def alinhar(ep, origem):
     pasta = os.path.join(RAIZ, 'episodios', ep)
     falas = json.load(open(os.path.join(pasta, 'falas.json')))
     nar = os.path.join(pasta, 'narracao')
     os.makedirs(nar, exist_ok=True)
     v48 = os.path.join(nar, 'voz48k.wav')
-    para_48k(origem, v48)
+    para_48k(origem, v48, normalizar=True)
     x = ler_wav(v48)
 
     reg = regioes_de_fala(x)
-    seg = separar_falas(reg, falas)
     rel = [f'origem: {origem}', f'duração: {len(x)/SR:.2f} s', f'trechos de voz encontrados: {len(reg)} para {len(falas)} falas']
-    if seg is None:
-        rel.append('ATENÇÃO: menos trechos de voz que falas. Grave com uma pausa de ~1 s entre as falas.')
-        open(os.path.join(nar, 'relatorio.txt'), 'w').write('\n'.join(rel) + '\n')
-        sys.exit('\n'.join(rel))
+    if os.environ.get('VOZ_SEPARA') == 'pausas':  # método antigo: exige ~1 s de pausa entre as falas
+        seg = separar_falas(reg, falas)
+        if seg is None:
+            sys.exit('menos trechos de voz que falas')
+        seg = [refinar(x, a, b) for a, b in seg]
+        rel.append('fronteiras: pelas pausas')
+    else:
+        seg, taxa_g, _ = separar_falas_global(x, v48, falas)
+        rel.append(f'fronteiras: pelo texto (transcrição do arquivo inteiro, {taxa_g:.0%} das palavras casaram)')
 
     saida = {'arquivo': 'voz48k.wav', 'origem': os.path.basename(origem), 'metodo': 'whisper por fala', 'linhas': {}}
     tot_c = tot_p = 0
     deslocs = []
-    for f, (a, b) in zip(falas, seg):
-        ini, fim = refinar(x, a, b)
+    for f, (ini, fim) in zip(falas, seg):
         ouvido = transcrever_trecho(x, ini, fim, f['texto'])
         tempo, casados = casar(f['texto'], ouvido, ini, fim)
         pal = f['texto'].split()
@@ -286,7 +339,9 @@ def alinhar(ep, origem):
             s0 = s
             if k > 0 and casados[k]:
                 s += CORRECAO_WHISPER
-            s = min(max(s, ini + 0.04 if k else ini), fim - 0.04)
+            if k == 0:
+                s = ini + 0.045  # a primeira palavra começa no início da voz (a borda é a subida de energia - 50 ms)
+            s = min(max(s, ini + 0.04), fim - 0.04)
             if ant is not None:
                 s = max(s, ant + 0.04)
             ant = s

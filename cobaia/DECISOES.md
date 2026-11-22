@@ -76,3 +76,16 @@ A correção de +68 ms continua a melhor: testei 40 e 90 ms e as duas pioraram. 
 - **[TESTADO]** Voz-guia: o Piper juntou "que escurece" numa palavra só no L37. O `voz.py guia` agora distribui os tempos por sílaba nesse caso, em vez de parar.
 - **[PENDENTE, dono]** Gravar `episodios/ep01-acordar-5h/GRAVAR.md`.
 - **[PENDENTE, Kiro]** Peças novas do motor listadas no fim do `ROTEIRO.md` (deitar, andar, raio X, barraca, variantes de idade, tela final). Produção depois da gravação, sobre os tempos da voz real.
+
+## 21/11/2026 · episódio 1 produzido com a narração do dono
+
+- **[DONO]** Enviou `Narracaocobaia1.mp3` (na raiz da `main`): 4 min 26 s, 48 falas na ordem, sem regravações. Copiado para `cobaia/entrada/narracaocobaia1.mp3`; o original na `main` não foi mexido.
+- **[TESTADO]** A gravação real não tem pausas regulares (92 trechos de voz para 48 falas; quatro pares de falas colados). O alinhamento por pausas não serve. **Novo método** (`voz.py alinhar`, padrão): o Whisper transcreve o arquivo inteiro, o texto é casado com o roteiro, e o corte entre falas vai para o ponto de menor energia entre elas; depois o Whisper roda de novo dentro de cada fala, com o texto como dica. Resultado na gravação do dono: **530 de 540 palavras reconhecidas (98%)**. Voz sintética com falas coladas (0,12 s): erro médio de 55 ms. O método antigo continua com `VOZ_SEPARA=pausas`.
+- **[TESTADO]** A gravação chegou a −37 LUFS (21 dB abaixo da voz-guia). `voz.py` agora normaliza (compressor leve + loudnorm) para cerca de −20 LUFS; o episódio usa `ganhoVoz: 2`.
+- **[TESTADO]** Pico depois do AAC: o wav estava a −1,3 dBTP e o mp4 passou de 0 (+0,3). Corrigido no master com um limitador a −3 dBFS antes do AAC (mp4 final: −2,2 dBTP, −14,4 LUFS). `render.js` agora mira −2,5 dBTP.
+- **[DECIDIDO]** O piloto aprovado virou o ato 1 sem mudança de imagem (`ato1.js`, falas renumeradas); entrou só o L6 com os tapinhas da luva. Os atos 2 a 6 estão em `atos.js`. O episódio monta os dois (`episodio.js`).
+- **[TESTADO]** Ferramentas novas: `motor/sfx.js` (biblioteca de sons sintetizados), `motor/acampamento.js` (relógio interno, etiqueta de fábrica, barraca, fogueira, lâmpada "sol", caixa, calendário, cobertor de quem deita, óculos, adesivo), raio X por filtro de canvas, Cobaia deitada (o rig inteiro girado 90°), prancheta montada por dados (escrita, linhas, círculos, rabiscos, carimbo) com som automático para cada traço.
+- **[TESTADO]** Erro achado no piloto: a fonte Kalam não tem "→", "↑" nem "✓"; o "dias →" do gráfico saía com um quadrado. Trocado por texto sem seta; os ✓ agora são desenhados.
+- **Medidas da v3:** 5 min 42 s; −14,4 LUFS; −2,2 dBTP; correlação 0,99; alcance das mãos 0,0 px em todos os contatos; 86 contatos com som no mesmo instante; render 1080p em 5 min 52 s.
+- **[PENDENTE, dono]** Assistir à versão de revisão e publicar. Dois pontos para o seu ouvido: na L35 o Whisper ouviu "no fim **de** semana" (o roteiro diz "da semana"); na L48 você disse "ela não **tem** escolha" (o roteiro e a legenda foram ajustados para "tem").
+- **[PENDENTE, Kiro]** Andar com passos (ainda não usado: as trocas de lugar são feitas por corte); conferência automática de texto na tela; episódio 2 ("21 dias para criar um hábito").

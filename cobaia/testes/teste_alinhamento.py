@@ -39,7 +39,7 @@ def montar(modelo, lentidao, pausas):
 
 
 try:
-    for modelo, lent, pausas in [('pt_BR-cadu-medium.onnx', 1.0, [0.5, 0.8, 0.45]), ('pt_BR-faber-medium.onnx', 1.25, [0.7, 1.1]), ('pt_BR-cadu-medium.onnx', 1.4, [1.5, 0.9])]:
+    for modelo, lent, pausas in [('pt_BR-cadu-medium.onnx', 1.0, [0.5, 0.8, 0.45]), ('pt_BR-faber-medium.onnx', 1.25, [0.7, 1.1]), ('pt_BR-cadu-medium.onnx', 1.4, [1.5, 0.9]), ('pt_BR-faber-medium.onnx', 1.0, [0.12, 0.2, 0.9])]:
         arq, verdade = montar(modelo, lent, pausas)
         with contextlib.redirect_stdout(io.StringIO()):
             voz.alinhar(EP, arq)

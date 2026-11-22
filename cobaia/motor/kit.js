@@ -131,12 +131,12 @@ function celular(g, x, y, alt, { rot = 0, acesa = 1, seed = 520, t = 0 } = {}) {
 }
 
 // ---------------------------------------------------------------- etiqueta do dia (presa no vidro)
-function etiqueta(g, x, y, txt, { rot = -0.05, entra = 1, seed = 540, fonte = 'Kalam' } = {}) {
+function etiqueta(g, x, y, txt, { rot = -0.05, entra = 1, seed = 540, fonte = 'Kalam', tam = 54 } = {}) {
   if (entra <= 0) return;
   g.save(); g.translate(x, y); g.rotate(rot); const e = D.voltaAtras(clamp(entra)); g.scale(e, e);
   forma(g, [[-90, -42], [90, -42], [90, 42], [-90, 42]], COR.papel, { seed, linha: 4, reto: true });
   g.fillStyle = 'rgba(235,225,170,0.85)'; g.fillRect(-36, -56, 72, 26); // fita
-  g.fillStyle = COR.caneta; g.font = `54px ${fonte}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = COR.caneta; g.font = `${tam}px ${fonte}`; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(txt, 0, 6);
   g.restore();
 }

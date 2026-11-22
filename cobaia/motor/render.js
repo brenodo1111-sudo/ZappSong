@@ -93,12 +93,12 @@ function renderSom() {
   // limitador antes da normalização: os picos curtos (mordida) não podem travar o ganho da mixagem
   // E.limite: teto do limitador; E.master: filtro antes dele (compressão). O ep01 usa o padrão (0,5, sem compressão).
   const LIM = (E.master ? E.master + ',' : '') + `alimiter=limit=${E.limite ?? 0.5}:attack=1:release=60:level=false`;
-  const med = require('child_process').spawnSync(FF, ['-hide_banner', ...ent, '-af', LIM + ',loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-']).stderr.toString();
+  const med = require('child_process').spawnSync(FF, ['-hide_banner', ...ent, '-af', LIM + ',loudnorm=I=-14:TP=-2.5:LRA=11:print_format=json', '-f', 'null', '-']).stderr.toString();
   let j = null;
   try { j = JSON.parse(med.slice(med.lastIndexOf('{'), med.lastIndexOf('}') + 1)); } catch (e) { console.warn('loudnorm: medição falhou, usando passada única'); }
   const filtro = j
-    ? `loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=${j.input_i}:measured_TP=${j.input_tp}:measured_LRA=${j.input_lra}:measured_thresh=${j.input_thresh}:offset=${j.target_offset}:linear=true`
-    : 'loudnorm=I=-14:TP=-1.5:LRA=11';
+    ? `loudnorm=I=-14:TP=-2.5:LRA=11:measured_I=${j.input_i}:measured_TP=${j.input_tp}:measured_LRA=${j.input_lra}:measured_thresh=${j.input_thresh}:offset=${j.target_offset}:linear=true`
+    : 'loudnorm=I=-14:TP=-2.5:LRA=11';
   const wav = path.join(saidaDir, `${ep}_${versao}.wav`);
   execFileSync(FF, ['-y', '-v', 'error', ...ent, '-af', LIM + ',' + filtro + ',aresample=48000', '-c:a', 'pcm_s16le', wav]);
   fs.unlinkSync(bruto);

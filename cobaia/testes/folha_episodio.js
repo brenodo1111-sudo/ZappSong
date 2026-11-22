@@ -1,16 +1,16 @@
 // Folha de quadros de um episódio nos instantes-chave (marcas), para revisão sem renderizar o vídeo.
-//   node testes/folha_episodio.js <ep> <versao> [escala]
+//   node testes/folha_episodio.js <ep> <versao> [escala] [de] [ate]
 const fs = require('fs');
 const path = require('path');
 const { createCanvas } = require('@napi-rs/canvas');
-const [ep, versao = 'f', escS = '0.5'] = process.argv.slice(2);
+const [ep, versao = 'f', escS = '0.5', deS = '0', ateS = '1e9'] = process.argv.slice(2);
 const RAIZ = path.join(__dirname, '..');
 const E = require(path.join(RAIZ, 'episodios', ep, 'episodio.js'));
 const { montarTempo } = require(path.join(RAIZ, 'motor/tempo'));
 const D = require(path.join(RAIZ, 'motor/desenho'));
 const T = montarTempo(E.blocos, require(path.join(RAIZ, 'episodios', ep, 'narracao/tempos.json')));
 const m = E.marcas(T);
-const inst = (E.revisao ? E.revisao(m, T) : m.planos.map((p) => (p.de + p.ate) / 2)).filter((t) => t >= 0 && t < T.total);
+const inst = (E.revisao ? E.revisao(m, T) : m.planos.map((p) => (p.de + p.ate) / 2)).filter((t) => t >= 0 && t < T.total && t >= parseFloat(deS) && t < parseFloat(ateS));
 const esc = parseFloat(escS), W = Math.round(1920 * esc), H = Math.round(1080 * esc);
 const cols = 6, rows = Math.ceil(inst.length / cols);
 const folha = createCanvas(cols * W + (cols + 1) * 6, rows * H + (rows + 1) * 6), f = folha.getContext('2d');

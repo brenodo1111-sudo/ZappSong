@@ -49,6 +49,12 @@ const GESTOS = {
     const sub = Math.min(1, u / 0.07), desce = Math.exp(-Math.max(0, u - 0.07) * 5);
     return { sq: forca * 0.2 * sub * desce * Math.cos(Math.max(0, u - 0.07) * 18), dy: -forca * 40 * sub * Math.exp(-Math.max(0, u - 0.07) * 7), arrepio: forca * sub * Math.exp(-Math.max(0, u - 0.25) * 3.5), topete: -0.8 * forca * sub * desce };
   },
+  // tapinha na cabeça: achata rápido e volta com mola; o topete balança
+  tapinha(u) {
+    if (u < 0 || u > 0.5) return null;
+    const k = Math.exp(-u * 12);
+    return { sq: -0.13 * k * Math.cos(u * 32), dy: 4 * k, topete: 0.7 * Math.exp(-u * 7) * Math.sin(u * 26), palpS: 0.6 * Math.exp(-u * 16) };
+  },
   // negar com a cabeça: vira de um lado para o outro 3 vezes
   nega(u, { dur = 0.8, amp = 0.45 } = {}) {
     if (u < 0 || u > dur) return null;

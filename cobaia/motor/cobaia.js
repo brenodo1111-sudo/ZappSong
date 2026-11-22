@@ -13,7 +13,7 @@
 //           abre (0..1), cantoE, cantoD (px; + sobe), dentes (0..1), bochecha (0..1)
 //           orelha (0 em pé .. 1 caída; <0 arrepiada), topete (rad, a mola), arrepio (0..1)
 //   membros: maos [alvoEsq, alvoDir] no espaço do personagem (origem nos pés, sem achatamento; null = repouso)
-//            maoForma ['aberta'|'fechada'|'aponta', ...], pes [{x,y},{x,y}] deslocamento de cada pé
+//            maoForma ['aberta'|'fechada'|'aponta'|'joinha', ...], pes [{x,y},{x,y}] deslocamento de cada pé
 //   gesto: nome do contato para o relatório de alcance; contatoMao [bool, bool]: quais mãos tocam o objeto
 const D = require('./desenho');
 const { forma, traco, elipsePts, olho, lerp, clamp, TINTA } = D;
@@ -63,6 +63,11 @@ function mao(g, H, ang, formaMao, L, seed) {
   g.save(); g.translate(H.x, H.y); g.rotate(ang);
   forma(g, elipsePts(0, 0, 19, 17, 10), COR.pata, { seed, linha: L * 0.85 });
   if (formaMao === 'aponta') forma(g, [[10, -7], [38, -6], [40, 1], [12, 6]], COR.pata, { seed: seed + 1, linha: L * 0.8 });
+  else if (formaMao === 'joinha') { // punho fechado com o polegar para cima (no mundo, não no braço)
+    g.rotate(-ang);
+    forma(g, [[-7, -8], [7, -10], [8, -44], [-6, -46]], COR.pata, { seed: seed + 1, linha: L * 0.8 });
+    traco(g, [[-12, 2], [12, 2]], L * 0.55, { seed: seed + 2, tremor: 0.3 });
+  }
   else if (formaMao !== 'fechada') { // dedinhos
     traco(g, [[8, -10], [17, -12]], L * 0.6, { seed: seed + 2, tremor: 0.3 });
     traco(g, [[11, -2], [20, -2]], L * 0.6, { seed: seed + 3, tremor: 0.3 });

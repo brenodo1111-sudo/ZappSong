@@ -7,9 +7,11 @@ Canal de animação sobre desenvolvimento pessoal. Uma cobaia de laboratório te
 - `GRAVACAO.md`: como o dono grava a narração
 - `entregas/`: o que está pronto para avaliar (piloto em 720p, folha de quadros, folha de modelo da Cobaia, relatórios)
 
-## Para ver o piloto
+## Para ver
 
-`entregas/ep00-piloto_v1_720p.mp4` (88 s, com a voz-guia sintética).
+- **Episódio 1 (pronto para publicar):** versão de revisão `entregas/ep01/ep01_v3_720p_revisao.mp4`; o arquivo de publicação em 1080p está na release `ep01-v3` do GitHub. Pacote de publicação: `episodios/ep01-acordar-5h/PUBLICACAO.md`.
+- **Canal:** artes e passo a passo em `canal/CANAL.md`.
+- Piloto: `entregas/ep00-piloto_v1_720p.mp4`.
 
 ## Estrutura
 
@@ -39,6 +41,7 @@ saida/                  tudo que o render gera (fora do git; regenerável)
 node testes/folha_episodio.js ep00-piloto r1 0.3         # folha de quadros (segundos)
 node motor/render.js ep00-piloto --versao v1 --escala 0.5   # prévia 540p (~40 s)
 node motor/render.js ep00-piloto --versao v1             # 1080p (~1 min 45 s)
+./produzir.sh ep01-acordar-5h entrada/narracaocobaia1.mp3 v4   # episódio 1 inteiro: alinhamento, folha, 1080p (~6 min), conferência
 .venv/bin/python motor/conferir.py ep00-piloto v1 20.0   # loudness, celular, quadros do mp4
 node testes/folha_cobaia.js                              # folha de modelo da Cobaia
 .venv/bin/python testes/teste_alinhamento.py episodios/ep00-piloto/falas.json   # precisão do alinhamento

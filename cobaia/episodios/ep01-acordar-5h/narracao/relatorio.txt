@@ -1,50 +1,54 @@
-voz-guia pt_BR-faber-medium.onnx: tempos exatos pelos fonemas do Piper (sem reconhecimento)
-duração: 261.38 s
-L1: 1.80–5.50 s
-L2: 7.51–8.84 s
-L3: 10.87–12.30 s
-L4: 14.35–15.19 s
-L5: 17.18–21.13 s
-L6: 23.25–29.08 s
-L7: 31.08–31.60 s
-L8: 33.60–35.12 s
-L9: 37.16–39.06 s
-L10: 41.13–42.84 s
-L11: 44.77–45.60 s
-L12: 47.70–48.58 s
-L13: 50.56–56.63 s
-L14: 58.66–64.47 s
-L15: 66.45–69.11 s
-L16: 71.13–73.33 s
-L17: 75.35–76.64 s
-L18: 78.74–82.08 s
-L19: 84.16–87.98 s
-L20: 90.02–90.93 s
-L21: 93.03–93.90 s
-L22: 95.94–98.86 s
-L23: 100.82–103.94 s
-L24: 105.98–110.81 s
-L25: 112.80–119.23 s
-L26: 121.19–124.02 s
-L27: 125.94–127.79 s
-L28: 129.85–136.73 s
-L29: 138.79–142.88 s
-L30: 144.95–145.84 s
-L31: 147.81–157.62 s
-L32: 159.64–163.49 s
-L33: 165.55–166.93 s
-L34: 168.99–176.71 s
-L35: 178.69–186.82 s
-L36: 188.83–192.91 s
-L37: 194.96–200.56 s
-L38: 202.59–203.14 s
-L39: 205.12–205.91 s
-L40: 207.97–208.88 s
-L41: 210.87–215.27 s
-L42: 217.34–219.11 s
-L43: 221.18–223.88 s
-L44: 225.89–234.36 s
-L45: 236.37–241.39 s
-L46: 243.26–247.23 s
-L47: 249.28–250.94 s
-L48: 252.99–259.59 s
+origem: entrada/narracaocobaia1.mp3
+duração: 265.91 s
+trechos de voz encontrados: 92 para 48 falas
+palavras do texto reconhecidas: 530/540 (98%)
+ajuste dos inícios (correção de 68 ms e bordas): médio 87 ms, máximo 505 ms
+fronteiras: pelo texto (transcrição do arquivo inteiro, 91% das palavras casaram)
+L1: 0.00–4.12 s · ouvido: existe um livro famoso que promete mudar a sua vida com um unico habito
+L2: 5.27–7.61 s · ouvido: acordar as cinco da manha
+L3: 8.35–10.64 s · ouvido: a cobaia leu o livro inteiro
+L4: 11.66–12.87 s · ouvido: em uma noite
+L5: 14.53–20.55 s · ouvido: experimento numero um acordar as cinco durante sete dias
+L6: 21.59–28.58 s · ouvido: se funcionar a cobaia muda de vida se nao funcionar bom e pra isso que serve uma cobaia
+L7: 28.58–30.42 s · ouvido: dia um
+L8: 31.07–33.34 s · ouvido: ele nao sentiu diferenca nenhuma
+L9: 34.31–36.64 s · ouvido: mas continuava indo dormir as onze
+L10: 37.59–39.73 s · ouvido: seis horas de sono por noite
+L11: 40.71–42.00 s · ouvido: dia tres
+L12: 42.57–43.99 s · ouvido: dia sete
+L13: 45.19–51.55 s · ouvido: em dois mil e tres um laboratorio nos estados unidos fez esse teste de verdade com quarenta e oito adultos
+L14: 52.26–59.33 s · ouvido: quem ficou nesse ritmo por duas semanas terminou tao lento quanto quem passou ate duas noites inteiras acordado
+L15: 60.47–64.04 s · ouvido: e o mais estranho eles achavam que estavam bem
+L16: 64.98–68.20 s · ouvido: acordar as cinco so funciona de um jeito
+L17: 68.22–70.73 s · ouvido: indo dormir as dez
+L18: 71.57–77.09 s · ouvido: experimento numero um parte dois deitar as dez
+L19: 77.66–81.34 s · ouvido: dez horas luz apagada olhos fechados
+L20: 81.94–82.83 s · ouvido: dez e meia
+L21: 83.32–84.23 s · ouvido: meia noite
+L22: 84.23–88.56 s · ouvido: se voce quer saber qual e a forma de quando voce chamei o seu bom que me levou em seu lugar e nao me levou em seu viktigt deixa a sua formula feliz e a ideia de bater a gente annulada para voce nao e muita se voce nao for a voce nao vgui la se voce nao for a vgui existe um al a g diagnosis para voce nao existir se voce nao for a voce voce sai de formula
+L23: 88.99–93.07 s · ouvido: dentro de voce existe um relogio que nao obedece despertador
+L24: 93.45–100.59 s · ouvido: e ele que decide a hora em que o seu corpo comeca a ficar com sono e cada pessoa tem o seu
+L25: 101.11–109.51 s · ouvido: um estudo com o dna de quase setecentas mil pessoas encontrou mais de trezentas regioes ligadas a ser uma pessoa da manha
+L26: 110.25–113.94 s · ouvido: em parte ser da manha ou da noite ja vem de fabrica
+L27: 114.40–116.71 s · ouvido: e a idade mexe nesse relogio
+L28: 117.25–125.71 s · ouvido: numa pesquisa com vinte e cinco mil pessoas ele foi atrasando ate perto dos vinte anos so depois comecou a adiantar
+L29: 126.56–132.59 s · ouvido: se voce tem uns vinte anos o seu relogio esta no horario mais atrasado da sua vida
+L30: 132.96–134.19 s · ouvido: e tem o celular
+L31: 134.66–148.74 s · ouvido: num estudo de harvard quem leu num tablet na cama demorou mais pra pegar no sono produziu menos melatonina o hormonio do sono e acordou menos alerta do que quando leu um livro de papel
+L32: 149.23–154.81 s · ouvido: pro seu relogio uma tela acesa na cara a meia noite e um pedacinho de sol
+L33: 155.33–157.76 s · ouvido: entao eu mudei o protocolo
+L34: 158.28–170.72 s · ouvido: em dois mil e treze pesquisadores levaram oito pessoas pra acampar por uma semana sem lanterna sem celular so o sol e a fogueira
+L35: 171.22–183.22 s · ouvido: no fim de semana o relogio interno deles tinha adiantado cerca de duas horas e a diferenca entre quem era da manha e quem era da noite diminuiu muito
+L36: 184.27–190.07 s · ouvido: eu nao podia levar a cobaia pra acampar entao trouxe o acampamento pra ela
+L37: 190.98–199.27 s · ouvido: luz forte de manha nada de tela depois que escurece e deitar quando o sono chegasse
+L38: 200.02–200.89 s · ouvido: dia um
+L39: 201.39–203.39 s · ouvido: dia quatro
+L40: 205.17–206.53 s · ouvido: dia sete
+L41: 207.05–214.60 s · ouvido: ele nao acordou as cinco acordou as seis sozinho antes do despertador
+L42: 215.35–218.18 s · ouvido: e dessa vez era verdade
+L43: 218.73–223.01 s · ouvido: entao acordar as cinco da manha muda a sua vida
+L44: 223.68–236.73 s · ouvido: a hora do despertador e o que menos importa o que faz a diferenca e dormir pelo menos sete horas pegar luz forte de manha e largar a tela antes de deitar
+L45: 237.47–246.69 s · ouvido: se o seu relogio e da noite tudo bem talvez as suas cinco da manha sejam as sete
+L46: 247.29–253.53 s · ouvido: no proximo experimento dizem que sao vinte e um dias pra criar um habito
+L47: 255.52–257.85 s · ouvido: a cobaia ja comecou a contar
+L48: 258.47–265.91 s · ouvido: se quiser acompanhar os proximos experimentos se inscreve a cobaia ja esta inscrita ela nao tem escolha
