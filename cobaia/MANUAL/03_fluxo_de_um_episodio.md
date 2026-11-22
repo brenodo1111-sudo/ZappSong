@@ -43,6 +43,10 @@ Este é o caminho que o episódio 1 percorreu, já corrigido com o que aprendemo
   - os primeiros 30 s funcionam para quem nunca viu o canal?
   - a piada que repete e a virada são novas, ou é a mesma sequência do episódio anterior?
   - O formato (experimento, estudo, carimbo, gancho) se mantém, mas o jeito de contar muda.
+- **Retenção (o que segura o público brasileiro de 16 a 30 anos):**
+  - uma pergunta aberta nos primeiros 15 s, respondida mais adiante (ep02: "Só não dizem quem disse isso.");
+  - identificação: a tentativa da Cobaia tem que ser a do espectador (lista de ano-novo, "só pra ver a hora", "começa na segunda");
+  - nunca mais de ~30 s seguidos só de informação. Ponha uma reação da Cobaia no meio, de preferência transformando o número numa piada ("Três vezes o que a Cobaia tinha planejado.").
 - Para conferir repetição: `node ../referencia-bovonel/tools/repeticao.mjs <pasta>`, com um arquivo `narracao-texto.txt` na pasta (um parágrafo por bloco).
 
 ## 3. Gravação (o dono)
