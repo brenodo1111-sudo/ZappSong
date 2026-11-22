@@ -1,4 +1,4 @@
-// Identidade do canal no YouTube: foto de perfil, banner, marca-d'água, logo, thumbnails do episódio 1
+// Identidade do canal no YouTube: foto de perfil, banner, marca-d'água e logo (thumbnails: canal/thumbs_ep01.js)
 // e as prévias de conferência (tamanhos reais e áreas de segurança).
 //   node canal/gerar.js            -> cobaia/canal/*.png|jpg e cobaia/canal/previa/*
 // Especificações conferidas na Ajuda do YouTube em 20/11/2026 (ver canal/CANAL.md).
@@ -111,65 +111,9 @@ const banner = createCanvas(BW, BH);
 }
 const fBanner = salvar(banner, 'banner_2560x1440.jpg', 'image/jpeg', 90);
 
-// ---------------------------------------------------------------- 4. thumbnails do episódio 1 (3840×2160; testar e comparar)
-function cenaThumb(g, tipo) {
-  // mundo 1920×1080 desenhado em 2× (3840×2160)
-  g.save(); g.scale(2, 2);
-  const cam = { otimo: { cx: 1130, cy: 560, z: 2.35 }, susto: { cx: 1120, cy: 600, z: 2.35 }, carimbo: { cx: 1120, cy: 560, z: 2.3 } }[tipo];
-  g.save(); g.translate(960, 540); g.scale(cam.z, cam.z); g.translate(-cam.cx, -cam.cy);
-  g.drawImage(H.fundo('noite'), -240, -210);
-  g.drawImage(H.chao(), -240, H.HAB.chao - 40);
-  H.criadoMudo(g); H.abajur(g, true);
-  if (tipo === 'otimo') {
-    K.despertador(g, 1060, 690, 62, { min: 5 * 60, toca: 1, t: 0.013 });
-    const p = { ...EXPR.dormindo, olheira: 1, abre: 0.22, rot: 0.06, dx: 4, maos: [{ x: -150, y: -110 }, { x: 70, y: -196 }] };
-    const r = cobaia(g, 1250, H.HAB.pe, H.HAB.escala, p);
-    K.celular(g, r.maos[1].x + 4, r.maos[1].y - 36, 62, { rot: -0.2, t: 0.3 });
-    // as peças "TÔ ÓTIMO" em cima da cabeça, grandes, empilhadas tortas
-    // "TÔ ÓTIMO" legível: "ÓTIMO" deitado na cabeça, "TÔ" empilhado por cima, as duas fileiras um pouco tortas
-    const { largura } = require('../motor/letras');
-    const linha = (txt, xc, y, tamL, rot) => { let x = xc - largura(txt, tamL) / 2; for (const ch of txt) { const w = largura(ch, tamL); peca(g, ch, x + w / 2, y + (x + w / 2 - xc) * Math.tan(rot), tamL, { r: rot }); x += w + 2; } };
-    linha('ÓTIMO', 1262, r.topoEm(1262) + 8, 50, 0.06);
-    linha('TÔ', 1240, r.topoEm(1262) - 40, 50, -0.08);
-  } else if (tipo === 'susto') {
-    const p = { ...EXPR.assustado, olheira: 1, sq: 0.12, dy: -18, arrepio: 1, topete: -0.8, maos: [{ x: -95, y: -150 }, { x: 95, y: -150 }], vira: 0 };
-    const r = cobaia(g, 1250, H.HAB.pe, H.HAB.escala, p);
-    K.despertador(g, (r.maos[0].x + r.maos[1].x) / 2, (r.maos[0].y + r.maos[1].y) / 2 - 20, 78, { min: 5 * 60, toca: 1, t: 0.02 });
-  } else { // 'carimbo': cara de culpa com o celular e o relógio às 22h
-    const p = { ...EXPR.culpado, olheira: 0.9, olhoX: -0.7, olhoY: -0.2, vira: -0.15, maos: [{ x: -36, y: -176 }, { x: 40, y: -190 }] };
-    const r = cobaia(g, 1250, H.HAB.pe, H.HAB.escala, p);
-    K.celular(g, r.maos[1].x + 4, r.maos[1].y - 36, 62, { rot: -0.2, t: 0.6 });
-    K.despertador(g, 1085, 450, 58, { min: 22 * 60 });
-    K.luva(g, 1091, 312, -Math.PI / 2 + 0.15, { pinca: 0.9, esc: 0.9 });
-  }
-  g.restore();
-  // luz quente recortando o personagem sobre fundo escuro
-  LZ.luz(g, 960 + (1150 - cam.cx) * cam.z * 0.5, 420, 1300, '#fff1d6', '#3a3a5e');
-  LZ.brilho(g, 900, 380, 600, '#ffcc77', 0.35);
-  LZ.brilho(g, 1180, 470, 760, '#ffb866', 0.42); // luz de recorte atrás da Cobaia: separa do fundo no feed escuro
-  LZ.vinheta(g, 0.4);
-  g.restore();
-}
-function textoThumb(g, linhas, x, y, tamanho, { cor = MARCA.ambar, rot = -0.04 } = {}) {
-  g.save(); g.translate(x, y); g.rotate(rot);
-  g.font = `${tamanho}px Archivo`; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
-  linhas.forEach((l, i) => { const yy = i * tamanho * 1.02; g.lineWidth = tamanho * 0.2; g.strokeStyle = MARCA.tinta; g.strokeText(l, 0, yy); g.fillStyle = cor; g.fillText(l, 0, yy); });
-  g.restore();
-}
-function ajustar(c) { // mais contraste e cor do que o vídeo (regra de thumbnail do Quase Disse)
-  const o = createCanvas(c.width, c.height), g = o.getContext('2d');
-  g.filter = 'contrast(1.12) saturate(1.25)'; g.drawImage(c, 0, 0); return o;
-}
-const thumbs = {};
-for (const [id, tipo, texto] of [['A', 'otimo', null], ['B', 'susto', ['5 DA', 'MANHÃ?']], ['C', 'carimbo', ['ÀS 22H?']]]) {
-  const c = createCanvas(3840, 2160), g = c.getContext('2d');
-  cenaThumb(g, tipo);
-  if (texto) textoThumb(g, texto, 150, 500, 300);
-  if (id === 'A') textoThumb(g, ['5H'], 170, 760, 560);
-  const f = ajustar(c);
-  thumbs[id] = f;
-  salvar(f, `ep01_thumb_${id}_3840x2160.jpg`, 'image/jpeg', 86);
-}
+// ---------------------------------------------------------------- 4. thumbnails
+// Desde 22/11/2026 as thumbnails de cada episódio ficam num gerador próprio (canal/thumbs_ep01.js),
+// feito com o desenho final do episódio. Este arquivo só refaz a identidade do canal.
 
 // ---------------------------------------------------------------- 5. prévias de conferência
 // perfil em tamanho real (98 px é o que o YouTube mostra; 40 e 24 px aparecem em comentários e no celular)
@@ -202,24 +146,7 @@ for (const [id, tipo, texto] of [['A', 'otimo', null], ['B', 'susto', ['5 DA', '
   mg.drawImage(banner, SAFE.x, SAFE.y, SAFE.w, SAFE.h, 0, 0, m.width, m.height);
   salvar(m, 'previa/banner_como_no_celular.png');
 }
-// thumbnails como aparecem no feed: 168×94 (barra lateral), 320×180 e 640×360
-{
-  const ids = Object.keys(thumbs), c = createCanvas(40 + 3 * 700, ids.length * 400 + 40), g = c.getContext('2d');
-  g.fillStyle = '#0f0f0f'; g.fillRect(0, 0, c.width, c.height);
-  ids.forEach((id, i) => {
-    let x = 20; const y = 20 + i * 400;
-    for (const [w, h] of [[640, 360], [320, 180], [168, 94]]) { g.drawImage(thumbs[id], x, y, w, h); x += w + 30; }
-    g.fillStyle = '#f1f1f1'; g.font = '26px Archivo'; g.fillText(`opção ${id}`, x, y + 40);
-  });
-  salvar(c, 'previa/thumbs_no_feed.jpg', 'image/jpeg', 85);
-}
-// marca-d'água sobre um quadro do vídeo (canto inferior direito, como o YouTube põe)
-{
-  const c = createCanvas(1280, 720), g = c.getContext('2d');
-  g.drawImage(thumbs.A, 0, 0, 1280, 720);
-  g.globalAlpha = 0.85; g.drawImage(marca, 1280 - 80 - 24, 720 - 80 - 24, 80, 80); g.globalAlpha = 1;
-  salvar(c, 'previa/marca_dagua_no_video.jpg', 'image/jpeg', 85);
-}
+// as prévias das thumbnails (feed e marca-d'água sobre a thumbnail) são feitas por canal/thumbs_ep01.js
 
 const lista = fs.readdirSync(OUT).filter((f) => /\.(png|jpg)$/.test(f));
 // conferência contra as especificações da Ajuda do YouTube (20/11/2026)

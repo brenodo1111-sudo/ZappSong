@@ -143,3 +143,23 @@ A correção de +68 ms continua a melhor: testei 40 e 90 ms e as duas pioraram. 
 - **Medidas da v7:** 6 min 3 s; −14,0 LUFS; pico real −1,7 dBTP no mp4; alcance das mãos 0,0 px; sincronia de 30 ms de erro médio; QA com 5 avisos, todos de objetos em movimento entrando ou saindo. Entregue em 8 partes (35 a 79 MB) + 720p de 28 MB.
 - **[DECIDIDO] Manual do canal** em `cobaia/MANUAL/` (capítulos 00 a 13). A regra de manter o manual atualizado está no `00_COMECE_AQUI.md` e no steering `.kiro/steering/canal-cobaia.md`.
 - **[DONO] Autorizou juntar o PR #1 na `main`** ("pode", 22/11/2026). Juntado com merge commit, preservando o histórico. A `main` recebeu a pasta `cobaia/` e o steering; os materiais originais dele não foram alterados. Daqui em diante, cada trabalho novo sai de uma branch nova a partir da `main`.
+
+## 22/11/2026 · thumbnails e pacote de publicação do episódio 1 (final)
+
+- **[DONO]** Pediu thumbnails, títulos e descrição atualizados para o vídeo final. As thumbnails de 20/11 eram de antes do vídeo pronto.
+- **[DECIDIDO] Thumbnails novas** (`canal/thumbs_ep01.js`), feitas com o desenho final da Cobaia e com cenas que existem no vídeo:
+  - **A:** "5H" e "TÔ ÓTIMO", com a Cobaia exausta fazendo joinha (fundo noite).
+  - **B:** carimbo "FUNCIONA, MAS..." e a Cobaia desconfiada (fundo claro).
+  - **C:** raio X com "MODELO: CORUJA" e "E VOCÊ?" (fundo azul).
+  - As três são diferentes de propósito, para o teste A/B. O `gerar.js` não faz mais thumbnails.
+- **[DECIDIDO] Títulos para o teste A/B** (título + miniatura juntos):
+  - A: "Acordar às 5 da manhã muda sua vida? A ciência respondeu" (principal);
+  - B: "Acordar às 5 da manhã funciona? A resposta tem um "mas"";
+  - C: "Por que acordar às 5 da manhã não funciona pra todo mundo".
+- **[TESTADO]** Regras do teste A/B conferidas na Ajuda do YouTube (answer/13861714):
+  - até 3 opções, decididas por tempo de exibição, em até 2 semanas;
+  - só no Studio pelo computador e só com os recursos avançados ativados;
+  - sem vencedor, vale a primeira opção enviada.
+  - Na página de miniaturas (answer/72431): o tamanho recomendado é 3840×2160, e o limite é 2 MB pelo celular e 50 MB pelo computador.
+- **[TESTADO]** Os 6 links de fontes foram conferidos pela API do PubMed (títulos batem). Chang 2015 agora tem link do PubMed (25535358). Watson 2015 ganhou link (26039963).
+- Descrição reescrita para o conteúdo final, com 3 hashtags e o bordão. Tags com 393 de 500 caracteres. Comentário fixado ligado ao gancho dos 21 dias.
