@@ -40,8 +40,8 @@ function som(mesa, T, S, ctx) {
         const marcador = it.tipo !== 'txt';
         por(X.risco(Math.max(0.15, it.d), 700 + Math.round(it.t0 * 10), marcador ? 2600 : 3800, marcador ? 1 : 0), it.t0, it.tipo === 'risca' ? -19 : -25, { nome: `prancheta (${run}): ${it.tipo}`, origem: 'prancheta', funcao: 'ação' });
       } else if (it.tipo === 'fig') por(X.risco(it.d, 750 + Math.round(it.t0 * 10), 2600, 1), it.t0, -24, { nome: `prancheta (${run}): desenho`, origem: 'prancheta', funcao: 'ação' });
-      else if (it.tipo === 'mini') por(X.plop(1100), it.t0, -20, { nome: 'Cobaia de outra idade aparece no gráfico', origem: 'prancheta', funcao: 'gag' });
-      else if (it.tipo === 'pontos') { por(X.plop(900), it.t0, -21, { nome: 'pontos "da manhã" e "da noite"' }); por(X.whoosh(0.9, 31, 700, 1500), it.t1, -26); por(X.whoosh(0.8, 32, 900, 1700), it.t2, -26); }
+      else if (it.som === 'mini') por(X.plop(1100), it.t0, -20, { nome: 'Cobaia de outra idade aparece no gráfico', origem: 'prancheta', funcao: 'gag' });
+      else if (it.som === 'pontos') { por(X.plop(900), it.t0, -21, { nome: 'pontos "da manhã" e "da noite"' }); por(X.whoosh(0.9, 31, 700, 1500), it.t1, -26); por(X.whoosh(0.8, 32, 900, 1700), it.t2, -26); }
     }
   }
   // vinhetas nas páginas que abrem um momento novo do experimento
@@ -94,5 +94,9 @@ function som(mesa, T, S, ctx) {
   por(X.giz(m.risca1 - m.risca0, 872), m.risca0, -16, { nome: 'giz de cera: X no dia 1', origem: 'calendário', funcao: 'contato' });
   por(X.carimbo(873), um('carimbo pequeno: sem escolha'), -8, { nome: 'carimbo "sem escolha"', origem: 'prancheta', funcao: 'gag' });
   por(X.vinhetaFim(), m.vinhetaFim, -16, { nome: 'VINHETA final (4 notas)', origem: 'fora de cena', funcao: 'marca do canal' });
+  // tela final: fundo quente e baixinho enquanto ela acena (some junto com o escurecimento)
+  por(X.fimSuave(m.f.final - m.b.final - 0.2), m.b.final + 0.2, -31, { nome: 'fundo suave da tela final (acorde grave + ar de sala)', origem: 'fora de cena', funcao: 'emoção' });
+  por(escala(X.nota(1046.5, 1.6), 0.5), m.vinhetaFim + 3.2, -34, { nome: 'eco da vinheta (uma nota)' });
+  por(escala(X.nota(784, 1.6), 0.5), m.vinhetaFim + 6.4, -36);
 }
 module.exports = { som };

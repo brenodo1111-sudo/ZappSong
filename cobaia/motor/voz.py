@@ -127,6 +127,77 @@ def regioes_de_fala(x, abaixo=40, junta=0.3, minimo=0.12):
     return [r for r in out if r[1] - r[0] >= minimo]
 
 
+def ancorar_nas_pausas(x, ini, fim, palavras):
+    """Corrige as palavras de uma fala usando as pausas internas (v6, 22/11/2026).
+
+    O Whisper erra até 0,45 s a primeira palavra depois de uma pausa (estica a palavra por cima
+    do silêncio). Aqui cada trecho de voz da fala (separado por pausa >= 0,3 s) recebe um grupo
+    contíguo de palavras (programação dinâmica: custo = quanto as palavras caem fora do trecho,
+    com bônus para cortar em pontuação) e o grupo é esticado para caber exatamente no trecho.
+    Trechos curtos sem palavra (respiração, estalo) podem ficar vazios."""
+    a, b = int(ini * SR), int(fim * SR)
+    regs = [[ini + r0, ini + r1] for r0, r1 in regioes_de_fala(x[a:b], junta=0.3, minimo=0.06)]
+    n, R = len(palavras), len(regs)
+    if R < 2 or n < 2:
+        return palavras, 0
+    INF = 1e9
+    def custo_grupo(i, j, r):  # palavras i..j-1 no trecho r
+        s0, s1 = regs[r]
+        c = 0.0
+        for k in range(i, j):
+            p = palavras[k]
+            c += max(0, s0 - p['ini']) + max(0, p['fim'] - s1)
+        if j < n and not re.search(r'[,.;:!?]$', palavras[j - 1]['p']):
+            c += 0.25  # corte sem pontuação: possível, mas menos provável
+        return c
+    # dp[r][i] = menor custo usando trechos < r e palavras < i
+    dp = [[INF] * (n + 1) for _ in range(R + 1)]
+    ant = [[None] * (n + 1) for _ in range(R + 1)]
+    dp[0][0] = 0
+    for r in range(R):
+        pulo = 0.4 + (regs[r][1] - regs[r][0]) * 3  # deixar um trecho sem palavra custa caro se ele for longo
+        for i in range(n + 1):
+            if dp[r][i] >= INF:
+                continue
+            if dp[r][i] + pulo < dp[r + 1][i]:
+                dp[r + 1][i] = dp[r][i] + pulo; ant[r + 1][i] = (i, None)
+            for j in range(i + 1, n + 1):
+                c = dp[r][i] + custo_grupo(i, j, r)
+                if c < dp[r + 1][j]:
+                    dp[r + 1][j] = c; ant[r + 1][j] = (i, r)
+    if dp[R][n] >= INF:
+        return palavras, 0
+    grupos, r, i = [], R, n
+    while r > 0:
+        pi, rr = ant[r][i]
+        if rr is not None:
+            grupos.append((pi, i, rr))
+        r, i = r - 1, pi
+    grupos.reverse()
+    out = [dict(p) for p in palavras]
+    mexidas = 0
+    for gi, (i, j, r) in enumerate(grupos):
+        s0, s1 = regs[r]
+        p0, p1 = palavras[i]['ini'], palavras[j - 1]['fim']
+        if p1 - p0 < 0.05:
+            continue
+        esc = (s1 - s0) / (p1 - p0)
+        if not (0.55 <= esc <= 1.8):
+            continue
+        for k in range(i, j):
+            na = s0 + (palavras[k]['ini'] - p0) * esc
+            nf = s0 + (palavras[k]['fim'] - p0) * esc
+            if abs(na - palavras[k]['ini']) > 0.08:
+                mexidas += 1
+            out[k]['ini'], out[k]['fim'] = round(na, 3), round(max(na + 0.04, nf), 3)
+    # a primeira palavra continua presa ao início da fala; a ordem nunca inverte
+    out[0]['ini'] = palavras[0]['ini']
+    for k in range(1, n):
+        out[k]['ini'] = round(max(out[k]['ini'], out[k - 1]['ini'] + 0.04), 3)
+        out[k]['fim'] = round(max(out[k]['fim'], out[k]['ini'] + 0.04), 3)
+    return out, mexidas
+
+
 def separar_falas(reg, falas):
     """Atribui grupos consecutivos de trechos de voz a cada fala (programação dinâmica).
     Custo: duração real x esperada (pelas sílabas) e pausas internas longas."""
@@ -303,6 +374,47 @@ def separar_falas_global(x, caminho, falas):
     return seg, taxa, ouvido
 
 
+def separar_falas_hibrido(x, caminho, falas):
+    """Gravação com pausas de ~1 s entre as falas (pedido ao dono, 22/11/2026), mas com pausas
+    internas e com o Whisper errando algumas fronteiras. Junta os dois sinais:
+    o texto diz ONDE mais ou menos fica cada fronteira; os silêncios dizem EXATAMENTE onde cortar.
+    Programação dinâmica escolhe, em ordem, um silêncio para cada fronteira: perto da estimativa
+    do texto e, entre os próximos, o mais longo."""
+    seg_txt, taxa, _ = separar_falas_global(x, caminho, falas)
+    est = [(seg_txt[i][1] + seg_txt[i + 1][0]) / 2 for i in range(len(falas) - 1)]
+    reg = regioes_de_fala(x, junta=0.25)
+    gaps = [(reg[i][1], reg[i + 1][0]) for i in range(len(reg) - 1)]
+    N, G = len(est), len(gaps)
+    INF = float('inf')
+    def c(i, j):
+        a, b = gaps[j]; L = b - a; m = (a + b) / 2
+        return abs(m - est[i]) - 1.2 * min(L, 1.6)
+    D = [[INF] * G for _ in range(N)]; P = [[-1] * G for _ in range(N)]
+    for j in range(G):
+        D[0][j] = c(0, j)
+    for i in range(1, N):
+        best, bj = INF, -1
+        for j in range(G):
+            if j - 1 >= 0 and D[i - 1][j - 1] < best:
+                best, bj = D[i - 1][j - 1], j - 1
+            if best < INF:
+                D[i][j] = best + c(i, j); P[i][j] = bj
+    j = min(range(G), key=lambda k: D[N - 1][k])
+    escolha = []
+    for i in range(N - 1, -1, -1):
+        escolha.append(j); j = P[i][j]
+    escolha = escolha[::-1]
+    cortes = [gaps[k] for k in escolha]
+    seg = []
+    for i in range(len(falas)):
+        a = 0.0 if i == 0 else cortes[i - 1][1]
+        b = len(x) / SR if i == len(falas) - 1 else cortes[i][0]
+        ini, fim = refinar(x, a + 0.02, b)
+        seg.append((max(ini, a - 0.03 if i else 0.0), fim))
+    pausas = [cortes[i][1] - cortes[i][0] for i in range(N)]
+    return seg, taxa, pausas
+
+
 def alinhar(ep, origem):
     pasta = os.path.join(RAIZ, 'episodios', ep)
     falas = json.load(open(os.path.join(pasta, 'falas.json')))
@@ -320,13 +432,20 @@ def alinhar(ep, origem):
             sys.exit('menos trechos de voz que falas')
         seg = [refinar(x, a, b) for a, b in seg]
         rel.append('fronteiras: pelas pausas')
-    else:
+    elif os.environ.get('VOZ_SEPARA') == 'texto':  # falas coladas (gravação sem pausas)
         seg, taxa_g, _ = separar_falas_global(x, v48, falas)
         rel.append(f'fronteiras: pelo texto (transcrição do arquivo inteiro, {taxa_g:.0%} das palavras casaram)')
+    else:  # padrão: texto + silêncios
+        seg, taxa_g, pausas = separar_falas_hibrido(x, v48, falas)
+        curtas = [f"L{i+1}/L{i+2} ({p:.2f} s)" for i, p in enumerate(pausas) if p < 0.5]
+        rel.append(f'fronteiras: texto ({taxa_g:.0%}) + silêncios; pausa entre falas: menor {min(pausas):.2f} s, mediana {sorted(pausas)[len(pausas)//2]:.2f} s')
+        if curtas:
+            rel.append('ATENÇÃO: fronteiras sem pausa clara: ' + ', '.join(curtas))
 
     saida = {'arquivo': 'voz48k.wav', 'origem': os.path.basename(origem), 'metodo': 'whisper por fala', 'linhas': {}}
     tot_c = tot_p = 0
     deslocs = []
+    ancoradas = 0
     for f, (ini, fim) in zip(falas, seg):
         ouvido = transcrever_trecho(x, ini, fim, f['texto'])
         tempo, casados = casar(f['texto'], ouvido, ini, fim)
@@ -347,12 +466,15 @@ def alinhar(ep, origem):
             ant = s
             deslocs.append(abs(s - s0))
             palavras.append({'p': p, 'ini': round(s, 3), 'fim': round(max(s + 0.04, min(e, fim)), 3)})
+        palavras, mx = ancorar_nas_pausas(x, ini, fim, palavras)
+        ancoradas += mx
         saida['linhas'][f['id']] = {'ini': round(ini, 3), 'fim': round(fim, 3), 'palavras': palavras}
         rel.append(f"{f['id']}: {ini:.2f}–{fim:.2f} s · ouvido: {' '.join(w for w, _, _ in ouvido)}")
     json.dump(saida, open(os.path.join(nar, 'tempos.json'), 'w'), ensure_ascii=False, indent=1)
     taxa = tot_c / max(1, tot_p)
     rel.insert(3, f'palavras do texto reconhecidas: {tot_c}/{tot_p} ({taxa:.0%})')
     rel.insert(4, f'ajuste dos inícios (correção de {1000*CORRECAO_WHISPER:.0f} ms e bordas): médio {1000*np.mean(deslocs):.0f} ms, máximo {1000*max(deslocs):.0f} ms')
+    rel.insert(5, f'palavras reancoradas nas pausas internas: {ancoradas}')
     if taxa < 0.7:
         rel.append('ATENÇÃO: o texto lido difere bastante do roteiro; conferir os disparos por palavra.')
     open(os.path.join(nar, 'relatorio.txt'), 'w').write('\n'.join(rel) + '\n')
@@ -434,5 +556,15 @@ if __name__ == '__main__':
         guia(ep)
     elif cmd == 'alinhar':
         alinhar(ep, sys.argv[3])
+    elif cmd == 'ancorar':  # só reancora as palavras de um tempos.json já feito (sem rodar o Whisper de novo)
+        nar = os.path.join(RAIZ, 'episodios', ep, 'narracao')
+        x = ler_wav(os.path.join(nar, 'voz48k.wav'))
+        d = json.load(open(os.path.join(nar, 'tempos.json')))
+        tot = 0
+        for lid, l in d['linhas'].items():
+            l['palavras'], mx = ancorar_nas_pausas(x, l['ini'], l['fim'], l['palavras'])
+            tot += mx
+        json.dump(d, open(os.path.join(nar, 'tempos.json'), 'w'), ensure_ascii=False, indent=1)
+        print(f'palavras reancoradas: {tot}')
     else:
         sys.exit(__doc__)

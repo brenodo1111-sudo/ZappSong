@@ -96,18 +96,20 @@ function traco(g, pts, larg, { seed = 1, tinta = TINTA, tremor = 1 } = {}) {
 }
 
 // Olho: branco, pupila, pálpebras. look em -1..1, pupila 0..1 (tamanho), palpS/palpI 0..1 (fechamento)
-function olho(g, cx, cy, rx, ry, { lx = 0, ly = 0, pupila = 0.5, palpS = 0, palpI = 0, pele = '#f3e2c7', linha = 4, seed = 3 } = {}) {
+// kx < 1: olho visto de lado (escorço). A pupila encolhe só na horizontal, como o olho, em vez de ficar menor.
+function olho(g, cx, cy, rx, ry, { lx = 0, ly = 0, pupila = 0.5, palpS = 0, palpI = 0, pele = '#f3e2c7', linha = 4, seed = 3, kx = 1 } = {}) {
   g.save();
   const pts = elipsePts(cx, cy, rx, ry, 12);
   caminho(g, pts, true, seed, 0.6);
   g.fillStyle = '#fbf8f1'; g.fill();
   g.save(); g.clip();
-  const pr = Math.min(rx, ry) * pupila;
+  const pr = Math.min(rx / kx, ry) * pupila, prx = pr * kx;
   g.fillStyle = TINTA;
-  g.beginPath(); g.arc(cx + lx * (rx - pr * 0.8) * 0.85, cy + ly * (ry - pr * 0.8) * 0.85, pr, 0, Math.PI * 2); g.fill();
+  const px = cx + lx * (rx - prx * 0.8) * 0.85, py = cy + ly * (ry - pr * 0.8) * 0.85;
+  g.beginPath(); g.ellipse(px, py, prx, pr, 0, 0, Math.PI * 2); g.fill();
   if (pupila > 0.25) { // brilho
     g.fillStyle = '#fbf8f1';
-    g.beginPath(); g.arc(cx + lx * (rx - pr) * 0.85 - pr * 0.35, cy + ly * (ry - pr) * 0.85 - pr * 0.35, pr * 0.25, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(px - prx * 0.35, py - pr * 0.35, pr * 0.25 * Math.max(0.6, kx), pr * 0.25, 0, 0, Math.PI * 2); g.fill();
   }
   g.fillStyle = pele;
   if (palpS > 0) g.fillRect(cx - rx - 4, cy - ry - 4, rx * 2 + 8, (ry * 2 + 4) * palpS + 2);

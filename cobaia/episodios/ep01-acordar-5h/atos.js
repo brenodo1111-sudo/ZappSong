@@ -100,6 +100,7 @@ function marcas(T) {
   m.scan = C('varredura do raio X', m.b.dentro + 0.1);
   m.relInterno = W('L23', 'relógio');
   m.cada = W('L24', 'cada');
+  m.desp = W('L23', 'despertador'); m.decide = W('L24', 'decide'); m.sonoRX = W('L24', 'sono');
   m.etiqFab = C('etiqueta de fábrica bate', W('L26', 'fábrica'));
   m.eleCel = W('L30', 'celular');
   m.vira0 = W('L32', 'pedacinho');
@@ -156,170 +157,118 @@ function marcas(T) {
 }
 const planoEm = (t) => M.planos.find((p) => t >= p.de && t < p.ate) || M.planos[M.planos.length - 1];
 
-// ---------------------------------------------------------------- páginas da prancheta (dados -> desenho e som)
-// itens: txt (escrita à mão), linha, circ (elipse à mão), risca (rabisco), fig (desenho revelado), carimbo
+// ---------------------------------------------------------------- páginas da prancheta (dados -> desenho, câmera e som)
+// Todo texto senta numa linha pautada: Lh(n). A margem é CD.MARGEM. A câmera segue a caneta (CD.camCaderno).
+const CD = require('../../motor/caderno');
+const Lh = CD.linha, X = CD.MARGEM;
 function paginas(m, T, W) {
-  const X = 640;
-  const cab = [{ tipo: 'txt', txt: TX.protocolo[0], x: X, y: 300, tam: 60, t0: -1, d: 0 }, { tipo: 'txt', txt: TX.protocolo[1], x: X, y: 404, tam: 44, t0: -1, d: 0 }, { tipo: 'txt', txt: TX.protocolo[2], x: X, y: 508, tam: 44, t0: -1, d: 0 }];
+  const cab = [{ tipo: 'txt', txt: TX.protocolo[0], x: X, y: Lh(2), tam: 58, t0: -1, d: 0 }, { tipo: 'txt', txt: TX.protocolo[1], x: X, y: Lh(4), tam: 42, t0: -1, d: 0 }, { tipo: 'txt', txt: TX.protocolo[2], x: X, y: Lh(5), tam: 42, t0: -1, d: 0 }];
+  const ok = (x, n, t0, cor = '#2f8a4f') => ({ tipo: 'linha', pts: [[x, Lh(n) - 16], [x + 14, Lh(n)], [x + 40, Lh(n) - 36]], t0, d: 0.25, larg: 7, cor });
   const P = {};
   P.parte2 = [...cab,
-    { tipo: 'txt', txt: TX.parte2[0], x: X, y: 640, tam: 56, t0: W('L18', 'parte'), d: 0.9, cor: K.COR.vermelho },
-    { tipo: 'txt', txt: TX.parte2[1], x: X, y: 730, tam: 46, t0: W('L18', 'deitar'), d: 1.0 }];
-  P.dna = [{ tipo: 'txt', txt: TX.dna[0], x: X, y: 300, tam: 46, t0: W('L25', 'estudo'), d: 1.1 },
-    { tipo: 'fig', fn: helice, x: 1150, y: 560, t0: W('L25', 'dna'), d: 1.4 },
-    { tipo: 'txt', txt: TX.dna[1], x: X, y: 470, tam: 50, t0: W('L25', 'setecentas'), d: 1.0 },
-    { tipo: 'txt', txt: TX.dna[2], x: X, y: 620, tam: 64, t0: W('L25', 'trezentas'), d: 0.9, cor: K.COR.vermelho },
-    { tipo: 'circ', cx: X + 180, cy: 600, rx: 230, ry: 62, t0: W('L25', 'regiões') + 0.3, d: 0.6, cor: K.COR.vermelho },
-    { tipo: 'txt', txt: TX.dna[3], x: X, y: 760, tam: 44, t0: W('L25', 'manhã'), d: 0.9 }];
-  // curva da idade: eixo x 10..60 anos em [700, 1260], y (mais tarde = mais alto) em [860, 470]
-  const ax = (a) => lerp(700, 1260, (a - 10) / 50), ay = (v) => lerp(860, 470, v);
+    { tipo: 'txt', txt: TX.parte2[0], x: X, y: Lh(8), tam: 56, t0: W('L18', 'parte'), d: 0.9, cor: K.COR.vermelho },
+    { tipo: 'txt', txt: TX.parte2[1], x: X, y: Lh(10), tam: 44, t0: W('L18', 'deitar'), d: 1.0 }];
+  P.dna = [{ tipo: 'txt', txt: TX.dna[0], x: X, y: Lh(2), tam: 44, t0: W('L25', 'estudo'), d: 1.1 },
+    { tipo: 'fig', fn: helice, x: 1170, y: 560, caixa: [1100, 410, 1240, 710], t0: W('L25', 'dna'), d: 1.4 },
+    { tipo: 'txt', txt: TX.dna[1], x: X, y: Lh(5), tam: 48, t0: W('L25', 'setecentas'), d: 1.0 },
+    { tipo: 'txt', txt: TX.dna[2], x: X, y: Lh(8), tam: 62, t0: W('L25', 'trezentas'), d: 0.9, cor: K.COR.vermelho },
+    { tipo: 'circ', cx: X + 145, cy: Lh(8) - 22, rx: 190, ry: 56, t0: W('L25', 'regiões') + 0.3, d: 0.6, cor: K.COR.vermelho },
+    { tipo: 'txt', txt: TX.dna[3], x: X, y: Lh(11), tam: 42, t0: W('L25', 'manhã'), d: 0.9 }];
+  // curva da idade: eixo x 10..60 anos em [720, 1270]; y (mais tarde = mais alto) de Lh(15) até Lh(7)
+  const ax = (a) => lerp(720, 1270, (a - 10) / 50), ay = (v) => lerp(Lh(15) + 4, Lh(7) + 4, v);
   const curva = []; for (let a = 10; a <= 60; a += 1) { const v = a <= 20 ? lerp(0.35, 0.92, ((a - 10) / 10) ** 0.8) : lerp(0.92, 0.3, ((a - 20) / 40) ** 0.7); curva.push([ax(a), ay(v)]); }
   const sobe = curva.filter((p) => p[0] <= ax(20)), desce = curva.filter((p) => p[0] >= ax(20));
-  m.curvaPts = { ax, ay, curva };
-  P.idade = [{ tipo: 'txt', txt: TX.idade[0], x: X, y: 300, tam: 42, t0: W('L28', 'pesquisa'), d: 1.0 },
-    { tipo: 'txt', txt: TX.idade[4], x: X, y: 352, tam: 36, t0: W('L28', 'vinte'), d: 0.8 },
-    { tipo: 'linha', pts: [[700, 440], [700, 860], [1270, 860]], t0: W('L27', 'idade'), d: 0.8, larg: 5, cor: TINTA },
-    { tipo: 'txt', txt: TX.idade[1], x: 1150, y: 905, tam: 32, t0: W('L27', 'mexe'), d: 0.5 },
-    { tipo: 'txt', txt: TX.idade[2], x: 712, y: 425, tam: 28, t0: W('L27', 'relógio'), d: 0.6 },
-    { tipo: 'txt', txt: '10', x: ax(10) - 12, y: 895, tam: 28, t0: W('L27', 'mexe'), d: 0.2 },
-    { tipo: 'txt', txt: '20', x: ax(20) - 14, y: 895, tam: 28, t0: W('L27', 'mexe') + 0.1, d: 0.2 },
-    { tipo: 'txt', txt: '40', x: ax(40) - 14, y: 895, tam: 28, t0: W('L27', 'mexe') + 0.2, d: 0.2 },
-    { tipo: 'txt', txt: '60', x: ax(60) - 14, y: 895, tam: 28, t0: W('L27', 'mexe') + 0.3, d: 0.2 },
+  const mini = (idade, x, y, t0) => ({ tipo: 'fn', som: 'mini', t0, semCamera: true, fn: (g, t) => { if (t >= t0) miniCobaia(g, x, y, D.voltaAtras(fr(t, t0, t0 + 0.3)), idade, t); } });
+  const xMexe = W('L27', 'mexe');
+  P.idade = [{ tipo: 'txt', txt: TX.idade[0], x: X, y: Lh(2), tam: 42, t0: W('L28', 'pesquisa'), d: 1.0 },
+    { tipo: 'txt', txt: TX.idade[4], x: X, y: Lh(3), tam: 36, t0: W('L28', 'vinte'), d: 0.8 },
+    { tipo: 'linha', pts: [[720, Lh(5) + 4], [720, Lh(15) + 4], [1285, Lh(15) + 4]], t0: W('L27', 'idade'), d: 0.8, larg: 5, cor: TINTA },
+    { tipo: 'txt', txt: TX.idade[2], x: 736, y: Lh(4), tam: 30, t0: W('L27', 'relógio'), d: 0.6 },
+    ...[10, 20, 40, 60].map((a, i) => ({ tipo: 'txt', txt: String(a), x: ax(a) - 14, y: Lh(16), tam: 30, t0: xMexe + i * 0.1, d: 0.2, semCamera: i > 0 })),
+    { tipo: 'txt', txt: TX.idade[1], x: 1100, y: Lh(17), tam: 30, t0: xMexe + 0.4, d: 0.5 },
     { tipo: 'linha', pts: sobe, t0: W('L28', 'atrasando'), d: W('L28', 'anos') - W('L28', 'atrasando') + 0.2, larg: 8, cor: K.COR.vermelho },
     { tipo: 'linha', pts: desce, t0: W('L28', 'depois'), d: 1.3, larg: 8, cor: K.COR.vermelho },
-    { tipo: 'mini', idade: 'bebe', x: ax(11), y: ay(0.42), t0: W('L28', 'atrasando') + 0.1 },
-    { tipo: 'mini', idade: 'jovem', x: ax(20), y: ay(0.92), t0: W('L28', 'anos') },
-    { tipo: 'mini', idade: 'velha', x: ax(57), y: ay(0.34), t0: W('L28', 'adiantar') },
-    { tipo: 'circ', cx: ax(20), cy: ay(0.92) - 40, rx: 95, ry: 105, t0: W('L29', 'vinte'), d: 0.6, cor: K.COR.caneta },
-    { tipo: 'txt', txt: TX.idade[3], x: ax(20) + 110, y: ay(0.92) - 90, tam: 48, t0: W('L29', 'atrasado'), d: 0.8, cor: K.COR.caneta }];
-  P.harvard = [{ tipo: 'txt', txt: TX.harvard[0], x: X, y: 300, tam: 44, t0: W('L31', 'harvard'), d: 1.1 },
-    { tipo: 'fig', fn: iconeTablet, x: 960, y: 410, t0: W('L31', 'tablet'), d: 0.5 },
-    { tipo: 'fig', fn: iconeLivro, x: 1215, y: 410, t0: W('L31', 'papel'), d: 0.5 },
-    { tipo: 'txt', txt: TX.harvard[1], x: X, y: 540, tam: 36, t0: W('L31', 'demorou'), d: 0.7 },
-    { tipo: 'txt', txt: TX.harvard[2], x: 880, y: 540, tam: 36, t0: W('L31', 'mais'), d: 0.6, cor: K.COR.vermelho },
-    { tipo: 'txt', txt: TX.harvard[3], x: X, y: 640, tam: 36, t0: W('L31', 'melatonina'), d: 0.7 },
-    { tipo: 'txt', txt: TX.harvard[4], x: 880, y: 640, tam: 36, t0: W('L31', 'hormônio'), d: 0.5, cor: K.COR.vermelho },
-    { tipo: 'txt', txt: TX.harvard[5], x: X, y: 740, tam: 36, t0: W('L31', 'acordou'), d: 0.6 },
-    { tipo: 'txt', txt: TX.harvard[6], x: 880, y: 740, tam: 36, t0: W('L31', 'alerta'), d: 0.7, cor: K.COR.vermelho },
-    { tipo: 'txt', txt: TX.harvard[7], x: 1170, y: 540, tam: 36, t0: W('L31', 'livro'), d: 0.4, cor: '#2f8a4f' },
-    { tipo: 'txt', txt: TX.harvard[7], x: 1170, y: 640, tam: 36, t0: W('L31', 'livro') + 0.25, d: 0.4, cor: '#2f8a4f' },
-    { tipo: 'txt', txt: TX.harvard[7], x: 1170, y: 740, tam: 36, t0: W('L31', 'livro') + 0.5, d: 0.4, cor: '#2f8a4f' }];
-  P.mudei = [...cab, { tipo: 'txt', txt: TX.parte2[0], x: X, y: 640, tam: 56, t0: -1, d: 0, cor: K.COR.vermelho }, { tipo: 'txt', txt: TX.parte2[1], x: X, y: 730, tam: 46, t0: -1, d: 0 },
-    { tipo: 'risca', x0: X - 10, y0: 690, x1: X + 520, y1: 700, t0: W('L33', 'mudei') - 0.2, d: 0.45, zig: true },
-    { tipo: 'txt', txt: TX.novo, x: X + 20, y: 850, tam: 62, t0: W('L33', 'protocolo'), d: 0.9, cor: K.COR.vermelho }];
-  // linha do tempo do relógio interno (L35): 20h .. 2h em [700, 1260]
-  const hx = (h) => lerp(700, 1260, (h - 20) / 6);
-  m.hx = hx;
-  P.acampar = [{ tipo: 'txt', txt: TX.acampar[0], x: X, y: 300, tam: 46, t0: W('L34', 'dois'), d: 1.1 },
-    { tipo: 'fig', fn: iconeAcampamento, x: 1190, y: 330, t0: W('L34', 'acampar'), d: 1.2 },
-    { tipo: 'txt', txt: TX.acampar[1], x: X, y: 400, tam: 40, t0: W('L34', 'oito'), d: 0.8 },
-    { tipo: 'txt', txt: TX.acampar[2], x: X, y: 470, tam: 40, t0: W('L34', 'lanterna'), d: 0.9 },
-    { tipo: 'linha', pts: [[700, 700], [1260, 700]], t0: W('L35', 'fim'), d: 0.7, larg: 5, cor: TINTA },
-    ...[20, 22, 24, 26].map((h, i) => ({ tipo: 'txt', txt: TX.horas[i], x: hx(h) - 26, y: 748, tam: 30, t0: W('L35', 'fim') + 0.2 + i * 0.1, d: 0.2 })),
-    { tipo: 'pontos', t0: W('L35', 'relógio'), t1: W('L35', 'adiantado'), t2: W('L35', 'diminuiu') },
-    { tipo: 'txt', txt: TX.acampar[3], x: hx(21.3), y: 620, tam: 54, t0: W('L35', 'duas'), d: 0.6, cor: K.COR.vermelho }];
-  P.pergunta = [...cab, { tipo: 'txt', txt: TX.protocolo[3], x: X, y: 612, tam: 44, t0: m.resultado, d: 0.7 },
-    { tipo: 'carimbo', linhas: TX.carimbo, x: 990, y: 700, t0: m.carimbo, tam: 96 },
-    { tipo: 'linha', pts: [[X, 870 - 16], [X + 14, 870], [X + 40, 870 - 36]], t0: m.r1, d: 0.25, larg: 7, cor: '#2f8a4f' }, { tipo: 'txt', txt: TX.receita[0], x: X + 60, y: 870, tam: 42, t0: m.r1 + 0.25, d: 0.8 },
-    { tipo: 'linha', pts: [[X, 935 - 16], [X + 14, 935], [X + 40, 935 - 36]], t0: m.r2, d: 0.25, larg: 7, cor: '#2f8a4f' }, { tipo: 'txt', txt: TX.receita[1], x: X + 60, y: 935, tam: 42, t0: m.r2 + 0.25, d: 0.8 },
-    { tipo: 'linha', pts: [[X, 1000 - 16], [X + 14, 1000], [X + 40, 1000 - 36]], t0: m.r3, d: 0.25, larg: 7, cor: '#2f8a4f' }, { tipo: 'txt', txt: TX.receita[2], x: X + 60, y: 1000, tam: 42, t0: m.r3 + 0.25, d: 0.8 }];
-  P.inscreve = [{ tipo: 'txt', txt: TX.ficha[0], x: X, y: 300, tam: 56, t0: m.b.inscreve + 0.2, d: 1.0 },
-    { tipo: 'txt', txt: TX.ficha[1], x: X, y: 420, tam: 44, t0: m.fichaT, d: 1.2 },
-    { tipo: 'txt', txt: TX.ficha[2], x: X, y: 520, tam: 44, t0: m.ficha2 - 0.2, d: 1.0 },
-    { tipo: 'linha', pts: [[X + 400, 520 - 16], [X + 400 + 14, 520], [X + 400 + 40, 520 - 36]], t0: m.ficha2 + 0.85, d: 0.25, larg: 7, cor: '#2f8a4f' },
-    { tipo: 'carimbo', linhas: TX.semEscolha, x: 1080, y: 650, t0: m.semEscolha, tam: 56, rot: 0.1 }];
+    mini('bebe', ax(11), ay(0.42), W('L28', 'atrasando') + 0.1),
+    mini('jovem', ax(20), ay(0.92), W('L28', 'anos')),
+    mini('velha', ax(57), ay(0.34), W('L28', 'adiantar')),
+    { tipo: 'circ', cx: ax(20), cy: ay(0.92) - 40, rx: 92, ry: 100, t0: W('L29', 'vinte'), d: 0.6, cor: K.COR.caneta, z: 1.6 },
+    { tipo: 'txt', txt: TX.idade[3], x: ax(20) + 108, y: Lh(8), tam: 48, t0: W('L29', 'atrasado'), d: 0.8, cor: K.COR.caneta, z: 1.5 }];
+  const C2 = 900, C3 = 1175;
+  P.harvard = [{ tipo: 'txt', txt: TX.harvard[0], x: X, y: Lh(2), tam: 42, t0: W('L31', 'harvard'), d: 1.1 },
+    { tipo: 'fig', fn: iconeTablet, x: C2 + 90, y: Lh(4) + 20, t0: W('L31', 'tablet'), d: 0.5 },
+    { tipo: 'fig', fn: iconeLivro, x: C3 + 55, y: Lh(4) + 20, t0: W('L31', 'papel'), d: 0.5 },
+    { tipo: 'txt', txt: TX.harvard[1], x: X, y: Lh(7), tam: 34, t0: W('L31', 'demorou'), d: 0.7 },
+    { tipo: 'txt', txt: TX.harvard[2], x: C2, y: Lh(7), tam: 34, t0: W('L31', 'mais'), d: 0.6, cor: K.COR.vermelho },
+    { tipo: 'txt', txt: TX.harvard[3], x: X, y: Lh(9), tam: 34, t0: W('L31', 'melatonina'), d: 0.7 },
+    { tipo: 'txt', txt: TX.harvard[4], x: C2, y: Lh(9), tam: 34, t0: W('L31', 'melatonina') + 0.6, d: 0.5, cor: K.COR.vermelho },
+    { tipo: 'txt', txt: TX.harvard[5], x: X, y: Lh(11), tam: 34, t0: W('L31', 'acordou'), d: 0.6 },
+    { tipo: 'txt', txt: TX.harvard[6], x: C2, y: Lh(11), tam: 34, t0: W('L31', 'alerta'), d: 0.7, cor: K.COR.vermelho },
+    ...[7, 9, 11].map((n, i) => ({ tipo: 'txt', txt: TX.harvard[7], x: C3, y: Lh(n), tam: 34, t0: W('L31', 'livro') + i * 0.25, d: 0.4, cor: '#2f8a4f', abre: i === 2, abreDur: 2.0 }))];
+  P.mudei = [...cab, { tipo: 'txt', txt: TX.parte2[0], x: X, y: Lh(8), tam: 56, t0: -1, d: 0, cor: K.COR.vermelho }, { tipo: 'txt', txt: TX.parte2[1], x: X, y: Lh(10), tam: 44, t0: -1, d: 0 },
+    { tipo: 'risca', x0: X - 10, y0: Lh(9), x1: X + 400, y1: Lh(9) + 6, t0: W('L33', 'mudei') - 0.2, d: 0.45, zig: true },
+    { tipo: 'txt', txt: TX.novo, x: X + 10, y: Lh(13), tam: 60, t0: W('L33', 'protocolo'), d: 0.9, cor: K.COR.vermelho }];
+  // linha do tempo do relógio interno (L35): 20h .. 2h em [730, 1270], na linha 12
+  const hx = (h) => lerp(730, 1270, (h - 20) / 6), yT = Lh(12) + 4;
+  m.hx = hx; m.yT = yT;
+  P.acampar = [{ tipo: 'txt', txt: TX.acampar[0], x: X, y: Lh(2), tam: 44, t0: W('L34', 'dois'), d: 1.1 },
+    { tipo: 'txt', txt: TX.acampar[1], x: X, y: Lh(4), tam: 38, t0: W('L34', 'oito'), d: 0.8 },
+    { tipo: 'txt', txt: TX.acampar[2], x: X, y: Lh(5), tam: 38, t0: W('L34', 'lanterna'), d: 0.9 },
+    { tipo: 'fig', fn: iconeAcampamento, x: 1080, y: Lh(8), caixa: [1080 - 130, Lh(8) - 125, 1080 + 175, Lh(8) + 115], t0: W('L34', 'acampar'), d: 1.2 },
+    { tipo: 'linha', pts: [[730, yT], [1270, yT]], t0: W('L35', 'fim'), d: 0.7, larg: 5, cor: TINTA },
+    ...[20, 22, 24, 26].map((h, i) => ({ tipo: 'txt', txt: TX.horas[i], x: hx(h) - 22, y: Lh(14), tam: 30, t0: W('L35', 'fim') + 0.2 + i * 0.1, d: 0.2, semCamera: i > 0 })),
+    { tipo: 'fn', som: 'pontos', t1: W('L35', 'adiantado'), t2: W('L35', 'diminuiu'), t0: W('L35', 'relógio'), fn: (g, t) => pontosRelogio(g, t, { t0: W('L35', 'relógio'), t1: W('L35', 'adiantado'), t2: W('L35', 'diminuiu') }), foco: () => ({ x: hx(22.5), y: yT, fim: { x: hx(22.5), y: yT } }), caixa: [hx(20) - 50, yT - 70, hx(26) + 50, yT + 62] },
+    { tipo: 'txt', txt: TX.acampar[3], x: hx(21.1), y: Lh(10), tam: 52, t0: W('L35', 'duas'), d: 0.6, cor: K.COR.vermelho, abre: false }];
+  P.pergunta = [...cab, { tipo: 'txt', txt: TX.protocolo[3], x: X, y: Lh(7), tam: 42, t0: m.resultado, d: 0.7 },
+    { tipo: 'carimbo', linhas: TX.carimbo, x: 1000, y: Lh(10) - 6, t0: m.carimbo, tam: 80 },
+    ok(X, 14, m.r1), { tipo: 'txt', txt: TX.receita[0], x: X + 56, y: Lh(14), tam: 40, t0: m.r1 + 0.25, d: 0.8 },
+    ok(X, 15, m.r2), { tipo: 'txt', txt: TX.receita[1], x: X + 56, y: Lh(15), tam: 40, t0: m.r2 + 0.25, d: 0.8 },
+    ok(X, 16, m.r3), { tipo: 'txt', txt: TX.receita[2], x: X + 56, y: Lh(16), tam: 40, t0: m.r3 + 0.25, d: 0.8 }];
+  P.inscreve = [{ tipo: 'txt', txt: TX.ficha[0], x: X, y: Lh(2), tam: 54, t0: m.b.inscreve + 0.2, d: 1.0 },
+    { tipo: 'txt', txt: TX.ficha[1], x: X, y: Lh(5), tam: 42, t0: m.fichaT, d: 1.2 },
+    { tipo: 'txt', txt: TX.ficha[2], x: X, y: Lh(7), tam: 42, t0: m.ficha2 - 0.2, d: 1.0, cor: K.COR.vermelho },
+    ok(X + 370, 7, m.ficha2 + 0.85),
+    { tipo: 'carimbo', linhas: TX.semEscolha, x: 1100, y: Lh(10), t0: m.semEscolha, tam: 56, rot: 0.1 }];
   return P;
 }
 function helice(g, x, y, q) { // fita de DNA desenhada à mão
-  const n = 14, h = 300, pts1 = [], pts2 = [];
-  for (let i = 0; i <= n * clamp(q); i++) { const u = i / n, yy = y - h / 2 + u * h, a = u * Math.PI * 3; pts1.push([x + Math.sin(a) * 60, yy]); pts2.push([x - Math.sin(a) * 60, yy]); }
+  const n = 14, h = 280, pts1 = [], pts2 = [];
+  for (let i = 0; i <= n * clamp(q); i++) { const u = i / n, yy = y - h / 2 + u * h, a = u * Math.PI * 3; pts1.push([x + Math.sin(a) * 55, yy]); pts2.push([x - Math.sin(a) * 55, yy]); }
   if (pts1.length > 1) { traco(g, pts1, 6, { seed: 2001, tinta: K.COR.caneta, tremor: 0.4 }); traco(g, pts2, 6, { seed: 2002, tinta: '#c8323a', tremor: 0.4 }); }
   for (let i = 1; i < pts1.length - 1; i += 1) traco(g, [pts1[i], pts2[i]], 3, { seed: 2003 + i, tinta: '#7d8796', tremor: 0.3 });
 }
-function iconeTablet(g, x, y, q) { g.save(); g.globalAlpha = clamp(q * 2); forma(g, [[x - 44, y - 60], [x + 44, y - 60], [x + 44, y + 60], [x - 44, y + 60]], '#2a2833', { seed: 2101, linha: 5, reto: true }); g.fillStyle = '#9fd0ff'; g.fillRect(x - 36, y - 50, 72, 96); g.restore(); }
-function iconeLivro(g, x, y, q) { g.save(); g.globalAlpha = clamp(q * 2); K.livro(g, x, y, 100, { aberto: 1 }); g.restore(); }
-function iconeAcampamento(g, x, y, q) {
+function iconeTablet(g, x, y, q) { g.save(); g.globalAlpha = clamp(q * 2); forma(g, [[x - 40, y - 54], [x + 40, y - 54], [x + 40, y + 54], [x - 40, y + 54]], '#2a2833', { seed: 2101, linha: 5, reto: true }); g.fillStyle = '#9fd0ff'; g.fillRect(x - 32, y - 45, 64, 86); g.restore(); }
+function iconeLivro(g, x, y, q) { g.save(); g.globalAlpha = clamp(q * 2); K.livro(g, x, y, 92, { aberto: 1 }); g.restore(); }
+function iconeAcampamento(g, x, y, q) { // dentro da folha: barraca, fogueira e sol
   g.save(); g.globalAlpha = clamp(q * 1.6);
-  AC.barraca(g, x - 30, y + 60, 180, { aberta: 0.5 });
-  AC.fogueira(g, x + 120, y + 64, 0.45, 0.7);
-  forma(g, elipsePts(x + 150, y - 110, 30, 30, 12), '#ffd23f', { seed: 2201, linha: 4 }); // sol
+  AC.barraca(g, x - 40, y + 50, 160, { aberta: 0.5 });
+  AC.fogueira(g, x + 100, y + 54, 0.38, 0.7);
+  forma(g, elipsePts(x + 140, y - 90, 26, 26, 12), '#ffd23f', { seed: 2201, linha: 4 });
   g.restore();
-}
-
-// ---------------------------------------------------------------- desenhar a página
-function desenhaPagina(g, t, itens) {
-  K.prancheta(g, 960, 560, 820, { rot: -0.02 });
-  let ponta = null;
-  for (const it of itens) {
-    if (it.tipo !== 'carimbo' && t < it.t0) continue;
-    const q = it.d ? fr(t, it.t0, it.t0 + it.d) : 1;
-    if (it.tipo === 'txt') {
-      const p = K.escreve(g, it.txt, it.x, it.y, it.tam, q, { cor: it.cor || K.COR.caneta });
-      if (q > 0 && q < 1) ponta = p;
-    } else if (it.tipo === 'linha') {
-      const pts = it.pts; let tot = 0; const seg = [];
-      for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); tot += d; }
-      let falta = tot * q; const out = [pts[0]];
-      for (let i = 1; i < pts.length && falta > 0; i++) { const k = Math.min(1, falta / seg[i - 1]); out.push([lerp(pts[i - 1][0], pts[i][0], k), lerp(pts[i - 1][1], pts[i][1], k)]); falta -= seg[i - 1]; }
-      if (out.length > 1) traco(g, out, it.larg || 6, { seed: 2300 + Math.round(it.t0), tinta: it.cor || K.COR.caneta, tremor: 0.4 });
-      if (q > 0 && q < 1) ponta = { x: out[out.length - 1][0], y: out[out.length - 1][1] };
-    } else if (it.tipo === 'circ') {
-      const pts = []; const n = 30;
-      for (let i = 0; i <= n * q * 1.08; i++) { const a = -2.2 + (i / n) * Math.PI * 2; pts.push([it.cx + Math.cos(a) * it.rx * (1 + 0.03 * Math.sin(i)), it.cy + Math.sin(a) * it.ry]); }
-      if (pts.length > 1) traco(g, pts, 6, { seed: 2400 + Math.round(it.t0), tinta: it.cor || K.COR.caneta, tremor: 0.5 });
-      if (q > 0 && q < 1) ponta = { x: pts[pts.length - 1][0], y: pts[pts.length - 1][1] };
-    } else if (it.tipo === 'risca') {
-      const pts = []; const n = it.zig ? 9 : 1;
-      for (let i = 0; i <= n; i++) pts.push([lerp(it.x0, it.x1, i / n), lerp(it.y0, it.y1, i / n) + (it.zig ? (i % 2 ? -60 : 30) : 0)]);
-      const qq = q * n; const out = pts.slice(0, Math.floor(qq) + 1);
-      if (qq < n) { const i = Math.floor(qq), k = qq - i; out.push([lerp(pts[i][0], pts[i + 1][0], k), lerp(pts[i][1], pts[i + 1][1], k)]); }
-      traco(g, out, 7, { seed: 2500 + Math.round(it.t0), tinta: K.COR.vermelho, tremor: 0.5 });
-      if (q > 0 && q < 1) ponta = { x: out[out.length - 1][0], y: out[out.length - 1][1] };
-    } else if (it.tipo === 'fig') {
-      it.fn(g, it.x, it.y, q);
-      if (q > 0 && q < 1) ponta = { x: it.x + 60 * Math.sin(q * 9), y: it.y - 150 + 300 * q };
-    } else if (it.tipo === 'mini') {
-      const e = D.voltaAtras(fr(t, it.t0, it.t0 + 0.3));
-      miniCobaia(g, it.x, it.y, e, it.idade, t);
-    } else if (it.tipo === 'pontos') {
-      pontosRelogio(g, t, it);
-    } else if (it.tipo === 'carimbo') {
-      K.carimbo(g, it.x, it.y, it.linhas, t - it.t0, { tam: it.tam, rot: it.rot ?? -0.12 });
-    }
-  }
-  return ponta;
 }
 function miniCobaia(g, x, y, e, idade, t) {
   if (e <= 0.01) return;
   const esc = { bebe: 0.16, jovem: 0.2, velha: 0.19 }[idade] * e;
   const pose = idade === 'bebe' ? { ...EXPR.alegre, sq: -0.1 } : idade === 'jovem' ? { ...EXPR.exausto, olheira: 1, maos: [{ x: -30, y: -150 }, { x: 46, y: -176 }] } : { ...EXPR.aliviado, orelha: 0.7, sq: -0.06, rot: 0.08 };
-  const r = cobaia(g, x, y + 4, esc, pose);
+  const r = cobaia(g, x, y + 4, esc, { ...pose, sq: (pose.sq || 0) + 0.02 * Math.sin(t * 5 + x) });
   if (idade === 'jovem' && r.maos[1]) K.celular(g, r.maos[1].x, r.maos[1].y - 8, 14, { rot: -0.15, t });
   if (idade === 'velha') AC.oculos(g, r.olhos, esc);
 }
-// dois pontos na linha do tempo: "da manhã" e "da noite"; adiantam ~2 h e se aproximam
+// dois pontos na linha do tempo: "da manhã" e "da noite"; adiantam ~2 h e se aproximam.
+// "da manhã" fica acima da linha e "da noite" abaixo; as horas ficam duas linhas abaixo (sem encostar no rótulo).
 function pontosRelogio(g, t, it) {
   const m = M;
-  if (t < it.t0) return;
+  if (t < it.t0) return null;
   const q1 = suave(fr(t, it.t1, it.t1 + 1.2)), q2 = suave(fr(t, it.t2, it.t2 + 1.0));
   const manha = lerp(22.5, 20.6, q1) + lerp(0, 0.35, q2), noite = lerp(25.0, 23.0, q1) - lerp(0, 1.1, q2);
   const e = D.voltaAtras(fr(t, it.t0, it.t0 + 0.3));
-  for (const [h, cor, rot, dy] of [[manha, '#2f8a4f', TX.acampar[4], -40], [noite, '#6b4fa8', TX.acampar[5], 60]]) {
+  for (const [h, cor, rot, dy] of [[manha, '#2f8a4f', TX.acampar[4], -34], [noite, '#6b4fa8', TX.acampar[5], 48]]) {
     const x = m.hx(h);
-    g.save(); g.translate(x, 700); g.scale(e, e);
-    forma(g, elipsePts(0, 0, 20, 20, 12), cor, { seed: 2600 + dy, linha: 4 });
-    g.fillStyle = cor; g.font = '30px Kalam'; g.textAlign = 'center'; g.fillText(rot, 0, dy < 0 ? -34 : 54);
+    g.save(); g.translate(x, m.yT); g.scale(e, e);
+    forma(g, elipsePts(0, 0, 18, 18, 12), cor, { seed: 2600 + dy, linha: 4 });
+    g.fillStyle = cor; g.font = '30px Kalam'; g.textAlign = 'center'; g.fillText(rot, 0, dy);
     g.restore();
   }
-}
-
-// ---------------------------------------------------------------- mão do pesquisador com caneta (como no ato 1)
-function luvaCaneta(g, ponta, esc = 1.15) {
-  const ang = -2.45, dx = Math.cos(ang + Math.PI) * 120, dy = Math.sin(ang + Math.PI) * 120;
-  const mao = { x: ponta.x + dx * esc, y: ponta.y + dy * esc };
-  traco(g, [[ponta.x, ponta.y], [mao.x - dx * 0.3, mao.y - dy * 0.3]], 14, { seed: 910, tinta: TINTA });
-  traco(g, [[ponta.x + 4, ponta.y + 3], [mao.x - dx * 0.3, mao.y - dy * 0.3]], 7, { seed: 911, tinta: K.COR.caneta });
-  K.luva(g, mao.x, mao.y, ang + Math.PI, { pinca: 0.85, esc, seed: 920 });
+  return null;
 }
 function bancada(g) {
   g.fillStyle = '#d9dde1'; g.fillRect(-500, -500, 3000, 2200);
@@ -351,7 +300,8 @@ function atua(m) {
   ], { seed: 21 });
   A.sentada = atuacao([
     ['expr', 'neutro', m.b.meia2, { dur: 0.01, mais: { palpS: 0, pupila: 0.28, olheira: 0.85, sobr: 0.5, sobrInc: 0.6, cantoE: -5, cantoD: -5 } }],
-    ['pose', { maos: [{ x: -80, y: -170 }, { x: 80, y: -170 }], gesto: 'abraça o travesseiro', contatoMao: [true, true] }, m.b.meia2, { dur: 0.01 }],
+    ['pose', { maos: null }, m.b.meia2, { dur: 0.01 }],
+    ['gesto', 'tranco', m.b.meia2 + 0.05],
     ['gesto', 'olhaCamera', m.b.meia2 + 0.8, { dur: 1.4 }],
     // L22: o celular embaixo do cobertor
     ['expr', 'neutro', m.b.conseguir, { dur: 0.01, mais: { palpS: 0.35, pupila: 0.4, olheira: 0.85, olhoX: 0.3, olhoY: 0.6 } }],
@@ -447,7 +397,7 @@ function quarto(g, t, cam, bl) {
     H.bebedouro(g); H.pote(g);
     H.cama(g); H.criadoMudo(g); H.abajur(g, acesa);
     K.despertador(g, HB.relogio.x, HB.relogio.y, HB.relogio.r, { min: horaEm(t, bl) });
-    K.etiqueta(g, HB.etiqueta.x, HB.etiqueta.y, TX.etiqParte2, { tam: 40 });
+    if (inteira(cam, HB.etiqueta.x, HB.etiqueta.y)) K.etiqueta(g, HB.etiqueta.x, HB.etiqueta.y, TX.etiqParte2, { tam: 40 });
     const C = HB.cama;
     if (bl === 'apaga') { // deitada de lado, cabeça no travesseiro
       deitada(g, 600, 520, -Math.PI / 2, A.deitada(t));
@@ -457,9 +407,8 @@ function quarto(g, t, cam, bl) {
       AC.cobertorDeitado(g, 186, 440, 452, C.estrado + 30, {});
     } else { // sentada (meia2: abraça o travesseiro; conseguir/celular/sol: celular)
       const p = A.sentada(t);
+      if (bl === 'conseguir') capuzFundo(g);
       const r = cobaia(g, CAMA.x, CAMA.y, CAMA.esc, p);
-      if (bl === 'meia2') forma(g, elipsePts(CAMA.x, CAMA.y - 150, 92, 44, 14), '#f7f3ea', { seed: 705 });
-      if (bl === 'meia2') cobaiaMaos(g, r);
       if (bl !== 'meia2' && r.maos[1]) celularEm(g, t, r, bl);
       H.cobertor(g);
       if (bl === 'conseguir') capuz(g, r, t);
@@ -479,12 +428,22 @@ function quarto(g, t, cam, bl) {
   }
 }
 function deitada(g, x, y, ang, pose) { g.save(); g.translate(x, y); g.rotate(ang); cobaia(g, 0, 0, 0.8, { ...pose, maos: null }); g.restore(); }
-function cobaiaMaos(g, r) { // patinhas por cima do travesseiro
-  for (const h of r.maos) if (h) forma(g, elipsePts(h.x, h.y, 15, 13, 10), '#f1c6b1', { seed: 706 + Math.round(h.x), linha: 4 });
+// o cobertor puxado por cima da cabeça (22/11/2026): um arco que cobre as orelhas e o alto da cabeça,
+// com o lado de dentro escuro; a abertura mostra só o rosto e deixa as mãos e o celular livres.
+function arcoCapuz(rx, ry, cy, ini, fim, n = 18) { const o = []; for (let i = 0; i <= n; i++) { const a = lerp(ini, fim, i / n); o.push([CAMA.x + Math.cos(a) * rx, CAMA.y + cy + Math.sin(a) * ry]); } return o; }
+function capuzFundo(g) { // o escuro de dentro do capuz (atrás da cabeça)
+  forma(g, [...arcoCapuz(172, 160, -250, Math.PI, 2 * Math.PI), [CAMA.x + 166, CAMA.y - 100], [CAMA.x - 166, CAMA.y - 100]], '#1f2a4a', { seed: 708, linha: 0, reto: true });
 }
-function capuz(g, r, t) { // o cobertor puxado por cima da cabeça
-  const c = { x: CAMA.x, y: CAMA.y - 300 * CAMA.esc };
-  forma(g, [[c.x - 165, CAMA.y - 120], [c.x - 172, c.y - 20], [c.x - 122, c.y - 112], [c.x, c.y - 142], [c.x + 122, c.y - 112], [c.x + 172, c.y - 20], [c.x + 165, CAMA.y - 120], [c.x + 118, CAMA.y - 128], [c.x + 120, c.y - 20], [c.x + 84, c.y - 86], [c.x, c.y - 104], [c.x - 84, c.y - 86], [c.x - 120, c.y - 20], [c.x - 118, CAMA.y - 128]], '#5b7bb5', { seed: 707, reto: false });
+function capuz(g, r, t) {
+  const fora = [[CAMA.x - 168, CAMA.y - 92], ...arcoCapuz(176, 166, -250, Math.PI, 2 * Math.PI), [CAMA.x + 168, CAMA.y - 92]];
+  const dentro = [[CAMA.x + 112, CAMA.y - 100], ...arcoCapuz(112, 96, -218, 2 * Math.PI, Math.PI), [CAMA.x - 112, CAMA.y - 100]];
+  forma(g, [...fora, ...dentro], '#5b7bb5', { seed: 707, reto: true });
+  D.traco(g, arcoCapuz(150, 140, -250, Math.PI * 1.15, Math.PI * 1.85), 4, { seed: 709, tinta: '#49669e', tremor: 0.5 });
+}
+// a etiqueta do dia só aparece se couber inteira no quadro (nada de "pedacinho" na borda)
+function inteira(cam, x, y) {
+  const sx = (wx) => 960 + (wx - cam.cx) * cam.z, sy = (wy) => 540 + (wy - cam.cy) * cam.z;
+  return sx(x - 96) >= 0 && sx(x + 96) <= 1920 && sy(y - 60) >= 0 && sy(y + 46) <= 1080;
 }
 function celularEm(g, t, r, bl) {
   K.celular(g, r.maos[1].x + 2, r.maos[1].y - 34, 58, { rot: -0.15, t, acesa: bl === 'conseguir' ? fr(t, M.celAcende, M.celAcende + 0.12) : 1 });
@@ -546,9 +505,12 @@ function raioX(g, t, cam, bl) {
       AC.relogioInterno(g, c.x, 960 - 150 * esc, 60 * esc * ap, c.min, { cor: '#ffe07a', pulso: 0.5 + 0.5 * Math.sin(t * 6) });
       if (tres) { g.save(); g.fillStyle = '#ffe07a'; g.font = '44px Kalam'; g.textAlign = 'center'; g.globalAlpha = entra3; g.fillText(TX.horasInternas[i], c.x, 960 + 70); g.restore(); }
     });
-    if (bl === 'dentro') { // o despertador "de fora", que ela não obedece
+    // o despertador "de fora", que ela não obedece: continua no início de L24 e some suave quando a câmera volta ao peito
+    const aDesp = bl === 'dentro' ? 1 : bl === 'cadaum' && !tres ? 1 - fr(t, m.decide - 0.3, m.decide + 0.25) : 0;
+    if (aDesp > 0) {
+      g.save(); g.globalAlpha = aDesp;
       K.despertador(g, 1460, 700, 80, { min: 22 * 60 });
-      g.save(); g.fillStyle = '#cfe7ff'; g.font = '40px Kalam'; g.textAlign = 'center'; g.fillText(TX.despertadorFora, 1460, 840); g.restore();
+      g.fillStyle = '#cfe7ff'; g.font = '40px Kalam'; g.textAlign = 'center'; g.fillText(TX.despertadorFora, 1460, 840); g.restore();
     }
     if (bl === 'fabrica') AC.etiquetaFabrica(g, 960, 960 - 200, TX.fabrica, { entra: fr(t, m.etiqFab - 0.12, m.etiqFab) });
   });
@@ -561,6 +523,19 @@ function raioX(g, t, cam, bl) {
       g.save(); g.globalCompositeOperation = 'screen'; const gr = g.createLinearGradient(0, y - 60, 0, y + 10); gr.addColorStop(0, 'rgba(127,243,255,0)'); gr.addColorStop(1, 'rgba(127,243,255,0.9)'); g.fillStyle = gr; g.fillRect(0, y - 60, 1920, 70); g.restore();
     }
   }
+  // painel do aparelho: cantos, régua e leitura do relógio interno (mexe o tempo todo, discreto)
+  g.save(); g.strokeStyle = 'rgba(127,243,255,0.55)'; g.lineWidth = 5;
+  for (const [x, y, dx, dy] of [[70, 70, 1, 1], [1850, 70, -1, 1], [70, 1010, 1, -1], [1850, 1010, -1, -1]]) { g.beginPath(); g.moveTo(x, y + dy * 70); g.lineTo(x, y); g.lineTo(x + dx * 70, y); g.stroke(); }
+  const yv = 120 + ((t * 0.32) % 1) * 840; // linha de leitura que desce sem parar
+  g.globalCompositeOperation = 'screen'; const gv = g.createLinearGradient(0, yv - 40, 0, yv); gv.addColorStop(0, 'rgba(127,243,255,0)'); gv.addColorStop(1, 'rgba(127,243,255,0.22)'); g.fillStyle = gv; g.fillRect(90, yv - 40, 1740, 40);
+  g.globalCompositeOperation = 'source-over';
+  g.fillStyle = 'rgba(127,243,255,0.75)'; g.font = '26px Archivo'; g.textAlign = 'left';
+  const relMin = lista.length === 1 ? lista[0].min : 23 * 60;
+  const hh = Math.floor(relMin / 60) % 24, mm = Math.floor(relMin % 60);
+  g.fillText(`RELÓGIO INTERNO  ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`, 110, 120);
+  g.fillText(`SCAN ${String(Math.floor((t * 7) % 100)).padStart(2, '0')}%`, 1650, 120);
+  for (let i = 0; i < 36; i++) { const hgt = 8 + 26 * Math.abs(Math.sin(t * 3 + i * 0.7)) * (0.5 + 0.5 * Math.sin(i * 1.3)); g.fillRect(110 + i * 12, 1000 - hgt, 6, hgt); }
+  g.restore();
   // linhas de tela
   g.save(); g.globalAlpha = 0.07; g.fillStyle = '#000'; for (let y = (t * 40) % 6; y < 1080; y += 6) g.fillRect(0, y, 1920, 2); g.restore();
 }
@@ -610,7 +585,7 @@ function acampamento(g, t, cam, bl) {
     K.despertador(g, RELOGIO_CHAO.x, RELOGIO_CHAO.y, RELOGIO_CHAO.r, { min: horaEm(t, bl), t, toca: 0 });
     // etiqueta do dia
     const tag = { acamp1: ['DIA 1', m.tagA1], acamp4: ['DIA 4', m.tagA4], acamp7: ['DIA 7', m.tagA7], acordou: ['DIA 7', -1], verdade: ['DIA 7', -1], sete: ['DIA 7', -1], proximo: [t > m.trocaTag ? TX.etiq21 : 'DIA 7', m.trocaTag], contar: [TX.etiq21, -1] }[bl];
-    if (tag) K.etiqueta(g, ETIQ.x, ETIQ.y, tag[0], { entra: tag[1] < 0 ? 1 : fr(t, tag[1], tag[1] + 0.25), tam: tag[0].length > 6 ? 42 : 54 });
+    if (tag && inteira(cam, ETIQ.x, ETIQ.y)) K.etiqueta(g, ETIQ.x, ETIQ.y, tag[0], { entra: tag[1] < 0 ? 1 : fr(t, tag[1], tag[1] + 0.25), tam: tag[0].length > 6 ? 42 : 54 });
     // livro "ACORDE ÀS 5" encostado no criado-mudo (o adesivo "7" entra no ato 5)
     if (['sete', 'proximo', 'contar'].includes(bl)) livroComAdesivo(g, t, bl);
     // a Cobaia
@@ -727,25 +702,34 @@ function cameraEm(t) {
   let keys;
   switch (b) {
     case 'apaga': keys = [{ t: p.ini, cx: 560, cy: 520, z: 1.55, dz: 0.004 }, { t: m.fechaOlhos - 0.2, cx: 420, cy: 520, z: 2.1, d: 1.2 }]; break;
-    case 'meia1': keys = [{ t: p.ini, cx: 560, cy: 540, z: 1.6, dz: 0.004 }]; break;
-    case 'meia2': keys = [{ t: p.ini, cx: 560, cy: 540, z: 1.65, dz: 0.006 }]; break;
-    case 'conseguir': keys = [{ t: p.ini, cx: 520, cy: 520, z: 1.9, dz: 0.008 }]; break;
+    // v6 ("paradão"): cada posição na cama tem um movimento próprio
+    // 22:30 deitada ao contrário: a câmera percorre o corpo dela até o rosto
+    case 'meia1': keys = [{ t: p.ini, cx: 470, cy: 545, z: 1.5, dz: 0 }, { t: p.ini + 0.05, cx: 650, cy: 520, z: 1.75, d: Math.max(1, p.ate - p.ini - 0.1), dz: 0.004 }]; break;
+    // meia-noite: abre no tranco e empurra quando ela olha para a câmera
+    case 'meia2': keys = [{ t: p.ini, cx: 600, cy: 565, z: 1.42, dz: 0.01 }, { t: m.b.meia2 + 0.75, cx: 560, cy: 525, z: 1.85, d: 0.5, dz: 0.012 }]; break;
+    // o celular embaixo do cobertor: aproxima devagar e dá um passo a mais quando a tela acende
+    case 'conseguir': keys = [{ t: p.ini, cx: 560, cy: 560, z: 1.5, dz: 0 }, { t: p.ini + 0.05, cx: 525, cy: 515, z: 1.85, d: Math.max(0.8, m.celAcende - p.ini - 0.1), dz: 0 },
+      { t: m.celAcende, cx: 520, cy: 490, z: 2.2, d: 0.7, dz: 0.01 }]; break;
     case 'celular': keys = [{ t: p.ini, cx: 560, cy: 540, z: 1.7, dz: 0.006 }]; break;
     case 'sol': keys = [{ t: p.ini, cx: 500, cy: 500, z: 2.1, dz: 0.004 }, { t: m.vira0, cx: 500, cy: 480, z: 2.4, d: 0.8 }]; break;
-    case 'dentro': keys = [{ t: p.ini, cx: 1060, cy: 640, z: 1.05, dz: 0.004 }, { t: m.cada - 0.3, cx: 960, cy: 640, z: 1.05, d: 0.6, dz: 0.002 }]; break;
-    case 'fabrica': keys = [{ t: p.ini, cx: 960, cy: 680, z: 1.15, dz: 0.006 }]; break;
+    // raio X (22/11/2026: "muito paradão"): a câmera entra no peito no "relógio", vai até o despertador de fora,
+    // volta ao peito e abre para as três cobaias em "cada pessoa tem o seu"
+    case 'dentro': keys = [{ t: p.ini, cx: 1060, cy: 660, z: 1.0, dz: 0.004 }, { t: m.relInterno - 0.35, cx: 1060, cy: 790, z: 1.8, d: 1.0, dz: 0.01 },
+      { t: m.desp - 0.25, cx: 1190, cy: 720, z: 1.6, d: 0.8, dz: 0.006 }, { t: m.decide - 0.2, cx: 960, cy: 800, z: 2.0, d: 0.8, dz: 0.012 },
+      { t: m.sonoRX + 0.1, cx: 960, cy: 720, z: 1.35, d: 1.4, dz: 0.004 }, { t: m.cada - 0.35, cx: 960, cy: 650, z: 1.0, d: 0.7, dx: 6, dz: 0.004 }]; break;
+    case 'fabrica': keys = [{ t: p.ini, cx: 960, cy: 720, z: 1.3, dz: 0.006 }, { t: m.etiqFab - 0.35, cx: 960, cy: 760, z: 2.0, d: 0.35, dz: 0.01 }, { t: m.etiqFab + 1.8, cx: 960, cy: 720, z: 1.45, d: 1.4, dz: 0.004 }]; break;
     case 'trouxe': keys = [{ t: p.ini, cx: 1250, cy: 520, z: 1.12, dz: 0.002 }]; break;
-    case 'acamp1': case 'acamp4': keys = [{ t: p.ini, cx: 1260, cy: 600, z: 1.45, dz: 0.006 }]; break;
-    case 'acamp7': keys = [{ t: p.ini, cx: 1450, cy: 600, z: 1.35, dz: 0.006 }]; break;
-    case 'acordou': keys = [{ t: p.ini, cx: 1360, cy: 580, z: 1.3, dz: 0.004 }, { t: m.aperta - 0.8, cx: 1110, cy: 640, z: 1.65, d: 0.9 }]; break;
-    case 'verdade': keys = [{ t: p.ini, cx: 1150, cy: 520, z: 1.4, dz: 0.01 }]; break;
-    case 'sete': keys = [{ t: p.ini, cx: 960, cy: 600, z: 1.3, dz: 0.004 }]; break;
-    case 'proximo': keys = [{ t: p.ini, cx: 1200, cy: 560, z: 1.35, dz: 0.004 }]; break;
+    case 'acamp1': case 'acamp4': keys = [{ t: p.ini, cx: 1230, cy: 655, z: 1.45, dz: 0.006 }]; break;
+    case 'acamp7': keys = [{ t: p.ini, cx: 1450, cy: 668, z: 1.35, dz: 0.006 }]; break;
+    case 'acordou': keys = [{ t: p.ini, cx: 1340, cy: 540, z: 1.15, dz: 0.004 }, { t: m.aperta - 0.8, cx: 1110, cy: 650, z: 1.65, d: 0.9 }]; break;
+    case 'verdade': keys = [{ t: p.ini, cx: 1150, cy: 505, z: 1.25, dz: 0.01 }]; break;
+    case 'sete': keys = [{ t: p.ini, cx: 960, cy: 525, z: 1.2, dz: 0.004 }]; break;
+    case 'proximo': keys = [{ t: p.ini, cx: 1200, cy: 505, z: 1.25, dz: 0.004 }]; break;
     default: keys = [{ t: p.ini, cx: 960, cy: 540, z: 1, dz: 0.003 }];
   }
   if (p.run === 'regras') keys = [{ t: p.ini, cx: 1150, cy: 540, z: 1.3, dz: 0.003 }];
   const ims = [];
-  for (const [n, f] of [['tenda', 0.6], ['etiqFab', 0.5], ['aperta', 0.15]]) if (t >= m[n] && t < m[n] + 0.8) ims.push({ t: m[n], forca: f });
+  for (const [n, f] of [['tenda', 0.6], ['etiqFab', 0.7], ['aperta', 0.15]]) if (t >= m[n] && t < m[n] + 0.8) ims.push({ t: m[n], forca: f });
   return CAM.viva(CAM.chaves(keys, t), t, ims, { resp: 1, seed: 6 });
 }
 
@@ -755,14 +739,11 @@ function desenhar(g, t, T) {
   const p = planoEm(t);
   D.linhaK.k = 1;
   if (p.id === 'pagina') {
-    const z = { dna: 1.15, idade: 1.12, harvard: 1.15, acampar: 1.12 }[p.run] || 1.0;
-    const cy = { pergunta: t > M.r1 - 0.6 ? lerp(560, 700, suave(fr(t, M.r1 - 0.6, M.r1))) : 560 }[p.run] || 590;
-    const cam = CAM.viva(CAM.chaves([{ t: p.ini, cx: 985, cy, z, dz: 0.004 }], t), t, M.carimbo <= t && t < M.carimbo + 0.6 ? [{ t: M.carimbo, forca: 0.5 }] : [], { resp: 0.6, seed: 4 });
-    CAM.camada(g, cam, 1, () => {
-      bancada(g);
-      const ponta = desenhaPagina(g, t, M.paginas[p.run]);
-      if (ponta) luvaCaneta(g, ponta);
-    });
+    const itens = M.paginas[p.run];
+    const base = CD.camCaderno(t, itens, { ini: p.ini });
+    const ims = M.carimbo <= t && t < M.carimbo + 0.6 ? [{ t: M.carimbo, forca: 0.5 }] : M.semEscolha <= t && t < M.semEscolha + 0.6 ? [{ t: M.semEscolha, forca: 0.35 }] : [];
+    const cam = CAM.viva(base, t, ims, { resp: 0.6, seed: 4 });
+    CAM.camada(g, cam, 1, () => { bancada(g); CD.pagina(g, t, itens); });
     LZ.luz(g, 900, 420, 1500, '#fffaf0', '#8d8a9a');
   } else if (p.id === 'quarto') {
     const cam = cameraEm(t); D.linhaK.k = 1 / Math.max(1, cam.z * 0.7); quarto(g, t, cam, p.bloco);

@@ -62,7 +62,14 @@ function corpoPath(g, vira) {
 function mao(g, H, ang, formaMao, L, seed) {
   g.save(); g.translate(H.x, H.y); g.rotate(ang);
   forma(g, elipsePts(0, 0, 19, 17, 10), COR.pata, { seed, linha: L * 0.85 });
-  if (formaMao === 'aponta') forma(g, [[10, -7], [38, -6], [40, 1], [12, 6]], COR.pata, { seed: seed + 1, linha: L * 0.8 });
+  if (formaMao === 'aponta') { // indicador esticado para o lado, os outros dedos dobrados e o polegar por cima
+    g.rotate(-ang); const lado = Math.cos(ang) >= 0 ? 1 : -1; g.scale(lado, 1); g.rotate(-0.35);
+    forma(g, [[8, -14], [46, -12], [48, -3], [10, -2]], COR.pata, { seed: seed + 1, linha: L * 0.8 });
+    forma(g, elipsePts(0, 0, 20, 17, 10), COR.pata, { seed: seed + 5, linha: L * 0.85 });
+    traco(g, [[4, 2], [14, 4]], L * 0.55, { seed: seed + 2, tremor: 0.3 });
+    traco(g, [[2, 9], [12, 10]], L * 0.55, { seed: seed + 3, tremor: 0.3 });
+    forma(g, [[-6, -14], [4, -24], [12, -20], [4, -10]], COR.pata, { seed: seed + 4, linha: L * 0.7 });
+  }
   else if (formaMao === 'joinha') { // punho fechado com o polegar para cima (no mundo, não no braço)
     g.rotate(-ang);
     forma(g, [[-7, -8], [7, -10], [8, -44], [-6, -46]], COR.pata, { seed: seed + 1, linha: L * 0.8 });
@@ -82,6 +89,11 @@ function cobaia(g, x, y, esc = 1, pose = {}) {
   const s = 1 + p.sq, SX = 1 / s, SY = s; // estica/achata preservando a área (SX·SY = 1)
   const v = clamp(p.vira, -1, 1), av = Math.abs(v), sv = Math.sign(v) || 1;
   const costas = p.costas > 0.5;
+  // a cabeça gira como uma esfera (22/11/2026): cada traço do rosto fica num ângulo da esfera;
+  // o que está do lado do giro fica estreito e perto da borda; o do outro lado fica de frente.
+  const TH = v * 1.15, ALFA = Math.asin(56 / 122);
+  const olhoEm = (lado) => { const f = TH + lado * ALFA; return { x: 122 * Math.sin(f), k: clamp(Math.cos(f) / Math.cos(ALFA), 0, 1), vis: Math.cos(f) > 0.25 }; };
+  const nx0 = 195 * Math.sin(TH);
 
   // transformação do corpo (mundo <- local): T(x,y)·esc·T(dx,dy)·R(rot)·S(SX,SY)
   const local = (lx, ly) => {
@@ -129,10 +141,11 @@ function cobaia(g, x, y, esc = 1, pose = {}) {
   // ----- orelhas
   const orelha = (i) => {
     const lado = i ? 1 : -1;
-    const lx = lado * 110 - v * 34, ly = -380 + p.orelha * 16;
+    const fo = TH + lado * 1.0;
+    const lx = 131 * Math.sin(fo), ly = -380 + p.orelha * 16;
     const c = local(lx, ly);
     const ang = lado * (0.45 + p.orelha * 0.7) + p.rot - p.arrepio * lado * 0.25;
-    const enc = i === (sv > 0 ? 0 : 1) ? 1 - av * 0.35 : 1; // a orelha de longe fica mais estreita
+    const enc = 0.6 + 0.4 * Math.abs(Math.cos(fo)); // a orelha que gira fica mais estreita
     forma(g, elipsePts(c.x, c.y, 38 * enc, 30, 12, ang), COR.pelo, { seed: 80 + i, linha: L });
     if (!costas) forma(g, elipsePts(c.x + lado * 4, c.y + 3, 22 * enc, 15, 10, ang), COR.orelha, { seed: 82 + i, linha: 0 });
   };
@@ -159,7 +172,7 @@ function cobaia(g, x, y, esc = 1, pose = {}) {
   D.caminho(g, elipsePts(18, -205, 190, 252, 16), true, 14, 0.6); g.fill();
   if (!costas) {
     // listra branca da testa até o focinho, e a barriga
-    const bx = v * 62;
+    const bx = 0.62 * nx0; // a listra segue o focinho na esfera
     g.fillStyle = COR.creme;
     D.caminho(g, [[bx - 18, -430], [bx + 18, -430], [bx + 26, -330], [bx + 60 + v * 30, -282], [bx + 62 + v * 40, -236], [bx + v * 30, -206], [bx - 62 + v * 40, -236], [bx - 60 + v * 30, -282], [bx - 26, -330]], true, 15, 0.6);
     g.fill();
@@ -179,29 +192,30 @@ function cobaia(g, x, y, esc = 1, pose = {}) {
   let info = {};
   if (!costas) {
     // ----- rosto
-    const ex = (lado) => lado * 56 * (1 - av * 0.18) + v * 58; // x do olho
-    const longe = sv > 0 ? -1 : 1;
+    const ex = (lado) => olhoEm(lado).x; // x do olho na esfera
+    const kOlho = (lado) => Math.max(0.3, olhoEm(lado).k);
+    const longe = sv; // o olho do lado do giro é o que fica estreito e some no perfil
     const eyeY = -300 - p.sobr * 0;
     // olheiras
     if (p.olheira > 0.01) {
       g.save(); g.globalAlpha = 0.45 * p.olheira; g.fillStyle = COR.olheira;
-      for (const lado of [-1, 1]) { const k = lado === longe ? 1 - av * 0.45 : 1; D.caminho(g, elipsePts(ex(lado), eyeY + 34, 38 * k, 20, 10), true, 20 + lado, 0.4); g.fill(); }
+      for (const lado of [-1, 1]) { if (!olhoEm(lado).vis) continue; const k = kOlho(lado); D.caminho(g, elipsePts(ex(lado), eyeY + 34, 38 * k, 20, 10), true, 20 + lado, 0.4); g.fill(); }
       g.restore();
-      for (const lado of [-1, 1]) { const k = lado === longe ? 1 - av * 0.45 : 1; traco(g, [[ex(lado) - 26 * k, eyeY + 46], [ex(lado), eyeY + 54], [ex(lado) + 26 * k, eyeY + 46]], L * 0.55, { seed: 23 + lado, tremor: 0.4, tinta: COR.olheira }); }
+      for (const lado of [-1, 1]) { if (!olhoEm(lado).vis) continue; const k = kOlho(lado); traco(g, [[ex(lado) - 26 * k, eyeY + 46], [ex(lado), eyeY + 54], [ex(lado) + 26 * k, eyeY + 46]], L * 0.55, { seed: 23 + lado, tremor: 0.4, tinta: COR.olheira }); }
     }
     // bochechas
     if (p.bochecha > 0.01) {
       g.save(); g.globalAlpha = 0.3 * p.bochecha; g.fillStyle = COR.bochecha;
-      for (const lado of [-1, 1]) { if (lado === longe && av > 0.6) continue; g.beginPath(); g.ellipse(ex(lado) + lado * 30, eyeY + 70, 26, 15, 0, 0, Math.PI * 2); g.fill(); }
+      for (const lado of [-1, 1]) { if (!olhoEm(lado).vis || olhoEm(lado).k < 0.5) continue; const k = kOlho(lado); g.beginPath(); g.ellipse(ex(lado) + lado * 30 * k, eyeY + 70, 26 * k, 15, 0, 0, Math.PI * 2); g.fill(); }
       g.restore();
     }
     for (const lado of [-1, 1]) {
-      const k = lado === longe ? 1 - av * 0.45 : 1;
-      if (lado === longe && av > 0.8) continue; // de perfil, o olho de longe some atrás do focinho
-      olho(g, ex(lado), eyeY, 37 * k, 43, { lx: p.olhoX, ly: p.olhoY, pupila: p.pupila, palpS: p.palpS, palpI: p.palpI, pele: COR.pelo, linha: L * 0.9, seed: 30 + lado });
+      const k = kOlho(lado);
+      if (!olhoEm(lado).vis) continue; // de perfil, o olho do outro lado some
+      olho(g, ex(lado), eyeY, 37 * k, 43, { lx: p.olhoX, ly: p.olhoY, pupila: p.pupila, palpS: p.palpS, palpI: p.palpI, pele: COR.pelo, linha: L * 0.9, seed: 30 + lado, kx: k });
       if (p.brilho > 0.01) { // olho brilhando (deslumbrado)
         g.save(); g.globalAlpha = p.brilho; g.fillStyle = '#fdfaf2';
-        const bx2 = ex(lado) + p.olhoX * 10 + 8, by2 = eyeY - 10;
+        const bx2 = ex(lado) + (p.olhoX * 10 + 8) * k, by2 = eyeY - 10;
         g.beginPath(); for (let a = 0; a < 8; a++) { const r = a % 2 ? 4 : 12; g.lineTo(bx2 + Math.cos(a * Math.PI / 4) * r, by2 + Math.sin(a * Math.PI / 4) * r); } g.closePath(); g.fill(); g.restore();
       }
       // sobrancelha: lado interno sobe com sobrInc > 0 (preocupado), desce com < 0 (bravo)
@@ -210,29 +224,30 @@ function cobaia(g, x, y, esc = 1, pose = {}) {
       traco(g, [[xi, by - inc], [(xi + xo) / 2, by - 4 + Math.abs(p.sobrInc) * 2], [xo, by + inc * 0.4]], L * 1.25, { seed: 34 + lado, tremor: 0.4 });
     }
     // nariz e boca
-    const nx = v * 82, ny = -258;
-    forma(g, [[nx - 15, ny - 7], [nx + 15, ny - 7], [nx + 3, ny + 7], [nx - 3, ny + 7]], COR.nariz, { seed: 36, linha: L * 0.8, tremor: 0.4 });
+    const nx = nx0, ny = -258;
+    const kb = lerp(1, 0.62, av); // boca, dentes e nariz estreitam com o giro
+    forma(g, [[nx - 15 * kb, ny - 7], [nx + 15 * kb, ny - 7], [nx + 3 * kb, ny + 7], [nx - 3 * kb, ny + 7]], COR.nariz, { seed: 36, linha: L * 0.8, tremor: 0.4 });
     const my = ny + 18;
     if (p.abre > 0.05) { // boca aberta: abaixo do "w", com a língua no fundo; os dentes ficam por cima
-      const h = 14 + 52 * p.abre, w = 40 + 26 * p.abre;
+      const h = 14 + 52 * p.abre, w = (40 + 26 * p.abre) * kb;
       const pts = [[nx - w / 2, my + 2 - p.cantoE * 0.6], [nx, my + 4], [nx + w / 2, my + 2 - p.cantoD * 0.6], [nx + w * 0.34, my + h * 0.82], [nx, my + h], [nx - w * 0.34, my + h * 0.82]];
       forma(g, pts, '#6b2633', { seed: 37, linha: L * 0.85 });
       g.save(); D.caminho(g, pts, true, 37, 1); g.clip();
       g.fillStyle = '#e7737c'; g.beginPath(); g.ellipse(nx, my + h * 0.95, w * 0.32, h * 0.32, 0, 0, Math.PI * 2); g.fill();
       g.restore();
     }
-    traco(g, [[nx - 28, my - p.cantoE], [nx - 13, my + 6], [nx, my - 1], [nx + 13, my + 6], [nx + 28, my - p.cantoD]], L * 0.85, { seed: 38, tremor: 0.4 });
+    traco(g, [[nx - 28 * kb, my - p.cantoE], [nx - 13 * kb, my + 6], [nx, my - 1], [nx + 13 * kb, my + 6], [nx + 28 * kb, my - p.cantoD]], L * 0.85, { seed: 38, tremor: 0.4 });
     if (p.dentes > 0.02) {
       const dh = 22 * p.dentes;
-      forma(g, [[nx - 12, my + 1], [nx, my + 1], [nx, my + 1 + dh], [nx - 12, my + dh]], COR.dente, { seed: 39, linha: L * 0.7, reto: true, tremor: 0.4 });
-      forma(g, [[nx, my + 1], [nx + 12, my + 1], [nx + 12, my + dh], [nx, my + 1 + dh]], COR.dente, { seed: 41, linha: L * 0.7, reto: true, tremor: 0.4 });
+      forma(g, [[nx - 12 * kb, my + 1], [nx, my + 1], [nx, my + 1 + dh], [nx - 12 * kb, my + dh]], COR.dente, { seed: 39, linha: L * 0.7, reto: true, tremor: 0.4 });
+      forma(g, [[nx, my + 1], [nx + 12 * kb, my + 1], [nx + 12 * kb, my + dh], [nx, my + 1 + dh]], COR.dente, { seed: 41, linha: L * 0.7, reto: true, tremor: 0.4 });
     }
     // bigodes
     for (const lado of [-1, 1]) {
       if (lado === longe && av > 0.5) continue;
       for (let k = 0; k < 2; k++) traco(g, [[nx + lado * 34, my - 10 + k * 10], [nx + lado * 70, my - 16 + k * 16]], L * 0.45, { seed: 90 + lado * 3 + k, tremor: 0.5 });
     }
-    info = { boca: { lx: nx, ly: my }, olhos: { lx: v * 58, ly: eyeY } };
+    info = { boca: { lx: nx, ly: my }, olhos: { lx: (ex(-1) + ex(1)) / 2, ly: eyeY } };
   }
   g.restore(); // fim do corpo
 

@@ -1,8 +1,8 @@
-# Episódio 1 · pacote de publicação (final, v5)
+# Episódio 1 · pacote de publicação (final, v6)
 
-**Estado:** pronto para publicar. Vídeo de 5 min 42 s, 1920×1080, 24 qps, com a sua narração.
+**Estado:** pronto para publicar. Vídeo de 6 min 3 s, 1920×1080, 24 qps, com a sua narração nova (`Cobaiavideo1.mp3`).
 
-**Arquivo para subir:** `cobaia/entregas/ep01/ep01_acordar-5h_v5_1080p_PUBLICAR.mp4` (1920×1080, 90 MB, H.264 a 2 Mbps, −14,4 LUFS). Legendas: `cobaia/entregas/ep01/ep01_legendas.srt`. Para só assistir no celular: `ep01_v5_720p_revisao.mp4`.
+**Arquivo para subir:** o vídeo em alta qualidade vem em 8 partes, em `cobaia/entregas/ep01/` (`ep01_v6_1080p_parte-01.mp4` a `parte-08.mp4`; 1920×1080, H.264 a 10 Mbps, cinco vezes a taxa da v5; −14,4 LUFS). Junte as partes em ordem antes de subir: o passo a passo está em `cobaia/entregas/ep01/COMO_JUNTAR.md`. Legendas: `cobaia/entregas/ep01/ep01_legendas.srt`. Para só assistir no celular: `ep01_v6_720p_revisao.mp4` (arquivo único, 25 MB).
 
 ## Título (escolhido)
 
@@ -45,15 +45,15 @@ Os gráficos do vídeo são simplificados. A Cobaia é um desenho, e o experimen
 
 ⏱️ Capítulos
 0:00 A promessa do livro
-0:25 Experimento nº 1
-0:40 Dias 1, 3 e 7
-1:09 O estudo de 2003
-1:43 Parte 2: deitar às 22h
-2:07 O relógio de dentro
-2:55 E tem o celular
-3:20 O acampamento
-4:36 Veredito
-5:09 Próximo experimento
+0:24 Experimento nº 1
+0:44 Dias 1, 3 e 7
+1:11 O estudo de 2003
+1:45 Parte 2: deitar às 22h
+2:10 O relógio de dentro
+2:58 E tem o celular
+3:31 O acampamento
+4:51 Veredito
+5:25 Próximo experimento
 
 #acordarcedo #sono #habitos #desenvolvimentopessoal #ciencia
 ---
@@ -77,5 +77,5 @@ acordar às 5 da manhã, acordar cedo, clube das 5 da manhã, rotina matinal, co
 | Idioma do vídeo e do título | Português (Brasil) |
 | Legendas | Subir o `.srt` da entrega (Legendas → Enviar arquivo → "Com sincronização") |
 | Licença | Licença padrão do YouTube |
-| Tela final | Os últimos 12 s (de 5:30 a 5:42) são a tela final: fundo azul, logo à esquerda e a Cobaia acenando. Use o modelo "1 vídeo + inscrever" e ponha os dois elementos na metade **direita**, abaixo de "PRÓXIMO EXPERIMENTO →". Enquanto não houver o episódio 2, escolha "Melhor para o espectador" no elemento de vídeo |
+| Tela final | Os últimos 12 s (de 5:51 a 6:03) são a tela final: fundo azul, logo à esquerda e a Cobaia acenando. Use o modelo "1 vídeo + inscrever" e ponha os dois elementos na metade **direita**, abaixo de "PRÓXIMO EXPERIMENTO". Enquanto não houver o episódio 2, escolha "Melhor para o espectador" no elemento de vídeo |
 | Marca-d'água | Já configurada no canal (fim do vídeo) |

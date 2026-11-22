@@ -18,11 +18,11 @@ const itens = [
   ['costas', { costas: 1 }],
   ...Object.keys(A.EXPR).map((n) => [n, A.EXPR[n]]),
   ['pulo: agacha', { sq: -0.16 }],
-  ['pulo: no ar', { sq: 0.14, dy: -90, topete: -0.6, maos: [{ x: -170, y: -330 }, { x: 170, y: -330 }] }],
+  ['pulo: no ar', { sq: 0.14, dy: -45, topete: -0.6, maos: [{ x: -170, y: -330 }, { x: 170, y: -330 }] }],
   ['segura livro', { olhoY: 0.6, palpS: 0.25, maos: [{ x: -62, y: -170 }, { x: 62, y: -170 }], gesto: 'livro' }],
   ['aponta', { vira: 0.4, maos: [null, { x: 205, y: -260 }], maoForma: [null, 'aponta'] }],
 ];
-const COLS = 6, CW = 320, CH = 360;
+const COLS = 6, CW = 320, CH = 400;
 const rows = Math.ceil(itens.length / COLS);
 const c = createCanvas(COLS * CW, rows * CH), g = c.getContext('2d');
 g.fillStyle = '#efe6d6'; g.fillRect(0, 0, c.width, c.height);

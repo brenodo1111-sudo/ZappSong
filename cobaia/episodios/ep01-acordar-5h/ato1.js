@@ -11,7 +11,7 @@ const K = require('../../motor/kit');
 const LZ = require('../../motor/luz');
 const CAM = require('../../motor/camera');
 const { cobaia } = require('../../motor/cobaia');
-const { atuacao } = require('../../motor/atuacao');
+const { atuacao, EXPR } = require('../../motor/atuacao');
 const { fala } = require('../../motor/letras');
 const IK = require('../../motor/ik');
 const TX = require('./textos.json');
@@ -374,6 +374,11 @@ function paginaVirando(g, cx, cy, larg, q) {
   g.restore();
 }
 
+// a etiqueta do dia só aparece se couber inteira no quadro (22/11/2026: o "pedacinho da lista" na volta para a cama)
+function etiquetaInteira(cam) {
+  const x = HB.etiqueta.x, y = HB.etiqueta.y, sx = (wx) => 960 + (wx - cam.cx) * cam.z, sy = (wy) => 540 + (wy - cam.cy) * cam.z;
+  return sx(x - 96) >= 0 && sx(x + 96) <= 1920 && sy(y - 60) >= 0 && sy(y + 46) <= 1080;
+}
 // ---------------------------------------------------------------- o habitat inteiro num instante
 function habitat(g, t, cam) {
   const m = M, bl = bloco(t);
@@ -388,7 +393,7 @@ function habitat(g, t, cam) {
     if (!rl) K.despertador(g, HB.relogio.x, HB.relogio.y, HB.relogio.r, { min: horaEm(t), toca: toca ? 1 : 0, t });
     // etiqueta do dia
     const tag = t >= m.tag7 ? ['DIA 7', m.tag7] : t >= m.tag3 ? ['DIA 3', m.tag3] : t >= m.tag1 ? ['DIA 1', m.tag1] : null;
-    if (tag) K.etiqueta(g, HB.etiqueta.x, HB.etiqueta.y, tag[0], { entra: fr(t, tag[1], tag[1] + 0.25) });
+    if (tag && etiquetaInteira(cam)) K.etiqueta(g, HB.etiqueta.x, HB.etiqueta.y, tag[0], { entra: fr(t, tag[1], tag[1] + 0.25) });
     // livro voando no susto e no chão depois
     const lv = livroEm(t);
     if (lv) K.livro(g, lv.x, lv.y, lv.larg, { rot: lv.rot, titulo: TX.capa, deitado: lv.deitado || 0 });
@@ -396,7 +401,7 @@ function habitat(g, t, cam) {
       const u = Math.min(t - m.livroVoa, m.livroChao - m.livroVoa);
       const x = 470 + 520 * u, y = 600 - 900 * u + 0.5 * 3000 * u * u;
       const no = t >= m.livroChao;
-      K.livro(g, no ? 470 + 520 * 0.62 : x, no ? HB.pe + 10 : Math.min(y, HB.pe + 10), 110, { rot: no ? 0.2 : u * 9, titulo: TX.capa, deitado: no ? 0.7 : 0 });
+      K.livro(g, no ? 470 + 520 * 0.62 : x, no ? HB.pe - 25 : Math.min(y, HB.pe - 25), 110, /* cai inteiro dentro do quadro do susto */ { rot: no ? 0.2 : u * 9, titulo: TX.capa, deitado: no ? 0.7 : 0 });
     }
     if (!['abre', 'livro', 'capa', 'leitura', 'noite', 'relogio', 'susto', 'onze', 'seis', 'dia3'].includes(bl)) H.cobertor(g); // cama feita
     const r = cobaiaEm(g, t);
@@ -458,64 +463,54 @@ function luvaCaneta(g, ponta, t, esc = 1.15) {
   traco(g, [[ponta.x + 4, ponta.y + 3], [mao.x - dx * 0.3, mao.y - dy * 0.3]], 7, { seed: 911, tinta: K.COR.caneta });
   K.luva(g, mao.x, mao.y, ang + Math.PI, { pinca: 0.85, esc, seed: 920 });
 }
-function folhaProtocolo(g, t, ver) {
-  const m = M;
-  K.prancheta(g, 960, 560, 820, { rot: -0.02 });
-  let ponta = null;
-  const q1 = fr(t, m.escreve1, m.escreve1 + 1.3), q2 = fr(t, m.escreve2, m.escreve2 + 2.0);
-  const p1 = K.escreve(g, TX.protocolo[0], 640, 300, 60, ver ? 1 : q1);
-  const p2 = K.escreve(g, TX.protocolo[1], 640, 404, 44, ver ? 1 : q2);
-  const p3 = K.escreve(g, TX.protocolo[2], 640, 508, 44, ver ? 1 : fr(t, m.escreve2 + 1.6, m.escreve2 + 2.6));
-  if (!ver) {
-    if (q1 > 0 && q1 < 1) ponta = p1; else if (q2 > 0 && q2 < 1) ponta = p2; else if (t > m.escreve2 + 1.6 && t < m.escreve2 + 2.6) ponta = p3;
-  }
-  if (ver) { // resultado do piloto: carimbo
-    K.escreve(g, TX.protocolo[3], 640, 612, 44, 1);
-    K.carimbo(g, 990, 790, TX.carimbo, t - m.carimbo, { tam: 104 });
-  }
-  return ponta;
-}
-function grafico(g, t) {
-  const m = M;
-  K.prancheta(g, 960, 560, 820, { rot: 0.015 });
-  const X0 = 680, X1 = 1290, Y0 = 860, Y1 = 400; // eixos no papel
-  let ponta = null;
-  const pq = (a, d) => fr(t, a, a + d);
-  const tit = pq(m.titEst, 1.6), ad = pq(m.adultos, 0.9);
-  const pT = K.escreve(g, TX.estudo[0], 640, 300, 46, tit);
-  const pA = K.escreve(g, TX.estudo[1], 640, 360, 38, ad);
-  if (tit > 0 && tit < 1) ponta = pT; else if (ad > 0 && ad < 1) ponta = pA;
-  // eixos
-  const ex = pq(m.titEst + 1.7, 0.9);
-  if (ex > 0) {
-    traco(g, [[X0, Y1], [X0, lerp(Y1, Y0, ex)]], 5, { seed: 930, tremor: 0.5 });
-    if (ex > 0.5) traco(g, [[X0, Y0], [lerp(X0, X1, (ex - 0.5) * 2), Y0]], 5, { seed: 931, tremor: 0.5 });
-    g.fillStyle = K.COR.caneta; g.font = '30px Kalam'; g.fillText(TX.eixoX, X1 - 90, Y0 + 42); g.save(); g.translate(X0 - 26, Y1 + 150); g.rotate(-Math.PI / 2); g.fillText(TX.eixoY, 0, 0); g.restore();
-  }
-  // linha 8h (estável) e linha 6h (caindo); "2 noites sem dormir" tracejada
-  const linha = (pts, q, cor, larg, seed, tracejada = false) => {
-    if (q <= 0) return null;
-    const segs = []; let tot = 0;
-    for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push(d); tot += d; }
-    let falta = tot * q; const out = [pts[0]];
-    for (let i = 1; i < pts.length && falta > 0; i++) { const k = Math.min(1, falta / segs[i - 1]); out.push([lerp(pts[i - 1][0], pts[i][0], k), lerp(pts[i - 1][1], pts[i][1], k)]); falta -= segs[i - 1]; }
-    g.save(); if (tracejada) g.setLineDash([18, 14]);
-    traco(g, out, larg, { seed, tinta: cor, tremor: 0.4 }); g.restore();
-    return { x: out[out.length - 1][0], y: out[out.length - 1][1] };
-  };
-  const pts8 = [[X0 + 10, 470], [X0 + 150, 476], [X0 + 300, 468], [X0 + 450, 474], [X1 - 20, 470]];
-  const pts6 = [[X0 + 10, 470], [X0 + 150, 540], [X0 + 300, 610], [X0 + 450, 680], [X1 - 20, 760]];
-  const q8 = pq(m.l8h, 0.9), q6 = fr(t, m.l6h, m.lDuas - 0.1), qd = pq(m.lDuas, 0.9), qs = pq(m.lSentiam, 1.4);
-  const a = linha(pts8, q8, '#2f8a4f', 8, 940);
-  const b = linha(pts6, q6, K.COR.vermelho, 8, 941);
-  const c = linha([[X0 + 10, 760], [X1 - 20, 760]], qd, '#6b6f7a', 5, 942, true);
-  const s = linha([[X0 + 10, 472], [X0 + 200, 462], [X0 + 400, 470], [X1 - 20, 458]], qs, K.COR.vermelho, 5, 943, true);
-  if (q8 >= 1) { g.fillStyle = '#2f8a4f'; g.font = '34px Kalam'; g.fillText(TX.rotulos[0], X1 - 10, 470); }
-  if (q6 >= 1) { g.fillStyle = K.COR.vermelho; g.font = '34px Kalam'; g.fillText(TX.rotulos[1], X1 - 10, 772); }
-  if (qd >= 1) { g.fillStyle = '#6b6f7a'; g.font = '28px Kalam'; g.fillText(TX.rotulos[2], X0 + 20, 812); }
-  if (qs >= 1) { g.fillStyle = K.COR.vermelho; g.font = '30px Kalam'; g.fillText(TX.rotulos[3], X0 + 230, 438); }
-  for (const [q, p] of [[q8, a], [q6, b], [qd, c], [qs, s]]) if (q > 0 && q < 1 && p) ponta = p;
-  return ponta;
+// páginas do ato 1 no sistema do caderno (22/11/2026): escrita nas linhas, câmera que segue a caneta
+const CD = require('../../motor/caderno');
+const Lh = CD.linha, XM = CD.MARGEM;
+let PAG = null;
+function paginasAto1(m) {
+  if (PAG) return PAG;
+  const protocolo = [
+    { tipo: 'txt', txt: TX.protocolo[0], x: XM, y: Lh(2), tam: 58, t0: m.escreve1, d: 1.3 },
+    { tipo: 'txt', txt: TX.protocolo[1], x: XM, y: Lh(4), tam: 42, t0: m.escreve2, d: 2.0 },
+    { tipo: 'txt', txt: TX.protocolo[2], x: XM, y: Lh(5), tam: 42, t0: m.escreve2 + 1.6, d: 1.0 }];
+  const X0 = 720, X1 = 1275, Y1 = Lh(5) + 4, Y0 = Lh(15) + 4;
+  const my = (y) => Y1 + ((y - 400) / 460) * (Y0 - Y1); // escala do desenho antigo para as linhas novas
+  const pts8 = [[X0 + 10, 470], [X0 + 150, 476], [X0 + 300, 468], [X0 + 450, 474], [X1 - 20, 470]].map(([x, y]) => [x, my(y)]);
+  const pts6 = [[X0 + 10, 470], [X0 + 150, 540], [X0 + 300, 610], [X0 + 450, 680], [X1 - 20, 760]].map(([x, y]) => [x, my(y)]);
+  const ptsD = [[X0 + 10, my(760)], [X1 - 20, my(760)]];
+  const ptsS = [[X0 + 10, 472], [X0 + 200, 462], [X0 + 400, 470], [X1 - 20, 458]].map(([x, y]) => [x, my(y)]);
+  const d6 = m.lDuas - 0.1 - m.l6h;
+  // duas mini-Cobaias andam no gráfico junto com a caneta: a das 8 h segue bem; a das 6 h escorrega
+  const passeio = (pts, t0, d, tipo) => ({ tipo: 'fn', t0, semCamera: true, fn: (g, t) => {
+    if (t < t0) return null;
+    const q = clamp((t - t0) / d - 0.07, 0, 1), o = CD.pontoLinha(pts, q), a = o[o.length - 1], b = o.length > 1 ? o[o.length - 2] : [a[0] - 1, a[1]];
+    const ang = Math.atan2(a[1] - b[1], a[0] - b[0]), ent = D.voltaAtras(fr(t, t0, t0 + 0.3));
+    let pose;
+    if (tipo === 'bem') pose = { ...EXPR.alegre, dy: q < 1 ? -10 * Math.abs(Math.sin(t * 9)) : 0, vira: q < 1 ? 0.4 : 0.1, olhoX: q < 1 ? 0.6 : 0 };
+    else if (t < m.lSentiam + 0.8) pose = { ...EXPR.exausto, olheira: q, palpS: lerp(0.15, 0.62, q), rot: q < 1 ? ang * 0.8 : 0.05, sq: -0.05 * q, orelha: lerp(0, 0.9, q) };
+    else pose = { ...EXPR.alegre, olheira: 1, palpS: 0.45, maos: [null, { x: 165, y: -265 }], maoForma: [null, 'joinha'] }; // "eles achavam que estavam bem"
+    cobaia(g, a[0], a[1] + 2, 0.19 * ent, pose);
+    return null;
+  } });
+  const grafico = [
+    { tipo: 'txt', txt: TX.estudo[0], x: XM, y: Lh(2), tam: 44, t0: m.titEst, d: 1.6 },
+    { tipo: 'txt', txt: TX.estudo[1], x: XM, y: Lh(3), tam: 36, t0: m.adultos, d: 0.9 },
+    { tipo: 'linha', pts: [[X0, Y1], [X0, Y0], [X1, Y0]], t0: m.titEst + 1.7, d: 0.9, larg: 5, cor: D.TINTA },
+    { tipo: 'txt', txt: TX.eixoX, x: X1 - 70, y: Lh(16), tam: 30, t0: m.titEst + 2.5, d: 0.3, semCamera: true },
+    { tipo: 'txt', txt: TX.eixoY, x: X0 - 24, y: Y1 + 170, tam: 30, t0: m.titEst + 2.5, d: 0.3, rot: -Math.PI / 2, semCamera: true },
+    { tipo: 'linha', pts: pts8, t0: m.l8h, d: 0.9, larg: 8, cor: '#2f8a4f' },
+    passeio(pts8, m.l8h, 0.9, 'bem'),
+    { tipo: 'txt', txt: TX.rotulos[0], x: X1 - 60, y: pts8[4][1] - 18, tam: 34, t0: m.l8h + 0.9, d: 0.25, cor: '#2f8a4f', semCamera: true },
+    { tipo: 'linha', pts: pts6, t0: m.l6h, d: d6, larg: 8, cor: K.COR.vermelho, z: 1.55 },
+    passeio(pts6, m.l6h, d6, 'mal'),
+    { tipo: 'txt', txt: TX.rotulos[1], x: X1 - 60, y: pts6[4][1] - 22, tam: 34, t0: m.l6h + d6, d: 0.25, cor: K.COR.vermelho, semCamera: true },
+    { tipo: 'linha', pts: ptsD, t0: m.lDuas, d: 0.9, larg: 5, cor: '#6b6f7a', tracejada: true },
+    { tipo: 'txt', txt: TX.rotulos[2], x: X0 + 20, y: Lh(14), tam: 30, t0: m.lDuas + 0.9, d: 0.5, cor: '#6b6f7a' },
+    { tipo: 'linha', pts: ptsS, t0: m.lSentiam, d: 1.4, larg: 5, cor: K.COR.vermelho, tracejada: true },
+    { tipo: 'txt', txt: TX.rotulos[3], x: X0 + 220, y: Lh(6), tam: 30, t0: m.lSentiam + 1.4, d: 0.6, cor: K.COR.vermelho, abre: true, abreDur: 3.0 },
+  ];
+  PAG = { protocolo, grafico };
+  return PAG;
 }
 
 // ---------------------------------------------------------------- câmeras de cada plano
@@ -527,10 +522,10 @@ function cameraEm(t) {
   let c;
   // aproximações dentro do plano geral: a expressão precisa ser lida (o geral sozinho deixa a Cobaia pequena)
   const GERAL = {
-    serve: [{ t: p.ini, cx: 1250, cy: 540, z: 1.55, d: 0.01 }, { t: m.luvaServe, cx: 1250, cy: 470, z: 1.45, d: 0.8 }],
+    serve: [{ t: p.ini, cx: 1335, cy: 540, z: 1.55, d: 0.01 }, { t: m.luvaServe, cx: 1385, cy: 470, z: 1.45, d: 0.8 }], // sem a lasca da cama na borda
     susto: [{ t: m.pula + 0.55, cx: 560, cy: 560, z: 1.6, d: 0.7 }],
-    dia1: [{ t: m.aterra1 + 0.25, cx: 1330, cy: 560, z: 1.45, d: 0.9 }],
-    dia3: [{ t: m.tranco3 + 0.2, cx: 610, cy: 560, z: 1.5, d: 0.9 }],
+    dia1: [{ t: m.aterra1 + 0.25, cx: 1385, cy: 560, z: 1.45, d: 0.9 }],
+    dia3: [{ t: m.tranco3 + 0.2, cx: 610, cy: 600, z: 1.5, d: 0.9 }],
     dia7: [{ t: p.ini, cx: 1150, cy: 600, z: 1.3, d: 0.01 }, { t: m.cai7 - 0.6, cx: 1220, cy: 590, z: 1.55, d: 1.2 }],
   }[p.run] || [];
   switch (p.id) {
@@ -538,8 +533,8 @@ function cameraEm(t) {
     case 'cama': c = CAM.chaves([{ t: p.ini, cx: 540, cy: 560, z: 1.85, dz: 0.006 }], t); break;
     case 'relogio': c = CAM.chaves([{ t: p.ini, cx: HB.relogio.x, cy: HB.relogio.y - 8, z: 4.4, dz: 0.012 }], t); break;
     case 'onze': c = CAM.chaves([{ t: p.ini, cx: 640, cy: 560, z: 1.5, dz: 0.004 }, { t: m.vaiRelogio, cx: HB.relogio.x, cy: HB.relogio.y - 8, z: 4.4, d: 0.9 }], t); break;
-    case 'empe': c = CAM.chaves([{ t: p.ini, cx: PE.x, cy: 600, z: 1.75, dz: 0.008 }], t); break;
-    case 'dez': c = CAM.chaves([{ t: p.ini, cx: 1170, cy: 520, z: 2.0, dz: 0.006 }], t); break;
+    case 'empe': c = CAM.chaves([{ t: p.ini, cx: PE.x + 18, cy: 600, z: 1.75, dz: 0.008 }], t); break;
+    case 'dez': c = CAM.chaves([{ t: p.ini, cx: 1198, cy: 520, z: 2.0, dz: 0.006 }], t); break;
     default: c = { cx: 960, cy: 540, z: 1 };
   }
   for (const td of [m.desliga3, m.desliga7]) if (t >= td && t < td + 0.6) ims.push({ t: td, forca: 0.25 });
@@ -556,14 +551,9 @@ function desenhar(g, t, T) {
     D.linhaK.k = 1 / Math.max(1, cam.z * 0.7);
     habitat(g, t, cam);
   } else {
-    // o gráfico precisa ser lido no celular: plano mais fechado nele
-    const base = p.id === 'grafico' ? CAM.chaves([{ t: p.ini, cx: 985, cy: 610, z: 1.3, dz: 0.004 }], t) : { cx: 960, cy: 560, z: 1.0 };
-    const cam = CAM.viva(base, t, [], { resp: 0.6, seed: 4 });
-    CAM.camada(g, cam, 1, () => {
-      bancada(g);
-      const ponta = p.id === 'grafico' ? grafico(g, t) : folhaProtocolo(g, t, p.id === 'veredito');
-      if (ponta) luvaCaneta(g, ponta, t);
-    });
+    const itens = paginasAto1(m)[p.id === 'grafico' ? 'grafico' : 'protocolo'];
+    const cam = CAM.viva(CD.camCaderno(t, itens, { ini: p.ini }), t, [], { resp: 0.6, seed: 4 });
+    CAM.camada(g, cam, 1, () => { bancada(g); CD.pagina(g, t, itens); });
     LZ.luz(g, 900, 420, 1500, '#fffaf0', '#8d8a9a');
   }
   D.linhaK.k = 1;

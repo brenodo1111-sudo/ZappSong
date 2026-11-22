@@ -1,54 +1,54 @@
-origem: entrada/narracaocobaia1.mp3
-duração: 265.91 s
-trechos de voz encontrados: 92 para 48 falas
-palavras do texto reconhecidas: 530/540 (98%)
-ajuste dos inícios (correção de 68 ms e bordas): médio 87 ms, máximo 505 ms
-fronteiras: pelo texto (transcrição do arquivo inteiro, 91% das palavras casaram)
-L1: 0.00–4.12 s · ouvido: existe um livro famoso que promete mudar a sua vida com um unico habito
-L2: 5.27–7.61 s · ouvido: acordar as cinco da manha
-L3: 8.35–10.64 s · ouvido: a cobaia leu o livro inteiro
-L4: 11.66–12.87 s · ouvido: em uma noite
-L5: 14.53–20.55 s · ouvido: experimento numero um acordar as cinco durante sete dias
-L6: 21.59–28.58 s · ouvido: se funcionar a cobaia muda de vida se nao funcionar bom e pra isso que serve uma cobaia
-L7: 28.58–30.42 s · ouvido: dia um
-L8: 31.07–33.34 s · ouvido: ele nao sentiu diferenca nenhuma
-L9: 34.31–36.64 s · ouvido: mas continuava indo dormir as onze
-L10: 37.59–39.73 s · ouvido: seis horas de sono por noite
-L11: 40.71–42.00 s · ouvido: dia tres
-L12: 42.57–43.99 s · ouvido: dia sete
-L13: 45.19–51.55 s · ouvido: em dois mil e tres um laboratorio nos estados unidos fez esse teste de verdade com quarenta e oito adultos
-L14: 52.26–59.33 s · ouvido: quem ficou nesse ritmo por duas semanas terminou tao lento quanto quem passou ate duas noites inteiras acordado
-L15: 60.47–64.04 s · ouvido: e o mais estranho eles achavam que estavam bem
-L16: 64.98–68.20 s · ouvido: acordar as cinco so funciona de um jeito
-L17: 68.22–70.73 s · ouvido: indo dormir as dez
-L18: 71.57–77.09 s · ouvido: experimento numero um parte dois deitar as dez
-L19: 77.66–81.34 s · ouvido: dez horas luz apagada olhos fechados
-L20: 81.94–82.83 s · ouvido: dez e meia
-L21: 83.32–84.23 s · ouvido: meia noite
-L22: 84.23–88.56 s · ouvido: se voce quer saber qual e a forma de quando voce chamei o seu bom que me levou em seu lugar e nao me levou em seu viktigt deixa a sua formula feliz e a ideia de bater a gente annulada para voce nao e muita se voce nao for a voce nao vgui la se voce nao for a vgui existe um al a g diagnosis para voce nao existir se voce nao for a voce voce sai de formula
-L23: 88.99–93.07 s · ouvido: dentro de voce existe um relogio que nao obedece despertador
-L24: 93.45–100.59 s · ouvido: e ele que decide a hora em que o seu corpo comeca a ficar com sono e cada pessoa tem o seu
-L25: 101.11–109.51 s · ouvido: um estudo com o dna de quase setecentas mil pessoas encontrou mais de trezentas regioes ligadas a ser uma pessoa da manha
-L26: 110.25–113.94 s · ouvido: em parte ser da manha ou da noite ja vem de fabrica
-L27: 114.40–116.71 s · ouvido: e a idade mexe nesse relogio
-L28: 117.25–125.71 s · ouvido: numa pesquisa com vinte e cinco mil pessoas ele foi atrasando ate perto dos vinte anos so depois comecou a adiantar
-L29: 126.56–132.59 s · ouvido: se voce tem uns vinte anos o seu relogio esta no horario mais atrasado da sua vida
-L30: 132.96–134.19 s · ouvido: e tem o celular
-L31: 134.66–148.74 s · ouvido: num estudo de harvard quem leu num tablet na cama demorou mais pra pegar no sono produziu menos melatonina o hormonio do sono e acordou menos alerta do que quando leu um livro de papel
-L32: 149.23–154.81 s · ouvido: pro seu relogio uma tela acesa na cara a meia noite e um pedacinho de sol
-L33: 155.33–157.76 s · ouvido: entao eu mudei o protocolo
-L34: 158.28–170.72 s · ouvido: em dois mil e treze pesquisadores levaram oito pessoas pra acampar por uma semana sem lanterna sem celular so o sol e a fogueira
-L35: 171.22–183.22 s · ouvido: no fim de semana o relogio interno deles tinha adiantado cerca de duas horas e a diferenca entre quem era da manha e quem era da noite diminuiu muito
-L36: 184.27–190.07 s · ouvido: eu nao podia levar a cobaia pra acampar entao trouxe o acampamento pra ela
-L37: 190.98–199.27 s · ouvido: luz forte de manha nada de tela depois que escurece e deitar quando o sono chegasse
-L38: 200.02–200.89 s · ouvido: dia um
-L39: 201.39–203.39 s · ouvido: dia quatro
-L40: 205.17–206.53 s · ouvido: dia sete
-L41: 207.05–214.60 s · ouvido: ele nao acordou as cinco acordou as seis sozinho antes do despertador
-L42: 215.35–218.18 s · ouvido: e dessa vez era verdade
-L43: 218.73–223.01 s · ouvido: entao acordar as cinco da manha muda a sua vida
-L44: 223.68–236.73 s · ouvido: a hora do despertador e o que menos importa o que faz a diferenca e dormir pelo menos sete horas pegar luz forte de manha e largar a tela antes de deitar
-L45: 237.47–246.69 s · ouvido: se o seu relogio e da noite tudo bem talvez as suas cinco da manha sejam as sete
-L46: 247.29–253.53 s · ouvido: no proximo experimento dizem que sao vinte e um dias pra criar um habito
-L47: 255.52–257.85 s · ouvido: a cobaia ja comecou a contar
-L48: 258.47–265.91 s · ouvido: se quiser acompanhar os proximos experimentos se inscreve a cobaia ja esta inscrita ela nao tem escolha
+origem: entrada/cobaiavideo1.mp3
+duração: 370.10 s
+trechos de voz encontrados: 98 para 48 falas
+palavras do texto reconhecidas: 534/536 (100%)
+ajuste dos inícios (correção de 68 ms e bordas): médio 88 ms, máximo 295 ms
+fronteiras: texto (91%) + silêncios; pausa entre falas: menor 1.17 s, mediana 2.63 s
+L1: 1.10–5.23 s · ouvido: existe um livro famoso que promete mudar a sua vida com um unico habito
+L2: 7.85–10.11 s · ouvido: acordar as cinco da manha
+L3: 12.47–14.68 s · ouvido: a cobaia leu o livro inteiro
+L4: 17.79–19.00 s · ouvido: em uma noite
+L5: 22.34–28.39 s · ouvido: experimento numero um acordar as cinco durante sete dias
+L6: 31.79–41.97 s · ouvido: se funcionar a cobaia muda de vida se nao funcionar bom e pra isso que serve uma cobaia
+L7: 44.17–45.16 s · ouvido: dia um
+L8: 47.42–49.66 s · ouvido: e ele nao sentiu diferenca nenhuma
+L9: 52.55–54.85 s · ouvido: mas continuava indo dormir as onze
+L10: 57.54–59.67 s · ouvido: seis horas de sono por noite
+L11: 61.52–62.83 s · ouvido: dia tres
+L12: 65.09–66.46 s · ouvido: dia sete
+L13: 69.03–75.41 s · ouvido: em dois mil e tres um laboratorio nos estados unidos fez esse teste de verdade com quarenta e oito adultos
+L14: 78.43–85.72 s · ouvido: quem ficou nesse ritmo por duas semanas terminou tao lento quanto quem passou ate duas noites inteiras acordado
+L15: 88.28–91.87 s · ouvido: e o mais estranho e eles achavam que estavam bem
+L16: 94.64–98.10 s · ouvido: acordar as cinco so funciona de um jeito
+L17: 100.85–102.32 s · ouvido: indo dormir as dez
+L18: 104.70–112.46 s · ouvido: experimento numero um parte dois deitar as dez
+L19: 114.41–118.12 s · ouvido: dez horas luz apagada olhos fechados
+L20: 120.31–121.21 s · ouvido: dez e meia
+L21: 123.37–124.33 s · ouvido: meia noite
+L22: 126.82–130.38 s · ouvido: ir dormir cedo nao e a mesma coisa que conseguir dormir cedo
+L23: 132.95–137.00 s · ouvido: dentro de voce existe um relogio que nao obedece despertador
+L24: 139.89–147.05 s · ouvido: e ele que decide a hora em que o seu corpo comeca a ficar com sono e cada pessoa tem o seu
+L25: 150.20–158.59 s · ouvido: um estudo com o dna de quase setecentas mil pessoas encontrou mais de trezentas regioes ligadas a ser uma pessoa da manha
+L26: 162.09–165.75 s · ouvido: em parte ser da manha ou da noite ja vem de fabrica
+L27: 168.36–170.68 s · ouvido: e a idade mexe nesse relogio
+L28: 173.73–182.18 s · ouvido: numa pesquisa com vinte e cinco mil pessoas ele foi atrasando ate perto dos vinte anos so depois comecou a odiar
+L29: 184.75–190.77 s · ouvido: se voce tem uns vinte anos o seu relogio esta no horario mais atrasado da sua vida
+L30: 193.09–194.33 s · ouvido: e tem o celular
+L31: 196.89–214.61 s · ouvido: num estudo de harvard quem leu num tablet na cama demorou mais pra pegar no sono produziu menos melatonina e acordou menos alerta do que quando leu um livro de papel
+L32: 218.65–227.92 s · ouvido: pro seu relogio uma tela acesa na cara a meia noite e um pedacinho de sol
+L33: 230.86–233.26 s · ouvido: entao eu mudei o protocolo
+L34: 235.18–251.52 s · ouvido: em dois mil e treze pesquisadores levaram oito pessoas pra acampar por uma semana sem lanterna sem celular so o sol e a fogueira
+L35: 254.02–268.29 s · ouvido: no fim da semana o relogio interno deles tinha adiantado cerca de duas horas e a diferenca entre quem era da manha e quem era da noite diminuiu muito
+L36: 271.02–276.81 s · ouvido: eu nao podia levar a cobaia pra acampar entao trouxe o acampamento pra ela
+L37: 279.88–288.06 s · ouvido: luz forte de manha nada de tela depois que escurece e deitar quando o sono chegasse
+L38: 291.28–292.05 s · ouvido: dia um
+L39: 293.48–294.57 s · ouvido: dia quatro
+L40: 296.29–297.50 s · ouvido: dia sete
+L41: 299.42–306.97 s · ouvido: ele nao acordou as cinco acordou as seis sozinho antes do despertador
+L42: 308.83–311.63 s · ouvido: e dessa vez era verdade
+L43: 312.80–318.53 s · ouvido: entao acordar as cinco da manha muda a sua vida
+L44: 319.72–332.77 s · ouvido: a hora do despertador e o que menos importa o que faz a diferenca e dormir pelo menos sete horas pegar luz forte de manha e largar a tela antes de deitar
+L45: 334.47–343.67 s · ouvido: se o seu relogio e da noite tudo bem talvez as suas cinco da manha sejam as sete
+L46: 345.76–351.98 s · ouvido: no proximo experimento dizem que sao vinte e um dias pra criar um habito
+L47: 353.99–356.30 s · ouvido: a cobaia ja comecou a contar
+L48: 358.12–370.10 s · ouvido: se quiser acompanhar os proximos experimentos se inscreve a cobaia ja esta inscrita ela nao tem escolha

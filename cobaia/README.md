@@ -9,7 +9,7 @@ Canal de animação sobre desenvolvimento pessoal. Uma cobaia de laboratório te
 
 ## Para ver
 
-- **Episódio 1 (pronto para publicar):** arquivo para subir no YouTube `entregas/ep01/ep01_acordar-5h_v5_1080p_PUBLICAR.mp4`; versão leve para o celular `entregas/ep01/ep01_v5_720p_revisao.mp4`. Pacote de publicação: `episodios/ep01-acordar-5h/PUBLICACAO.md`.
+- **Episódio 1 (v6, pronto para publicar):** alta qualidade em 8 partes `entregas/ep01/ep01_v6_1080p_parte-01.mp4` a `parte-08.mp4` (juntar com `entregas/ep01/COMO_JUNTAR.md`); versão leve para o celular `entregas/ep01/ep01_v6_720p_revisao.mp4`. Pacote de publicação: `episodios/ep01-acordar-5h/PUBLICACAO.md`.
 - **Canal:** artes e passo a passo em `canal/CANAL.md`.
 - Piloto: `entregas/ep00-piloto_v1_720p.mp4`.
 
@@ -21,6 +21,8 @@ motor/                  compartilhado por todos os episódios
   atuacao.js            expressões e gestos nomeados, linha do tempo de atuação, piscar
   habitat.js            o cenário fixo (terrário no laboratório)
   kit.js                luva do pesquisador, despertador, livro, celular, prancheta, carimbo...
+  caderno.js            páginas da prancheta: escrita nas linhas, câmera que segue a caneta sem cortar texto
+  qa.js                 registro dos objetos desenhados (para a conferência automática de quadros)
   letras.js             fala escrita: peças de madeira que caem
   camera.js             quadros-chave com deriva, câmera viva, paralaxe
   luz.js, ik.js         luz e acabamento; cinemática inversa
@@ -41,8 +43,12 @@ saida/                  tudo que o render gera (fora do git; regenerável)
 node testes/folha_episodio.js ep00-piloto r1 0.3         # folha de quadros (segundos)
 node motor/render.js ep00-piloto --versao v1 --escala 0.5   # prévia 540p (~40 s)
 node motor/render.js ep00-piloto --versao v1             # 1080p (~1 min 45 s)
-./produzir.sh ep01-acordar-5h entrada/narracaocobaia1.mp3 v4   # episódio 1 inteiro: alinhamento, folha, 1080p (~6 min), conferência
+./produzir.sh ep01-acordar-5h entrada/cobaiavideo1.mp3 v6   # episódio 1 inteiro: alinhamento, folha, 1080p (~6 min), conferência
 .venv/bin/python motor/conferir.py ep00-piloto v1 20.0   # loudness, celular, quadros do mp4
 node testes/folha_cobaia.js                              # folha de modelo da Cobaia
 .venv/bin/python testes/teste_alinhamento.py episodios/ep00-piloto/falas.json   # precisão do alinhamento
+node testes/qa_quadros.js ep01-acordar-5h 0.125             # pedaços na borda, escrita cortada, texto sobreposto
+node testes/amostras.js ep01-acordar-5h saida/testes/x.jpg 120 135 0.5 6 0.2   # quadros a cada 0,5 s de um trecho
+.venv/bin/python testes/conferir_sincronia.py               # início marcado de cada palavra × início real da voz
+.venv/bin/python motor/voz.py ancorar ep01-acordar-5h       # reancora as palavras nas pausas (sem rodar o Whisper)
 ```

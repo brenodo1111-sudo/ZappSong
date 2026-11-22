@@ -52,6 +52,20 @@ function sfx(S) {
   X.tlin = () => { const len = n(0.9); let v = new Float32Array(len); [2350, 3470, 5120].forEach((f, j) => { const z = env(seno(len, f), (t) => Math.exp(-t / (0.35 - j * 0.08)) / (j + 1)); for (let i = 0; i < len; i++) v[i] += z[i]; }); return norm(v); };
   X.nota = (f, dur = 0.7) => { const len = n(dur); return soma(env(seno(len, f), (t) => Math.exp(-t / 0.28)), escala(env(seno(len, f * 4), (t) => Math.exp(-t / 0.05)), 0.35), escala(env(seno(len, f * 10.2), (t) => Math.exp(-t / 0.012)), 0.12)); };
   X.vinheta = () => { const y = new Float32Array(n(1.4)); [[0, 659.3], [0.13, 784], [0.26, 1046.5]].forEach(([t0, f]) => { const z = X.nota(f, 1.1); const i0 = n(t0); for (let i = 0; i < z.length && i0 + i < y.length; i++) y[i0 + i] += z[i] * (f > 1000 ? 0.8 : 1); }); return norm(y); };
+  // fundo suave da tela final (v6, pedido do dono: "um silêncio mais agradável enquanto ela acena"):
+  // acorde de dó maior bem grave e aberto (as notas da vinheta), batimento lento e um ar de sala por baixo.
+  X.fimSuave = (dur) => {
+    const len = n(dur), y = new Float32Array(len);
+    [[130.81, 1], [196.0, 0.7], [261.63, 0.45], [329.63, 0.3], [392.0, 0.18]].forEach(([f, a], j) => {
+      for (const det of [-0.6, 0.6]) {
+        const z = seno(len, f + det);
+        for (let i = 0; i < len; i++) { const t = i / S.SR; y[i] += z[i] * a * (0.75 + 0.25 * Math.sin(2 * Math.PI * (0.18 + j * 0.05) * t + j)); }
+      }
+    });
+    const ar = biquad(biquad(ruidoRosa(len, 991), 'lp', 900), 'hp', 120);
+    const fade = (t) => Math.min(1, t / 1.6) * Math.min(1, Math.max(0, (dur - t) / 2.4)) ** 1.5;
+    return norm(env(soma(biquad(y, 'lp', 1400), escala(ar, 0.25)), fade));
+  };
   // vinheta em tom menor (a parte que deu errado) e maior com a quarta nota (veredito / fim)
   X.vinhetaFim = () => { const y = new Float32Array(n(1.8)); [[0, 659.3], [0.13, 784], [0.26, 1046.5], [0.42, 1318.5]].forEach(([t0, f]) => { const z = X.nota(f, 1.3); const i0 = n(t0); for (let i = 0; i < z.length && i0 + i < y.length; i++) y[i0 + i] += z[i] * (f > 1000 ? 0.75 : 1); }); return norm(y); };
   X.ronco = (seed) => { const len = n(1.5); return norm(soma(escala(env(biquad(ruido(len, seed), 'bp', 500, 0.8), (t) => (t < 0.7 ? Math.sin(Math.PI * t / 0.7) : 0)), 0.8),
