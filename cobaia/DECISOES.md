@@ -198,3 +198,18 @@ A correção de +68 ms continua a melhor: testei 40 e 90 ms e as duas pioraram. 
   - quem decide o método é a Cobaia.
   - `repeticao.mjs`: de 13 para 9 avisos. Os que sobraram são de propósito (a pergunta do veredito espelha a promessa, e a receita repete a regra do estudo).
 - **[DECIDIDO]** Regra para todos os episódios, no manual: o formato fica e o jeito de contar muda; os primeiros 30 s funcionam para quem nunca viu o canal.
+
+## 22/11/2026 · episódio 2, roteiro v3 (análise de retenção para o público brasileiro)
+
+- **[DONO]** "Pra manter uma pessoa no vídeo, o que manda mais é o roteiro... essa análise aí é você mesmo quem tem que fazer." Ele lembrou que o público é humano e brasileiro.
+- **[DECIDIDO]** Mudanças pequenas na v2, guiadas pelo que segura o público:
+  - **Pergunta aberta cedo:** "Só não dizem quem disse isso." (L2), respondida em ~1:35.
+  - **Identificação:** a lista virou a das resoluções de ano-novo do brasileiro (academia, inglês, guardar dinheiro, largar o celular).
+  - Piada no dia 4: "Pegou o celular só pra ver a hora."
+  - Toque brasileiro: "Que nem dieta: sempre recomeça na segunda." (L17).
+  - Reação no meio do bloco de dados: "Três vezes o que a Cobaia tinha planejado." (L29). O bloco do estudo tinha ~60 s seguidos só de informação, o mesmo problema que o dono sentiu nos gráficos do ep01.
+- 49 falas, ~3,4 min de voz. Os avisos de `repeticao.mjs` que sobraram são as repetições de propósito já registradas na v2.
+- **[REGRA]** Num roteiro, conferir sempre:
+  1. existe uma pergunta aberta nos primeiros 15 s?
+  2. o espectador se reconhece na tentativa da Cobaia?
+  3. há mais de ~30 s seguidos só de informação, sem reação da Cobaia?
