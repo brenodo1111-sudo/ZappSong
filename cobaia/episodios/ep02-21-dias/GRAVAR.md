@@ -8,134 +8,133 @@ Use o mesmo tom do episódio 1: calmo, seco, como quem lê um relatório de labo
 
 ## BLOCO 1 · A PROMESSA
 
-**L1.** No último experimento, a Cobaia começou a contar.
+**L1.** Dizem que são vinte e um dias pra criar um hábito.
 
-**L2.** Dizem que são vinte e um dias pra criar um hábito.
+**L2.** Qualquer hábito. *[seco]*
 
-**L3.** Qualquer hábito. *[seco]*
+**L3.** Então a Cobaia escolheu um.
 
-**L4.** Então a Cobaia escolheu um.
+**L4.** Ou dez. *[pausa curta antes; seco]*
 
-**L5.** Ou dez. *[pausa curta antes; seco]*
+**L5.** Meditar. Correr. Ler trinta páginas. Cinquenta flexões. Nada de açúcar. Inglês. Diário. Dormir cedo. Beber água. *[lendo uma lista, sem pressa e sem emoção]*
 
-**L6.** Experimento número dois. Dez hábitos novos, durante vinte e um dias. *[tom de protocolo oficial, igual ao "Experimento número um"]*
+**L6.** E acordar às cinco. De novo. *[seco]*
 
-**L7.** Se funcionar, em três semanas nasce uma nova Cobaia.
+**L7.** Experimento número dois. Dez hábitos, durante vinte e um dias. *[tom de protocolo oficial, igual ao "Experimento número um"]*
+
+**L8.** E a regra da internet: falhou um dia, volta pro dia um. *[como quem lê um regulamento]*
 
 ---
 
-## BLOCO 2 · A TENTATIVA INGÊNUA
+## BLOCO 2 · A TENTATIVA
 
-**L8.** Dia um.
+**L9.** Dia um. Dez de dez. *[com um pouco de orgulho]*
 
-**L9.** Dez de dez. *[com um pouco de orgulho]*
+**L10.** Dia dois. Nove de dez.
 
-**L10.** Dia quatro.
+**L11.** Dia três. Ela dormiu em cima do livro de inglês.
 
-**L11.** Seis de dez.
+**L12.** Dia quatro. Esqueceu o diário.
 
-**L12.** Dia nove.
+**L13.** Dia um. *[seco]*
 
-**L13.** Ela esqueceu um dia.
+**L14.** Dia um. *[mais cansado]*
 
-**L14.** E, pelas regras da internet, o contador voltou pro zero. *[como quem lê um regulamento]*
+**L15.** Dia um. *[mais cansado ainda]*
 
-**L15.** Três semanas depois, sobrou um só. Beber um copo d'água.
+**L16.** No fim do mês, a Cobaia já tinha feito o dia um onze vezes.
 
-**L16.** E no dia vinte e dois, sem o calendário pra lembrar...
+**L17.** Dos dez hábitos, sobrou um. O copo d'água.
 
-**L17.** ...ela esqueceu esse também. *[seco, sem pausa dramática]*
+**L18.** Até o dia em que ela esqueceu esse também. *[seco, sem pausa dramática]*
 
 ---
 
 ## BLOCO 3 · DE ONDE VEIO O VINTE E UM
 
-**L18.** De onde saiu esse número?
+**L19.** Mas de onde saiu esse número?
 
-**L19.** De um livro de mil novecentos e sessenta, escrito por um cirurgião plástico.
+**L20.** De um livro de mil novecentos e sessenta, escrito por um cirurgião plástico.
 
-**L20.** Ele percebeu que os pacientes levavam no mínimo uns vinte e um dias pra se acostumar com o rosto novo.
+**L21.** Ele percebeu que os pacientes levavam no mínimo uns vinte e um dias pra se acostumar com o rosto novo.
 
-**L21.** Se acostumar com um nariz novo. Não criar um hábito. *[seco]*
+**L22.** Se acostumar com um nariz novo. Não criar um hábito. *[seco]*
 
-**L22.** Com o tempo, "no mínimo uns vinte e um dias" virou "vinte e um dias". E "rosto novo" virou "qualquer coisa".
+**L23.** Com o tempo, o "no mínimo" sumiu. E o "nariz novo" virou "qualquer coisa".
 
 ---
 
 ## BLOCO 4 · O ESTUDO
 
-**L23.** Pesquisadores de uma universidade de Londres acompanharam quase cem pessoas por doze semanas.
+**L24.** Uma universidade de Londres fez o teste de verdade, com quase cem pessoas, durante doze semanas.
 
-**L24.** Cada uma escolheu um hábito só, e fazia sempre depois da mesma coisa. Tipo: um copo d'água depois do café da manhã.
+**L25.** Cada uma escolheu um hábito só, e fazia sempre depois da mesma coisa. Tipo: um copo d'água depois do café da manhã.
 
-**L25.** Todo dia, elas respondiam se aquilo já estava automático.
+**L26.** Todo dia, elas respondiam se aquilo já estava automático.
 
-**L26.** Em média, o hábito ficou automático depois de sessenta e seis dias. *[devagar no número]*
+**L27.** Em média, o hábito ficou automático depois de sessenta e seis dias. *[devagar no número]*
 
-**L27.** Pra uns, dezoito. Pra outros, a previsão passou de oito meses.
+**L28.** Pra uns, dezoito. Pra outros, a previsão passou de oito meses.
 
-**L28.** Coisa simples, como beber água, ficou automática mais rápido do que exercício.
+**L29.** Beber água virou automático antes de fazer exercício.
 
-**L29.** E esquecer um dia quase não fez diferença.
+**L30.** E esquecer um dia quase não fez diferença.
 
-**L30.** Ninguém voltou pro zero. *[pausa antes; quase um recado para a Cobaia]*
+**L31.** Ninguém precisou voltar pro dia um. *[pausa antes; quase um recado para a Cobaia]*
 
-**L31.** Em dois mil e vinte e quatro, uma revisão juntou vinte estudos sobre isso.
-
-**L32.** A conclusão: uns dois meses pra começar a virar hábito. E pode levar quase um ano.
+**L32.** Em dois mil e vinte e quatro, uma revisão de vinte estudos chegou perto disso: uns dois meses pra começar a virar hábito. E às vezes, quase um ano.
 
 ---
 
-## BLOCO 5 · O PROTOCOLO NOVO
+## BLOCO 5 · DO JEITO DO ESTUDO
 
-**L33.** Então eu mudei o protocolo. *[a mesma frase do episódio 1, no mesmo tom]*
+**L33.** Então a Cobaia tentou do jeito do estudo.
 
 **L34.** Um hábito só. Pequeno. Sempre depois da mesma coisa.
 
-**L35.** A Cobaia escolheu o copo d'água. De novo.
+**L35.** O copo d'água, logo depois do despertador.
 
-**L36.** O gatilho é o despertador. Tocou, copo d'água.
-
-**L37.** E nada de calendário. Esqueceu um dia, continua no dia seguinte.
+**L36.** E nada de calendário.
 
 ---
 
-## BLOCO 6 · A TENTATIVA CERTA
+## BLOCO 6 · A SEGUNDA TENTATIVA
 
-**L38.** Dia um.
+**L37.** Ela esqueceu no dia doze. E no dia trinta e um.
 
-**L39.** Dia trinta.
+**L38.** E continuou no dia seguinte. *[simples]*
 
-**L40.** Dia sessenta e seis. *[mais lento que os outros dias]*
+**L39.** Dia sessenta e seis. *[devagar]*
 
-**L41.** O despertador tocou. E ela bebeu a água antes de abrir os olhos.
+**L40.** O despertador tocou. E ela bebeu a água antes de abrir os olhos.
 
-**L42.** Nem ela percebeu. *[um pouco de orgulho]*
+**L41.** Nem ela percebeu. *[um pouco de orgulho]*
 
 ---
 
 ## BLOCO 7 · O VEREDITO
 
-**L43.** Então, vinte e um dias criam um hábito?
+**L42.** Então, vinte e um dias criam um hábito?
 
-**L44.** Vinte e um dias são só o começo. O que funciona é um hábito de cada vez, pequeno, sempre depois da mesma coisa, por uns dois meses.
+**L43.** Vinte e um dias são só o começo. O que funciona é um hábito de cada vez, pequeno, sempre depois da mesma coisa, por uns dois meses.
 
-**L45.** E se esquecer um dia, não começa do zero. Começa do dia seguinte.
+**L44.** E esquecer um dia não te manda de volta pro dia um.
 
 ---
 
 ## BLOCO 8 · PRÓXIMO EXPERIMENTO
 
-**L46.** No próximo experimento: banho gelado. Dizem que muda tudo.
+**L45.** No próximo experimento: banho gelado. Dizem que muda tudo.
 
-**L47.** A Cobaia já está tremendo.
+**L46.** A Cobaia já está tremendo.
 
-**L48.** Se quiser acompanhar os próximos experimentos, se inscreve. A Cobaia já está inscrita. Agora é um hábito. *[seco até o fim]*
+**L47.** Se quiser acompanhar os próximos experimentos, se inscreve. A Cobaia já está inscrita. Agora é um hábito. *[seco até o fim]*
 
 ---
 
 ## Na hora de gravar
 
 - Use o mesmo celular e o mesmo cômodo do episódio 1, para a voz ficar igual nos dois vídeos.
+- Nas falas L13, L14 e L15 ("Dia um"), deixe a voz um pouco mais cansada a cada vez. É a piada.
 - Errou? Faça uma pausa e repita a fala inteira. No fim, me diga o número da fala que você repetiu.
 - Quando terminar, suba o áudio na `main` como da outra vez e me avise.
