@@ -104,8 +104,8 @@ Escolhidos por busca alta no Brasil, promessa testável e evidência disponível
 | # | Conselho | Hipótese de veredito |
 |---|---|---|
 | 1 | Acordar às 5 da manhã (**episódio 1 pronto, v7, 22/11/2026**) | FUNCIONA, MAS... (o que importa é dormir o suficiente) |
-| 2 | Banho gelado | FUNCIONA, MAS... |
-| 3 | "21 dias para criar um hábito" (**anunciado no fim do episódio 1: é o próximo**) | MITO (o número vem de um livro de 1960; estudos dão em média ~2 meses) |
+| 2 | Banho gelado (**anunciado no fim do episódio 2**) | FUNCIONA, MAS... |
+| 3 | "21 dias para criar um hábito" (**episódio 2: roteiro pronto, 22/11/2026; pesquisa confirmou MITO**) | MITO (o número vem de um livro de 1960; estudos dão em média ~2 meses) |
 | 4 | Dopamine detox | MITO no nome, útil na prática |
 | 5 | Pomodoro | FUNCIONA |
 | 6 | Multitarefa | MITO |

@@ -163,3 +163,21 @@ A correção de +68 ms continua a melhor: testei 40 e 90 ms e as duas pioraram. 
   - Na página de miniaturas (answer/72431): o tamanho recomendado é 3840×2160, e o limite é 2 MB pelo celular e 50 MB pelo computador.
 - **[TESTADO]** Os 6 links de fontes foram conferidos pela API do PubMed (títulos batem). Chang 2015 agora tem link do PubMed (25535358). Watson 2015 ganhou link (26039963).
 - Descrição reescrita para o conteúdo final, com 3 hashtags e o bordão. Tags com 393 de 500 caracteres. Comentário fixado ligado ao gancho dos 21 dias.
+
+## 22/11/2026 · episódio 2 ("21 dias para criar um hábito"): pesquisa e roteiro
+
+- **[DONO]** Aprovou as thumbnails do ep01 ("ficou muito bom") e pediu para salvar (PR #2 juntado na `main`). Depois pediu para seguir ao próximo episódio.
+- **[DECIDIDO]** O tema é o anunciado no fim do ep01. Veredito: **MITO**.
+  - O "21 dias" vem do prefácio de *Psycho-Cybernetics* (Maltz, 1960) e fala de pacientes de cirurgia plástica se acostumando ao rosto novo, no mínimo em uns 21 dias.
+  - Lally 2010 (UCL, 96 pessoas, 84 dias): mediana de 66 dias, de 18 a 254; um dia perdido quase não atrapalha; exercício leva ~1,5 vez mais.
+  - Singh 2024 (revisão de 20 estudos): medianas de 59 a 66 dias, de 4 a 335 dias.
+  - Fontes e cuidados (mediana × "em média", autorrelato) em `episodios/ep02-21-dias/FONTES.md`.
+- **[DECIDIDO]** Roteiro de 48 falas (`GRAVAR.md`, `falas.json`, `ROTEIRO.md`), com callbacks do ep01:
+  - "Experimento número dois" e "Então eu mudei o protocolo";
+  - o despertador como gatilho do hábito;
+  - o "se inscreve" no fim ("agora é um hábito").
+  - A tentativa ingênua (10 hábitos de uma vez, a "regra da internet" de voltar pro zero) contra a tentativa certa (um hábito pequeno ligado ao despertador, dias 1, 30 e 66).
+  - Conferido com `repeticao.mjs`: as repetições que sobraram são o tema ("vinte e um", "hábito") e a regra repetida de propósito ("sempre depois da mesma coisa").
+- **[DECIDIDO]** O gancho do ep03 é "banho gelado" (BIBLIA §11, item 2). O dono pode trocar antes de gravar.
+- **[PENDENTE, dono]** Gravar `episodios/ep02-21-dias/GRAVAR.md`.
+- **[PENDENTE, Kiro]** Peças novas do motor listadas no `ROTEIRO.md`, e a produção sobre a gravação.
