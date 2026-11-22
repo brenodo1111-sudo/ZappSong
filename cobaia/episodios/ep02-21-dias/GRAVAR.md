@@ -1,21 +1,12 @@
-# Episódio 2 · "21 dias para criar um hábito" · texto para gravar
+# Episódio 2 · 21 dias para criar um hábito · texto para gravar
 
-**Roteiro para gravação (v1, 22/11/2026).** São 48 falas, cerca de 3 min de voz, como no episódio 1.
+Leia na ordem, com 1 a 2 segundos de pausa entre uma fala e outra. As notas entre colchetes são só para você: não leia em voz alta.
 
-## Como gravar (igual ao episódio 1, que deu muito certo)
-
-1. Use o mesmo celular, o mesmo cômodo e a mesma distância do episódio 1. Assim a voz fica igual entre os episódios.
-2. Leia **na ordem**, com **1 a 2 segundos de pausa** entre as falas, como você fez no `Cobaiavideo1.mp3`. Pausa de mais não atrapalha, só ajuda.
-3. Errou? Pausa, e repita a fala inteira. No fim, me diga o número da fala repetida.
-4. Mande o arquivo como sair do celular. Pode subir na raiz da `main`, como da última vez.
-
-**Tom:** o mesmo Pesquisador do episódio 1, calmo, seco, de relatório, com um pouco de orgulho da ciência. As piadas funcionam melhor **sem** tom de piada.
-
-As notas entre colchetes são só para você. **Não leia em voz alta.** Números estão por extenso para facilitar a leitura.
+Use o mesmo tom do episódio 1: calmo, seco, como quem lê um relatório de laboratório.
 
 ---
 
-### Bloco 1 · A promessa
+## BLOCO 1 · A PROMESSA
 
 **L1.** No último experimento, a Cobaia começou a contar.
 
@@ -31,7 +22,9 @@ As notas entre colchetes são só para você. **Não leia em voz alta.** Número
 
 **L7.** Se funcionar, em três semanas nasce uma nova Cobaia.
 
-### Bloco 2 · A tentativa ingênua
+---
+
+## BLOCO 2 · A TENTATIVA INGÊNUA
 
 **L8.** Dia um.
 
@@ -53,7 +46,9 @@ As notas entre colchetes são só para você. **Não leia em voz alta.** Número
 
 **L17.** ...ela esqueceu esse também. *[seco, sem pausa dramática]*
 
-### Bloco 3 · De onde veio o vinte e um
+---
+
+## BLOCO 3 · DE ONDE VEIO O VINTE E UM
 
 **L18.** De onde saiu esse número?
 
@@ -65,7 +60,9 @@ As notas entre colchetes são só para você. **Não leia em voz alta.** Número
 
 **L22.** Com o tempo, "no mínimo uns vinte e um dias" virou "vinte e um dias". E "rosto novo" virou "qualquer coisa".
 
-### Bloco 4 · O estudo
+---
+
+## BLOCO 4 · O ESTUDO
 
 **L23.** Pesquisadores de uma universidade de Londres acompanharam quase cem pessoas por doze semanas.
 
@@ -87,7 +84,9 @@ As notas entre colchetes são só para você. **Não leia em voz alta.** Número
 
 **L32.** A conclusão: uns dois meses pra começar a virar hábito. E pode levar quase um ano.
 
-### Bloco 5 · O protocolo novo
+---
+
+## BLOCO 5 · O PROTOCOLO NOVO
 
 **L33.** Então eu mudei o protocolo. *[a mesma frase do episódio 1, no mesmo tom]*
 
@@ -99,7 +98,9 @@ As notas entre colchetes são só para você. **Não leia em voz alta.** Número
 
 **L37.** E nada de calendário. Esqueceu um dia, continua no dia seguinte.
 
-### Bloco 6 · A tentativa certa
+---
+
+## BLOCO 6 · A TENTATIVA CERTA
 
 **L38.** Dia um.
 
@@ -111,7 +112,9 @@ As notas entre colchetes são só para você. **Não leia em voz alta.** Número
 
 **L42.** Nem ela percebeu. *[um pouco de orgulho]*
 
-### Bloco 7 · O veredito
+---
+
+## BLOCO 7 · O VEREDITO
 
 **L43.** Então, vinte e um dias criam um hábito?
 
@@ -119,10 +122,20 @@ As notas entre colchetes são só para você. **Não leia em voz alta.** Número
 
 **L45.** E se esquecer um dia, não começa do zero. Começa do dia seguinte.
 
-### Bloco 8 · Próximo experimento
+---
+
+## BLOCO 8 · PRÓXIMO EXPERIMENTO
 
 **L46.** No próximo experimento: banho gelado. Dizem que muda tudo.
 
 **L47.** A Cobaia já está tremendo.
 
 **L48.** Se quiser acompanhar os próximos experimentos, se inscreve. A Cobaia já está inscrita. Agora é um hábito. *[seco até o fim]*
+
+---
+
+## Na hora de gravar
+
+- Use o mesmo celular e o mesmo cômodo do episódio 1, para a voz ficar igual nos dois vídeos.
+- Errou? Faça uma pausa e repita a fala inteira. No fim, me diga o número da fala que você repetiu.
+- Quando terminar, suba o áudio na `main` como da outra vez e me avise.
