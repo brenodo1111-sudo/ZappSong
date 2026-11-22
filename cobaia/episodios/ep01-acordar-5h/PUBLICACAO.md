@@ -1,8 +1,8 @@
-# Episódio 1 · pacote de publicação (final, v3)
+# Episódio 1 · pacote de publicação (final, v5)
 
 **Estado:** pronto para publicar. Vídeo de 5 min 42 s, 1920×1080, 24 qps, com a sua narração.
 
-**Arquivo para subir:** `ep01_acordar-5h_v3_1080p.mp4`, anexado à versão (release) `ep01-v3` do repositório (o arquivo tem 438 MB, grande demais para ficar dentro do repositório). Legendas: `cobaia/entregas/ep01/ep01_legendas.srt`.
+**Arquivo para subir:** `cobaia/entregas/ep01/ep01_acordar-5h_v5_1080p_PUBLICAR.mp4` (1920×1080, 90 MB, H.264 a 2 Mbps, −14,4 LUFS). Legendas: `cobaia/entregas/ep01/ep01_legendas.srt`. Para só assistir no celular: `ep01_v5_720p_revisao.mp4`.
 
 ## Título (escolhido)
 

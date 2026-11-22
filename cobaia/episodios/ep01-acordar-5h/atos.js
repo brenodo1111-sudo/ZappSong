@@ -76,6 +76,7 @@ const BARRACA = { x: 1600, y: 856, larg: 400 };
 const FOGO = { x: 1360, y: 862 };
 const SOL = { x: 1150, y: 150 };
 const RELOGIO_CHAO = { x: 1010, y: 812, r: 40 };
+const ETIQ = { x: 1430, y: 310 }; // no acampamento a câmera fica à direita: a etiqueta do dia vai para o vidro perto da barraca
 const pulso = (t, t0, larg = 0.07) => Math.max(0, 1 - Math.abs(t - t0) / larg);
 
 // ---------------------------------------------------------------- marcas
@@ -609,7 +610,7 @@ function acampamento(g, t, cam, bl) {
     K.despertador(g, RELOGIO_CHAO.x, RELOGIO_CHAO.y, RELOGIO_CHAO.r, { min: horaEm(t, bl), t, toca: 0 });
     // etiqueta do dia
     const tag = { acamp1: ['DIA 1', m.tagA1], acamp4: ['DIA 4', m.tagA4], acamp7: ['DIA 7', m.tagA7], acordou: ['DIA 7', -1], verdade: ['DIA 7', -1], sete: ['DIA 7', -1], proximo: [t > m.trocaTag ? TX.etiq21 : 'DIA 7', m.trocaTag], contar: [TX.etiq21, -1] }[bl];
-    if (tag) K.etiqueta(g, HB.etiqueta.x, HB.etiqueta.y, tag[0], { entra: tag[1] < 0 ? 1 : fr(t, tag[1], tag[1] + 0.25), tam: tag[0].length > 6 ? 42 : 54 });
+    if (tag) K.etiqueta(g, ETIQ.x, ETIQ.y, tag[0], { entra: tag[1] < 0 ? 1 : fr(t, tag[1], tag[1] + 0.25), tam: tag[0].length > 6 ? 42 : 54 });
     // livro "ACORDE ÀS 5" encostado no criado-mudo (o adesivo "7" entra no ato 5)
     if (['sete', 'proximo', 'contar'].includes(bl)) livroComAdesivo(g, t, bl);
     // a Cobaia
@@ -699,7 +700,7 @@ function luvaAcamp(t, bl) {
   }
   if (bl === 'proximo' && t > m.trocaTag - 0.9 && t < m.trocaTag + 0.7) {
     const d = suave(fr(t, m.trocaTag - 0.9, m.trocaTag)), s = entrada(fr(t, m.trocaTag + 0.1, m.trocaTag + 0.7));
-    return { x: HB.etiqueta.x + 20, y: lerp(-250, HB.etiqueta.y - 110, d) + 10 * pulso(t, m.trocaTag, 0.1) - 400 * s, pinca: 0.2 };
+    return { x: ETIQ.x + 20, y: lerp(-250, ETIQ.y - 110, d) + 10 * pulso(t, m.trocaTag, 0.1) - 400 * s, pinca: 0.2 };
   }
   return null;
 }
@@ -722,7 +723,7 @@ function telaFinal(g, t) {
 
 // ---------------------------------------------------------------- câmeras
 function cameraEm(t) {
-  const p = planoEm(t), m = M, b = p.bloco;
+  const p = planoEm(t), m = M, b = p.run; // a câmera segue o plano (blocos que continuam não recomeçam a câmera)
   let keys;
   switch (b) {
     case 'apaga': keys = [{ t: p.ini, cx: 560, cy: 520, z: 1.55, dz: 0.004 }, { t: m.fechaOlhos - 0.2, cx: 420, cy: 520, z: 2.1, d: 1.2 }]; break;
@@ -731,7 +732,7 @@ function cameraEm(t) {
     case 'conseguir': keys = [{ t: p.ini, cx: 520, cy: 520, z: 1.9, dz: 0.008 }]; break;
     case 'celular': keys = [{ t: p.ini, cx: 560, cy: 540, z: 1.7, dz: 0.006 }]; break;
     case 'sol': keys = [{ t: p.ini, cx: 500, cy: 500, z: 2.1, dz: 0.004 }, { t: m.vira0, cx: 500, cy: 480, z: 2.4, d: 0.8 }]; break;
-    case 'dentro': keys = [{ t: p.ini, cx: 1060, cy: 640, z: 1.05, dz: 0.004 }]; break;
+    case 'dentro': keys = [{ t: p.ini, cx: 1060, cy: 640, z: 1.05, dz: 0.004 }, { t: m.cada - 0.3, cx: 960, cy: 640, z: 1.05, d: 0.6, dz: 0.002 }]; break;
     case 'fabrica': keys = [{ t: p.ini, cx: 960, cy: 680, z: 1.15, dz: 0.006 }]; break;
     case 'trouxe': keys = [{ t: p.ini, cx: 1250, cy: 520, z: 1.12, dz: 0.002 }]; break;
     case 'acamp1': case 'acamp4': keys = [{ t: p.ini, cx: 1260, cy: 600, z: 1.45, dz: 0.006 }]; break;
@@ -743,7 +744,6 @@ function cameraEm(t) {
     default: keys = [{ t: p.ini, cx: 960, cy: 540, z: 1, dz: 0.003 }];
   }
   if (p.run === 'regras') keys = [{ t: p.ini, cx: 1150, cy: 540, z: 1.3, dz: 0.003 }];
-  if (p.run === 'cadaum' || (p.run === 'dentro' && b === 'cadaum')) keys = [{ t: p.ini, cx: 960, cy: 640, z: 1.05, dz: 0.002 }];
   const ims = [];
   for (const [n, f] of [['tenda', 0.6], ['etiqFab', 0.5], ['aperta', 0.15]]) if (t >= m[n] && t < m[n] + 0.8) ims.push({ t: m[n], forca: f });
   return CAM.viva(CAM.chaves(keys, t), t, ims, { resp: 1, seed: 6 });

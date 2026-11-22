@@ -9,7 +9,7 @@ Canal de animação sobre desenvolvimento pessoal. Uma cobaia de laboratório te
 
 ## Para ver
 
-- **Episódio 1 (pronto para publicar):** versão de revisão `entregas/ep01/ep01_v3_720p_revisao.mp4`; o arquivo de publicação em 1080p está na release `ep01-v3` do GitHub. Pacote de publicação: `episodios/ep01-acordar-5h/PUBLICACAO.md`.
+- **Episódio 1 (pronto para publicar):** arquivo para subir no YouTube `entregas/ep01/ep01_acordar-5h_v5_1080p_PUBLICAR.mp4`; versão leve para o celular `entregas/ep01/ep01_v5_720p_revisao.mp4`. Pacote de publicação: `episodios/ep01-acordar-5h/PUBLICACAO.md`.
 - **Canal:** artes e passo a passo em `canal/CANAL.md`.
 - Piloto: `entregas/ep00-piloto_v1_720p.mp4`.
 

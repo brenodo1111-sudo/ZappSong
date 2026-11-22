@@ -91,7 +91,7 @@ function caixa(g, x, y, larg, { tampa = 1, texto = '', seed = 1500 } = {}) {
   g.save(); g.translate(x, y);
   forma(g, [[-w / 2, -h], [w / 2, -h], [w / 2, 0], [-w / 2, 0]], '#c69a62', { seed, linha: 5, reto: true });
   forma(g, [[-w / 2 + 16 * k, -h + 26 * k], [w / 2 - 16 * k, -h + 26 * k], [w / 2 - 16 * k, -h + 66 * k], [-w / 2 + 16 * k, -h + 66 * k]], '#fbf7ec', { seed: seed + 1, linha: 3, reto: true });
-  g.fillStyle = '#c8323a'; g.font = `${24 * k}px Archivo`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(texto, 0, -h + 47 * k);
+  g.fillStyle = '#c8323a'; g.font = `${19 * k}px Archivo`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(texto, 0, -h + 47 * k);
   // tampa: gira em torno da borda de trás
   g.save(); g.translate(-w / 2, -h); g.rotate(-1.9 * (1 - clamp(tampa)));
   forma(g, [[-6 * k, -14 * k], [w + 6 * k, -14 * k], [w + 6 * k, 4 * k], [-6 * k, 4 * k]], '#b0844f', { seed: seed + 2, linha: 5, reto: true });
