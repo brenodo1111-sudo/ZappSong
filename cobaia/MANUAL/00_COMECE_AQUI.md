@@ -35,7 +35,7 @@ Repositório: `github.com/Kerleyteodoro/Canal-novo`.
 | Raiz do repositório (pastas `1/` a `7/`, `quase-disse/`, `referencia-bovonel/` e muitos sons e imagens soltos) | **Materiais originais do dono.** Só servem de referência. **Nunca altere nem apague.** Ver `11_referencias_e_materiais.md`. |
 | `.kiro/steering/canal-cobaia.md` | Regras que a Kiro carrega sozinha ao abrir o repositório. |
 
-> **Atenção (branch):** em 22/11/2026, todo o trabalho do canal estava na branch `canal-cobaia` (pull request #1), **ainda não juntada à `main`**. Quem clonar só a `main` **não encontra** a pasta `cobaia/`. Use `git clone --branch canal-cobaia https://github.com/Kerleyteodoro/Canal-novo.git`. Quando o dono juntar o PR, a `main` passa a ter tudo.
+> **Branch:** desde 22/11/2026, o canal está na `main` (pull request #1 juntado com autorização do dono). Basta `git clone https://github.com/Kerleyteodoro/Canal-novo.git`. Trabalho novo começa numa branch nova a partir da `main` e volta por pull request.
 
 ## 3. Ordem de leitura
 

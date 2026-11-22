@@ -16,7 +16,7 @@ O ffmpeg **não** precisa estar instalado: o `preparar.sh` usa o binário que ve
 ## Passo a passo
 
 ```bash
-git clone --branch canal-cobaia https://github.com/Kerleyteodoro/Canal-novo.git
+git clone https://github.com/Kerleyteodoro/Canal-novo.git
 cd Canal-novo/cobaia
 ./preparar.sh          # cria .venv, instala npm/PyPI, baixa as vozes Piper e confere tudo
 ```

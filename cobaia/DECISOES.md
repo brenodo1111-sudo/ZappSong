@@ -142,4 +142,4 @@ A correção de +68 ms continua a melhor: testei 40 e 90 ms e as duas pioraram. 
   - O tique saiu do acampamento, onde a fogueira já faz o espaço. Fica só na manhã em que o despertador importa.
 - **Medidas da v7:** 6 min 3 s; −14,0 LUFS; pico real −1,7 dBTP no mp4; alcance das mãos 0,0 px; sincronia de 30 ms de erro médio; QA com 5 avisos, todos de objetos em movimento entrando ou saindo. Entregue em 8 partes (35 a 79 MB) + 720p de 28 MB.
 - **[DECIDIDO] Manual do canal** em `cobaia/MANUAL/` (capítulos 00 a 13). A regra de manter o manual atualizado está no `00_COMECE_AQUI.md` e no steering `.kiro/steering/canal-cobaia.md`.
-- **[PENDENTE, dono]** Juntar o PR #1 na `main`. Até lá, quem clonar só a `main` não vê a pasta `cobaia/` (ver `MANUAL/00_COMECE_AQUI.md`).
+- **[DONO] Autorizou juntar o PR #1 na `main`** ("pode", 22/11/2026). Juntado com merge commit, preservando o histórico. A `main` recebeu a pasta `cobaia/` e o steering; os materiais originais dele não foram alterados. Daqui em diante, cada trabalho novo sai de uma branch nova a partir da `main`.

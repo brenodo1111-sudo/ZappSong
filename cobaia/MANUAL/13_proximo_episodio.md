@@ -6,7 +6,7 @@ O próximo episódio já foi anunciado no fim do episódio 1 (L46: "no próximo 
 
 - [ ] Ler `00` a `12` deste manual, a `BIBLIA.md` e o fim do `DECISOES.md`.
 - [ ] `./preparar.sh` e o teste rápido de `02_ambiente.md`.
-- [ ] Branch nova a partir da branch do canal (ou da `main`, se o PR já tiver sido juntado). Exemplo: `git checkout -b ep02-21-dias`.
+- [ ] Branch nova a partir da `main`. Exemplo: `git checkout main && git pull && git checkout -b ep02-21-dias`.
 
 ## Pesquisa e roteiro
 
