@@ -141,11 +141,15 @@ function cobaia(g, x, y, esc = 1, pose = {}) {
   // ----- orelhas
   const orelha = (i) => {
     const lado = i ? 1 : -1;
+    // giro pequeno (até ~0,45): orelhas como na v5, aprovada (quase paradas, a de longe um pouco mais estreita).
+    // Giro grande (perfil): orelhas na esfera. A esfera em giro pequeno jogava a orelha do lado do giro para fora
+    // da cabeça e a sobrancelha passava por cima dela (tela final da v6).
     const fo = TH + lado * 1.0;
-    const lx = 131 * Math.sin(fo), ly = -380 + p.orelha * 16;
+    const wE = D.suave(clamp((av - 0.45) / 0.4));
+    const lx = lerp(lado * 110 - v * 34, 131 * Math.sin(fo), wE), ly = -380 + p.orelha * 16;
     const c = local(lx, ly);
     const ang = lado * (0.45 + p.orelha * 0.7) + p.rot - p.arrepio * lado * 0.25;
-    const enc = 0.6 + 0.4 * Math.abs(Math.cos(fo)); // a orelha que gira fica mais estreita
+    const enc = lerp(i === (sv > 0 ? 0 : 1) ? 1 - av * 0.35 : 1, 0.6 + 0.4 * Math.abs(Math.cos(fo)), wE); // a orelha que gira fica mais estreita
     forma(g, elipsePts(c.x, c.y, 38 * enc, 30, 12, ang), COR.pelo, { seed: 80 + i, linha: L });
     if (!costas) forma(g, elipsePts(c.x + lado * 4, c.y + 3, 22 * enc, 15, 10, ang), COR.orelha, { seed: 82 + i, linha: 0 });
   };

@@ -103,9 +103,9 @@ Escolhidos por busca alta no Brasil, promessa testável e evidência disponível
 
 | # | Conselho | Hipótese de veredito |
 |---|---|---|
-| 1 | Acordar às 5 da manhã (piloto feito) | FUNCIONA, MAS... (o que importa é dormir o suficiente) |
+| 1 | Acordar às 5 da manhã (**episódio 1 pronto, v7, 22/11/2026**) | FUNCIONA, MAS... (o que importa é dormir o suficiente) |
 | 2 | Banho gelado | FUNCIONA, MAS... |
-| 3 | "21 dias para criar um hábito" | MITO (o número vem de um livro de 1960; estudos dão em média ~2 meses) |
+| 3 | "21 dias para criar um hábito" (**anunciado no fim do episódio 1: é o próximo**) | MITO (o número vem de um livro de 1960; estudos dão em média ~2 meses) |
 | 4 | Dopamine detox | MITO no nome, útil na prática |
 | 5 | Pomodoro | FUNCIONA |
 | 6 | Multitarefa | MITO |
@@ -115,6 +115,8 @@ Escolhidos por busca alta no Brasil, promessa testável e evidência disponível
 | 10 | Celular no modo cinza | a pesquisar |
 
 ## 12. O que ainda é PROPOSTA ou PENDENTE
+
+> Atualização de 22/11/2026: o piloto foi aprovado, a narração do episódio 1 foi gravada e o episódio está pronto. As pendências abaixo são históricas; as atuais ficam no fim do `DECISOES.md`. Para continuar a produção, ver `MANUAL/00_COMECE_AQUI.md`.
 
 - **[PENDENTE, dono]** Avaliar o piloto (humor e ritmo).
 - **[PENDENTE, dono]** Gravar a narração (ver `GRAVACAO.md`). O piloto usa a voz-guia sintética Piper só para medir tempo.

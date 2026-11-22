@@ -104,10 +104,6 @@
 | 157.26 s | etiqueta de fábrica bate | Cobaia | colado | 0.25 s | gag |
 | 159.72 s | voz L27 | narrador (fora de quadro) | colado | 2.32 s | narração |
 | 160.08 s | prancheta (idade): linha | prancheta | colado | 0.80 s | ação |
-| 160.70 s | prancheta (idade): txt | prancheta | colado | 0.20 s | ação |
-| 160.80 s | prancheta (idade): txt | prancheta | colado | 0.20 s | ação |
-| 160.90 s | prancheta (idade): txt | prancheta | colado | 0.20 s | ação |
-| 161.00 s | prancheta (idade): txt | prancheta | colado | 0.20 s | ação |
 | 161.10 s | prancheta (idade): txt | prancheta | colado | 0.50 s | ação |
 | 161.38 s | prancheta (idade): txt | prancheta | colado | 0.60 s | ação |
 | 162.44 s | voz L28 | narrador (fora de quadro) | colado | 8.45 s | narração |
@@ -131,10 +127,7 @@
 | 191.78 s | prancheta (harvard): txt | prancheta | colado | 0.50 s | ação |
 | 195.43 s | prancheta (harvard): txt | prancheta | colado | 0.60 s | ação |
 | 196.27 s | prancheta (harvard): txt | prancheta | colado | 0.70 s | ação |
-| 198.01 s | prancheta (harvard): txt | prancheta | colado | 0.40 s | ação |
-| 198.26 s | prancheta (harvard): txt | prancheta | colado | 0.40 s | ação |
 | 198.41 s | prancheta (harvard): desenho | prancheta | colado | 0.50 s | ação |
-| 198.51 s | prancheta (harvard): txt | prancheta | colado | 0.40 s | ação |
 | 200.07 s | voz L32 | narrador (fora de quadro) | colado | 9.27 s | narração |
 | 208.52 s | a tela vira um pedacinho de sol | celular | colado | 0.80 s | gag |
 | 211.24 s | vinheta do experimento (protocolo novo) | fora de cena | colado | 1.40 s | marca do canal |
@@ -148,10 +141,6 @@
 | 226.16 s | prancheta (acampar): txt | prancheta | colado | 0.90 s | ação |
 | 232.28 s | voz L35 | narrador (fora de quadro) | colado | 14.27 s | narração |
 | 232.51 s | prancheta (acampar): linha | prancheta | colado | 0.70 s | ação |
-| 232.71 s | prancheta (acampar): txt | prancheta | colado | 0.20 s | ação |
-| 232.81 s | prancheta (acampar): txt | prancheta | colado | 0.20 s | ação |
-| 232.91 s | prancheta (acampar): txt | prancheta | colado | 0.20 s | ação |
-| 233.01 s | prancheta (acampar): txt | prancheta | colado | 0.20 s | ação |
 | 234.09 s | pontos "da manhã" e "da noite" |  | colado | 0.12 s |  |
 | 237.18 s | prancheta (acampar): txt | prancheta | colado | 0.60 s | ação |
 | 247.85 s | voz L36 | narrador (fora de quadro) | colado | 5.79 s | narração |

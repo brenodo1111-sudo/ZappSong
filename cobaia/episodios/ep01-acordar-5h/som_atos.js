@@ -13,8 +13,9 @@ function som(mesa, T, S, ctx) {
     let k = 0;
     for (let t = m.ini + 0.2; t < m.fim; t += 1.0) {
       const p = pl(t);
-      if (!['quarto', 'acamp'].includes(p.id)) continue;
-      const perto = p.id === 'acamp' && ['acordou'].includes(p.bloco);
+      // v6.1: no acampamento a fogueira já é o "espaço"; o tique só volta na manhã em que o despertador importa
+      if (!(p.id === 'quarto' || (p.id === 'acamp' && p.bloco === 'acordou'))) continue;
+      const perto = p.id === 'acamp';
       por(X.tique(k % 2, 400 + (k % 7)), t, perto ? -26 : -32, { pan: -0.15, dist: 0.5, nome: k++ === 0 ? 'tique do despertador (quarto e acampamento)' : '', origem: 'despertador', funcao: 'tempo' });
     }
   }
@@ -38,7 +39,10 @@ function som(mesa, T, S, ctx) {
       if (it.t0 < 0) continue;
       if (['txt', 'linha', 'circ', 'risca'].includes(it.tipo)) {
         const marcador = it.tipo !== 'txt';
-        por(X.risco(Math.max(0.15, it.d), 700 + Math.round(it.t0 * 10), marcador ? 2600 : 3800, marcador ? 1 : 0), it.t0, it.tipo === 'risca' ? -19 : -25, { nome: `prancheta (${run}): ${it.tipo}`, origem: 'prancheta', funcao: 'ação' });
+        // v6.1: só os traços que a gente vê sendo feitos (rótulos curtos e números do eixo ficam em silêncio:
+        // 41 riscos seguidos por baixo da voz viravam um chiado constante)
+        if (it.tipo === 'txt' && (it.semCamera || (it.d || 0) < 0.5)) continue;
+        por(X.risco(Math.max(0.15, it.d), 700 + Math.round(it.t0 * 10), marcador ? 2600 : 3800, marcador ? 1 : 0), it.t0, it.tipo === 'risca' ? -19 : -27, { nome: `prancheta (${run}): ${it.tipo}`, origem: 'prancheta', funcao: 'ação' });
       } else if (it.tipo === 'fig') por(X.risco(it.d, 750 + Math.round(it.t0 * 10), 2600, 1), it.t0, -24, { nome: `prancheta (${run}): desenho`, origem: 'prancheta', funcao: 'ação' });
       else if (it.som === 'mini') por(X.plop(1100), it.t0, -20, { nome: 'Cobaia de outra idade aparece no gráfico', origem: 'prancheta', funcao: 'gag' });
       else if (it.som === 'pontos') { por(X.plop(900), it.t0, -21, { nome: 'pontos "da manhã" e "da noite"' }); por(X.whoosh(0.9, 31, 700, 1500), it.t1, -26); por(X.whoosh(0.8, 32, 900, 1700), it.t2, -26); }
@@ -83,7 +87,7 @@ function som(mesa, T, S, ctx) {
   m.Fv.pecas.forEach((p, i) => { if (p.ch !== ' ') por(X.peca(1500 + i * 40, 850 + i, 0.3), p.aparece, -26); });
   por(escala(X.nota(784, 1.0), 0.8), m.otimoFica + 0.3, -26, { nome: 'as letras ficam (nota quente)', origem: 'fora de cena', funcao: 'emoção' });
   // ------------------------------------------------------------ ato 5
-  por(X.carimbo(860), um('carimbo'), 1, { nome: 'CARIMBO do veredito (silêncio antes)', origem: 'prancheta', funcao: 'veredito' });
+  por(X.carimbo(860), um('carimbo'), -5, { /* v6.1: +1 dB era esmagado 10 dB pelo limitador */ nome: 'CARIMBO do veredito (silêncio antes)', origem: 'prancheta', funcao: 'veredito' });
   por(X.espreguica(861, 1.4), m.b.sete + 0.3, -23);
   por(X.latex(862, 1), um('adesivo "7" no livro') - 0.8, -28);
   por(X.adesivo(863), um('adesivo "7" no livro'), -11, { nome: 'adesivo "7" no livro', origem: 'livro', funcao: 'gag' });

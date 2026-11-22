@@ -103,13 +103,13 @@ class Mesa {
     this.log = []; // lista de entradas para a planilha de som
   }
   // pan: -1 esquerda .. 1 direita. dist: 0 colado .. 1 longe (abafa e põe mais sala)
-  por(x, t, { g = 0, pan = 0, dist = 0, nome = '', origem = '', funcao = '' } = {}) {
+  por(x, t, { g = 0, pan = 0, dist = 0, envio: envioFixo = null, nome = '', origem = '', funcao = '' } = {}) {
     let y = x;
     if (dist > 0) y = biquad(y, 'lp', 16000 * Math.pow(0.25, dist), 0.7);
     const ganho = dB(g - dist * 6);
     const p = ((Math.max(-1, Math.min(1, pan)) + 1) * Math.PI) / 4;
     const gl = Math.cos(p) * ganho * Math.SQRT2 * 0.8, gr = Math.sin(p) * ganho * Math.SQRT2 * 0.8;
-    const envio = 0.08 + dist * 0.5;
+    const envio = envioFixo ?? 0.08 + dist * 0.5; // envio para a sala (a narração usa 0,03: voz seca e perto)
     const i0 = Math.round(t * SR);
     for (let i = 0; i < y.length; i++) {
       const k = i0 + i;

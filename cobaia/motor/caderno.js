@@ -72,7 +72,7 @@ function encaixa(a, b, cfg) {
 function alvo(t, itens, cfg) {
   const a = alvoLivre(t, itens, cfg);
   // dolly lento e contínuo: a página nunca fica parada (o encaixe abaixo garante que nada é cortado)
-  const v = { ...a, z: a.z * (1 + 0.035 * Math.sin(t * 0.42 + 0.7)), x: a.x + 14 * Math.sin(t * 0.31) };
+  const v = { ...a, z: a.z * (1 + 0.012 * Math.sin(t * 0.42 + 0.7)), x: a.x + 5 * Math.sin(t * 0.31) };
   return encaixa(v, caixaVisivel(t + 0.5, itens), cfg); // antecipa: a câmera já abre para o que vai ser escrito
 }
 function alvoLivre(t, itens, cfg) {
@@ -85,18 +85,23 @@ function alvoLivre(t, itens, cfg) {
   const escrevendo = t <= fim + 0.35;
   // revelações: o carimbo (e itens marcados com abre) pedem a página inteira por um tempo
   if (atual.tipo === 'carimbo' || atual.abre) { if (t < atual.t0 + (atual.abreDur ?? 2.2)) return { ...geral, z: cfg.zAbre ?? 1.0 }; }
-  if (escrevendo) return { x: f.x, y: f.y, z: atual.z ?? cfg.zPerto ?? 1.42 };
+  // v6.1 (dono: "movimentado demais, zooms muito fortes"): a câmera chega só um pouco perto (1,2x, no máximo 1,28x)
+  // e acompanha a caneta pela metade do caminho; o resto do movimento vem do deslize suave entre os pontos.
+  const zP = Math.min(cfg.zMax ?? 1.28, atual.z ?? cfg.zPerto ?? 1.2);
+  const segue = cfg.segue ?? 0.6;
+  const perto = (q) => ({ x: lerp(geral.x, q.x, segue), y: lerp(geral.y, q.y, segue) });
+  if (escrevendo) return { ...perto(f), z: zP };
   // depois de escrever: segura no último ponto e vai abrindo devagar
   const u = clamp((t - fim - 0.35) / 2.5);
-  const p = f.fim || f;
-  return { x: lerp(p.x, geral.x, u * 0.6), y: lerp(p.y, geral.y, u * 0.6), z: lerp(atual.z ?? cfg.zPerto ?? 1.42, cfg.zMeio ?? 1.18, D.suave(u)) };
+  const p = perto(f.fim || f);
+  return { x: lerp(p.x, geral.x, u * 0.6), y: lerp(p.y, geral.y, u * 0.6), z: lerp(zP, cfg.zMeio ?? 1.08, D.suave(u)) };
 }
-// câmera suavizada: média ponderada do alvo nos últimos ~0,8 s (função pura do tempo)
+// câmera suavizada: média ponderada do alvo nos últimos ~1,6 s (função pura do tempo)
 function camCaderno(t, itens, cfg = {}) {
   const ini = cfg.ini ?? 0;
   let sx = 0, sy = 0, sz = 0, sw = 0;
-  for (let i = 0; i < 12; i++) {
-    const tt = Math.max(ini, t - i * 0.085), w = Math.exp(-i * 0.2);
+  for (let i = 0; i < 16; i++) {
+    const tt = Math.max(ini, t - i * 0.1), w = Math.exp(-i * 0.14);
     const a = alvo(tt, itens, cfg);
     sx += a.x * w; sy += a.y * w; sz += a.z * w; sw += w;
   }
@@ -110,7 +115,7 @@ function camCaderno(t, itens, cfg = {}) {
   const fx = (lo, hi, v) => (lo > hi ? (lo + hi) / 2 : clamp(v, lo, hi));
   c.cx = fx(P.cx - P.larg / 2 - 120 + hw, P.cx + P.larg / 2 + 260 - hw, c.cx);
   c.cy = fx(0 + hh, 1140 - hh, c.cy);
-  c.rot = 0.012 * Math.sin(t * 0.23 + 1.3); // leve inclinação viva
+  c.rot = 0.006 * Math.sin(t * 0.23 + 1.3); // leve inclinação viva
   return c;
 }
 

@@ -691,8 +691,11 @@ function telaFinal(g, t) {
   g.save(); g.translate(470, 210); g.font = '120px Archivo'; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 20; g.strokeStyle = TINTA; g.strokeText('COBAIA', 0, 0); g.fillStyle = '#fbf7ec'; g.fillText('COBAIA', 0, 0);
   g.rotate(-0.035); forma(g, [[-210, 22], [215, 22], [222, 92], [-205, 94]], '#efe2b8', { seed: 950, linha: 5, reto: true }); g.fillStyle = '#c8323a'; g.font = '56px Kalam'; g.textBaseline = 'middle'; g.fillText('profissional', 4, 60); g.restore();
   const acena = Math.sin(u * 7) * 40;
-  cobaia(g, 430, 1080, 1.45, { ...EXPR.alegre, vira: 0.3, maos: [null, { x: 170 + acena * 0.3, y: -330 + Math.abs(acena) * 0.2 }], sq: 0.01 * Math.sin(u * 3) });
-  g.save(); g.font = '64px Archivo'; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 14; g.strokeStyle = TINTA; g.strokeText(TX.proximoCard, 1380, 250); g.fillStyle = '#ffb347'; g.fillText(TX.proximoCard, 1380, 250); g.restore();
+  // vira 0.12: com a cabeça esférica (v6), é o que deixa o rosto no mesmo lugar da v5 (vira 0.3 no modelo antigo)
+  cobaia(g, 430, 1080, 1.45, { ...EXPR.alegre, vira: 0.15, maos: [null, { x: 170 + acena * 0.3, y: -330 + Math.abs(acena) * 0.2 }], sq: 0.01 * Math.sin(u * 3) });
+  // o texto começa onde começava na v5 (com a seta, centralizado em 1380); sem a seta ele não "flutua" para o meio
+  const xCard = 1380 - largura('PRÓXIMO EXPERIMENTO →', 64, 'Archivo') / 2;
+  g.save(); g.font = '64px Archivo'; g.textAlign = 'left'; g.lineJoin = 'round'; g.lineWidth = 14; g.strokeStyle = TINTA; g.strokeText(TX.proximoCard, xCard, 250); g.fillStyle = '#ffb347'; g.fillText(TX.proximoCard, xCard, 250); g.restore();
   LZ.vinheta(g, 0.3);
 }
 
@@ -714,9 +717,10 @@ function cameraEm(t) {
     case 'sol': keys = [{ t: p.ini, cx: 500, cy: 500, z: 2.1, dz: 0.004 }, { t: m.vira0, cx: 500, cy: 480, z: 2.4, d: 0.8 }]; break;
     // raio X (22/11/2026: "muito paradão"): a câmera entra no peito no "relógio", vai até o despertador de fora,
     // volta ao peito e abre para as três cobaias em "cada pessoa tem o seu"
-    case 'dentro': keys = [{ t: p.ini, cx: 1060, cy: 660, z: 1.0, dz: 0.004 }, { t: m.relInterno - 0.35, cx: 1060, cy: 790, z: 1.8, d: 1.0, dz: 0.01 },
-      { t: m.desp - 0.25, cx: 1190, cy: 720, z: 1.6, d: 0.8, dz: 0.006 }, { t: m.decide - 0.2, cx: 960, cy: 800, z: 2.0, d: 0.8, dz: 0.012 },
-      { t: m.sonoRX + 0.1, cx: 960, cy: 720, z: 1.35, d: 1.4, dz: 0.004 }, { t: m.cada - 0.35, cx: 960, cy: 650, z: 1.0, d: 0.7, dx: 6, dz: 0.004 }]; break;
+    // v6.1: mesmos pontos, zoom mais contido (máx. 1,5x) e movimentos mais longos
+    case 'dentro': keys = [{ t: p.ini, cx: 1060, cy: 660, z: 1.0, dz: 0.004 }, { t: m.relInterno - 0.5, cx: 1080, cy: 760, z: 1.45, d: 1.3, dz: 0.004 },
+      { t: m.desp - 0.4, cx: 1180, cy: 720, z: 1.4, d: 1.0, dz: 0.003 }, { t: m.decide - 0.3, cx: 990, cy: 770, z: 1.5, d: 1.0, dz: 0.004 },
+      { t: m.sonoRX + 0.1, cx: 960, cy: 700, z: 1.25, d: 1.6, dz: 0.003 }, { t: m.cada - 0.45, cx: 960, cy: 650, z: 1.0, d: 0.8, dz: 0.003 }]; break;
     case 'fabrica': keys = [{ t: p.ini, cx: 960, cy: 720, z: 1.3, dz: 0.006 }, { t: m.etiqFab - 0.35, cx: 960, cy: 760, z: 2.0, d: 0.35, dz: 0.01 }, { t: m.etiqFab + 1.8, cx: 960, cy: 720, z: 1.45, d: 1.4, dz: 0.004 }]; break;
     case 'trouxe': keys = [{ t: p.ini, cx: 1250, cy: 520, z: 1.12, dz: 0.002 }]; break;
     case 'acamp1': case 'acamp4': keys = [{ t: p.ini, cx: 1230, cy: 655, z: 1.45, dz: 0.006 }]; break;

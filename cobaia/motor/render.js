@@ -71,36 +71,64 @@ function lerVoz() {
   throw new Error('wav sem dados');
 }
 
+// Tratamento da voz do narrador (v6.1). Só equalização leve: tira um pouco do "abafado" (250 Hz), dá presença
+// na faixa em que a voz é entendida no celular (3 kHz) e um pouco de ar; um de-esser suave segura os "s".
+// Não muda o timbre nem o jeito de falar (nada de pitch, reverb ou redutor de ruído: o app do dono já cortou o ruído).
+// Os filtros quase não atrasam o som (< 1 ms), então os tempos das palavras continuam valendo.
+const VOZ_EQ = 'highpass=f=80:p=2,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3000:t=q:w=0.9:g=2,highshelf=f=8500:g=1,deesser=i=0.15:m=0.5:f=0.5';
+function tratarVoz(x) {
+  const af = E.vozEQ ?? VOZ_EQ;
+  if (!af) return x;
+  const tmp = path.join(saidaDir, '_voz.f32');
+  fs.writeFileSync(tmp, Buffer.from(x.buffer, x.byteOffset, x.byteLength));
+  const out = require('child_process').execFileSync(FF, ['-v', 'error', '-f', 'f32le', '-ar', '48000', '-ac', '1', '-i', tmp, '-af', af, '-f', 'f32le', '-'], { maxBuffer: 1 << 30 });
+  fs.unlinkSync(tmp);
+  const y = new Float32Array(out.buffer, out.byteOffset, out.byteLength / 4);
+  return y.length >= x.length ? y.slice(0, x.length) : Float32Array.from({ length: x.length }, (_, i) => y[i] || 0);
+}
+
 function renderSom() {
   const mesa = new som.Mesa(DUR + 0.3);
   E.som(mesa, T, som);
   // voz: cada fala recortada da gravação e posta no seu bloco
-  const voz = som.comprimir(lerVoz(), -26, 2.5);
+  const voz = som.comprimir(tratarVoz(lerVoz()), -26, 2.5);
   for (const [id, f] of Object.entries(process.env.SEM_VOZ ? {} : T.falas)) { // SEM_VOZ=1: só para conferir a sincronia dos efeitos (os tempos não mudam)
     const a = Math.round(f.srcIni * som.SR), b = Math.round(f.srcFim * som.SR);
     const trecho = voz.slice(a, b);
     const bordas = Math.round(0.012 * som.SR); // evita estalo nas emendas
     for (let i = 0; i < bordas; i++) { trecho[i] *= i / bordas; trecho[trecho.length - 1 - i] *= i / bordas; }
-    mesa.por(trecho, f.ini, { g: E.ganhoVoz ?? 0, pan: 0, nome: `voz ${id}`, origem: 'narrador (fora de quadro)', funcao: 'narração' });
+    mesa.por(trecho, f.ini, { g: E.ganhoVoz ?? 0, pan: 0, envio: E.envioVoz ?? 0.03, nome: `voz ${id}`, origem: 'narrador (fora de quadro)', funcao: 'narração' });
   }
   mesa.sala(0.74, 0.4, 0.45);
   const bruto = path.join(saidaDir, '_mix.f32');
   const inter = Buffer.alloc(mesa.len * 8);
   for (let i = 0; i < mesa.len; i++) { inter.writeFloatLE(mesa.L[i], i * 8); inter.writeFloatLE(mesa.R[i], i * 8 + 4); }
   fs.writeFileSync(bruto, inter);
-  // loudnorm em duas passadas: mede, depois aplica ganho linear (-14 LUFS, pico -1.5 dBTP)
+  // MASTER (v6.1). Antes: limitador a -6 dBFS + loudnorm "linear". Como o pico subiria acima do teto, o loudnorm
+  // trocava sozinho para o modo DINÂMICO (um controle automático de volume que "respira" nas pausas da voz).
+  // Agora: ganho fixo até -14 LUFS e um limitador com antecipação só nos picos (teto -1,8 dBFS). Sem pumping.
   const ent = ['-f', 'f32le', '-ar', '48000', '-ac', '2', '-i', bruto];
-  // limitador antes da normalização: os picos curtos (mordida) não podem travar o ganho da mixagem
-  // E.limite: teto do limitador; E.master: filtro antes dele (compressão). O ep01 usa o padrão (0,5, sem compressão).
-  const LIM = (E.master ? E.master + ',' : '') + `alimiter=limit=${E.limite ?? 0.5}:attack=1:release=60:level=false`;
-  const med = require('child_process').spawnSync(FF, ['-hide_banner', ...ent, '-af', LIM + ',loudnorm=I=-14:TP=-2.5:LRA=11:print_format=json', '-f', 'null', '-']).stderr.toString();
-  let j = null;
-  try { j = JSON.parse(med.slice(med.lastIndexOf('{'), med.lastIndexOf('}') + 1)); } catch (e) { console.warn('loudnorm: medição falhou, usando passada única'); }
-  const filtro = j
-    ? `loudnorm=I=-14:TP=-2.5:LRA=11:measured_I=${j.input_i}:measured_TP=${j.input_tp}:measured_LRA=${j.input_lra}:measured_thresh=${j.input_thresh}:offset=${j.target_offset}:linear=true`
-    : 'loudnorm=I=-14:TP=-2.5:LRA=11';
+  const medir = (af) => {
+    const r = require('child_process').spawnSync(FF, ['-hide_banner', ...ent, '-af', af + ',loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-']).stderr.toString();
+    return JSON.parse(r.slice(r.lastIndexOf('{'), r.lastIndexOf('}') + 1));
+  };
+  const teto = Math.pow(10, (E.tetoMaster ?? -2.0) / 20), alvo = E.alvoLUFS ?? -14;
+  const pre = E.master ? E.master + ',' : '';
+  // o limitador trabalha a 192 kHz: assim ele também segura os picos "entre amostras" que o AAC faz aparecer
+  const cadeia = (G) => `${pre}volume=${G.toFixed(2)}dB,aresample=192000,alimiter=limit=${teto.toFixed(4)}:attack=4:release=90:level=false:asc=1,aresample=48000`;
+  const j = medir(pre + 'anull');
+  let G = alvo - parseFloat(j.input_i);
+  for (let k = 0; k < 3; k++) { const m = medir(cadeia(G)); const d = alvo - parseFloat(m.input_i); if (Math.abs(d) < 0.1) break; G += d; }
+  // quanto o limitador trabalhou: fração do tempo (blocos de 10 ms) com pico acima do teto
+  let ativos = 0, blocos = 0, maxRed = 0; const fortes = []; const gl = Math.pow(10, G / 20), bl = 480;
+  for (let i = 0; i + bl <= mesa.len; i += bl) { let pk = 0; for (let k = i; k < i + bl; k++) pk = Math.max(pk, Math.abs(mesa.L[k]), Math.abs(mesa.R[k])); pk *= gl; blocos++; if (pk > teto) { ativos++; const r = 20 * Math.log10(pk / teto); maxRed = Math.max(maxRed, r); if (r > 3) fortes.push([i / 48000, r]); } }
+  // eventos que mais "batem" no limitador (para baixar o ganho deles na mixagem, em vez de esmagar)
+  const perto = (tt) => mesa.log.filter((e) => e.nome && !e.nome.startsWith('voz') && Math.abs(e.t - tt) < 0.35).map((e) => e.nome).slice(0, 2).join(' + ');
+  const grupos = []; for (const [tt, r] of fortes) { const u = grupos[grupos.length - 1]; if (u && tt - u.t < 0.5) u.r = Math.max(u.r, r); else grupos.push({ t: tt, r }); }
+  j.fortes = grupos.sort((a, b) => b.r - a.r).slice(0, 12).map((x) => `${x.t.toFixed(2)} s −${x.r.toFixed(1)} dB ${perto(x.t)}`);
+  j.limitador = `ganho ${G.toFixed(1)} dB; limitador ativo em ${(100 * ativos / blocos).toFixed(1)}% do tempo; redução máxima ${maxRed.toFixed(1)} dB`;
   const wav = path.join(saidaDir, `${ep}_${versao}.wav`);
-  execFileSync(FF, ['-y', '-v', 'error', ...ent, '-af', LIM + ',' + filtro + ',aresample=48000', '-c:a', 'pcm_s16le', wav]);
+  execFileSync(FF, ['-y', '-v', 'error', ...ent, '-af', cadeia(G) + ',aresample=48000', '-c:a', 'pcm_s16le', wav]);
   fs.unlinkSync(bruto);
   // planilha de som
   const linhas = ['| instante | som | origem na cena | distância | duração | função |', '|---|---|---|---|---|---|'];
@@ -158,7 +186,8 @@ async function renderVideo(wav) {
     return;
   }
   const { wav, med } = renderSom();
-  if (med) console.log(`loudnorm (antes): ${med.input_i} LUFS, pico ${med.input_tp} dBTP, LRA ${med.input_lra}`);
+  if (med) console.log(`mixagem crua: ${med.input_i} LUFS, pico ${med.input_tp} dBTP, LRA ${med.input_lra} · master: ${med.limitador}`);
+  if (med && med.fortes.length) console.log('  picos que o limitador mais segurou:\n   ' + med.fortes.join('\n   '));
   if (LEG.length) fs.writeFileSync(path.join(saidaDir, `${ep}_${versao}.srt`), srt());
   console.log('som:', wav);
   if (opt('so-som', false)) return;

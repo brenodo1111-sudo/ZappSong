@@ -95,7 +95,7 @@ function som(mesa, T, S, ctx) {
   mesa.por(tique(1, 80), um('ponteiro 4:59'), { g: -10, nome: 'ponteiro pula para 4:59', origem: 'despertador', funcao: 'suspense' });
   // alarmes
   const tocar = (ini, fim, g, nome) => mesa.por(campainha(fim - ini, 90 + Math.round(ini)), ini, { g, pan: -0.05, nome, origem: 'despertador', funcao: 'gag' });
-  tocar(m.alarme1, m.b.protocolo, -4, 'ALARME (corte seco no corte de plano)');
+  tocar(m.alarme1, m.b.protocolo, -9, 'ALARME (corte seco no corte de plano)'); // v6.1: -4 dB batia 6 dB no limitador e abaixava a voz junto
   tocar(m.alarme3, m.desliga3, -9, 'alarme do dia 3');
   tocar(m.b.dia7, m.desliga7, -11, 'alarme do dia 7 (ele não acorda)');
   for (const c of C['luva aperta o alarme']) mesa.por(clack(110 + Math.round(c.t)), c.t, { g: -10, nome: 'luva aperta o botão do alarme', origem: 'despertador', funcao: 'contato' });

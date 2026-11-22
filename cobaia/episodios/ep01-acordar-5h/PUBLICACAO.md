@@ -1,8 +1,8 @@
-# Episódio 1 · pacote de publicação (final, v6)
+# Episódio 1 · pacote de publicação (final, v7)
 
 **Estado:** pronto para publicar. Vídeo de 6 min 3 s, 1920×1080, 24 qps, com a sua narração nova (`Cobaiavideo1.mp3`).
 
-**Arquivo para subir:** o vídeo em alta qualidade vem em 8 partes, em `cobaia/entregas/ep01/` (`ep01_v6_1080p_parte-01.mp4` a `parte-08.mp4`; 1920×1080, H.264 a 10 Mbps, cinco vezes a taxa da v5; −14,4 LUFS). Junte as partes em ordem antes de subir: o passo a passo está em `cobaia/entregas/ep01/COMO_JUNTAR.md`. Legendas: `cobaia/entregas/ep01/ep01_legendas.srt`. Para só assistir no celular: `ep01_v6_720p_revisao.mp4` (arquivo único, 25 MB).
+**Arquivo para subir:** o vídeo em alta qualidade vem em 8 partes, em `cobaia/entregas/ep01/` (`ep01_v7_1080p_parte-01.mp4` a `parte-08.mp4`; 1920×1080, H.264 a 10 Mbps, cinco vezes a taxa da v5; −14,0 LUFS). Junte as partes em ordem antes de subir: o passo a passo está em `cobaia/entregas/ep01/COMO_JUNTAR.md`. Legendas: `cobaia/entregas/ep01/ep01_legendas.srt`. Para só assistir no celular: `ep01_v7_720p_revisao.mp4` (arquivo único, 28 MB).
 
 ## Título (escolhido)
 

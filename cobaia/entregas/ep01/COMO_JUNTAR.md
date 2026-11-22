@@ -1,19 +1,19 @@
-# Episódio 1 (v6): como juntar as 8 partes
+# Episódio 1 (v7, final): como juntar as 8 partes
 
 O GitHub não aceita arquivos com mais de 100 MB. Por isso o vídeo em alta qualidade (1080p, 10 Mbps,
-470 MB no total) foi dividido em 8 partes. Os cortes caem em trocas de cena, numa pausa da narração,
+460 MB no total) foi dividido em 8 partes. Os cortes caem em trocas de cena, numa pausa da narração,
 então a junção não aparece.
 
 | Parte | Arquivo | Começa em | Duração | Tamanho |
 |---|---|---|---|---|
-| 1 | `ep01_v6_1080p_parte-01.mp4` | 0:00 | 44 s | 55 MB |
-| 2 | `ep01_v6_1080p_parte-02.mp4` | 0:44 | 28 s | 38 MB |
-| 3 | `ep01_v6_1080p_parte-03.mp4` | 1:12 | 59 s | 71 MB |
-| 4 | `ep01_v6_1080p_parte-04.mp4` | 2:11 | 1:09 | 82 MB |
-| 5 | `ep01_v6_1080p_parte-05.mp4` | 3:20 | 47 s | 56 MB |
-| 6 | `ep01_v6_1080p_parte-06.mp4` | 4:07 | 44 s | 60 MB |
-| 7 | `ep01_v6_1080p_parte-07.mp4` | 4:51 | 46 s | 71 MB |
-| 8 | `ep01_v6_1080p_parte-08.mp4` | 5:37 | 26 s | 37 MB |
+| 1 | `ep01_v7_1080p_parte-01.mp4` | 0:00 | 44 s | 54 MB |
+| 2 | `ep01_v7_1080p_parte-02.mp4` | 0:44 | 28 s | 38 MB |
+| 3 | `ep01_v7_1080p_parte-03.mp4` | 1:12 | 59 s | 70 MB |
+| 4 | `ep01_v7_1080p_parte-04.mp4` | 2:11 | 1:09 | 79 MB |
+| 5 | `ep01_v7_1080p_parte-05.mp4` | 3:20 | 48 s | 55 MB |
+| 6 | `ep01_v7_1080p_parte-06.mp4` | 4:07 | 44 s | 59 MB |
+| 7 | `ep01_v7_1080p_parte-07.mp4` | 4:51 | 46 s | 69 MB |
+| 8 | `ep01_v7_1080p_parte-08.mp4` | 5:37 | 26 s | 35 MB |
 
 Total: 6 min 3 s.
 
@@ -39,4 +39,4 @@ Abra cada arquivo no GitHub e clique em **View raw** (ou no botão de download).
 - O vídeo junto tem **6:03**.
 - Assista as junções: 0:44, 1:12, 2:11, 3:20, 4:07, 4:51 e 5:37. Nenhuma pode ter pulo nem silêncio extra.
 
-Se preferir não juntar nada, `ep01_v6_720p_revisao.mp4` é o episódio inteiro num arquivo só (720p, 25 MB). Ele serve para assistir e revisar. Para publicar, use as partes, que têm qualidade bem maior.
+Se preferir não juntar nada, `ep01_v7_720p_revisao.mp4` é o episódio inteiro num arquivo só (720p, 28 MB). Ele serve para assistir e revisar. Para publicar, use as partes, que têm qualidade bem maior.

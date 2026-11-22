@@ -1,0 +1,12 @@
+== cobaiavideo1.mp3
+  duração 370.1 s · -33.6 LUFS · LRA 10.0 LU · pico -10.1 dBTP
+  fala: mediana -36.1 dB, 10%-90%: -52.6 a -28.7 dB
+  pausas: 89% silêncio digital (o app cortou o ruído); ruído no resto: -74.7 dB · relação fala/ruído 39 dB
+  estalos (picos curtos +14 dB): 100
+  <80 Hz (ronco)        -32.4 dB
+  80-250 (corpo)         -2.9 dB
+  250-500 (abafado)      -4.5 dB
+  500-2k (fala)          -9.4 dB
+  2-5k (clareza)        -20.6 dB
+  5-9k (sibilância)     -22.8 dB
+  >9k (ar)              -34.6 dB

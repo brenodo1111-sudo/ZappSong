@@ -105,3 +105,41 @@ A correção de +68 ms continua a melhor: testei 40 e 90 ms e as duas pioraram. 
 - **[TESTADO] Pico depois do AAC:** com 192 kb/s o AAC subia o pico de −2,0 para −1,0 dBTP. Com 320 kb/s fica em −1,9. `render.js` agora usa 320 kb/s.
 - **[DECIDIDO] Entrega em partes:** master 1080p a 10 Mbps (470 MB) dividido sem recompressão em 8 partes de 37 a 82 MB, cortadas em trocas de cena (quadros-chave) numa pausa da narração. Junção conferida: 363,0 s, −14,4 LUFS, igual ao master. Passo a passo para o dono: `entregas/ep01/COMO_JUNTAR.md`. A v5 de 1,95 Mbps saiu da pasta de entrega (continua no histórico do git).
 - **Medidas da v6:** 6 min 3 s; −14,4 LUFS; −1,9 dBTP; correlação 0,99; alcance das mãos 0,0 px; render 1080p em 7 min 13 s.
+
+## 22/11/2026 · episódio 1, versão 7 (final) e manual do canal
+
+- **[DONO]** Sobre a v6:
+  - Os gráficos ficaram "movimentados demais, principalmente por causa de alguns zooms muito fortes". De resto, "ficou ótimo", e ele gostou da entrega em partes.
+  - O final piorou: "detalhe estranho na orelha", "não ficou no mesmo canto" e "o texto acima dela ficou pior".
+  - Quer a voz melhor **sem mudar a identidade** e efeitos só com função.
+  - Deu liberdade criativa com responsabilidade: "não quero que você simplesmente execute tudo o que eu digo sem analisar".
+  - Pediu um espaço com todo o conhecimento do canal, autossuficiente e sempre atualizado.
+  - Considera o episódio 1 "praticamente pronto" e não quer ciclo de mudanças.
+- **[TESTADO] Causa da piora no final**, achada comparando v5 e v6 quadro a quadro (`git worktree` do commit 999aaf0):
+  - O código da tela final era o mesmo nas duas versões. Mudou o rig.
+  - Com a cabeça esférica, `vira 0.3` deslocava o rosto 66 px, contra 25 px no modelo antigo. A personagem parecia "mais para o lado".
+  - A orelha do lado do giro saía da cabeça, e a sobrancelha passava por cima dela.
+  - O logotipo estava idêntico, pixel a pixel. O texto "PRÓXIMO EXPERIMENTO" tinha recentralizado sem a seta.
+- **[DECIDIDO] Correções do final:**
+  - Tela final com `vira 0.15`, que põe o rosto no lugar da v5.
+  - Orelhas no modelo antigo até `|vira|` 0,45, passando para a esfera até 0,85. O perfil, que estava aprovado, não muda.
+  - O texto começa onde começava na v5, sem a seta.
+- **[DECIDIDO] Câmera dos gráficos:**
+  - Zoom máximo de 1,28 (era de 1,42 a 1,6).
+  - A câmera acompanha a caneta só pela metade do caminho, com média de 1,6 s (era 1 s).
+  - Deriva de ±1,2% de zoom e ±5 px (era ±3,5% e ±14 px).
+  - Raio X com zoom máximo de 1,5 (era 2,0).
+- **[TESTADO] Master:** da v3 à v6, o loudnorm "linear" passava sozinho para o modo **dinâmico** (controle automático de volume), porque o pico estouraria o teto.
+  - Agora: ganho fixo até −14 LUFS + limitador a 192 kHz (teto −2 dBFS).
+  - Carimbo baixou de +1 para −5 dB e alarme de −4 para −9 dB. Antes, o limitador os reduzia 10 dB e abaixava a voz junto.
+  - Resultado: limitador ativo em 1,0% do tempo, redução máxima de 4,9 dB.
+- **[TESTADO] Voz:** diagnóstico da gravação com `testes/analisar_voz.py`.
+  - Medido: −33,6 LUFS, 89% das pausas em silêncio digital (o app corta o ruído), fala/ruído de 39 dB, graves fortes e pouca energia de 2 a 5 kHz.
+  - Tratamento: só EQ leve (−2 dB em 250 Hz, +2 dB em 3 kHz, +1 dB de ar e de-esser suave) e envio de sala de 0,03 para a narração. Sem pitch, reverb ou redutor de ruído.
+  - Resultado: voz no celular simulado de −15,3 para −14,5 dB.
+- **[DECIDIDO] Efeitos de preenchimento removidos:**
+  - 41 riscos de caneta viraram só os traços visíveis (`d ≥ 0,5`, sem `semCamera`), a −27 dB.
+  - O tique saiu do acampamento, onde a fogueira já faz o espaço. Fica só na manhã em que o despertador importa.
+- **Medidas da v7:** 6 min 3 s; −14,0 LUFS; pico real −1,7 dBTP no mp4; alcance das mãos 0,0 px; sincronia de 30 ms de erro médio; QA com 5 avisos, todos de objetos em movimento entrando ou saindo. Entregue em 8 partes (35 a 79 MB) + 720p de 28 MB.
+- **[DECIDIDO] Manual do canal** em `cobaia/MANUAL/` (capítulos 00 a 13). A regra de manter o manual atualizado está no `00_COMECE_AQUI.md` e no steering `.kiro/steering/canal-cobaia.md`.
+- **[PENDENTE, dono]** Juntar o PR #1 na `main`. Até lá, quem clonar só a `main` não vê a pasta `cobaia/` (ver `MANUAL/00_COMECE_AQUI.md`).
