@@ -16,11 +16,13 @@ Modelo: `episodios/ep01-acordar-5h/PUBLICACAO.md`.
 
 1. **Arquivo para subir**, com o caminho e como juntar as partes.
 2. **Título** com a busca principal no começo, até ~60 caracteres. Inclua de 3 a 4 reservas para teste. Nunca use "testei de verdade" nem "provado".
-3. **Thumbnail:**
-   - 3 opções (A, B, C) em 3840×2160 com menos de 2 MB, para o "Testar e comparar" do Studio;
-   - conferidas no tamanho do feed (168×94);
-   - rosto grande da Cobaia, até 3 palavras e a piada legível sem o título.
-   - Elas são geradas em `canal/gerar.js`.
+3. **Thumbnails:** um gerador por episódio, `canal/thumbs_epNN.js`. O modelo é `canal/thumbs_ep01.js`.
+   - **Faça as thumbnails só com o vídeo pronto**, com o desenho final e cenas que existem no vídeo. As de 20/11 do episódio 1 foram feitas antes e precisaram ser refeitas.
+   - 3 opções **bem diferentes entre si** (A, B, C), em 3840×2160, com menos de 2 MB cada. O teste A/B não acha vencedor quando as opções se parecem.
+   - Cada opção usa uma ideia diferente do episódio. No ep01: a piada ("TÔ ÓTIMO" + 5H), a curiosidade (carimbo "FUNCIONA, MAS...") e a identificação com o público ("MODELO: CORUJA" + "E VOCÊ?"). Também variam o fundo: escuro, claro e azul.
+   - Rosto grande, no máximo 3 palavras, legível a 168×94 e nada no canto inferior direito (onde fica a duração).
+   - O gerador também faz as prévias do feed do celular (modo escuro e claro, com título) e dos tamanhos reais, em `canal/previa/`. Confira sempre.
+   - **Títulos para o teste A/B:** 3 títulos, cada um combinando com uma thumbnail. Todos começam pela busca principal. Teste "Título e miniatura" juntos, no Studio pelo computador, com a combinação principal enviada **primeiro** (ela vale se não houver vencedor). O recurso exige os "recursos avançados" do canal ativados.
 4. **Descrição:**
    - gancho de 2 linhas, o que o episódio responde e o veredito;
    - uma pergunta para os comentários;
