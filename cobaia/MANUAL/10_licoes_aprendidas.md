@@ -70,6 +70,13 @@ Cada linha tem o **sintoma** (o que se viu ou ouviu), a **causa**, a **correçã
 | O render em segundo plano parou sozinho | O sandbox mata processos `nohup` | Render em primeiro plano com tempo limite longo | |
 | Imagem nova dá ENOENT na leitura | Atraso de sincronização de arquivos | Esperar 3 a 5 s | |
 
+## Roteiro
+
+| Sintoma | Causa | Correção | Regra |
+|---|---|---|---|
+| O roteiro v1 do ep02 repetia o ep01 passo a passo (dias piorando, "então eu mudei o protocolo", dias melhorando) | Copiar a estrutura que deu certo | v2: piada que repete própria ("Dia um. Dia um. Dia um."); segunda tentativa com falhas e continuação; quem decide é a Cobaia | **O formato fica, o jeito de contar muda.** Cada episódio tem a sua piada que repete e a sua virada. Foi o que derrubou o vídeo 05 do Bovonel ("muito repetitivo") |
+| O ep02 v1 começava com "No último experimento..." | Escrever pensando em quem viu o episódio anterior | Começar direto na promessa; a ligação com o episódio anterior fica só na imagem ou numa piada que funciona sozinha | **Os primeiros 30 s funcionam para quem nunca viu o canal.** O YouTube recomenda cada vídeo sozinho; o gancho para o próximo fica no fim |
+
 ## Processo
 
 - **Seguir uma sugestão ao pé da letra pode estragar o que funcionava.** Foi o caso de "mais dinamismo" virar zoom forte. O dono pediu, em 22/11/2026, que a Kiro **analise e proponha a melhor solução**, mesmo que seja diferente da sugestão, e explique quando um pedido prejudicaria o ritmo, a estética, a sincronia ou a identidade. Ver `12_trabalhar_com_o_dono.md`.

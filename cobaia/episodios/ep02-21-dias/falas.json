@@ -1,167 +1,167 @@
 [
  {
   "id": "L1",
-  "texto": "No último experimento, a Cobaia começou a contar.",
-  "guia_lentidao": 1.08
- },
- {
-  "id": "L2",
   "texto": "Dizem que são vinte e um dias pra criar um hábito.",
   "guia_lentidao": 1.08
  },
  {
-  "id": "L3",
+  "id": "L2",
   "texto": "Qualquer hábito.",
   "guia_lentidao": 1.08
  },
  {
-  "id": "L4",
+  "id": "L3",
   "texto": "Então a Cobaia escolheu um.",
   "guia_lentidao": 1.08
  },
  {
-  "id": "L5",
+  "id": "L4",
   "texto": "Ou dez.",
   "guia_lentidao": 1.08
  },
  {
+  "id": "L5",
+  "texto": "Meditar. Correr. Ler trinta páginas. Cinquenta flexões. Nada de açúcar. Inglês. Diário. Dormir cedo. Beber água.",
+  "guia_lentidao": 1.08
+ },
+ {
   "id": "L6",
-  "texto": "Experimento número dois. Dez hábitos novos, durante vinte e um dias.",
+  "texto": "E acordar às cinco. De novo.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L7",
-  "texto": "Se funcionar, em três semanas nasce uma nova Cobaia.",
+  "texto": "Experimento número dois. Dez hábitos, durante vinte e um dias.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L8",
-  "texto": "Dia um.",
+  "texto": "E a regra da internet: falhou um dia, volta pro dia um.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L9",
-  "texto": "Dez de dez.",
+  "texto": "Dia um. Dez de dez.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L10",
-  "texto": "Dia quatro.",
+  "texto": "Dia dois. Nove de dez.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L11",
-  "texto": "Seis de dez.",
+  "texto": "Dia três. Ela dormiu em cima do livro de inglês.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L12",
-  "texto": "Dia nove.",
+  "texto": "Dia quatro. Esqueceu o diário.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L13",
-  "texto": "Ela esqueceu um dia.",
+  "texto": "Dia um.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L14",
-  "texto": "E, pelas regras da internet, o contador voltou pro zero.",
+  "texto": "Dia um.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L15",
-  "texto": "Três semanas depois, sobrou um só. Beber um copo d'água.",
+  "texto": "Dia um.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L16",
-  "texto": "E no dia vinte e dois, sem o calendário pra lembrar...",
+  "texto": "No fim do mês, a Cobaia já tinha feito o dia um onze vezes.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L17",
-  "texto": "...ela esqueceu esse também.",
+  "texto": "Dos dez hábitos, sobrou um. O copo d'água.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L18",
-  "texto": "De onde saiu esse número?",
+  "texto": "Até o dia em que ela esqueceu esse também.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L19",
-  "texto": "De um livro de mil novecentos e sessenta, escrito por um cirurgião plástico.",
+  "texto": "Mas de onde saiu esse número?",
   "guia_lentidao": 1.08
  },
  {
   "id": "L20",
-  "texto": "Ele percebeu que os pacientes levavam no mínimo uns vinte e um dias pra se acostumar com o rosto novo.",
+  "texto": "De um livro de mil novecentos e sessenta, escrito por um cirurgião plástico.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L21",
-  "texto": "Se acostumar com um nariz novo. Não criar um hábito.",
+  "texto": "Ele percebeu que os pacientes levavam no mínimo uns vinte e um dias pra se acostumar com o rosto novo.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L22",
-  "texto": "Com o tempo, \"no mínimo uns vinte e um dias\" virou \"vinte e um dias\". E \"rosto novo\" virou \"qualquer coisa\".",
+  "texto": "Se acostumar com um nariz novo. Não criar um hábito.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L23",
-  "texto": "Pesquisadores de uma universidade de Londres acompanharam quase cem pessoas por doze semanas.",
+  "texto": "Com o tempo, o \"no mínimo\" sumiu. E o \"nariz novo\" virou \"qualquer coisa\".",
   "guia_lentidao": 1.08
  },
  {
   "id": "L24",
-  "texto": "Cada uma escolheu um hábito só, e fazia sempre depois da mesma coisa. Tipo: um copo d'água depois do café da manhã.",
+  "texto": "Uma universidade de Londres fez o teste de verdade, com quase cem pessoas, durante doze semanas.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L25",
-  "texto": "Todo dia, elas respondiam se aquilo já estava automático.",
+  "texto": "Cada uma escolheu um hábito só, e fazia sempre depois da mesma coisa. Tipo: um copo d'água depois do café da manhã.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L26",
-  "texto": "Em média, o hábito ficou automático depois de sessenta e seis dias.",
+  "texto": "Todo dia, elas respondiam se aquilo já estava automático.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L27",
-  "texto": "Pra uns, dezoito. Pra outros, a previsão passou de oito meses.",
+  "texto": "Em média, o hábito ficou automático depois de sessenta e seis dias.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L28",
-  "texto": "Coisa simples, como beber água, ficou automática mais rápido do que exercício.",
+  "texto": "Pra uns, dezoito. Pra outros, a previsão passou de oito meses.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L29",
-  "texto": "E esquecer um dia quase não fez diferença.",
+  "texto": "Beber água virou automático antes de fazer exercício.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L30",
-  "texto": "Ninguém voltou pro zero.",
+  "texto": "E esquecer um dia quase não fez diferença.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L31",
-  "texto": "Em dois mil e vinte e quatro, uma revisão juntou vinte estudos sobre isso.",
+  "texto": "Ninguém precisou voltar pro dia um.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L32",
-  "texto": "A conclusão: uns dois meses pra começar a virar hábito. E pode levar quase um ano.",
+  "texto": "Em dois mil e vinte e quatro, uma revisão de vinte estudos chegou perto disso: uns dois meses pra começar a virar hábito. E às vezes, quase um ano.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L33",
-  "texto": "Então eu mudei o protocolo.",
+  "texto": "Então a Cobaia tentou do jeito do estudo.",
   "guia_lentidao": 1.08
  },
  {
@@ -171,71 +171,66 @@
  },
  {
   "id": "L35",
-  "texto": "A Cobaia escolheu o copo d'água. De novo.",
+  "texto": "O copo d'água, logo depois do despertador.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L36",
-  "texto": "O gatilho é o despertador. Tocou, copo d'água.",
+  "texto": "E nada de calendário.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L37",
-  "texto": "E nada de calendário. Esqueceu um dia, continua no dia seguinte.",
+  "texto": "Ela esqueceu no dia doze. E no dia trinta e um.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L38",
-  "texto": "Dia um.",
+  "texto": "E continuou no dia seguinte.",
   "guia_lentidao": 1.08
  },
  {
   "id": "L39",
-  "texto": "Dia trinta.",
-  "guia_lentidao": 1.08
- },
- {
-  "id": "L40",
   "texto": "Dia sessenta e seis.",
   "guia_lentidao": 1.08
  },
  {
-  "id": "L41",
+  "id": "L40",
   "texto": "O despertador tocou. E ela bebeu a água antes de abrir os olhos.",
   "guia_lentidao": 1.08
  },
  {
-  "id": "L42",
+  "id": "L41",
   "texto": "Nem ela percebeu.",
   "guia_lentidao": 1.08
  },
  {
-  "id": "L43",
+  "id": "L42",
   "texto": "Então, vinte e um dias criam um hábito?",
   "guia_lentidao": 1.08
  },
  {
-  "id": "L44",
+  "id": "L43",
   "texto": "Vinte e um dias são só o começo. O que funciona é um hábito de cada vez, pequeno, sempre depois da mesma coisa, por uns dois meses.",
   "guia_lentidao": 1.08
  },
  {
-  "id": "L45",
-  "texto": "E se esquecer um dia, não começa do zero. Começa do dia seguinte.",
+  "id": "L44",
+  "texto": "E esquecer um dia não te manda de volta pro dia um.",
   "guia_lentidao": 1.08
  },
  {
-  "id": "L46",
+  "id": "L45",
   "texto": "No próximo experimento: banho gelado. Dizem que muda tudo.",
   "guia_lentidao": 1.08
  },
  {
-  "id": "L47",
+  "id": "L46",
   "texto": "A Cobaia já está tremendo.",
   "guia_lentidao": 1.08
  },
  {
-  "id": "L48",
+  "id": "L47",
   "texto": "Se quiser acompanhar os próximos experimentos, se inscreve. A Cobaia já está inscrita. Agora é um hábito.",
   "guia_lentidao": 1.08
  }

@@ -39,6 +39,11 @@ Este é o caminho que o episódio 1 percorreu, já corrigido com o que aprendemo
 - **`falas.json`:** `[{ id: 'L1', texto: '...' }, ...]`, com exatamente o texto que vai ser dito. Números por extenso ou em algarismo, tanto faz: o alinhador converte "2003" em "dois mil e três".
 - **`textos.json`:** todo texto que aparece na tela (prancheta, etiquetas, carimbo). Nunca escreva texto de tela direto no código.
 - Rode `node` com `repeticao` (ver `11_referencias_e_materiais.md`) ou releia em voz alta, procurando palavras repetidas demais.
+- **Antes de mandar para o dono gravar**, compare a estrutura com os episódios anteriores:
+  - os primeiros 30 s funcionam para quem nunca viu o canal?
+  - a piada que repete e a virada são novas, ou é a mesma sequência do episódio anterior?
+  - O formato (experimento, estudo, carimbo, gancho) se mantém, mas o jeito de contar muda.
+- Para conferir repetição: `node ../referencia-bovonel/tools/repeticao.mjs <pasta>`, com um arquivo `narracao-texto.txt` na pasta (um parágrafo por bloco).
 
 ## 3. Gravação (o dono)
 

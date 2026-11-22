@@ -1,85 +1,95 @@
 # Episódio 2 · "21 dias para criar um hábito" · roteiro de produção
 
-**Versão 1 (22/11/2026), antes da gravação.** Texto para gravar: `GRAVAR.md`. Fontes: `FONTES.md`.
+**Versão 2 (22/11/2026), antes da gravação.** Texto para gravar: `GRAVAR.md` (47 falas). Fontes: `FONTES.md`.
 **Veredito:** **MITO.** O número não vem de um estudo sobre hábito, e os estudos dão uns dois meses, com muita variação.
-**Duração prevista:** 5 a 6 min. São cerca de 3 min de voz, mais as ações sem narração, como no episódio 1.
+**Duração prevista:** 5 a 6 min.
 
-## Por que este tema agora
+## O que mudou da v1 para a v2 (e por quê)
 
-- O episódio 1 termina anunciando este episódio (L46–L47: "dizem que são vinte e um dias pra criar um hábito. A Cobaia já começou a contar."). Quem chegar pelo episódio 1 encontra a continuação.
-- O "21 dias" é uma das promessas de autoajuda mais repetidas em português. O veredito surpreende e tem uma origem divertida (um cirurgião plástico e narizes novos).
-- Mostra o formato do canal pela segunda vez, com callbacks que criam série: "Experimento número dois", "Então eu mudei o protocolo", o despertador como gatilho, o calendário de 21 dias e o "se inscreve" no fim.
+A v1 repetia o episódio 1 passo a passo. Esse é o risco que derrubou o vídeo 05 do Bovonel ("muito repetitivo"). Com a fórmula sempre igual, o espectador já sabe o que vem, e o canal vira genérico.
+
+| Problema na v1 | Correção na v2 |
+|---|---|
+| Começava com "No último experimento...". Quem chega pela busca ou pela página inicial, sem ter visto o ep01, não entende os primeiros segundos, que são os mais importantes. | Começa direto na promessa ("Dizem que são vinte e um dias..."). A ligação com o ep01 fica só na imagem (o calendário "1/21" no vidro) e numa piada que funciona sozinha ("E acordar às cinco. De novo."). |
+| Mesma estrutura de dias do ep01 (1, 4, 9 piorando; 1, 30, 66 melhorando) e a mesma frase "Então eu mudei o protocolo". | A tentativa vira uma piada que repete: **"Dia um. Dia um. Dia um."**, ela recomeça sem parar ("fez o dia um onze vezes"). A segunda tentativa não é um placar de dias: ela **falha** (dias 12 e 31) e **continua**, que é a lição do estudo. Quem decide o método é a Cobaia ("tentou do jeito do estudo"), não o Pesquisador. |
+| A parte mais engraçada (os dez hábitos) passava rápido. | A lista dos dez hábitos ganhou uma fala inteira (L5) e uma montagem do caos. |
+| A frase do estudo ("ninguém voltou pro zero") não ligava com a piada. | "Ninguém precisou voltar pro dia um." fecha a piada da repetição com o dado científico, e o veredito repete a ideia (L44). |
+
+**Regra que vale para todos os episódios** (registrada no manual): o formato do canal (experimento, estudo, carimbo, gancho) se mantém, mas **o jeito de contar muda a cada episódio**. Cada episódio tem a sua piada que repete e a sua virada. E **os primeiros 30 s funcionam para quem nunca viu o canal.**
 
 ## Mapa de retenção
 
 | Tempo aprox. | O que segura o espectador |
 |---|---|
-| 0–12 s | Continuação direta do ep01: o calendário "1/21" no vidro. A promessa em uma frase. |
-| 12–25 s | **Primeira gag:** "Então a Cobaia escolheu um." Pausa. "Ou dez." Uma lista enorme se desenrola até o chão. |
-| 25–40 s | Protocolo na prancheta, com vinheta: "Experimento número dois". |
-| 40–80 s | Regra de três (dias 1, 4 e 9): 10 de 10, 6 de 10 e o dia esquecido. O "contador volta pro zero": a Cobaia rasga o calendário. |
-| 80–100 s | **Virada falsa:** três semanas seguidas de um hábito só... e no dia 22 ela passa direto pelo copo d'água. |
-| 100–135 s | A origem do número: a prancheta vira a ficha de um cirurgião plástico, com um nariz novo e um curativo. "Se acostumar com um nariz novo. Não criar um hábito." |
-| 135–200 s | O estudo de Londres: a curva da automaticidade desenhada à mão, com mini-Cobaias andando nela (uma chega em 18 dias, outra ainda subindo em 254). Água mais rápida que abdominais. "Ninguém voltou pro zero." |
-| 200–215 s | A revisão de 2024: "dois meses... quase um ano". |
-| 215–240 s | "Então eu mudei o protocolo", a mesma frase do ep01. Um hábito só, gatilho no despertador. |
-| 240–290 s | **Tentativa certa** (dias 1, 30 e 66): no dia 66 ela bebe a água antes de abrir os olhos. |
-| 290–320 s | Silêncio, carimbo **MITO**, e a receita em 3 linhas. |
-| 320–345 s | Gancho: banho gelado (a Cobaia tremendo de toalha) e "agora é um hábito". |
+| 0–8 s | A promessa em uma frase. "Qualquer hábito." |
+| 8–25 s | **Primeira gag:** "Escolheu um... ou dez." A lista se desenrola até o chão, lida sem emoção, e termina em "acordar às cinco. De novo." |
+| 25–35 s | Protocolo na prancheta, com vinheta. A regra: "falhou um dia, volta pro dia um". |
+| 35–60 s | Dias 1 a 4 em montagem rápida, cada vez pior (10/10, 9/10, dormindo no livro, esqueceu o diário). |
+| 60–80 s | **A piada que repete:** "Dia um. Dia um. Dia um." Calendários rasgados se acumulam no chão. "Onze vezes." |
+| 80–95 s | Sobra o copo d'água, e ela esquece esse também. A câmera fica no copo cheio. |
+| 95–130 s | **A origem:** a ficha do cirurgião plástico de 1960, com o nariz novo. "Se acostumar com um nariz novo. Não criar um hábito." |
+| 130–195 s | O estudo: a curva desenhada à mão, com mini-Cobaias (água chega cedo, abdominal sobe devagar, uma tropeça e não cai). "Ninguém precisou voltar pro dia um." |
+| 195–210 s | A revisão de 2024: régua "21 dias · 2 meses · quase 1 ano". |
+| 210–230 s | A Cobaia rasga a lista dos dez e guarda um post-it: "ÁGUA". Copo ao lado do despertador. O calendário sai do vidro. |
+| 230–270 s | **Segunda tentativa:** ela esquece no dia 12 e no 31, e no dia seguinte bebe a água assim mesmo. No dia 66, de olhos fechados. |
+| 270–300 s | Silêncio, carimbo **MITO** e a receita em 3 linhas. |
+| 300–325 s | Gancho: banho gelado, a Cobaia tremendo de toalha. "Agora é um hábito." |
 | últimos 12 s | Tela final, igual à do ep01. |
 
 ## Blocos e imagem
 
-**Bloco 1 · A promessa (L1–L7)**
-- Abertura no habitat de manhã, com a etiqueta "DIA 1/21" do fim do ep01 no vidro e o calendário de 21 dias (`AC.calendario`, que já existe).
-- L4–L5: a luva entrega uma folha de "HÁBITO NOVO". A Cobaia olha para a câmera, puxa a folha e ela se desenrola como um pergaminho até o chão: 10 itens (beber água, correr, meditar, ler 30 páginas, 50 flexões, acordar às 5 (riscado, callback), diário, sem açúcar, inglês, dormir cedo).
-- L6: prancheta "EXPERIMENTO Nº 02 / 10 hábitos / 21 dias", com vinheta.
-- L7: a Cobaia de faixa na cabeça, "determinada".
+**Bloco 1 · A promessa (L1–L8)**
+- Habitat de manhã. No vidro, a etiqueta "DIA 1/21" e o calendário do fim do ep01 (`AC.calendario`). Quem viu o ep01 reconhece; quem não viu não perde nada.
+- L3–L4: a luva entrega uma folha de "HÁBITO NOVO". A Cobaia olha para a câmera, puxa, e a folha se desenrola como um pergaminho até o chão.
+- L5: a câmera desce pela lista conforme cada item é falado (`T.W`).
+- L6: o último item, "acordar às 5", é escrito pela própria Cobaia. Olhar para a câmera.
+- L7–L8: prancheta "EXPERIMENTO Nº 02 / 10 hábitos / 21 dias", com vinheta. Embaixo, em vermelho: "falhou = DIA 1".
 
-**Bloco 2 · Tentativa ingênua (L8–L17)**
-- **Dia 1:** montagem rápida, com cortes de 0,4 s presos às palavras, dos 10 hábitos. Ela termina com uma lista de 10 ✓ e o placar "10/10" num papel no vidro.
-- **Dia 4:** "6/10", olheira, o livro aberto na cara, a toalha de ginástica no chão.
-- **Dia 9:** o calendário com um dia sem X. L14: ela rasga o calendário e prende um novo, "DIA 1".
-- **L15–L17:** 21 dias depois, a lista virou um post-it só, "ÁGUA". No dia 22, sem calendário, ela passa reto pelo copo, que fica cheio no criado-mudo. A câmera fica no copo.
+**Bloco 2 · A tentativa (L9–L18)**
+- **L9–L12:** montagem rápida, com cortes presos às palavras. Placar no vidro (10/10, 9/10). L11: ela dormindo com a cara no livro de inglês. L12: o diário fechado em cima do criado-mudo.
+- **L13–L15:** a mesma ação três vezes, cada vez mais rápida e mais cansada: ela arranca o calendário, prende um novo e escreve "DIA 1". Os calendários rasgados se acumulam no chão. O plano é o mesmo, e só a pilha e a olheira crescem.
+- **L16:** a pilha de calendários, e a luva conta com o dedo.
+- **L17–L18:** a lista virou um post-it, "ÁGUA". Ela passa reto pelo copo cheio, que fica parado no plano.
 
-**Bloco 3 · A origem (L18–L22)**
-- A prancheta vira a "FICHA DO PACIENTE · 1960": o desenho de um nariz antes e depois, com curativo, e "21 dias" escrito em cima.
-- L21: o "21 dias" ganha uma flecha para "SE ACOSTUMAR" e um X sobre "HÁBITO".
-- L22: o "no mínimo" é apagado com borracha, e "rosto novo" é riscado e reescrito como "qualquer coisa".
+**Bloco 3 · A origem (L19–L23)**
+- A prancheta vira a "FICHA DO PACIENTE · 1960": o desenho do nariz antes e depois, com curativo, e "no mínimo uns 21 dias" escrito em cima.
+- L22: uma flecha liga "21 dias" a "SE ACOSTUMAR", e "HÁBITO" leva um X.
+- L23: a borracha apaga o "no mínimo", e "nariz novo" é riscado e reescrito como "qualquer coisa".
 
-**Bloco 4 · O estudo (L23–L32)**
+**Bloco 4 · O estudo (L24–L32)**
 - Cabeçalho "Lally et al., 2010 · Londres", e "96 pessoas · 12 semanas".
 - Eixo "automático?" × "dias". A curva sobe rápido e achata, desenhada pela caneta no ritmo da fala.
-- Mini-Cobaias: uma com copo d'água chega no topo cedo (18 dias); uma fazendo abdominais sobe mais devagar (×1,5). Marcas em 66 e 254.
-- L29–L30: uma mini-Cobaia tropeça (um dia esquecido), mas a curva quase não cai. "Ninguém voltou pro zero" e um olhar para a Cobaia grande.
-- L31–L32: régua de tempo "21 dias · 2 meses · quase 1 ano".
+- Mini-Cobaias: a do copo d'água chega no topo cedo (18); a dos abdominais sobe mais devagar. Marcas em 66 e em "8 meses".
+- L30–L31: uma mini-Cobaia tropeça (um dia esquecido) e a curva quase não cai. "Ninguém precisou voltar pro dia um", com a câmera indo para a Cobaia grande, que olha para a pilha de calendários.
+- L32: régua de tempo "21 dias · 2 meses · quase 1 ano".
 
-**Bloco 5 · Protocolo novo (L33–L37)**
-- Prancheta: o "10 hábitos" riscado em zigue-zague (callback do ep01), "1 HÁBITO · PEQUENO · SEMPRE DEPOIS DA MESMA COISA".
-- No habitat: a luva põe um copo d'água ao lado do despertador no criado-mudo. O calendário sai do vidro.
+**Bloco 5 · Do jeito do estudo (L33–L36)**
+- Desta vez quem decide é a Cobaia. Ela rasga a lista dos dez e guarda só o post-it "ÁGUA".
+- A luva põe o copo ao lado do despertador. A Cobaia tira o calendário do vidro sozinha.
 
-**Bloco 6 · Tentativa certa (L38–L42)**
-- **Dia 1:** o despertador toca, ela olha para o copo, lembra e bebe com esforço.
-- **Dia 30:** bebe sem pensar muito, ainda meio dormindo.
-- **Dia 66:** o despertador toca e ela, de olhos fechados, estica a mão, bebe a água e volta a dormir. L42: abre um olho e não entende por que o copo está vazio.
+**Bloco 6 · Segunda tentativa (L37–L41)**
+- **L37:** dois cortes curtos. No dia 12, o copo fica cheio. No dia 31, também. A Cobaia olha para a câmera, preocupada.
+- **L38:** no dia seguinte, o despertador toca e ela bebe. Sem rasgar nada, sem recomeçar.
+- **L39–L41:** dia 66. O despertador toca e ela, de olhos fechados, estica a mão, bebe a água e volta a dormir. L41: ela abre um olho e não entende por que o copo está vazio.
 
-**Bloco 7 · Veredito (L43–L45)**
+**Bloco 7 · Veredito (L42–L44)**
 - Prancheta, silêncio de 0,6 s e carimbo **MITO**.
-- Receita com ✓ desenhados: "1 hábito por vez", "sempre depois da mesma coisa", "uns 2 meses", "esqueceu? continua amanhã".
+- Receita com ✓ desenhados: "1 hábito por vez", "sempre depois da mesma coisa", "uns 2 meses". L44: "esqueceu? continua amanhã", e a pilha de calendários aparece riscada no canto da folha.
 
-**Bloco 8 · Gancho e fim (L46–L48)**
-- A etiqueta do vidro troca para "PRÓXIMO: BANHO GELADO". A Cobaia de toalha, tremendo (gesto novo: tremer).
-- L48: ficha de inscrição com "Inscrita: a Cobaia ✓ (66 dias: automático)".
+**Bloco 8 · Gancho e fim (L45–L47)**
+- A etiqueta do vidro troca para "PRÓXIMO: BANHO GELADO". A Cobaia de toalha, tremendo.
+- L47: ficha de inscrição com "Inscrita: a Cobaia ✓ (dia 66: automático)".
 - Tela final de 12 s, igual à do ep01.
 
-## Peças novas do motor (tudo na produção, sem atrasar a gravação)
+## Peças novas do motor
 
-1. Copo d'água (cheio, vazio, na mão) e a mão segurando o copo junto da boca.
-2. Lista-pergaminho que se desenrola, post-it, faixa de cabeça e toalha.
-3. Gesto "tremer" (frio) e "beber" (inclina a cabeça).
-4. Página "ficha do paciente" com o nariz antes e depois, e a borracha que apaga escrita no caderno.
-5. Montagem rápida do dia 1: cortes curtos presos às palavras, com câmera viva em cada um.
-6. Carimbo "MITO" (o mesmo carimbo, outra palavra).
+1. Copo d'água (cheio, vazio, na mão) e o gesto "beber" (a cabeça inclina).
+2. Lista-pergaminho que se desenrola, post-it, livro aberto na cara.
+3. Calendário rasgável e a pilha que cresce. A pilha guarda quantas vezes ela recomeçou e reaparece no veredito.
+4. Gesto "tremer" (frio) e toalha.
+5. Página "ficha do paciente" (nariz antes e depois) e a borracha que apaga no caderno.
+6. Montagem rápida com cortes curtos presos às palavras.
+7. Carimbo "MITO" (o mesmo carimbo, outra palavra).
 
 ## Regras que valem (do manual)
 

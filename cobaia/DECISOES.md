@@ -181,3 +181,20 @@ A correção de +68 ms continua a melhor: testei 40 e 90 ms e as duas pioraram. 
 - **[DECIDIDO]** O gancho do ep03 é "banho gelado" (BIBLIA §11, item 2). O dono pode trocar antes de gravar.
 - **[PENDENTE, dono]** Gravar `episodios/ep02-21-dias/GRAVAR.md`.
 - **[PENDENTE, Kiro]** Peças novas do motor listadas no `ROTEIRO.md`, e a produção sobre a gravação.
+
+## 22/11/2026 · episódio 2, roteiro v2 (antes da gravação)
+
+- **[DONO]** O ep01 está programado para hoje, 18h30. Ele perguntou, como espectador, se o canal não cai no genérico, "com um vídeo empurrando o outro", e lembrou que isso já aconteceu com o Bovonel. Preferiu corrigir antes de gravar.
+- **[TESTADO]** Análise honesta da v1:
+  - O tema e a origem do número são fortes.
+  - A estrutura repetia o ep01 passo a passo. No Bovonel, o dono achou o roteiro do vídeo 05 "muito repetitivo" (`referencia-bovonel/ARQUIVO_MESTRE_DO_CANAL.md`).
+  - A fala L1 ("No último experimento...") excluía quem chega sem ter visto o ep01. O YouTube recomenda cada vídeo sozinho, então isso era um erro.
+- **[DECIDIDO] Roteiro v2** (47 falas):
+  - começa direto na promessa;
+  - a lista dos dez hábitos virou fala;
+  - piada nova que repete ("Dia um. Dia um. Dia um.", "onze vezes");
+  - o dado do estudo fecha a piada ("Ninguém precisou voltar pro dia um.");
+  - a segunda tentativa tem falhas e continuação;
+  - quem decide o método é a Cobaia.
+  - `repeticao.mjs`: de 13 para 9 avisos. Os que sobraram são de propósito (a pergunta do veredito espelha a promessa, e a receita repete a regra do estudo).
+- **[DECIDIDO]** Regra para todos os episódios, no manual: o formato fica e o jeito de contar muda; os primeiros 30 s funcionam para quem nunca viu o canal.
