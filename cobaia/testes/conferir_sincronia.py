@@ -4,7 +4,7 @@
 import json, sys, wave
 import numpy as np
 
-ep = 'episodios/ep01-acordar-5h/narracao/'
+ep = 'episodios/' + (sys.argv[2] if len(sys.argv) > 2 else 'ep01-acordar-5h') + '/narracao/'
 d = json.load(open(sys.argv[1] if len(sys.argv) > 1 else ep + 'tempos.json'))
 w = wave.open(ep + 'voz48k.wav')
 sr = w.getframerate(); n = w.getnframes(); ch = w.getnchannels()
@@ -18,8 +18,9 @@ def onset(t0, janela=0.6):
     a = max(0, int((t0 - janela) * 100)); b = min(len(db), int((t0 + janela) * 100))
     seg = db[a:b] > limiar
     # primeira subida depois de pelo menos 150 ms de silêncio
-    for i in range(15, len(seg)):
-        if seg[i] and not seg[i - 15:i].any():
+    for i in range(15, len(seg) - 8):
+        # voz de verdade: pelo menos 80 ms seguidos acima do limiar (estalos de boca duram 10 a 30 ms)
+        if seg[i] and not seg[i - 15:i].any() and seg[i:i + 8].all():
             return (a + i) / 100
     return None
 erros = []

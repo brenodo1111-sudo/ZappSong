@@ -1,0 +1,56 @@
+origem: entrada/cobaia02.mp3
+duração: 249.10 s
+trechos de voz encontrados: 67 para 49 falas
+palavras do texto reconhecidas: 459/482 (95%)
+ajuste dos inícios (correção de 68 ms e bordas): médio 92 ms, máximo 1525 ms
+palavras reancoradas nas pausas internas: 222
+fronteiras: pelo texto (transcrição do arquivo inteiro, 93% das palavras casaram)
+L1: 0.00–3.72 s · ouvido: dizem que sao vinte e um dias pra criar um habito
+L2: 3.86–7.90 s · ouvido: qualquer habito so nao dizem quem disse isso
+L3: 8.51–11.37 s · ouvido: entao a cobaia escolheu um
+L4: 11.91–13.22 s · ouvido: ou dez
+L5: 14.19–27.32 s · ouvido: academia ingles ler um livro por mes meditar guardar dinheiro largar o celular nada de acucar dormir cedo beber agua
+L6: 28.14–31.19 s · ouvido: e acordar as cinco de novo
+L7: 31.39–37.99 s · ouvido: experimento numero dois dez habitos durante vinte e um dias
+L8: 37.99–43.70 s · ouvido: e a regra da internet falhou um dia volta pro dia um
+L9: 45.46–48.06 s · ouvido: dia um dez de dez
+L10: 48.59–51.28 s · ouvido: dia dois nove de dez
+L11: 51.44–55.42 s · ouvido: dia tres ela dormiu em cima do livro de ingles
+L12: 55.67–58.84 s · ouvido: pega o celular so pra ver a hora
+L13: 59.60–60.40 s · ouvido: jao
+L14: 61.05–62.59 s · ouvido: dia um
+L15: 63.27–64.13 s · ouvido: dia um
+L16: 66.94–72.61 s · ouvido: no fim do mes a cobaia ja tinha feito o dia um onze vezes
+L17: 73.77–76.63 s · ouvido: o que nem dieta sempre recomeca na segunda
+L18: 77.02–81.96 s · ouvido: dos dez habitos sobrou um o copo de agua
+L19: 82.77–86.08 s · ouvido: mas
+L20: 86.15–88.00 s · ouvido: mas de onde saiu esse numero
+L21: 88.50–93.61 s · ouvido: de um livro de mil novecentos e sessenta escrito por um cirurgiao plastico
+L22: 93.65–100.54 s · ouvido: ele percebeu que os pacientes levavam no minimo uns vinte e um dias pra se acostumar com o rosto novo
+L23: 101.42–105.69 s · ouvido: se acostumar com um nariz novo nao criar um habito
+L24: 105.99–112.94 s · ouvido: com o tempo o no minimo sumiu e o nariz novo virou qualquer coisa
+L25: 113.40–119.46 s · ouvido: uma universidade de londres fez o teste de verdade com quase cem pessoas durante doze semanas
+L26: 119.65–128.88 s · ouvido: cada um escolheu um habito so e fazia sempre depois da mesma coisa tipo um copo d agua depois do cafe
+L27: 130.37–136.06 s · ouvido: todo dia elas respondiam se aquilo ja estava automatico
+L28: 136.93–143.14 s · ouvido: em media o habito ficou automatico depois de sessenta e seis dias
+L29: 144.76–147.61 s · ouvido: tres vezes o que a cobaia tinha planejado
+L30: 147.82–152.90 s · ouvido: pra uns dezoito pra outros a previsao passou de oito meses
+L31: 154.66–158.94 s · ouvido: beber agua virou automatico antes de fazer exercicio
+L32: 159.04–163.35 s · ouvido: e esquecer um dia quase nao fez diferenca
+L33: 165.10–167.37 s · ouvido: ninguem precisou voltar pro dia um
+L34: 168.58–180.51 s · ouvido: em dois mil e vinte e quatro uma revisao de vinte estudos chegou perto disso uns dois meses pra comecar a virar habito e as vezes quase um ano
+L35: 180.72–183.11 s · ouvido: a cobaia entou do jeito do estudo
+L36: 183.43–188.28 s · ouvido: um habito so pequeno sempre depois da mesma coisa
+L37: 189.10–192.19 s · ouvido: o copo d agua logo depois do despertador
+L38: 192.56–194.27 s · ouvido: e nada de calendario
+L39: 194.43–197.65 s · ouvido: ela esqueceu no dia doze e no dia trinta e um
+L40: 197.65–201.10 s · ouvido: e continuou no dia seguinte
+L41: 201.70–203.58 s · ouvido: dia sessenta e seis
+L42: 203.92–208.95 s · ouvido: o despertador ococou e ela bebeu a agua antes de abrir os olhos
+L43: 208.95–211.27 s · ouvido: nem ela percebeu
+L44: 211.30–214.61 s · ouvido: entao vinte e um dias criam um habito
+L45: 214.73–225.87 s · ouvido: vinte e um dias sao so o comeco o que funciona e um habito de cada vez pequeno sempre depois da mesma coisa por uns dois meses
+L46: 226.43–231.09 s · ouvido: e esquecer um dia nao te manda de volta pro dia um
+L47: 232.57–237.46 s · ouvido: no proximo experimento banho gelado dizem que muda tudo
+L48: 238.51–240.35 s · ouvido: a cobaia ja esta tremendo
+L49: 241.17–249.10 s · ouvido: se quiser acompanhar os proximos experimentos se inscreve a cobaia ja esta inscrita agora e um habito

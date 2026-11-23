@@ -127,7 +127,33 @@ def regioes_de_fala(x, abaixo=40, junta=0.3, minimo=0.12):
     return [r for r in out if r[1] - r[0] >= minimo]
 
 
-def ancorar_nas_pausas(x, ini, fim, palavras):
+# menor pausa (s) que conta como separação dentro de uma fala. 0,3 s serviu no ep01 (pausas longas);
+# no ep02 o dono leu mais corrido e as listas têm pausas de ~0,2 s. VOZ_PAUSA muda o valor.
+PAUSA_INTERNA = float(os.environ.get('VOZ_PAUSA', '0.18'))
+
+
+def encostar_na_voz(x, ini, fim, palavras):
+    """Fronteira de fala caída no meio de um silêncio (método por texto, fala corrida): o início vai
+    para onde a voz começa e o fim para onde ela termina. Sem isso a primeira palavra fica adiantada
+    até 0,5 s (ep02: L38, L40, L43)."""
+    a, b = int(ini * SR), int(fim * SR)
+    regs = regioes_de_fala(x[a:b], junta=0.12, minimo=0.05)
+    if not regs:
+        return ini, fim, palavras
+    n_ini = ini + max(0.0, regs[0][0] - 0.03)
+    n_fim = ini + min(fim - ini, regs[-1][1] + 0.05)
+    d = n_ini - ini
+    out = [dict(p) for p in palavras]
+    if out and d > 0.05:
+        out[0]['ini'] = round(max(out[0]['ini'], n_ini + 0.015), 3)
+        for k in range(1, len(out)):
+            out[k]['ini'] = round(max(out[k]['ini'], out[k - 1]['ini'] + 0.04), 3)
+            out[k]['fim'] = round(max(out[k]['fim'], out[k]['ini'] + 0.04), 3)
+        out[0]['fim'] = round(max(out[0]['fim'], out[0]['ini'] + 0.04), 3)
+    return round(n_ini, 3), round(n_fim, 3), out
+
+
+def ancorar_nas_pausas(x, ini, fim, palavras, pausa=None):
     """Corrige as palavras de uma fala usando as pausas internas (v6, 22/11/2026).
 
     O Whisper erra até 0,45 s a primeira palavra depois de uma pausa (estica a palavra por cima
@@ -135,8 +161,9 @@ def ancorar_nas_pausas(x, ini, fim, palavras):
     contíguo de palavras (programação dinâmica: custo = quanto as palavras caem fora do trecho,
     com bônus para cortar em pontuação) e o grupo é esticado para caber exatamente no trecho.
     Trechos curtos sem palavra (respiração, estalo) podem ficar vazios."""
+    pausa = PAUSA_INTERNA if pausa is None else pausa
     a, b = int(ini * SR), int(fim * SR)
-    regs = [[ini + r0, ini + r1] for r0, r1 in regioes_de_fala(x[a:b], junta=0.3, minimo=0.06)]
+    regs = [[ini + r0, ini + r1] for r0, r1 in regioes_de_fala(x[a:b], junta=pausa, minimo=0.06)]
     n, R = len(palavras), len(regs)
     if R < 2 or n < 2:
         return palavras, 0
@@ -183,6 +210,12 @@ def ancorar_nas_pausas(x, ini, fim, palavras):
             continue
         esc = (s1 - s0) / (p1 - p0)
         if not (0.55 <= esc <= 1.8):
+            # o trecho tem respiração ou estalo junto: não estica, só põe a primeira palavra no início da voz
+            d = s0 - p0
+            if abs(d) <= 0.5:
+                for k in range(i, j):
+                    out[k]['ini'], out[k]['fim'] = round(palavras[k]['ini'] + d, 3), round(palavras[k]['fim'] + d, 3)
+                mexidas += sum(1 for k in range(i, j)) if abs(d) > 0.08 else 0
             continue
         for k in range(i, j):
             na = s0 + (palavras[k]['ini'] - p0) * esc
@@ -466,6 +499,7 @@ def alinhar(ep, origem):
             ant = s
             deslocs.append(abs(s - s0))
             palavras.append({'p': p, 'ini': round(s, 3), 'fim': round(max(s + 0.04, min(e, fim)), 3)})
+        ini, fim, palavras = encostar_na_voz(x, ini, fim, palavras)
         palavras, mx = ancorar_nas_pausas(x, ini, fim, palavras)
         ancoradas += mx
         saida['linhas'][f['id']] = {'ini': round(ini, 3), 'fim': round(fim, 3), 'palavras': palavras}
@@ -562,6 +596,7 @@ if __name__ == '__main__':
         d = json.load(open(os.path.join(nar, 'tempos.json')))
         tot = 0
         for lid, l in d['linhas'].items():
+            l['ini'], l['fim'], l['palavras'] = encostar_na_voz(x, l['ini'], l['fim'], l['palavras'])
             l['palavras'], mx = ancorar_nas_pausas(x, l['ini'], l['fim'], l['palavras'])
             tot += mx
         json.dump(d, open(os.path.join(nar, 'tempos.json'), 'w'), ensure_ascii=False, indent=1)
