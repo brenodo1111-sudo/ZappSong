@@ -1,0 +1,6 @@
+palavras depois de pausa: 64; erro médio 39 ms; mediana 10 ms; >150 ms: 5
+  L4 "Ou" marcado 11.94 voz 12.31 (-375 ms)
+  L10 "Dia" marcado 48.63 voz 48.99 (-355 ms)
+  L21 "escrito" marcado 91.82 voz 91.57 (+247 ms)
+  L44 "hábito?" marcado 214.28 voz 214.75 (-470 ms)
+  L45 "sempre" marcado 222.25 voz 221.91 (+345 ms)

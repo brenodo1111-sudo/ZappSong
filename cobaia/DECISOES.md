@@ -213,3 +213,27 @@ A correção de +68 ms continua a melhor: testei 40 e 90 ms e as duas pioraram. 
   1. existe uma pergunta aberta nos primeiros 15 s?
   2. o espectador se reconhece na tentativa da Cobaia?
   3. há mais de ~30 s seguidos só de informação, sem reação da Cobaia?
+
+## 23/11/2026 · episódio 2 produzido (v1) com a narração do dono
+
+- **[DONO]** Enviou `Cobaia02.mp3` (raiz da `main`), copiado para `cobaia/entrada/cobaia02.mp3`. São 4 min 9 s e 49 falas, todas na ordem e sem regravações. Desta vez a leitura foi mais corrida: pausa mediana de 0,6 s entre falas (no ep01 eram 2,6 s).
+- **[TESTADO] Alinhamento:**
+  - O método híbrido errou fronteiras por uma fala (L1/L2, L10/L11, L35 a L44) por causa das pausas curtas.
+  - O método por texto (`VOZ_SEPARA=texto`) acertou todas: 96% das palavras.
+  - Duas melhorias no `voz.py`, que valem para todo episódio:
+    - `encostar_na_voz`: a fronteira que cai num silêncio é puxada para onde a voz começa;
+    - pausa interna de 0,18 s (antes 0,3), e grupos que não cabem no trecho são só deslocados, não esticados.
+  - `conferir_sincronia.py` agora ignora estalos de boca (exige 80 ms de voz).
+  - Resultado: ep02 com erro médio de 39 ms e mediana de 10 ms. O ep01, medido de novo com as mesmas regras, ficou em 21 a 26 ms, então nada piorou.
+- **[TESTADO]** Conferência da voz depois do corte: o mix final foi transcrito e comparado com o roteiro, com 93% de casamento. As diferenças são erros do reconhecedor ("pra"/"para", "cobaia"/"kobay") e um trecho que o dono disse diferente: "depois do café" em vez de "depois do café da manhã" (L26). O texto da L26 foi ajustado ao que ele disse, para a legenda bater.
+- **[DECIDIDO] Peças novas:**
+  - `motor/objetos.js`: copo d'água, lista comprida pendurada no vidro, post-it, papel amassado e pilha, marcas de giz, lista de caixinhas, toalha na cabeça e nariz desenhado à mão.
+  - Gestos `tremer` e `beber`.
+  - Sons `rasga`, `amassa`, `vidro`, `gole` e `dentes`.
+- **[DECIDIDO] Mixagem:**
+  - Despertador curto (0,55 s) e abaixo da voz (−23 dB), porque é gatilho, não susto.
+  - Carimbo a −9 dB. Tique só nas cenas de quarto.
+- **Medidas da v1:** 4 min 38 s; −14,1 LUFS; pico real −2,0 dBTP; alcance das mãos 0,0 px em todos os contatos; QA de quadros com 2 avisos, ambos de objeto cruzando a borda durante um movimento de câmera.
+- Entregue em `entregas/ep02/`: 6 partes de 53 a 83 MB, cópia 720p de 23 MB, legendas e `COMO_JUNTAR.md`.
+- **[PENDENTE, dono]** Assistir e dar retorno.
+- **[PENDENTE, Kiro]** Thumbnails e pacote de publicação do ep02 (depois da aprovação do vídeo, como manda o manual).

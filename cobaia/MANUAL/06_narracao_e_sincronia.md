@@ -34,6 +34,14 @@ A narração é do dono e manda no tempo do episódio. As ações acontecem nas 
    - `tempos.json`: `{ linhas: { L1: { ini, fim, palavras: [{ p, ini, fim }] } } }`;
    - `relatorio.txt`: o que foi ouvido por fala, a porcentagem reconhecida e a menor pausa entre falas.
 
+### Leitura corrida (episódio 2)
+
+No ep02 o dono leu mais rápido: a pausa mediana entre falas foi de 0,6 s (no ep01, 2,6 s).
+- O método híbrido trocou fronteiras de lugar. Use `VOZ_SEPARA=texto`, que acertou todas as falas.
+- O `voz.py` também prende a fronteira na voz real (`encostar_na_voz`) e usa pausa interna de 0,18 s (`VOZ_PAUSA` muda o valor).
+- **Escolha do método:** rode o padrão. Se o `relatorio.txt` mostrar "fronteiras sem pausa clara" ou um "ouvido" com palavras da fala vizinha, rode de novo com `VOZ_SEPARA=texto` e compare com `conferir_sincronia.py`.
+- **Depois do render**, transcreva o mix final (`testes/transcrever.py saida/<ep>/<ep>_vN.wav`) e compare com o roteiro. Isso acha palavra cortada na emenda e trecho que o dono disse diferente (ep02: "depois do café", na L26).
+
 ### Metas medidas no episódio 1
 
 | Medida | Valor |

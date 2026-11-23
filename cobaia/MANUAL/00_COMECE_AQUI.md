@@ -79,4 +79,4 @@ O manual **precisa ser atualizado a cada episódio** e sempre que uma solução 
 |---|---|---|---|---|---|
 | 0 | `episodios/ep00-piloto` | Piloto (acordar às 5h, só o ato 1) | v1 | 1:28 | `entregas/ep00-piloto_v1_720p.mp4` |
 | 1 | `episodios/ep01-acordar-5h` | Acordar às 5 da manhã muda sua vida? | v7 (22/11/2026) | 6:03 | `entregas/ep01/` (8 partes 1080p + 720p) |
-| 2 | `episodios/ep02-21-dias` | 21 dias para criar um hábito (veredito: MITO) | roteiro v3, esperando a gravação | ~5–6 min | — |
+| 2 | `episodios/ep02-21-dias` | 21 dias para criar um hábito (veredito: MITO) | v1 (23/11/2026), esperando o retorno do dono | 4:38 | `entregas/ep02/` (6 partes 1080p + 720p) |
