@@ -1,6 +1,6 @@
 # Ficha Suno · ep01 · "Ainda é esse número?"
 
-**Para copiar fácil:** a mesma ficha está em arquivos de texto nesta pasta (`1_LEIA_PRIMEIRO.txt`, `2_letra.txt`, `3_estilos.txt`, `4_excluir_estilos.txt`) e num pacote só, `ficha_ep01.zip`. Os links estão no `../../BAIXAR.md`. Se mudar a letra ou os estilos aqui, gere os .txt e o zip de novo.
+**Para copiar fácil:** a mesma ficha está em arquivos de texto nesta pasta (`1_LEIA_PRIMEIRO.txt`, `2_letra.txt`, `3_estilos.txt`, `4_excluir_estilos.txt`). Os links estão no `../../BAIXAR.md`. Se mudar a letra ou os estilos aqui, gere os .txt de novo.
 
 A história está em `../../episodios/ep01/IDEIAS.md` (ideia 1, modo B). Os nomes dos controles estão no `../../referencias/suno/SUNO.md`.
 

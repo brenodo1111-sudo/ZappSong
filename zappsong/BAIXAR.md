@@ -2,11 +2,7 @@
 
 ## Agora: a música do episódio 1 para o Suno
 
-**Jeito mais fácil:** baixe o pacote, abra o `1_LEIA_PRIMEIRO.txt` e siga a lista.
-
-**⬇ [Baixar o pacote do ep01 (zip)](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/musicas/ep01/ficha_ep01.zip)** (o download começa sozinho)
-
-Ou copie direto do GitHub, sem baixar nada: abra o arquivo e clique no ícone de copiar ("Copy raw file", os dois quadradinhos no canto direito). Depois cole no Suno.
+Clique no link, depois no ícone de copiar ("Copy raw file", os dois quadradinhos no canto direito do arquivo) e cole no Suno.
 
 | Passo | Arquivo | Onde vai no Suno |
 |---|---|---|
