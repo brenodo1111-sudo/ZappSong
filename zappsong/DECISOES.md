@@ -23,3 +23,18 @@ Registro com data; a mais nova vale. Rótulos: **[DONO]** frase ou decisão do d
 - **[TESTADO]** Erro achado no protótipo: `som.env(x, fn)` passa **segundos** para `fn`, não 0..1. Os envelopes escritos como 0..1 deixavam a trilha "inchando" e cortando a cada acorde. Corrigido. Regra: nos sons, o envelope recebe o tempo em segundos.
 - **[PROPOSTA]** Direção, identidade (logo A recomendado), dupla fixa em temporada, três modos narrativos e o plano de Shorts estão em `PROPOSTA.md`. Aguardando o dono.
 - **[PENDENTE, dono]** As capturas do Suno, a foto dele com a autorização, a imagem da personagem, as decisões do `PROPOSTA.md` §9.
+
+## 24/11/2026 · retorno do dono sobre a proposta
+
+- **[DONO]** "acredito que seja melhor com personagens diferentes": **antologia**, com personagens novos a cada vídeo. Pode ter "só homem cantando os dois", ou os dois juntos (dueto). Citou como referências o Biollo ("Ainda te amo", "Olha pra mim", conversas com a letra passando) e o Beluga (canal só de conversa que "quebrou o algoritmo"), e pediu que a pesquisa seja feita pela Kiro.
+- **[TESTADO]** Pesquisa em `REFERENCIAS.md`:
+  - Biollo: de 17 a 48 milhões nos vídeos com a conversa na tela, contra 10 mil a 118 mil nos recentes, com o cantor filmado;
+  - as thumbnails dele são a própria conversa, com uma frase-gancho, e os nomes das músicas são frases de conversa;
+  - Beluga: de 0,5 a 41 milhões, com ~3 min, premissa no título e o mesmo universo em situações novas.
+- **[DECIDIDO]** Por causa disso:
+  - músicas de 2:20 a 3:30;
+  - o nome da música é uma frase de conversa;
+  - a thumbnail principal em teste é a tela da conversa;
+  - um quarto modo narrativo, o dueto.
+- **[TESTADO]** O zoom de 1,4× na conversa lê melhor, mas corta o cabeçalho (o nome e o "online" são parte da história). Próximo: texto ~50 px sem zoom.
+- **[PENDENTE, dono]** Escolher como ficam os rostos com personagens diferentes (`REFERENCIAS.md` §5), as capturas do Suno e as outras decisões do `PROPOSTA.md` §9.

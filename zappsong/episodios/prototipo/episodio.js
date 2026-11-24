@@ -52,7 +52,11 @@ function desenhar(g, t) {
   M.fundo(g, t, e);
   // a marca no alto à esquerda, discreta
   g.save(); g.globalAlpha = 0.9; M.logoA(g, 112, 92, 0.34); M.palavra(g, 160, 88, 40); g.restore();
+  // ZOOM=1.4: a conversa em primeiro plano (como os vídeos de conversa que mais funcionaram), ancorada no campo de texto
+  const z = parseFloat(process.env.ZOOM || '1');
+  g.save(); if (z !== 1) { g.translate(960, 1080); g.scale(z, z); g.translate(-960, -1080); }
   conversa.desenhar(g, t, { energia: e });
+  g.restore();
   const a = clamp(Math.min(fr(t, MUS, MUS + 0.5), 1 - fr(t, m(24) + 1.5, m(24) + 2.5)));
   M.tocando(g, t, { x: 60, y: 912, titulo: 'nossa música · demo', ini: MUS, dur: m(24) + 1.2 - MUS, energia: e, alfa: a });
   if (t > duracao - 0.8) { g.fillStyle = `rgba(0,0,0,${fr(t, duracao - 0.8, duracao)})`; g.fillRect(0, 0, 1920, 1080); }
