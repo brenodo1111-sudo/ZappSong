@@ -38,7 +38,7 @@ Este é o caminho que o episódio 1 percorreu, já corrigido com o que aprendemo
   - o tom é seco, e "não leia as notas".
 - **`falas.json`:** `[{ id: 'L1', texto: '...' }, ...]`, com exatamente o texto que vai ser dito. Números por extenso ou em algarismo, tanto faz: o alinhador converte "2003" em "dois mil e três".
 - **`textos.json`:** todo texto que aparece na tela (prancheta, etiquetas, carimbo). Nunca escreva texto de tela direto no código.
-- Rode `node` com `repeticao` (ver `11_referencias_e_materiais.md`) ou releia em voz alta, procurando palavras repetidas demais.
+- Rode `node testes/repeticao.mjs <pasta>` ou releia em voz alta, procurando palavras repetidas demais.
 - **Antes de mandar para o dono gravar**, compare a estrutura com os episódios anteriores:
   - os primeiros 30 s funcionam para quem nunca viu o canal?
   - a piada que repete e a virada são novas, ou é a mesma sequência do episódio anterior?
@@ -47,7 +47,7 @@ Este é o caminho que o episódio 1 percorreu, já corrigido com o que aprendemo
   - uma pergunta aberta nos primeiros 15 s, respondida mais adiante (ep02: "Só não dizem quem disse isso.");
   - identificação: a tentativa da Cobaia tem que ser a do espectador (lista de ano-novo, "só pra ver a hora", "começa na segunda");
   - nunca mais de ~30 s seguidos só de informação. Ponha uma reação da Cobaia no meio, de preferência transformando o número numa piada ("Três vezes o que a Cobaia tinha planejado.").
-- Para conferir repetição: `node ../referencia-bovonel/tools/repeticao.mjs <pasta>`, com um arquivo `narracao-texto.txt` na pasta (um parágrafo por bloco).
+- Para conferir repetição: `node testes/repeticao.mjs <pasta>`, com um arquivo `narracao-texto.txt` na pasta (um parágrafo por bloco). A ferramenta veio do Bovonel e foi copiada para `testes/` em 24/11/2026.
 
 ## 3. Gravação (o dono)
 
@@ -67,7 +67,7 @@ Este é o caminho que o episódio 1 percorreu, já corrigido com o que aprendemo
 
 ## 5. Cenas (o código)
 
-Copie a estrutura do episódio 1 (`episodios/ep01-acordar-5h/`):
+**Modelo atual: o episódio 2** (`episodios/ep02-21-dias/`: `cenas.js` com blocos, marcas, atuação, câmera e desenho num arquivo só, e `som.js` com camadas e duck). Ele é a referência de qualidade aprovada pelo dono em 24/11/2026. A estrutura do episódio 1, em vários atos, é esta:
 
 | Arquivo | Papel |
 |---|---|

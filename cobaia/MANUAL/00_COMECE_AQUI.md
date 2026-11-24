@@ -15,7 +15,7 @@ Criado em 22/11/2026, ao fechar o episódio 1 (versão final v7).
 - **Quem faz o quê:**
   - **O dono** (Kerley): grava a narração com o celular, assiste, dá retorno de espectador e publica. Ele **não programa**.
   - **A Kiro**: faz o resto (roteiro, pesquisa, animação, som, render, conferência, entrega e pacote de publicação), por delegação explícita do dono.
-- **Estado em 22/11/2026:** o episódio 1 ("Acordar às 5 da manhã", 6:03) está pronto, em `cobaia/entregas/ep01/`. O próximo tema planejado é "21 dias para criar um hábito", e o episódio 1 já termina anunciando esse tema.
+- **Estado em 24/11/2026:** o episódio 1 ("Acordar às 5 da manhã", 6:03) foi agendado para publicação em 22/11. O episódio 2 ("21 dias para criar um hábito", 4:56, MITO) foi **aprovado pelo dono** e é a referência de qualidade do canal; o pacote de publicação dele está em `episodios/ep02-21-dias/PUBLICACAO.md`. O próximo tema anunciado é "banho gelado" (fim do episódio 2). O Arquivo Mestre de recuperação está em `prontmestre/`.
 
 ## 2. Onde está cada coisa
 
@@ -34,6 +34,7 @@ Repositório: `github.com/Kerleyteodoro/Canal-novo`.
 | `cobaia/testes/` | Ferramentas de conferência (folhas de quadros, QA automático, sincronia, diagnóstico de voz). |
 | Raiz do repositório (pastas `1/` a `7/`, `quase-disse/`, `referencia-bovonel/` e muitos sons e imagens soltos) | **Materiais originais do dono.** Só servem de referência. **Nunca altere nem apague.** Ver `11_referencias_e_materiais.md`. |
 | `.kiro/steering/canal-cobaia.md` | Regras que a Kiro carrega sozinha ao abrir o repositório. |
+| `prontmestre/` (raiz do repositório) | **Arquivo Mestre de recuperação** (24/11/2026): conhecimento do canal em texto e pacotes `.zip` numerados (até 20 MB e 70 arquivos cada) para o dono guardar no computador e reconstruir tudo sem a conta da Kiro. Começa por `prontmestre/LEIA_PRIMEIRO.md`. |
 
 > **Branch:** desde 22/11/2026, o canal está na `main` (pull request #1 juntado com autorização do dono). Basta `git clone https://github.com/Kerleyteodoro/Canal-novo.git`. Trabalho novo começa numa branch nova a partir da `main` e volta por pull request.
 
@@ -72,6 +73,7 @@ O manual **precisa ser atualizado a cada episódio** e sempre que uma solução 
 - **Ao criar uma peça nova no motor** (objeto, gesto, efeito sonoro): documente em `04_motor.md` ou `07_som.md`, com a assinatura da função e um exemplo.
 - **Ao fechar um episódio:** atualize a seção "Estado" deste arquivo, a tabela de episódios em `03_fluxo_de_um_episodio.md` e os temas usados ou adiados em `BIBLIA.md` §11.
 - Mantenha o histórico: o que foi substituído fica marcado como antigo, sem ser apagado.
+- **Ao fechar um episódio, refaça o Arquivo Mestre:** `python3 prontmestre/ferramentas/montar_arquivo_mestre.py` e atualize os textos de `prontmestre/conhecimento/` que mudaram (estado, episódios, padrão de qualidade). Ver `prontmestre/conhecimento/02_GUIA_DE_RECUPERACAO.md`.
 
 ## 6. Episódios
 
@@ -79,4 +81,4 @@ O manual **precisa ser atualizado a cada episódio** e sempre que uma solução 
 |---|---|---|---|---|---|
 | 0 | `episodios/ep00-piloto` | Piloto (acordar às 5h, só o ato 1) | v1 | 1:28 | `entregas/ep00-piloto_v1_720p.mp4` |
 | 1 | `episodios/ep01-acordar-5h` | Acordar às 5 da manhã muda sua vida? | v7 (22/11/2026) | 6:03 | `entregas/ep01/` (8 partes 1080p + 720p) |
-| 2 | `episodios/ep02-21-dias` | 21 dias para criar um hábito (veredito: MITO) | v2 (24/11/2026), narração clonada em 49 arquivos | 4:56 | `entregas/ep02/` (7 partes 1080p + 720p) |
+| 2 | `episodios/ep02-21-dias` | 21 dias para criar um hábito (veredito: MITO) | v2 (24/11/2026), narração clonada em 49 arquivos. **Aprovado pelo dono como referência de qualidade** | 4:56 | `entregas/ep02/` (7 partes 1080p + 720p) |
