@@ -1,5 +1,12 @@
 # ZappSong · proposta para avaliação (24/11/2026)
 
+> **Atualização 2 (24/11/2026), decisões do dono:**
+> - o canal é o `@zappsong` antigo, com os vídeos antigos privados e preservados;
+> - **Shorts ficam para o futuro**, então o item 4 do §9 e o corte vertical do §6 estão suspensos;
+> - o homem é baseado nas fotos do dono, e a mulher é fictícia, com as referências aprovadas.
+>
+> Ver `DECISOES.md` e `DIAGNOSTICO.md`.
+
 > **Atualização (24/11/2026):** você escolheu **personagens diferentes a cada vídeo** e citou o Biollo e o Beluga. O que isso mudou nesta proposta está em `REFERENCIAS.md` §4: músicas mais curtas, o nome da música como frase de conversa, a thumbnail com a tela da conversa e o modo **dueto**. Onde esta proposta fala em "dupla fixa", vale a antologia.
 
 Esta é a proposta inicial, antes da primeira música. Nada aqui é definitivo antes da sua aprovação, principalmente a identidade visual. As fontes e o que eu verifiquei estão em `PESQUISA.md`.

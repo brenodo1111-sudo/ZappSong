@@ -38,3 +38,19 @@ Registro com data; a mais nova vale. Rótulos: **[DONO]** frase ou decisão do d
   - um quarto modo narrativo, o dueto.
 - **[TESTADO]** O zoom de 1,4× na conversa lê melhor, mas corta o cabeçalho (o nome e o "online" são parte da história). Próximo: texto ~50 px sem zoom.
 - **[PENDENTE, dono]** Escolher como ficam os rostos com personagens diferentes (`REFERENCIAS.md` §5), as capturas do Suno e as outras decisões do `PROPOSTA.md` §9.
+
+## 24/11/2026 · nova conta e decisões permanentes do dono
+
+O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-novo`). O dono pediu para registrar estas decisões "para não precisarmos explicá-las novamente". Elas também estão em `.kiro/steering/zappsong.md`.
+
+- **[DONO]** O ZappSong **é o canal antigo dele** no YouTube (`@zappsong`). Vamos **reutilizar esse canal**, sem criar outro.
+- **[DONO]** Os vídeos antigos **já estão privados**. O histórico fica preservado: **nunca apagar** esses vídeos. O registro deles está em `PESQUISA.md` §1 e `propostas/canal_antigo_thumbs.jpg`.
+- **[DONO]** **Shorts ficam para o futuro.** O foco agora são os vídeos principais (16:9). Isso substitui a proposta de Shorts do `PROPOSTA.md` §9, item 4. O corte vertical sai do plano técnico até o dono pedir.
+- **[DONO]** As músicas são geradas **por ele, à mão, na conta paga do Suno**. A Kiro entrega, para cada música: a letra, o estilo, as configurações e as orientações, sempre a partir das capturas de tela da conta dele.
+- **[DONO]** As **duas fotografias dele** servem de base para o **personagem masculino**. Registro de autorização: o próprio dono pediu, por escrito nesta conversa, que as fotos dele sejam usadas como base do personagem do canal.
+- **[DONO]** A **personagem feminina é fictícia**. As imagens aprovadas por ele são a referência, e a consistência dela deve ser preservada.
+- **[DONO]** Aproveitar o conhecimento técnico e criativo dos projetos anteriores (Cobaia, Quase Disse, Bovonel), **sem copiar** personagens, roteiros ou identidade visual. "Não precisamos reconstruir o que já funciona, nem repetir os erros que já superamos."
+- **[TESTADO]** O motor chegou inteiro na nova conta. Rodei `preparar.sh` (tudo presente; ffmpeg n9.0.2) e o render do protótipo: 28 s em 23 s, e o mp4 saiu **idêntico byte a byte** ao aprovado (SHA-256 `99eab352…`). `analisar_musica.py` também deu o mesmo resultado: 84,0 BPM e as trocas de seção em 5,8, 11,8 e 23,8 s. O Arquivo Mestre do Cobaia também está inteiro: os 37 pacotes conferem com o `SHA256SUMS.txt`.
+- **[PENDENTE, dono]** **As capturas do Suno, as duas fotos e as imagens da personagem não estão no repositório.** Procurei em todas as branches e no histórico do git, e abri as imagens com nome de foto ou de captura. Todas são do pacote de edição (fundos, telas verdes, um filhote). Os lugares para enviar estão em `referencias/suno/` e `referencias/personagens/`.
+- **[PENDENTE, dono]** A decisão "personagens diferentes a cada vídeo" (antologia, retorno anterior) não combina com "a personagem feminina com consistência" e "o personagem masculino baseado nas fotos". Veja a pergunta em `DIAGNOSTICO.md` §6.
+- **[DECIDIDO]** Os links do `BAIXAR.md` foram corrigidos para o repositório novo. Os links antigos dentro de `cobaia/` e `prontmestre/` são histórico do Cobaia e não foram mexidos (ver `DIAGNOSTICO.md` §4).
