@@ -1,18 +1,42 @@
-# Personagens · referências aprovadas
+# Personagens · rostos e elenco
 
-**Estado (24/11/2026): aguardando as imagens.** Não encontrei no repositório as duas fotos do dono nem as imagens da personagem feminina (ver `../../DIAGNOSTICO.md` §3).
+**O ZappSong é uma antologia:** personagens diferentes a cada vídeo, sem casal fixo. Cada rosto pertence a **um** episódio, com o nome e a história dele. Decisão do dono e da Kiro, registrada em `../../DECISOES.md` (24/11/2026).
 
-| Pasta | O que vai nela | Regra |
-|---|---|---|
-| `ele/` | as **duas fotos do dono**, base do personagem masculino | autorização registrada em `../../DECISOES.md` (24/11/2026) |
-| `ela/` | as imagens **aprovadas** da personagem feminina fictícia | só as aprovadas; a consistência dela vem daqui |
+## Rostos recebidos (24/11/2026, gerados por IA pelo dono)
 
-## Como enviar
+| Rosto | Arquivos | Como é | Situação |
+|---|---|---|---|
+| **H01** | `rostos/H01/H01_01` a `_03` | homem de 25 a 30 anos, pele morena clara, cabelo preto curto e cacheado, barba curta, sorriso largo, pulseira preta. Fotos: ao ar livre de camiseta branca; de moletom preto no quarto com estante e plantas; de camiseta preta com a mão na cabeça | **ep01** |
+| **M02** | `rostos/M02/M02_01` a `_04` | mulher de 22 a 27 anos, cabelo castanho-escuro **longo** e ondulado com reflexo avermelhado, sardas leves, pinta no queixo, sorriso de canto. Blusa preta (01 a 03) e moletom bege (04), quarto à noite com abajur | **ep01** |
+| **M01** | `rostos/M01/M01_01` | mulher de rosto mais redondo, cabelo **na altura dos ombros** com franja, argolas, moletom bege, quarto com hera e polaroids. É a descrição do `PROPOSTA.md` §9 | reserva (só 1 foto) |
 
-No GitHub: **Add file → Upload files** dentro de `zappsong/referencias/personagens/ele/` ou `.../ela/`, na branch `zappsong-diagnostico` (onde as pastas já existem). Envie a foto original, sem cortar nem comprimir. Se a ferramenta de IA mostrou a semente (seed) ou o texto usado para gerar a personagem, cole o texto num arquivo `ela/COMO_FOI_GERADA.txt`.
+- **H01 e M02 são consistentes:** é a mesma pessoa em todas as fotos de cada um.
+- **M01 é outra pessoa.** O arquivo chegou como "mulher 01", mas o rosto não bate com o das outras quatro. Por isso virou um rosto separado.
+- No tamanho real do app (76 px, `../../propostas/avatares_76px.png`), os três rostos se reconhecem bem. **M01 e M02 ficam parecidos nesse tamanho** (as duas são morenas de cabelo ondulado). Por isso nunca aparecem em episódios seguidos.
 
-## O que eu faço depois
+## Regras do elenco
 
-- uma **folha de referência** de cada personagem: o rosto, os traços que identificam e o que nunca pode mudar;
-- os testes de tamanho reais: a foto do contato no cabeçalho do app (76 px no vídeo 1080p) e o rosto na thumbnail;
-- a conferência de que a personagem não lembra uma pessoa conhecida.
+1. **Um rosto = um personagem = um episódio.** Os rostos usados vão para a tabela "Elenco por episódio", e nenhum volta em outro papel.
+2. **Os vizinhos têm que ser bem diferentes.** De um episódio para o seguinte, mude pelo menos dois destes: tom de pele, cabelo (cor, tamanho ou tipo), idade, óculos, barba. Assim quem vê dois vídeos seguidos não acha que é a mesma pessoa.
+3. **Na conversa, o rosto aparece como foto de perfil** (76 px no cabeçalho) e, se a história pedir, numa "foto enviada". O que segura o vídeo é a mensagem.
+4. **Na thumbnail, a tela da conversa vem primeiro** (lição do Biollo, `../../REFERENCIAS.md`). O rosto entra numa das 3 opções do teste A/B.
+5. Os rostos são de IA e fictícios: não podem lembrar pessoas famosas. Se um rosto do dono (as duas fotos dele) for usado, é só como **um** personagem de um episódio, como qualquer outro.
+6. Os nomes mudam a cada episódio: nomes brasileiros comuns, sem repetir. Todos ficam na tabela abaixo.
+
+## Elenco por episódio
+
+| Ep | Personagem | Rosto | Nome | Quem segura o celular |
+|---|---|---|---|---|
+| 01 | ele | H01 | Caio | sim |
+| 01 | ela | M02 | Marina | não |
+
+Nomes já usados (não repetir): Caio, Marina. Theo e Lívia eram só do protótipo e estão livres.
+
+## Receita para gerar um rosto novo
+
+Mantenha o mesmo jeito de foto dos rostos recebidos. Ele combina com o app no modo noite.
+
+> Foto de celular realista, tipo selfie, de uma pessoa brasileira fictícia: **[idade]**, **[pele]**, **[cabelo]**, **[um traço que identifica: pinta, sardas, óculos, cicatriz pequena…]**. Expressão **[tranquila / meio sorriso / rindo]**. Roupa **[peça simples, cor lisa]**. Quarto à noite com luz quente de abajur, fundo desfocado. Do peito para cima, rosto no centro, formato quadrado. Não deve se parecer com nenhuma pessoa famosa.
+
+- Para cada personagem: **1 foto de frente** (é a foto de perfil) e, se a história tiver foto enviada, **mais 2 ou 3 da mesma pessoa**. Use a função de manter o personagem da ferramenta, ou a mesma semente (seed).
+- Envie para `rostos/<código>/` (H02, M03…). Eu confiro a consistência e o tamanho de 76 px e escrevo a linha na tabela.

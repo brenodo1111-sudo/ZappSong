@@ -6,7 +6,7 @@ O que existe, o que dá para aproveitar, o que falta e como vamos trabalhar. As 
 
 - **O motor do ZappSong chegou inteiro na nova conta.** O protótipo renderizou de novo em 23 s e saiu idêntico byte a byte ao aprovado. A análise de música também deu o mesmo resultado.
 - **O conhecimento dos projetos anteriores está todo aqui.** Cobaia (manual com 13 capítulos, decisões, motor e testes), Quase Disse (motor, episódios e decisões) e Bovonel (arquivo mestre, estilo e ferramentas). O Arquivo Mestre do Cobaia está íntegro: os 37 pacotes conferem com o `SHA256SUMS.txt`.
-- **Não encontrei as capturas do Suno, as duas fotos do dono nem as imagens da personagem feminina** (§3). Sem as capturas, ainda não dá para escrever as configurações do Suno.
+- **Atualização (24/11/2026, mais tarde):** as capturas do Suno e as imagens dos personagens estavam na branch `zappsong-proposta` e já foram organizadas (§3). O guia do Suno está pronto, e a pergunta do §6 foi respondida (antologia).
 
 ## 2. O que existe no repositório (2,8 GB, 1.499 arquivos)
 
@@ -24,19 +24,19 @@ As pastas `1/` a `7/` só dividiram o envio ao GitHub; não são categorias.
 
 ## 3. Os materiais que você disse ter enviado
 
-| Material | Encontrei? | Onde procurei |
+**Atualização:** os materiais chegaram depois da primeira busca, na branch `zappsong-proposta` (pastas `Screenshots/` e `ia imagens homem e mulher/`). Foram trazidos para esta branch e organizados com `git mv`:
+
+| Material | Agora em | O que tem |
 |---|---|---|
-| Capturas do Suno pago | **não** | todas as 9 branches e as 102 versões do histórico do git. Também abri todas as imagens com nome de foto ou captura (`Screenshot_…`, `IMG_…`, `2023…`) |
-| As 2 fotos do dono | **não** | idem. As fotos com nome de câmera são fundos, telas verdes e um filhote |
-| Imagens da personagem feminina | **não** | idem |
+| 89 capturas do Suno | `referencias/suno/capturas/captura_01.png` a `_89.png` | criar, modelos, mais opções, vozes, discurso, sons, visuais, estúdio, biblioteca e menus. Guia: `referencias/suno/SUNO.md` |
+| 3 imagens "homem" | `referencias/personagens/rostos/H01/` | o mesmo homem nas 3 |
+| 5 imagens "mulher" | `rostos/M02/` (4) e `rostos/M01/` (1) | duas mulheres diferentes: a "mulher 01" não é a mesma das outras quatro |
 
-O repositório `tinaluciano/ZappSong` foi criado hoje às 19:26 (UTC), com o mesmo conteúdo do repositório antigo. Depois disso não entrou nenhum arquivo novo. **Provavelmente o envio ficou no repositório antigo, numa conta que eu não acesso, ou não terminou.** Também não encontrei um repositório chamado `zap`: o que tenho aberto é `tinaluciano/ZappSong`.
-
-**Para enviar:** use `referencias/suno/capturas/`, `referencias/personagens/ele/` e `referencias/personagens/ela/`. As instruções estão no `SUNO.md` e no `README.md` dessas pastas.
+As duas fotos originais do dono não vieram separadas. Se o H01 foi feito a partir delas, está registrado em `DECISOES.md`.
 
 ## 4. O que falta ou está desatualizado
 
-**Materiais do dono:** os três itens do §3.
+**Materiais do dono:** recebidos (§3). Do Suno, faltam só as janelas do Download e do Get stems e a tela do plano (`referencias/suno/SUNO.md` §5).
 
 **No motor do ZappSong** (planejados no `PROPOSTA.md` §6, ainda não feitos):
 
@@ -107,14 +107,16 @@ O repositório `tinaluciano/ZappSong` foi criado hoje às 19:26 (UTC), com o mes
 - Os roteiros e as piadas de todos eles.
 - Do Cobaia, a regra "sem música de fundo": aqui a música **é** o produto.
 
-## 6. Pergunta: os personagens
+## 6. Os personagens (respondido)
 
-No retorno anterior, você escolheu **personagens diferentes a cada vídeo** (antologia). Agora você disse que **o personagem masculino é baseado nas suas fotos** e que **a personagem feminina precisa de consistência**. As duas coisas juntas indicam um **elenco fixo**. Há dois caminhos:
+**Resposta do dono:** "diferentes mesmo e nao casal", e "quem vai decidir e vc". É uma **antologia**, e a recomendação de casal fixo que estava aqui foi descartada.
 
-1. **Casal fixo, histórias independentes.** Os mesmos dois rostos e nomes, e cada vídeo é uma história completa (como o Beluga, com o mesmo elenco em situações novas). O canal ganha rostos reconhecíveis, e ninguém precisa ver o vídeo anterior.
-2. **Os mesmos rostos como "atores", com nomes e papéis novos a cada música.** Mais liberdade, mas pode confundir quem vê dois vídeos seguidos.
-
-**Minha recomendação: o 1.** Ele protege a regra dos primeiros 30 s, ajuda contra o "conteúdo inautêntico" (a identidade fica no elenco e na escrita, não num modelo pronto) e combina com a consistência que você pediu. **Preciso da sua confirmação.**
+**O que ficou decidido** (detalhes em `DECISOES.md` e `referencias/personagens/README.md`):
+- cada rosto é um personagem de um episódio só;
+- de um episódio para o seguinte, mudam pelo menos dois traços;
+- os nomes nunca se repetem;
+- a "consistência" vale **dentro** do episódio: a mesma pessoa na foto de perfil e nas fotos enviadas;
+- a identidade do canal fica na marca (logo A), na interface e no jeito de escrever, e não num rosto.
 
 ## 7. Organização proposta (sem apagar nem mover o que existe)
 
@@ -123,10 +125,10 @@ ZappSong/                  (repositório)
 ├── zappsong/              o canal novo: tudo o que é do ZappSong mora aqui
 │   ├── README.md · DIAGNOSTICO.md · PROPOSTA.md · PESQUISA.md · REFERENCIAS.md · DECISOES.md · BAIXAR.md
 │   ├── referencias/
-│   │   ├── personagens/ele/ · ela/     as fotos aprovadas (criado agora, aguardando envio)
-│   │   └── suno/SUNO.md · capturas/    o guia dos controles do Suno (criado agora, aguardando envio)
-│   ├── musicas/<ep>/                   ficha de cada música: letra, estilo, configurações, data e link (a criar no ep01)
-│   ├── episodios/<ep>/                 roteiro da conversa + partitura + episodio.js
+│   │   ├── personagens/rostos/H01 · M01 · M02…   os rostos de IA e o elenco por episódio
+│   │   └── suno/SUNO.md · capturas/              o guia dos controles do Suno e as 89 capturas
+│   ├── musicas/<ep>/FICHA.md           ficha de cada música: letra, estilo, configurações, data e link (ep01 criada)
+│   ├── episodios/<ep>/                 ideias, roteiro da conversa, partitura e episodio.js (ep01: IDEIAS.md)
 │   ├── motor/ · testes/ · canal/ · assets/ · propostas/
 │   └── MANUAL/                         o manual do ZappSong, a partir do ep01 aprovado
 ├── cobaia/ · prontmestre/              histórico do Cobaia (consulta; não mexer)
@@ -149,6 +151,12 @@ ZappSong/                  (repositório)
 
 ## 9. Próximo passo
 
-1. **Você** envia as capturas do Suno e as imagens dos personagens (§3) e responde à pergunta do §6. Duas decisões do `PROPOSTA.md` §9 continuam abertas: o logo (A, B ou C) e os nomes dos personagens.
-2. **Eu**, enquanto isso: as três ideias de história do episódio 1, que não dependem do Suno.
-3. **Eu**, com as capturas: o `SUNO.md` completo e a ficha da primeira música.
+**Atualização:** os itens que estavam aqui foram feitos:
+- o `SUNO.md` completo;
+- as três ideias do ep01 (`episodios/ep01/IDEIAS.md`);
+- a ficha da primeira música (`musicas/ep01/FICHA.md`);
+- o logo A e os nomes decididos.
+
+1. **Você:** gerar "Ainda é esse número?" com a ficha, escolher uma versão e baixar só ela, com os stems.
+2. **Eu**, enquanto isso: as peças do motor que não dependem da música (`conferir_leitura.py` e a partitura com âncoras).
+3. **Eu**, com a música: análise, partitura da conversa, render e conferências.

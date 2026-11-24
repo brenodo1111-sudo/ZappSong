@@ -1,25 +1,109 @@
 # Suno · guia dos controles da conta do dono
 
-**Estado (24/11/2026): aguardando as capturas.** Este guia só descreve o que aparece nas capturas da conta do dono. Nada aqui vem de tutorial da internet: o Suno trocou de modelo (v6, em 09/09/2026), e os tutoriais antigos podem estar errados (ver `../../PESQUISA.md` §4).
+Feito a partir das **89 capturas** da conta dele (24/11/2026, 16:54 a 17:12), em `capturas/captura_01.png` a `captura_89.png`. Só entra aqui o que aparece nelas. Quando uma informação não aparece, está escrito **"não aparece nas capturas"**.
 
-## Onde enviar as capturas
+## 0. Três coisas que mudam o jeito de usar
 
-Envie para a pasta `zappsong/referencias/suno/capturas/` no GitHub: **Add file → Upload files**, na branch `zappsong-diagnostico` (onde as pastas já existem). Se quiser, numere os nomes pela lista abaixo (`01_criar.png`, `02_modelos.png`…). Se não numerar, eu renomeio depois.
+1. **O português na tela é a tradução automática do Chrome.** O site é em inglês: a captura 82 mostra a mesma tela sem tradução (Library, Songs, Download…). Por isso aparecem nomes estranhos, como "Macho | Fêmea" (Male | Female), "Sobre" (On) e "Lar" (Home). Neste guia, o nome vem como você vê, com o original em inglês quando ele aparece numa captura.
+   - **Para cantar certo, as marcações da letra vão em inglês:** `[Verse]`, `[Chorus]`, `[Outro]`. A caixa da letra mostra `[Verso]`, `[Coro]` e `[Outro]` só porque o Chrome traduz o exemplo. O que você digita não é traduzido, e o Suno entende as marcações em inglês.
+2. **O "Meu gosto" (Personalizar) está com o perfil do Bovonel.** O texto salvo diz: narração de documentário de crime real, voz falada em inglês, andamento lento (captura 16). Com **Personalizar** ligado, ou usando a varinha mágica nos estilos, o Suno puxa para esse perfil. **No ZappSong: Personalizar sempre Desligado e sem varinha.**
+3. **O plano é o Pro.** A barra lateral oferece "Upgrade to Premier" (capturas 88 e 89), e o Estúdio pede "Upgrade to edit" (captura 56). Saldo na tela: **2,6 mil** créditos de música e **225** de visuais. Os recursos com selo **Pro** funcionam na sua conta. O Estúdio completo, não.
 
-## O que preciso ver (uma captura por item; pelo computador, se der)
+## 1. Mapa da tela Criar (`suno.com/create`)
 
-1. A tela de **criar música** no modo mais completo, com todos os campos visíveis (letra, estilo, título).
-2. O seletor de **modelo** aberto, com a lista inteira.
-3. Cada **opção extra** aberta: "More options", controles deslizantes, excluir estilos, gênero da voz, modo de letra.
-4. **Persona / Voices**, se existir.
-5. O menu de **editar** uma música já gerada (os três pontinhos): cover, extend, replace, editor, stems.
-6. O menu de **download** aberto (MP3, WAV, vídeo, stems).
-7. A página do **plano**: Pro ou Premier, créditos e downloads restantes no mês.
-8. Se aparecer, a letra com o tempo de cada linha.
+- **Menu da esquerda:** Lar, Explorar, Criar, Estúdio, Biblioteca, perfil (brenodon2222), Ganhe créditos, Laboratórios, Notificações, Mais.
+- **Abas de criação:** **Músicas** · **Discurso** (BETA) · **Sons** · **Visuais**.
+- **Painel da direita:** Minhas Músicas | Visuais, "+ Carregar áudio", "+ Novo espaço de trabalho", busca, ordenar, filtro e "Lista".
 
-## O que este guia vai ter (depois das capturas)
+## 2. Aba Músicas (a que o ZappSong usa)
 
-- cada controle, com o nome exato na tela, o que faz e os valores possíveis;
-- os campos que aceitam marcações de estrutura ([Verso], [Refrão], [Instrumental]…), e se aceitam;
-- o modelo indicado para o ZappSong e o porquê;
-- a ficha padrão de cada música: título, letra, estilo, configurações, data e link da geração, e downloads usados no mês.
+### Topo
+
+| Controle | Valores | No ZappSong |
+|---|---|---|
+| **Simples / Avançado** | Simples: uma descrição livre. Avançado: letra, estilos e opções | **Avançado** |
+| **Modelo** (botão `v6 ▾`) | **v6 Pro** ("Nosso melhor modelo até agora"), **v6-selvagem Pro** (v6-wild, "Ideal para ideias experimentais"), **v6-mini** ("versão gratuita e mais eficiente"). Também "Criar modelo personalizado" (Beta, 100 créditos, feito com os seus uploads). A lista do Estúdio (captura 69) confirma que são só esses três | **v6 Pro** |
+| **+ Áudio** | "Navegue, carregue ou grave áudio": Upload, Browse, Record | não usar por enquanto |
+| **+ Voz** | "Grave ou faça o upload da sua voz…". Minhas vozes: 2 vozes "Minha Voz – 5 de junho", de **narração falada** (Bovonel). Favoritos vazio. "Criar Voz" (Novo) | não usar (são vozes de fala) |
+| **+ Inspiração** | "Use músicas para inspirar sua criação" | não usar por enquanto |
+
+### Letra da música
+
+- Uma linha por verso, e cada parte com uma marcação entre colchetes. O exemplo da caixa usa três: `[Verse]`, `[Chorus]` e `[Outro]`.
+- Deixar a letra vazia gera uma **versão instrumental**.
+- Gênero e clima não vão na letra: eles vão em **Estilos**.
+- Ícones: tela cheia, **Letras salvas**, salvar e lixeira.
+- Ícone ✦ (varinha) embaixo da letra: o Suno escreve a letra. **Não usar**, porque a letra é nossa.
+
+### Estilos
+
+- Texto livre, com os estilos separados por vírgula. O exemplo do Suno é "teclado elétrico, pop, glockenspiel, guitarra rock, rica harmonia".
+- Ícones: **Visualizar sugestões de estilo salvas** e **Salvar aviso** (guarda o texto do estilo).
+- Embaixo: a varinha "Personalize o estilo de acordo com o seu gosto", que puxa o perfil do Bovonel (não usar); ↺ "Atualizar estilos recomendados"; sugestões em botões.
+
+### Mais opções (capturas 12 a 16 e 32 a 41)
+
+| Na tela | Valores | Padrão | No ZappSong |
+|---|---|---|---|
+| **Excluir estilos** | texto: o que a música **não** deve ter | vazio | usar (ver a ficha de cada música) |
+| **Gênero Vocal** | Macho \| Fêmea (Male \| Female) | nenhum | conforme a ficha |
+| **Duração** | Personalizado \| Auto | Auto | **Auto**. As opções do "Personalizado" não aparecem nas capturas |
+| **Modo máximo** | Desligado \| Sobre (On) | Desligado | **Desligado**. A explicação dele não aparece nas capturas; só testamos depois, com uma geração de comparação |
+| **Estranheza** | trilho de 11 marcas. Baixo = "Expected results", alto = "Experimental results" | 50 % (meio) | **meio** |
+| **Influência de estilo** | trilho. Baixo = "Loose", meio = "Moderate" | 50 % (meio) | **meio** |
+| **Variedade** | Desligado ("Exact style") · **Normal** ("Balanced variety") · Alto ("Distinct styles") · Extra ("Bold exploration") · Máximo ("Unreasonably varied", fica vermelho) | Normal | **Normal** |
+| **Personalizar** (link "Meu gosto") | Desligado \| Sobre (On) | Desligado | **Desligado** (ver §0) |
+
+- Cuidado: quando você arrasta um trilho, **o número ao lado não acompanha**. Ele continua "50 %", só que em vermelho (capturas 35 a 41). Por isso a ficha fala em posição ("meio", "2 marcas à direita"), não em porcentagem. O ↺ ao lado do nome volta ao padrão.
+- Os nomes originais em inglês desta caixa não aparecem nas capturas (todas estão traduzidas), só as dicas que aparecem ao arrastar.
+
+### Título e onde salvar
+
+- **Título da música (opcional).**
+- **Salvar em… → Selecione o espaço de trabalho.** Crie uma vez o espaço **ZappSong** com "+ Novo espaço de trabalho" (painel da direita) e salve tudo nele. Assim as músicas não se misturam com as narrações do Bovonel.
+- Botão **Criar**; a lixeira ao lado limpa tudo.
+
+## 3. Depois de gerar: o menu "…" de uma música (Biblioteca, capturas 77 a 85)
+
+- **Remix ▸:** Cover, Reuse prompt, Mashup, Sample this song, Use as inspiration (Pro), Voice (Pro).
+- **Editar ▸ (Edit):**
+  - Edit lyrics, Extend, Crop, Remove section, Reverse, Adjust speed, Find a collaborator;
+  - com selo Pro: Fade in, Fade out, Replace section, **Get stems**, Remaster, Open in Editor;
+  - Open in Studio (Novo).
+- **Publicar, Compartilhar.**
+- **Criar visual ▸:** Cover art, Video clip.
+- **Download.** O que ele oferece (MP3, WAV, vídeo) **não aparece nas capturas**.
+- **Gerenciar ▸:** Detalhes da música, Permitir remixes (ligado), Downloads (ligado), Permitir comentários (ligado), Fixar no perfil (desligado), Ir para o espaço de trabalho.
+- Adicionar à fila, Adicionar à lista de reprodução, Rádio de músicas, Relatório, Mova para o lixo.
+
+**Os stems saem por Editar ▸ Get stems**, não pelo Download. O que a janela do Get stems mostra (quantas trilhas, custo) não aparece nas capturas.
+
+**Regra de economia** (da pesquisa, `../../PESQUISA.md` §4; confirmar na tela do plano): os downloads têm limite por mês, e os stems contam junto. **Baixe só a versão escolhida**, uma vez: a música inteira e os stems.
+
+## 4. O resto (o ZappSong não usa agora)
+
+- **Discurso** (BETA): Roteiro, Tom e Avançado (Gênero Vocal, "Música de fundo" Desligado | Sobre, Variedade). É para fala. Talvez sirva para um áudio falado dentro de uma conversa, no futuro.
+- **Sons:** "Crie samples curtos — efeitos, loops e one-shots". Tipo One-Shot | Laço; BPM (Auto); Chave (Qualquer = tonalidade). Pode servir para um ambiente próprio, no BPM e no tom da música, sem risco de licença. A regra "sem som de enfeite" continua.
+- **Visuais:**
+  - Imagem: Rápido (1K, 1 crédito), Padrão (1K, 25 créditos) ou Máximo (2K, 50 créditos); proporção 1:1, 9:16 ou 16:9; Guia de estilo.
+  - Vídeo: Rápido (480p, 15 créditos/s) ou Padrão (720p, 30 créditos/s); Quadro inicial, Quadro final, Referências, + Personagem, Dublagem; até 15 s por clipe; "Criar clipe de 10 segundos" = 150 créditos.
+  - O vídeo do ZappSong sai do nosso motor, em 1080p. Os Visuais do Suno ficam fora do fluxo.
+- **Estúdio** (em inglês): trilhas, Solo, gravação, Plugins, Automation, Clip editor, Take lanes, BPM, compasso, Export, Library e um assistente de IA (Styles, Lyrics, Controls). Ele pede **Upgrade to edit** (Premier). A mixagem final é nossa (−14 LUFS medido no mp4), então o Estúdio não faz falta.
+- **Laboratórios:** Genre Wheel, Listen and Rank, MILO-1080.
+
+## 5. O que ainda não vi (mande quando passar por essas telas)
+
+1. A janela do **Download** aberta.
+2. A janela do **Get stems**.
+3. A tela de **resultado** depois de "Criar": quantas versões saem e quanto custou.
+4. A tela do **plano** (créditos por mês e downloads restantes).
+5. Se puder, uma captura das **Mais opções com a tradução do Chrome desligada**, para os nomes originais.
+
+## 6. A ficha de cada música
+
+Cada música tem uma ficha em `zappsong/musicas/<ep>/FICHA.md` com:
+- título, letra com marcações, Estilos, Excluir estilos e cada opção acima, na ordem da tela;
+- o que ouvir antes de escolher;
+- depois de gerar: data, link da versão escolhida e downloads usados.
+
+A primeira é `../../musicas/ep01/FICHA.md`.

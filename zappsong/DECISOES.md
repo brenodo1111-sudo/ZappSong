@@ -54,3 +54,38 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[PENDENTE, dono]** **As capturas do Suno, as duas fotos e as imagens da personagem não estão no repositório.** Procurei em todas as branches e no histórico do git, e abri as imagens com nome de foto ou de captura. Todas são do pacote de edição (fundos, telas verdes, um filhote). Os lugares para enviar estão em `referencias/suno/` e `referencias/personagens/`.
 - **[PENDENTE, dono]** A decisão "personagens diferentes a cada vídeo" (antologia, retorno anterior) não combina com "a personagem feminina com consistência" e "o personagem masculino baseado nas fotos". Veja a pergunta em `DIAGNOSTICO.md` §6.
 - **[DECIDIDO]** Os links do `BAIXAR.md` foram corrigidos para o repositório novo. Os links antigos dentro de `cobaia/` e `prontmestre/` são histórico do Cobaia e não foram mexidos (ver `DIAGNOSTICO.md` §4).
+
+## 24/11/2026 · antologia confirmada, materiais recebidos, Kiro decide
+
+- **[DONO]** "nao, eu falei errado e diferentes mesmo e nao casal". **Antologia: personagens diferentes a cada vídeo, sem casal fixo.** Isso encerra a pergunta do `DIAGNOSTICO.md` §6 e substitui a "dupla fixa" do `PROPOSTA.md` §3 e §9.
+- **[DONO]** "quem vai decidir e vc". As decisões de criação que estavam abertas (rostos, logo, nomes) passam para a Kiro. Gastos, publicação e contas continuam com ele.
+- **[TESTADO]** Os materiais estavam na branch `zappsong-proposta`, que eu não tinha olhado, e foram trazidos para esta. Organizei com `git mv` (o histórico fica):
+  - 89 capturas do Suno → `referencias/suno/capturas/captura_01.png` a `_89.png`, na ordem original. O `desktop.ini` do Windows saiu, porque não é material;
+  - 8 imagens de IA → `referencias/personagens/rostos/`, em três rostos (H01, M01 e M02).
+- **[TESTADO]** Nas capturas do Suno:
+  - **o português é a tradução automática do Chrome** (a captura 82 mostra o site em inglês). As marcações da letra vão em inglês: `[Verse]`, `[Chorus]`, `[Outro]`;
+  - **o "Meu gosto" (Personalizar) tem o perfil do Bovonel** (crime real, fala em inglês). No ZappSong: Personalizar sempre desligado e sem varinha;
+  - **o plano é Pro**: aparece "Upgrade to Premier", e o Estúdio pede "Upgrade to edit";
+  - os stems saem por **Editar › Get stems** (Pro);
+  - só existem 3 modelos: v6 Pro, v6-wild Pro e v6-mini;
+  - ainda não vi as janelas do Download e do Get stems, nem a tela do plano.
+
+  O guia completo está em `referencias/suno/SUNO.md`.
+- **[TESTADO]** Nas imagens: **H01** (3 fotos) é o mesmo homem em todas, e **M02** (4 fotos) é a mesma mulher em todas. **M01** é outra mulher: rosto mais redondo, cabelo nos ombros, com franja. É a descrição que eu tinha passado no `PROPOSTA.md` §9. Os três se reconhecem a 76 px (`propostas/avatares_76px.png`), mas M01 e M02 ficam parecidas nesse tamanho.
+- **[DECIDIDO]** **Rostos:**
+  - cada rosto de IA é **um personagem de um episódio só**, e nunca volta em outro papel;
+  - de um episódio para o seguinte, mudam pelo menos dois traços (pele, cabelo, idade, óculos, barba);
+  - o rosto entra como foto de perfil e em "fotos enviadas" quando a história pedir;
+  - a thumbnail principal continua sendo a tela da conversa, e o rosto entra numa das opções A/B/C.
+
+  Por quê: é a antologia que o dono pediu, e assim ninguém confunde dois vídeos. Também segue a lição do Biollo (a conversa vende, não o rosto). Isso substitui a recomendação do `REFERENCIAS.md` §5 (sem rosto na conversa), porque agora há rostos bons e consistentes.
+- **[DECIDIDO]** **As duas fotos do dono** continuam autorizadas, mas não são um personagem fixo. Se H01 foi feito a partir delas, ele é o Caio do ep01 e não volta em outro episódio. A regra está em `referencias/personagens/README.md`.
+- **[DECIDIDO]** **Nomes:** novos a cada episódio, brasileiros comuns, sem repetir. Os usados ficam na tabela do `referencias/personagens/README.md`. Ep01: **Caio** (H01) e **Marina** (M02). M01 fica de reserva para outro episódio, longe do ep01.
+- **[DECIDIDO]** **Logo A, "o balão que toca"** (`propostas/logo_opcoes.png`). Por quê:
+  - é o único dos três que continua legível a 24 px;
+  - junta a conversa e a música num símbolo só;
+  - numa antologia, a marca precisa carregar sozinha a identidade, porque não há rosto fixo.
+
+  O B parece marca de tecnologia, e o C some quando fica pequeno. Cores e fontes ficam como no `PROPOSTA.md` §4.
+- **[DECIDIDO]** **Ep01 = "Ainda é esse número?"**, no modo B (rascunho), com voz masculina. As três ideias e o porquê da escolha estão em `episodios/ep01/IDEIAS.md`, e a ficha do Suno em `musicas/ep01/FICHA.md`. As outras duas ideias ficam de reserva: uma amizade no modo A e uma separação no modo C, para variar a situação e o modo.
+- **[PENDENTE, dono]** Gerar a música com a ficha, baixar só a versão escolhida, com os stems, e mandar as capturas das janelas do Download e do Get stems.

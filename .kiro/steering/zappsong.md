@@ -9,15 +9,19 @@
 - **O canal é o `@zappsong` antigo dele**, reutilizado. Não crie nem proponha outro canal.
 - **Os vídeos antigos estão privados e ficam preservados.** Nunca sugira apagar.
 - **Shorts ficam para o futuro.** Produza só os vídeos principais (16:9) até o dono pedir Shorts.
-- **O personagem masculino é baseado nas duas fotos do dono**, com autorização dele registrada em `zappsong/DECISOES.md`.
-- **A personagem feminina é fictícia.** Use só as referências aprovadas por ele e preserve a consistência dela.
-- As referências ficam em `zappsong/referencias/personagens/` e as capturas do Suno em `zappsong/referencias/suno/`.
+- **Antologia: personagens diferentes a cada vídeo, sem casal fixo** ("diferentes mesmo e nao casal"). Nunca proponha dupla fixa nem temporada com o mesmo casal.
+- **As decisões de criação são da Kiro** ("quem vai decidir e vc"): rostos, nomes, histórias, logo. Gastos, publicação e contas continuam com o dono.
+- **Rostos:** cada rosto de IA é um personagem de **um** episódio e não volta em outro papel. De um episódio para o seguinte, mudam pelo menos dois traços. As fotos do dono estão autorizadas, mas como um personagem qualquer, não fixo. Registro e receita: `zappsong/referencias/personagens/README.md`. Os rostos usados e os nomes ficam na tabela de lá, e os nomes nunca se repetem.
+- **Logo A ("o balão que toca")**, decidido em 24/11/2026.
+- As referências ficam em `zappsong/referencias/personagens/rostos/` e as capturas do Suno em `zappsong/referencias/suno/capturas/`.
 - Aproveite técnica e método dos projetos anteriores. Não copie personagens, roteiros nem identidade visual do Cobaia, do Quase Disse ou do Bovonel.
 
 ## Suno
 
 - **As músicas são feitas pelo dono, à mão, no Suno pago.** Nunca gere música nem diga que opera o Suno.
-- Para cada música, a Kiro entrega a letra, o estilo, as configurações e as orientações. Use só os controles que aparecem nas capturas da conta dele (`zappsong/referencias/suno/SUNO.md`) e nunca invente controle.
+- Para cada música, a Kiro entrega a letra, o estilo, as configurações e as orientações, numa ficha em `zappsong/musicas/<ep>/FICHA.md`. Use só os controles que aparecem nas capturas da conta dele (`zappsong/referencias/suno/SUNO.md`) e nunca invente controle.
+- As capturas estão em português por causa da **tradução automática do Chrome**: o site é em inglês. As marcações da letra vão em inglês (`[Verse]`, `[Chorus]`, `[Outro]`).
+- O plano dele é o **Pro**. Use **v6 Pro**, o modo **Avançado** e **Personalizar Desligado**, sem a varinha: o "Meu gosto" da conta tem o perfil do Bovonel (crime real, fala em inglês). Os stems saem por **Editar › Get stems**.
 - Depois que ele mandar o áudio, a conversa se adapta à música, e a música não é mexida.
 - Cada download do Suno conta no limite mensal dele (Pro 20, Premier 60), e os stems contam junto com a música. Peça para ele baixar só a versão escolhida, com os stems.
 

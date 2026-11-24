@@ -1,5 +1,7 @@
 # ZappSong · proposta para avaliação (24/11/2026)
 
+> **Atualização 3 (24/11/2026):** antologia confirmada pelo dono ("diferentes mesmo e nao casal"), e as decisões de criação passaram para a Kiro: **logo A**, rostos por episódio e nomes novos a cada vídeo. Onde esta proposta fala em dupla fixa, Theo e Lívia, ou na foto do dono como personagem fixo, vale o `DECISOES.md` (24/11/2026, "antologia confirmada").
+>
 > **Atualização 2 (24/11/2026), decisões do dono:**
 > - o canal é o `@zappsong` antigo, com os vídeos antigos privados e preservados;
 > - **Shorts ficam para o futuro**, então o item 4 do §9 e o corte vertical do §6 estão suspensos;
