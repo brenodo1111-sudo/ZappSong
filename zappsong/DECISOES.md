@@ -1,0 +1,40 @@
+# Decisões e aprendizados · ZappSong
+
+Registro com data; a mais nova vale. Rótulos: **[DONO]** frase ou decisão do dono · **[DECIDIDO]** escolha da direção (Kiro, por delegação) · **[PROPOSTA]** aguardando o dono · **[TESTADO]** medido · **[PENDENTE]**.
+
+## 24/11/2026 · início
+
+- **[DONO]** Nome definitivo: **ZappSong**. Músicas criadas por ele, manualmente, no Suno pago. A Kiro faz a direção musical (tema, letra, configurações a partir das capturas de tela dele), a conversa, a sincronia, a edição, a identidade e a publicação. Não gerar música automaticamente. Gastos, publicação, contas externas e mudanças importantes de identidade passam por ele. O homem usa a foto dele; a mulher é criada por IA a partir das características que a Kiro passar.
+- **[TESTADO]** Existe `@zappsong` no YouTube, com 5 inscritos, 3 vídeos longos (14 a 69 visualizações) e Shorts (50 a 315). Provavelmente é o canal antigo dele (a confirmar). Leitura em `PESQUISA.md` §1.
+- **[DECIDIDO]** Pasta própria `zappsong/` no mesmo repositório, separada de `cobaia/`, com dependências próprias. Branch `zappsong-proposta`.
+- **[DECIDIDO]** Interface de mensagens **própria** (sem marca, cores ou ícones do WhatsApp e do iMessage), no modo noite, com o comportamento real dos apps. Coluna central de 880 px e texto de 42 px no vídeo 16:9.
+- **[DECIDIDO]** 30 qps (o Cobaia usa 24): a rolagem e o texto ficam mais lisos.
+- **[DECIDIDO]** Fontes Inter (interface) e Sora (marca), e emojis Noto Color Emoji, todas OFL.
+- **[DECIDIDO]** Sons da interface sintetizados e baixos (−30 a −40 dB, abaixo da música). Nenhum som copiado de aplicativo.
+- **[TESTADO]** Protótipo de 28 s (`propostas/prototipo_conversa_28s.mp4`): 1080p30, render em 24 s. Funciona:
+  - escrever e apagar no campo, com cursor;
+  - "digitando…" que para e volta;
+  - online e "visto por último";
+  - a mensagem de áudio com o progresso preso à música;
+  - reação, tiques de lida, separador de data e rolagem que gruda no fim.
+- **[TESTADO]** `testes/analisar_musica.py` na trilha de teste: 84,0 BPM (certo), cada batida a 15 ms da real, e as trocas de seção encontradas. Erros corrigidos no caminho:
+  - o andamento por autocorrelação dava 161 BPM, e a busca por "pente" deu o valor certo;
+  - a grade ficava 85 ms adiantada, porque faltava somar o atraso da janela de análise.
+- **[TESTADO]** Erro achado no protótipo: `som.env(x, fn)` passa **segundos** para `fn`, não 0..1. Os envelopes escritos como 0..1 deixavam a trilha "inchando" e cortando a cada acorde. Corrigido. Regra: nos sons, o envelope recebe o tempo em segundos.
+- **[PROPOSTA]** Direção, identidade (logo A recomendado), dupla fixa em temporada, três modos narrativos e o plano de Shorts estão em `PROPOSTA.md`. Aguardando o dono.
+- **[PENDENTE, dono]** As capturas do Suno, a foto dele com a autorização, a imagem da personagem, as decisões do `PROPOSTA.md` §9.
+
+## 24/11/2026 · retorno do dono sobre a proposta
+
+- **[DONO]** "acredito que seja melhor com personagens diferentes": **antologia**, com personagens novos a cada vídeo. Pode ter "só homem cantando os dois", ou os dois juntos (dueto). Citou como referências o Biollo ("Ainda te amo", "Olha pra mim", conversas com a letra passando) e o Beluga (canal só de conversa que "quebrou o algoritmo"), e pediu que a pesquisa seja feita pela Kiro.
+- **[TESTADO]** Pesquisa em `REFERENCIAS.md`:
+  - Biollo: de 17 a 48 milhões nos vídeos com a conversa na tela, contra 10 mil a 118 mil nos recentes, com o cantor filmado;
+  - as thumbnails dele são a própria conversa, com uma frase-gancho, e os nomes das músicas são frases de conversa;
+  - Beluga: de 0,5 a 41 milhões, com ~3 min, premissa no título e o mesmo universo em situações novas.
+- **[DECIDIDO]** Por causa disso:
+  - músicas de 2:20 a 3:30;
+  - o nome da música é uma frase de conversa;
+  - a thumbnail principal em teste é a tela da conversa;
+  - um quarto modo narrativo, o dueto.
+- **[TESTADO]** O zoom de 1,4× na conversa lê melhor, mas corta o cabeçalho (o nome e o "online" são parte da história). Próximo: texto ~50 px sem zoom.
+- **[PENDENTE, dono]** Escolher como ficam os rostos com personagens diferentes (`REFERENCIAS.md` §5), as capturas do Suno e as outras decisões do `PROPOSTA.md` §9.

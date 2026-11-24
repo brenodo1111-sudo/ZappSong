@@ -1,0 +1,11 @@
+{
+  "name": "zappsong",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Motor do canal ZappSong: conversas realistas sincronizadas com músicas (adaptado do motor do Cobaia Profissional)",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "@napi-rs/canvas": "1.1.1"
+  }
+}
