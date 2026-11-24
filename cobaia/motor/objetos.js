@@ -87,13 +87,14 @@ function pilhaPapel(g, x, y, n) {
     bolinha(g, px, py, 20, 3300 + i * 7);
   }
 }
-function tracos(g, x, y, n, { q = 1, cor = '#c8323a' } = {}) { // giz de cera vermelho (o mesmo do X no calendário)
-  const tot = Math.floor(n * clamp(q) + 1e-6);
-  for (let i = 0; i < tot; i++) {
-    const grupo = Math.floor(i / 5), k = i % 5;
-    const gx = x + grupo * 92;
-    if (k < 4) traco(g, [[gx + k * 16, y], [gx + k * 16 + 2, y + 62]], 6, { seed: 3400 + i, tinta: cor, tremor: 0.5 });
-    else traco(g, [[gx - 8, y + 50], [gx + 62, y + 10]], 6, { seed: 3400 + i, tinta: cor, tremor: 0.5 });
+function tracos(g, x, y, n, { q = 1, cor = '#c8323a', tempos = null, t = 0 } = {}) { // giz de cera vermelho (o mesmo do X no calendário)
+  // tempos = [{ t, d }] por traço: cada traço cresce de cima para baixo no seu instante (sincronizado com o som)
+  for (let i = 0; i < n; i++) {
+    const e = tempos ? clamp((t - tempos[i].t) / tempos[i].d) : (i < Math.floor(n * clamp(q) + 1e-6) ? 1 : 0);
+    if (e <= 0) continue;
+    const grupo = Math.floor(i / 5), k = i % 5, gx = x + grupo * 92;
+    const [a, b] = k < 4 ? [[gx + k * 16, y], [gx + k * 16 + 2, y + 62]] : [[gx - 8, y + 50], [gx + 62, y + 10]];
+    traco(g, [a, [lerp(a[0], b[0], e), lerp(a[1], b[1], e)]], 6, { seed: 3400 + i, tinta: cor, tremor: 0.5 });
   }
 }
 function checklist(g, x, y, titulo, feitos, { total = 10, q = 1, seed = 3500 } = {}) {

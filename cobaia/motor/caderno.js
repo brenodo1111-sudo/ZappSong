@@ -6,6 +6,9 @@
 const D = require('./desenho');
 const K = require('./kit');
 const { largura } = require('./letras');
+const EM = require('./escrita');
+// ESCRITA.mao = true liga a escrita à mão (ep02 em diante); o ep01 continua com a cortina original (aprovado)
+const ESCRITA = { mao: false };
 const { lerp, clamp, fr, traco, TINTA } = D;
 
 // geometria da folha (K.prancheta em 960,560 com largura 820)
@@ -119,6 +122,25 @@ function camCaderno(t, itens, cfg = {}) {
   return c;
 }
 
+// câmera FIXA da página (ep02, pedido do dono: "gráficos estáveis, enquadramento mais próximo"):
+// enquadra de uma vez tudo o que a página vai ter, o mais perto possível, e não se mexe.
+// cfg.trocas = [{ t, caixa: [x0,y0,x1,y1] }]: reenquadramento pontual e suave (1,2 s), só quando justificado.
+function enquadrar(b, folga = 56, zMax = 1.5) {
+  const z = Math.min(zMax, 1920 / (b[2] - b[0] + 2 * folga), 1080 / (b[3] - b[1] + 2 * folga));
+  return { cx: (b[0] + b[2]) / 2, cy: (b[1] + b[3]) / 2, z };
+}
+function camFixa(t, itens, cfg = {}) {
+  const tudo = caixaVisivel(1e9, itens);
+  let c = enquadrar(tudo, cfg.folga, cfg.zMax);
+  for (const tr of cfg.trocas || []) {
+    const u = D.suave(fr(t, tr.t, tr.t + (tr.d ?? 1.2)));
+    if (u <= 0) continue;
+    const n = enquadrar(tr.caixa, cfg.folga, cfg.zMax);
+    c = { cx: lerp(c.cx, n.cx, u), cy: lerp(c.cy, n.cy, u), z: lerp(c.z, n.z, u) };
+  }
+  return { ...c, rot: 0 };
+}
+
 // ---------------------------------------------------------------- desenho dos itens
 function desenha(g, t, itens) {
   g.save();
@@ -132,9 +154,16 @@ function desenha(g, t, itens) {
     if (it.tipo === 'txt') {
       g.save();
       if (it.rot) { g.translate(it.x, it.y); g.rotate(it.rot); g.translate(-it.x, -it.y); }
-      const p = K.escreve(g, it.txt, it.x, it.y, it.tam, q, { cor: it.cor || K.COR.caneta, fonte: it.fonte });
-      g.restore();
-      if (!it.rot) marca(p);
+      if (ESCRITA.mao && it.d > 0) { // escrita à mão (motor/escrita.js): letra por letra, a caneta levanta entre palavras
+        const pl = it._pl || (it._pl = EM.plano(it.txt, it.tam, it.fonte || 'Kalam', it.d, Math.round(it.t0 * 13)));
+        const p = EM.desenha(g, pl, it.txt, it.x, it.y, it.tam, t - it.t0, { cor: it.cor || K.COR.caneta, fonte: it.fonte || 'Kalam' });
+        g.restore();
+        if (!it.rot && p && !it.semCaneta) ponta = p;
+      } else {
+        const p = K.escreve(g, it.txt, it.x, it.y, it.tam, q, { cor: it.cor || K.COR.caneta, fonte: it.fonte });
+        g.restore();
+        if (!it.rot) marca(p);
+      }
     } else if (it.tipo === 'linha') {
       const out = pontoLinha(it.pts, q);
       if (out.length > 1) { g.save(); if (it.tracejada) g.setLineDash([18, 14]); traco(g, out, it.larg || 6, { seed: 2300 + Math.round(it.t0 * 7), tinta: it.cor || K.COR.caneta, tremor: 0.4 }); g.restore(); }
@@ -179,4 +208,4 @@ function pagina(g, t, itens) {
   r.fim();
 }
 
-module.exports = { caixaVisivel, P, linha, MARGEM, DIREITA, PASSO, pontoLinha, foco, camCaderno, desenha, pagina, luvaCaneta };
+module.exports = { ESCRITA, camFixa, enquadrar, caixaVisivel, P, linha, MARGEM, DIREITA, PASSO, pontoLinha, foco, camCaderno, desenha, pagina, luvaCaneta };

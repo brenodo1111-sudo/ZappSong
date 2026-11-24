@@ -51,6 +51,11 @@ Zooms usados e aprovados:
 
 ## Prancheta e gráficos
 
+- **Desde o ep02: câmera FIXA nas páginas** (`CD.camFixa(t, itens, { folga, zMax, trocas })`). O dono não quer o zoom que aproxima e afasta. A câmera enquadra de uma vez tudo o que a página vai ter, o mais perto possível, e não se mexe. Um reenquadramento só entra quando for justificado (`trocas`, 1,2 s, suave). O carimbo pode dar um tranco curto. A atenção vem dos dados sendo desenhados, das mini-Cobaias e do som.
+- **Página nunca fica vazia esperando o gráfico:** se a narração apresenta o estudo por muito tempo antes dos dados, faça uma página de apresentação (ep02: 96 bolinhas, 12 semanas, café → água) e troque de página no gráfico.
+- **Escrita à mão** (`motor/escrita.js`, `CD.ESCRITA.mao = true`): letra por letra, caneta levantando entre palavras, ponta subindo e descendo; som `X.atrito` com a mesma curva.
+
+
 - Escrita sempre **na linha** (`Lh(n)`), começando na margem (`CD.MARGEM`). Títulos com `tam` de 42 a 58, linhas de dado de 34 a 44, rótulos de 30.
 - **Gráficos que prendem a atenção** (pedido do dono): algo vivo dentro do gráfico. No episódio 1:
   - mini-Cobaias andam sobre as linhas enquanto a caneta desenha (a das 8 h vai bem, a das 6 h escorrega e fica exausta);

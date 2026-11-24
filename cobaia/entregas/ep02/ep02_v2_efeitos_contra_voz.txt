@@ -1,0 +1,136 @@
+voz no celular: mediana -19.3 dB (referência 0)
+  13.02 s   -15.5 dB  [sob a voz]  detalhe         luva (látex)
+  13.57 s   -11.9 dB  [sob a voz]  contato         fita prende a lista no vidro
+  13.61 s    -1.5 dB  [sozinho]    gag             a lista desenrola (papel)
+  14.12 s    +1.1 dB  [sozinho]    gag             rolo da lista bate no chão
+  35.93 s    +2.5 dB  [sozinho]    marca do canal  vinheta do experimento (protocolo)
+  36.66 s   -11.8 dB  [sob a voz]  detalhe         caneta escreve (protocolo)  << alto para detalhe sob a voz
+  39.12 s   -25.3 dB  [sob a voz]  detalhe         caneta escreve (protocolo)
+  40.46 s   -22.9 dB  [sob a voz]  detalhe         caneta escreve (protocolo)
+  43.28 s   -23.7 dB  [sob a voz]  detalhe         caneta escreve (protocolo)
+  44.85 s   -25.0 dB  [sob a voz]  detalhe         caneta escreve (protocolo)
+  47.01 s   -26.5 dB  [sob a voz]  detalhe         marcador (protocolo): circ
+  49.01 s    -7.1 dB  [sozinho]    marca de tempo  etiqueta: lista do DIA 1 (fita)
+  50.47 s   -21.9 dB  [sob a voz]  ação            10 caixinhas marcadas (um risco por ✓)
+  51.96 s    -7.7 dB  [sozinho]    contato         pulinho de alegria (pés na maravalha)
+  52.52 s    -9.5 dB  [sob a voz]  marca de tempo  etiqueta: lista do DIA 2 (fita)
+  54.11 s   -21.4 dB  [sob a voz]  ação            9 caixinhas marcadas (um risco por ✓)
+  56.20 s   -29.3 dB  [sob a voz]  tempo           tique do despertador (só no quarto)
+  56.83 s   -19.6 dB  [sob a voz]  gag             ronquinho em cima do livro de inglês
+  63.99 s   -10.7 dB  [sob a voz]  gag             celular acende
+  66.59 s    +1.2 dB  [sozinho]    gag             calendário arrancado
+  66.94 s    -6.9 dB  [sob a voz]  ação            giz de cera: X no dia 1 (dois traços)  << compete com a voz
+  66.94 s    -6.9 dB  [sob a voz]  contato         papel amassado cai na pilha  << compete com a voz
+  78.29 s    -7.5 dB  [sozinho]    gag             onze traços de giz no vidro (um som por traço)
+  83.07 s   -11.2 dB  [sob a voz]  gag             calendário novo: SEGUNDA (papel e fita)
+  86.59 s   -15.0 dB  [sob a voz]  contato         post-it colado no vidro
+  89.20 s    -8.3 dB  [sozinho]    contato         gole d'água
+  91.49 s   -16.0 dB  [sob a voz]  gag             post-it descola e cai
+  92.59 s   -18.5 dB  [sob a voz]                  post-it chega no chão
+  94.26 s   -12.8 dB  [sozinho]    transição       folha na prancheta (troca de página)
+  95.42 s   -24.6 dB  [sob a voz]  detalhe         caneta escreve (ficha)
+  98.97 s   -24.1 dB  [sob a voz]  detalhe         caneta escreve (ficha)
+ 105.18 s   -25.2 dB  [sob a voz]  detalhe         desenho (ficha)
+ 105.68 s   -25.2 dB  [sob a voz]  detalhe         caneta escreve (ficha)
+ 105.98 s   -26.2 dB  [sob a voz]  detalhe         marcador (ficha): linha
+ 106.28 s   -22.8 dB  [sob a voz]  detalhe         marcador (ficha): linha
+ 106.43 s   -26.5 dB  [sob a voz]  detalhe         desenho (ficha)
+ 107.04 s   -23.6 dB  [sob a voz]  detalhe         caneta escreve (ficha)
+ 110.94 s   -23.5 dB  [sob a voz]  detalhe         caneta escreve (ficha)
+ 112.59 s   -24.1 dB  [sob a voz]  detalhe         caneta escreve (ficha)
+ 113.88 s   -22.5 dB  [sob a voz]  detalhe         marcador (ficha): linha
+ 115.69 s   -24.2 dB  [sob a voz]  detalhe         caneta escreve (ficha)
+ 116.36 s   -23.8 dB  [sob a voz]  detalhe         marcador (ficha): linha
+ 116.51 s   -23.5 dB  [sob a voz]  detalhe         marcador (ficha): linha
+ 119.52 s   -18.5 dB  [sob a voz]  ação            risca forte (ficha)
+ 122.65 s   -18.4 dB  [sob a voz]  ação            risca forte (ficha)
+ 123.70 s   -24.1 dB  [sob a voz]  detalhe         caneta escreve (ficha)
+ 126.14 s   -12.7 dB  [sozinho]    transição       folha na prancheta (troca de página)
+ 127.13 s   -25.2 dB  [sob a voz]  detalhe         caneta escreve (pessoas)
+ 131.67 s   -25.0 dB  [sob a voz]  detalhe         caneta escreve (pessoas)
+ 132.35 s   -21.8 dB  [sob a voz]  detalhe         96 pessoas aparecem (toquinhos)
+ 133.74 s   -25.3 dB  [sob a voz]  detalhe         caneta escreve (pessoas)
+ 134.35 s   -20.6 dB  [sob a voz]  detalhe         marcador (pessoas): linha
+ 134.42 s   -19.5 dB  [sob a voz]  detalhe         marcador (pessoas): linha
+ 134.49 s   -20.0 dB  [sob a voz]  detalhe         marcador (pessoas): linha
+ 134.56 s   -21.1 dB  [sob a voz]  detalhe         marcador (pessoas): linha
+ 134.63 s   -21.6 dB  [sob a voz]  detalhe         marcador (pessoas): linha
+ 134.70 s   -21.9 dB  [sob a voz]  detalhe         marcador (pessoas): linha
+ 134.77 s   -22.1 dB  [sob a voz]  detalhe         marcador (pessoas): linha
+ 134.84 s   -21.7 dB  [sob a voz]  detalhe         marcador (pessoas): linha
+ 134.91 s   -21.0 dB  [sozinho]    detalhe         marcador (pessoas): linha
+ 134.98 s   -19.4 dB  [sozinho]    detalhe         marcador (pessoas): linha
+ 135.05 s   -18.1 dB  [sozinho]    detalhe         marcador (pessoas): linha
+ 135.12 s   -17.5 dB  [sozinho]    detalhe         marcador (pessoas): linha
+ 136.85 s   -24.8 dB  [sob a voz]  detalhe         caneta escreve (pessoas)
+ 139.31 s   -24.1 dB  [sob a voz]  detalhe         caneta escreve (pessoas)
+ 143.20 s   -25.6 dB  [sob a voz]  detalhe         desenho (pessoas)
+ 143.55 s   -25.6 dB  [sob a voz]  detalhe         caneta escreve (pessoas)
+ 144.81 s   -24.3 dB  [sob a voz]  detalhe         desenho (pessoas)
+ 145.11 s   -24.3 dB  [sob a voz]  detalhe         caneta escreve (pessoas)
+ 145.30 s   -23.5 dB  [sob a voz]  detalhe         marcador (pessoas): linha
+ 145.65 s   -22.8 dB  [sozinho]    detalhe         marcador (pessoas): linha
+ 146.09 s   -12.2 dB  [sozinho]    transição       folha na prancheta (troca de página)
+ 146.60 s   -26.3 dB  [sob a voz]  detalhe         marcador (estudo): linha
+ 150.38 s   -24.6 dB  [sob a voz]  detalhe         caneta escreve (estudo)
+ 150.68 s   -24.6 dB  [sob a voz]  detalhe         caneta escreve (estudo)
+ 153.85 s    -9.3 dB  [sob a voz]  gag             Cobaia/ponto no gráfico aparece
+ 153.85 s    -9.3 dB  [sob a voz]  detalhe         marcador (estudo): linha  << alto para detalhe sob a voz
+ 156.78 s   -22.8 dB  [sob a voz]  detalhe         marcador (estudo): linha
+ 157.18 s   -22.8 dB  [sob a voz]  detalhe         caneta escreve (estudo)
+ 160.20 s    -9.3 dB  [sob a voz]  gag             mais um calendário aparece (plop, cada vez mais agudo)
+ 164.46 s   -27.5 dB  [sob a voz]  detalhe         marcador (estudo): linha
+ 165.06 s   -25.4 dB  [sob a voz]  detalhe         caneta escreve (estudo)
+ 166.99 s   -26.7 dB  [sob a voz]  detalhe         marcador (estudo): linha
+ 169.41 s   -20.7 dB  [sob a voz]  detalhe         marcador (estudo): linha
+ 169.51 s   -20.7 dB  [sob a voz]  detalhe         caneta escreve (estudo)
+ 171.54 s    -9.4 dB  [sob a voz]  gag             Cobaia/ponto no gráfico aparece
+ 174.54 s    -9.4 dB  [sob a voz]  gag             Cobaia/ponto no gráfico aparece
+ 175.93 s    -9.4 dB  [sob a voz]  gag             Cobaia/ponto no gráfico aparece
+ 176.33 s   -27.6 dB  [sob a voz]  detalhe         caneta escreve (estudo)
+ 183.59 s   -12.7 dB  [sozinho]    transição       folha na prancheta (troca de página)
+ 186.61 s   -23.9 dB  [sob a voz]  detalhe         caneta escreve (revisao)
+ 187.47 s    -9.4 dB  [sob a voz]  gag             Cobaia/ponto no gráfico aparece
+ 188.82 s   -26.2 dB  [sob a voz]  detalhe         marcador (revisao): linha
+ 190.37 s    -9.4 dB  [sozinho]    gag             Cobaia/ponto no gráfico aparece
+ 190.77 s    -9.4 dB  [sob a voz]  gag             Cobaia/ponto no gráfico aparece
+ 192.33 s   -24.6 dB  [sob a voz]  detalhe         caneta escreve (revisao)
+ 196.90 s    -9.4 dB  [sob a voz]  gag             Cobaia/ponto no gráfico aparece
+ 210.83 s    -8.8 dB  [sob a voz]  contato         copo pousa no criado-mudo
+ 213.13 s    -8.6 dB  [sob a voz]  ação            o último calendário arrancado
+ 213.58 s   -12.5 dB  [sob a voz]                  vai para a pilha
+ 214.76 s    -6.3 dB  [sozinho]    marca de tempo  etiqueta DIA 12 (fita)
+ 214.98 s    -2.3 dB  [sozinho]    gatilho         despertador toca (DIA 12)
+ 218.39 s    -9.9 dB  [sozinho]    marca de tempo  etiqueta DIA 31 (fita)
+ 218.43 s   -10.1 dB  [sob a voz]  gatilho         despertador toca (DIA 31)
+ 220.74 s    -6.1 dB  [sozinho]    marca de tempo  etiqueta DIA 32 (fita)
+ 220.91 s    -2.5 dB  [sozinho]    gatilho         despertador toca (DIA 32)
+ 222.14 s   -12.9 dB  [sob a voz]  contato         pega o copo (dia 32)
+ 222.59 s    -8.2 dB  [sob a voz]  contato         gole d'água
+ 225.28 s   -10.3 dB  [sob a voz]  marca de tempo  etiqueta DIA 66 (fita)
+ 228.29 s   -10.5 dB  [sob a voz]  gatilho         despertador toca (DIA 66)
+ 230.75 s   -13.1 dB  [sob a voz]  contato         pega o copo (dia 66, de olhos fechados)
+ 231.10 s    -8.2 dB  [sob a voz]  contato         gole d'água
+ 232.57 s    -9.3 dB  [sob a voz]  contato         copo volta ao criado-mudo
+ 236.36 s    +2.6 dB  [sozinho]    marca do canal  vinheta do experimento (resultado)
+ 239.67 s   -23.5 dB  [sob a voz]  detalhe         caneta escreve (veredito)
+ 242.19 s    +2.4 dB  [sozinho]    veredito        CARIMBO do veredito (silêncio antes)
+ 249.13 s   -22.3 dB  [sob a voz]  detalhe         marcador (veredito): linha
+ 249.33 s   -22.3 dB  [sob a voz]  detalhe         caneta escreve (veredito)
+ 254.22 s   -22.3 dB  [sob a voz]  detalhe         marcador (veredito): linha
+ 254.42 s   -22.3 dB  [sob a voz]  detalhe         caneta escreve (veredito)
+ 256.41 s   -21.5 dB  [sob a voz]  detalhe         marcador (veredito): linha
+ 256.56 s   -21.5 dB  [sob a voz]  detalhe         caneta escreve (veredito)
+ 257.75 s   -21.8 dB  [sob a voz]  detalhe         marcador (veredito): linha
+ 257.95 s   -21.8 dB  [sob a voz]  detalhe         caneta escreve (veredito)
+ 262.72 s   -16.9 dB  [sob a voz]  detalhe         toalha (tecido)
+ 265.46 s   -10.4 dB  [sob a voz]  gancho          etiqueta PRÓXIMO: BANHO GELADO
+ 270.95 s   -11.8 dB  [sob a voz]  gag             dentes batendo de frio
+ 272.68 s   -12.8 dB  [sozinho]    transição       folha na prancheta (troca de página)
+ 272.86 s   -20.3 dB  [sob a voz]  detalhe         caneta escreve (inscreve)
+ 273.76 s   -19.5 dB  [sob a voz]  detalhe         caneta escreve (inscreve)
+ 279.10 s   -24.9 dB  [sob a voz]  detalhe         caneta escreve (inscreve)
+ 280.15 s   -23.1 dB  [sozinho]    detalhe         marcador (inscreve): linha
+ 282.05 s    -2.2 dB  [sozinho]    gag             carimbo "hábito automático"
+ 283.85 s    +4.8 dB  [sozinho]    marca do canal  VINHETA final (4 notas)
+ 287.05 s   -12.0 dB  [sozinho]                    eco da vinheta (uma nota)

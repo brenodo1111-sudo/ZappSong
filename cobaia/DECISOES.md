@@ -237,3 +237,48 @@ A correção de +68 ms continua a melhor: testei 40 e 90 ms e as duas pioraram. 
 - Entregue em `entregas/ep02/`: 6 partes de 53 a 83 MB, cópia 720p de 23 MB, legendas e `COMO_JUNTAR.md`.
 - **[PENDENTE, dono]** Assistir e dar retorno.
 - **[PENDENTE, Kiro]** Thumbnails e pacote de publicação do ep02 (depois da aprovação do vídeo, como manda o manual).
+
+## 24/11/2026 · episódio 2, versão 2 (narração nova em 49 arquivos, som e imagem refeitos)
+
+- **[DONO]** Refez a narração no Fish Audio, com clonagem profissional da própria voz: 49 arquivos, um por fala, em `Cobaia video 02/` (raiz da `main`). Copiados para `cobaia/entrada/ep02_falas/`. Pedidos:
+  - montagem temporal das falas pela Kiro (~1 s, ajustado pela cena);
+  - tratamento profissional da voz sem mudar o timbre;
+  - design de som com função e camadas;
+  - gráficos sem zoom repetitivo;
+  - escrita à mão refeita;
+  - manter os sons das datas e dos traços (gostou);
+  - corrigir a parte 4 (traços em cima do calendário) e a parte 5 (dias 12 e 31).
+- **[TESTADO] Conferência das 49 falas:**
+  - Cada arquivo foi transcrito sem dica do texto (para não "ouvir o que espera"). Os ambíguos foram reconferidos com um modelo maior (`large-v3-turbo`) e em contexto.
+  - Resultado: as 49 estão presentes, na ordem, com o texto do `GRAVAR.md`.
+  - "Ou dez" (L4) e os três "Dia um" (L13–L15) só são reconhecidos em contexto, por serem curtos e cansados de propósito.
+  - A L26 diz "café da manhã", como no `GRAVAR.md`. O `falas.json` foi restaurado (na v1 tinha sido mudado para "café", seguindo a gravação antiga).
+- **[DECIDIDO] Montagem** (`voz.py falas`):
+  - Cada arquivo é cortado na voz (70 ms antes, 180 ms depois, fades de 15/70 ms) e o volume é igualado entre falas pela metade (0,75).
+  - Respirações curtas são abaixadas 10 dB, não apagadas (13 casos). As pausas dentro das falas não são mexidas, porque são interpretação.
+  - Quem decide o intervalo no vídeo é a montagem (blocos `antes/depois`): ~0,5 s dentro da mesma ideia, ~1 s entre cenas, ~2 s em troca de seção e 3 s no carimbo.
+  - "Dia um" ×3: 0,75 s, 0,9 s e uma pausa de reação de 1,2 s depois do último.
+- **[TESTADO] Sincronia:** erro médio de 8 ms, zero palavras acima de 150 ms. Pausa interna padrão 0,14 s (o ep01 também melhora: 17 ms). Mix final transcrito: 99,8% das palavras do roteiro.
+- **[DECIDIDO] Voz:**
+  - Diagnóstico: voz escura, com 100–400 Hz dominando e 1–2,5 kHz cerca de 10 dB abaixo do normal de narração.
+  - Correção: passa-altas 75 Hz, −2,5 dB em 170 Hz, +2,5 dB em 1,3 kHz, +1,5 dB em 3,2 kHz, de-esser leve, compressão 2:1 e um pega-picos de consoante.
+  - Resultado: limitador do master ativo em só 0,4% do tempo; as falas ficaram com σ de 0,4 dB entre si.
+- **[DECIDIDO] Som:**
+  - Tudo que toca por baixo da voz abaixa 4 dB sozinho (duck), e o ar do laboratório também.
+  - Nova ferramenta `testes/medir_efeitos.py` mede cada efeito contra a voz, com voz e efeitos gravados separados no mesmo ganho do master. Regra: detalhe sob a voz ≤ −15 dB, ação ≤ −8 dB.
+  - Saíram do nível da voz: lista caindo, plops dos calendários, despertadores sob a fala, copo, gole, carimbo "hábito automático" (passou para depois da última palavra).
+- **[DECIDIDO] Escrita à mão** (`motor/escrita.js`):
+  - Letra por letra, com tempo proporcional à largura; a caneta levanta entre palavras e a ponta sobe e desce nos traços.
+  - O som (`X.atrito`) segue a mesma curva de pressão, em −31 dB (≈ −28 dB sob a voz no celular). Antes, a caneta medida no ep01 ficava quase no nível da voz.
+  - O ep01 continua com a escrita original (`CD.ESCRITA.mao = false`).
+- **[DECIDIDO] Gráficos:**
+  - Câmera fixa por página (`CD.camFixa`): enquadra tudo o que a página terá, o mais perto possível (z 1,23 a 1,5), sem respiração. Só o carimbo dá um tranco.
+  - O estudo ganhou uma página própria antes do gráfico (96 bolinhas, 12 semanas, café → água), porque o gráfico ficava ~17 s vazio enquanto a narração apresentava o estudo.
+- **[DECIDIDO] Parte 4:** a contagem de giz foi para (1010, 335), à esquerda dos calendários e abaixo da borda de todos os planos. Cada traço cresce no seu instante, com um som de giz por traço (antes os 11 apareciam de uma vez).
+- **[DECIDIDO] Parte 5:** L39 em dois planos.
+  - Dia 12: o alarme toca e ela volta a dormir ANTES de "Ela esqueceu no dia doze".
+  - Corte seco na pausa da fala para o dia 31, com o alarme e "E no dia trinta e um". No fim ela olha o copo cheio e depois a câmera.
+  - L40: alarme, ela pega o copo em "continuou" e bebe.
+  - O X do calendário agora tem dois traços, com a caneta levantando entre eles, e o som acompanha.
+- **Medidas da v2:** 4 min 56 s; −14,0 LUFS; pico real −1,9 dBTP; alcance das mãos 0,0 px; QA com 1 aviso (o pote aparece aos poucos numa descida da câmera, sem lasca parada).
+- Entregue em `entregas/ep02/`: 7 partes de 32 a 82 MB e uma cópia 720p de 20 MB.

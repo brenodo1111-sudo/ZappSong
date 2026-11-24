@@ -1,0 +1,1 @@
+palavras depois de pausa: 94; erro médio 8 ms; mediana 10 ms; >150 ms: 0
