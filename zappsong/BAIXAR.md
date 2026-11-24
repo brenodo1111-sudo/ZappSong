@@ -1,5 +1,24 @@
 # ZappSong · o que baixar e ver
 
+## Agora: a música do episódio 1 para o Suno
+
+**Jeito mais fácil:** baixe o pacote, abra o `1_LEIA_PRIMEIRO.txt` e siga a lista.
+
+**⬇ [Baixar o pacote do ep01 (zip)](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/musicas/ep01/ficha_ep01.zip)** (o download começa sozinho)
+
+Ou copie direto do GitHub, sem baixar nada: abra o arquivo e clique no ícone de copiar ("Copy raw file", os dois quadradinhos no canto direito). Depois cole no Suno.
+
+| Passo | Arquivo | Onde vai no Suno |
+|---|---|---|
+| 1 | [o passo a passo](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep01/1_LEIA_PRIMEIRO.txt) | é a lista de cada opção, de cima para baixo |
+| 2 | [a letra](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep01/2_letra.txt) | Letra da música |
+| 3 | [os estilos](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep01/3_estilos.txt) | Estilos |
+| 4 | [excluir estilos](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep01/4_excluir_estilos.txt) | Mais opções › Excluir estilos |
+
+A história do episódio está em [IDEIAS.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep01/IDEIAS.md), e o guia do seu Suno em [SUNO.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/referencias/suno/SUNO.md).
+
+## O que foi feito antes (proposta)
+
 Clique no link e, na página que abrir, use o botão de baixar (a setinha ↓ no canto direito, "Download raw file").
 
 | O quê | Link |
