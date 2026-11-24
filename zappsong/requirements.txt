@@ -1,0 +1,6 @@
+# Versões conferidas em 24/11/2026 (Python 3.11), as mesmas do Cobaia Profissional.
+# numpy: análise do áudio (batidas, energia, seções); imageio-ffmpeg: o ffmpeg do projeto;
+# faster-whisper: alinhar a letra cantada (na faixa de voz separada) palavra por palavra.
+numpy==2.4.6
+imageio-ffmpeg==0.8.1
+faster-whisper==1.2.1
