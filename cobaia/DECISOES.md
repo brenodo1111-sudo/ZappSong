@@ -309,3 +309,8 @@ O dono pediu as miniaturas e o resto do pacote ("pode fazer as miniaturas e etc"
 - **[CORRIGIDO na auditoria]** Duas ferramentas citadas no manual estavam fora do que o git guarda ou em pasta de outro canal:
   - `saida/testes/eq_teste.py` (comparação das cadeias de EQ da voz) foi copiado para `testes/eq_teste.py` (aceita o caminho do wav);
   - `../referencia-bovonel/tools/repeticao.mjs` foi copiado para `testes/repeticao.mjs`, sem mudar a lógica. O Cobaia não depende mais da pasta do Bovonel.
+- **[TESTADO] Restauração só com os pacotes** (pasta vazia, fora do repositório, 24/11/2026): 37 pacotes, todos ≤ 20 MB e ≤ 70 arquivos, `unzip -t` sem erro; `restaurar.py` com `TUDO CONFERIDO` (299 arquivos pelo SHA-256); projeto idêntico ao repositório (218 arquivos); `preparar.sh` do zero; `teste_fidelidade.py` com os quadros, o som, a legenda e as thumbnails idênticos.
+  - Render completo do ep02 no projeto restaurado: mp4 **byte a byte igual** ao master v2 (SHA-256 `fa57ead6…`).
+  - Ep01: imagem e som idênticos ao master v7 (8.713 quadros com PSNR infinito, MD5 do áudio igual); só o contêiner difere.
+  - Refazer o alinhamento do ep02 (`voz.py falas`, com o `large-v3-turbo` baixado de novo) dá `voz48k.wav` idêntico e `tempos.json` equivalente (8 ms de sincronia), mas não idêntico: 12 de 482 palavras mudam mais de 10 ms. **Regra:** não realinhar episódio aprovado; o `tempos.json` aprovado é parte do episódio.
+  - Detalhes: `prontmestre/conhecimento/08_AUDITORIA_E_LIMITES.md`.
