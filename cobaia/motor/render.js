@@ -89,10 +89,13 @@ function tratarVoz(x) {
 
 function renderSom() {
   const mesa = new som.Mesa(DUR + 0.3);
-  E.som(mesa, T, som);
+  // PARTE=voz ou PARTE=efeitos (com GANHO=<dB do master completo>): grava só uma parte, para medir cada efeito contra a voz
+  const PARTE = process.env.PARTE || '';
+  if (PARTE !== 'voz') E.som(mesa, T, som);
   // voz: cada fala recortada da gravação e posta no seu bloco
-  const voz = som.comprimir(tratarVoz(lerVoz()), -26, 2.5);
-  for (const [id, f] of Object.entries(process.env.SEM_VOZ ? {} : T.falas)) { // SEM_VOZ=1: só para conferir a sincronia dos efeitos (os tempos não mudam)
+  const vc = E.vozComp || { limiar: -26, razao: 2.5 }; // ep01: -26 dB, 2,5:1 (gravação de celular); ep02 usa mais leve
+  const voz = som.comprimir(tratarVoz(lerVoz()), vc.limiar, vc.razao, vc.ataque ?? 8, vc.soltura ?? 120);
+  for (const [id, f] of Object.entries(process.env.SEM_VOZ || PARTE === 'efeitos' ? {} : T.falas)) { // SEM_VOZ=1: só para conferir a sincronia dos efeitos (os tempos não mudam)
     const a = Math.round(f.srcIni * som.SR), b = Math.round(f.srcFim * som.SR);
     const trecho = voz.slice(a, b);
     const bordas = Math.round(0.012 * som.SR); // evita estalo nas emendas
@@ -118,7 +121,8 @@ function renderSom() {
   const cadeia = (G) => `${pre}volume=${G.toFixed(2)}dB,aresample=192000,alimiter=limit=${teto.toFixed(4)}:attack=4:release=90:level=false:asc=1,aresample=48000`;
   const j = medir(pre + 'anull');
   let G = alvo - parseFloat(j.input_i);
-  for (let k = 0; k < 3; k++) { const m = medir(cadeia(G)); const d = alvo - parseFloat(m.input_i); if (Math.abs(d) < 0.1) break; G += d; }
+  if (process.env.GANHO) G = parseFloat(process.env.GANHO);
+  else for (let k = 0; k < 3; k++) { const m = medir(cadeia(G)); const d = alvo - parseFloat(m.input_i); if (Math.abs(d) < 0.1) break; G += d; }
   // quanto o limitador trabalhou: fração do tempo (blocos de 10 ms) com pico acima do teto
   let ativos = 0, blocos = 0, maxRed = 0; const fortes = []; const gl = Math.pow(10, G / 20), bl = 480;
   for (let i = 0; i + bl <= mesa.len; i += bl) { let pk = 0; for (let k = i; k < i + bl; k++) pk = Math.max(pk, Math.abs(mesa.L[k]), Math.abs(mesa.R[k])); pk *= gl; blocos++; if (pk > teto) { ativos++; const r = 20 * Math.log10(pk / teto); maxRed = Math.max(maxRed, r); if (r > 3) fortes.push([i / 48000, r]); } }
@@ -127,7 +131,7 @@ function renderSom() {
   const grupos = []; for (const [tt, r] of fortes) { const u = grupos[grupos.length - 1]; if (u && tt - u.t < 0.5) u.r = Math.max(u.r, r); else grupos.push({ t: tt, r }); }
   j.fortes = grupos.sort((a, b) => b.r - a.r).slice(0, 12).map((x) => `${x.t.toFixed(2)} s −${x.r.toFixed(1)} dB ${perto(x.t)}`);
   j.limitador = `ganho ${G.toFixed(1)} dB; limitador ativo em ${(100 * ativos / blocos).toFixed(1)}% do tempo; redução máxima ${maxRed.toFixed(1)} dB`;
-  const wav = path.join(saidaDir, `${ep}_${versao}.wav`);
+  const wav = path.join(saidaDir, `${ep}_${versao}${PARTE ? '_' + PARTE : ''}.wav`);
   execFileSync(FF, ['-y', '-v', 'error', ...ent, '-af', cadeia(G) + ',aresample=48000', '-c:a', 'pcm_s16le', wav]);
   fs.unlinkSync(bruto);
   // planilha de som

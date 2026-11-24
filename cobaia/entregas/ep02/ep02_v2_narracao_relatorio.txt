@@ -1,0 +1,100 @@
+origem: entrada/ep02_falas (49 arquivos, um por fala)
+palavras do texto reconhecidas: 477/482 (99%)
+L1: arquivo L01.mp3 · 4.34 s, voz 0.04–3.83 s · -23.4 LUFS, ganho +1.8 dB, respirações abaixadas: 0
+L2: arquivo L02.mp3 · 5.07 s, voz 0.04–4.59 s · -22.7 LUFS, ganho +1.3 dB, respirações abaixadas: 1
+L3: arquivo L03.mp3 · 2.35 s, voz 0.07–2.05 s · -20.7 LUFS, ganho -0.2 dB, respirações abaixadas: 0
+L4: arquivo L04.mp3 · 1.36 s, voz 0.04–1.12 s · -23.8 LUFS, ganho +2.1 dB, respirações abaixadas: 0
+L5: arquivo L05.mp3 · 16.59 s, voz 0.04–16.37 s · -22.5 LUFS, ganho +1.1 dB, respirações abaixadas: 3
+L6: arquivo L06.mp3 · 3.60 s, voz 0.05–3.40 s · -21.8 LUFS, ganho +0.6 dB, respirações abaixadas: 0
+L7: arquivo L07.mp3 · 6.53 s, voz 0.06–5.96 s · -22.9 LUFS, ganho +1.4 dB, respirações abaixadas: 0
+L8: arquivo L08.mp3 · 5.77 s, voz 0.02–5.39 s · -21.4 LUFS, ganho +0.3 dB, respirações abaixadas: 0
+L9: arquivo L09.mp3 · 3.13 s, voz 0.03–2.71 s · -24.3 LUFS, ganho +2.5 dB, respirações abaixadas: 0
+L10: arquivo L10.mp3 · 3.55 s, voz 0.05–3.18 s · -22.9 LUFS, ganho +1.4 dB, respirações abaixadas: 0
+L11: arquivo L11.mp3 · 5.59 s, voz 0.02–4.89 s · -21.4 LUFS, ganho +0.3 dB, respirações abaixadas: 0
+L12: arquivo L12.mp3 · 4.94 s, voz 0.14–4.39 s · -23.5 LUFS, ganho +1.9 dB, respirações abaixadas: 1
+L13: arquivo L13.mp3 · 1.46 s, voz 0.04–1.26 s · -23.8 LUFS, ganho +2.1 dB, respirações abaixadas: 0
+L14: arquivo L14.mp3 · 2.80 s, voz 0.04–2.73 s · -22.5 LUFS, ganho +1.1 dB, respirações abaixadas: 0
+L15: arquivo L15.mp3 · 1.78 s, voz 0.04–1.63 s · -21.9 LUFS, ganho +0.7 dB, respirações abaixadas: 0
+L16: arquivo L16.mp3 · 6.06 s, voz 0.01–5.49 s · -22.0 LUFS, ganho +0.8 dB, respirações abaixadas: 0
+L17: arquivo L17.mp3 · 3.74 s, voz 0.02–3.59 s · -23.7 LUFS, ganho +2.0 dB, respirações abaixadas: 0
+L18: arquivo L18.mp3 · 5.07 s, voz 0.04–4.55 s · -22.4 LUFS, ganho +1.0 dB, respirações abaixadas: 0
+L19: arquivo L19.mp3 · 3.40 s, voz 0.07–3.25 s · -21.9 LUFS, ganho +0.7 dB, respirações abaixadas: 0
+L20: arquivo L20.mp3 · 2.85 s, voz 0.02–2.22 s · -22.4 LUFS, ganho +1.0 dB, respirações abaixadas: 0
+L21: arquivo L21.mp3 · 6.95 s, voz 0.03–6.45 s · -23.1 LUFS, ganho +1.6 dB, respirações abaixadas: 0
+L22: arquivo L22.mp3 · 8.52 s, voz 0.04–8.00 s · -22.9 LUFS, ganho +1.4 dB, respirações abaixadas: 0
+L23: arquivo L23.mp3 · 4.94 s, voz 0.02–4.60 s · -21.6 LUFS, ganho +0.5 dB, respirações abaixadas: 1
+L24: arquivo L24.mp3 · 7.78 s, voz 0.07–7.64 s · -23.9 LUFS, ganho +2.2 dB, respirações abaixadas: 2
+L25: arquivo L25.mp3 · 8.80 s, voz 0.01–8.27 s · -22.9 LUFS, ganho +1.4 dB, respirações abaixadas: 1
+L26: arquivo L26.mp3 · 10.89 s, voz 0.05–10.58 s · -23.2 LUFS, ganho +1.6 dB, respirações abaixadas: 0
+L27: arquivo L27.mp3 · 5.72 s, voz 0.04–5.72 s · -24.2 LUFS, ganho +2.4 dB, respirações abaixadas: 1
+L28: arquivo L28.mp3 · 6.95 s, voz 0.06–6.52 s · -23.4 LUFS, ganho +1.8 dB, respirações abaixadas: 1
+L29: arquivo L29.mp3 · 3.40 s, voz 0.05–3.24 s · -22.8 LUFS, ganho +1.4 dB, respirações abaixadas: 0
+L30: arquivo L30.mp3 · 7.21 s, voz 0.04–6.71 s · -23.3 LUFS, ganho +1.7 dB, respirações abaixadas: 0
+L31: arquivo L31.mp3 · 5.30 s, voz 0.03–4.77 s · -22.2 LUFS, ganho +0.9 dB, respirações abaixadas: 0
+L32: arquivo L32.mp3 · 4.10 s, voz 0.04–3.69 s · -22.4 LUFS, ganho +1.0 dB, respirações abaixadas: 0
+L33: arquivo L33.mp3 · 2.85 s, voz 0.06–2.62 s · -22.6 LUFS, ganho +1.2 dB, respirações abaixadas: 0
+L34: arquivo L34.mp3 · 13.48 s, voz 0.05–13.12 s · -22.2 LUFS, ganho +0.9 dB, respirações abaixadas: 1
+L35: arquivo L35.mp3 · 3.74 s, voz 0.07–3.26 s · -21.4 LUFS, ganho +0.3 dB, respirações abaixadas: 0
+L36: arquivo L36.mp3 · 5.64 s, voz 0.05–5.29 s · -23.4 LUFS, ganho +1.8 dB, respirações abaixadas: 0
+L37: arquivo L37.mp3 · 4.47 s, voz 0.02–3.94 s · -21.4 LUFS, ganho +0.3 dB, respirações abaixadas: 0
+L38: arquivo L38.mp3 · 2.19 s, voz 0.06–1.70 s · -20.0 LUFS, ganho -0.8 dB, respirações abaixadas: 0
+L39: arquivo L39.mp3 · 4.94 s, voz 0.12–4.37 s · -22.3 LUFS, ganho +1.0 dB, respirações abaixadas: 0
+L40: arquivo L40.mp3 · 2.77 s, voz 0.03–2.19 s · -22.2 LUFS, ganho +0.9 dB, respirações abaixadas: 0
+L41: arquivo L41.mp3 · 2.19 s, voz 0.02–2.04 s · -22.1 LUFS, ganho +0.8 dB, respirações abaixadas: 0
+L42: arquivo L42.mp3 · 6.11 s, voz 0.04–5.78 s · -21.9 LUFS, ganho +0.7 dB, respirações abaixadas: 0
+L43: arquivo L43.mp3 · 1.83 s, voz 0.04–1.70 s · -23.3 LUFS, ganho +1.7 dB, respirações abaixadas: 0
+L44: arquivo L44.mp3 · 4.15 s, voz 0.04–4.15 s · -23.2 LUFS, ganho +1.6 dB, respirações abaixadas: 0
+L45: arquivo L45.mp3 · 13.82 s, voz 0.05–13.33 s · -23.1 LUFS, ganho +1.6 dB, respirações abaixadas: 1
+L46: arquivo L46.mp3 · 4.65 s, voz 0.04–4.18 s · -21.8 LUFS, ganho +0.6 dB, respirações abaixadas: 0
+L47: arquivo L47.mp3 · 7.13 s, voz 0.13–6.46 s · -22.5 LUFS, ganho +1.1 dB, respirações abaixadas: 0
+L48: arquivo L48.mp3 · 2.48 s, voz 0.03–2.23 s · -21.2 LUFS, ganho +0.1 dB, respirações abaixadas: 0
+L49: arquivo L49.mp3 · 9.72 s, voz 0.04–9.20 s · -22.2 LUFS, ganho +0.9 dB, respirações abaixadas: 0
+L1 ouvido: dizem que sao vinte e um dias pra criar um habito
+L2 ouvido: qualquer habito so nao dizem quem disse isso
+L3 ouvido: entao a cobaia escolheu um
+L4 ouvido: old days
+L5 ouvido: academia ingles ler um livro por mes meditar guardar dinheiro largar o celular nada de acucar dormir cedo beber agua
+L6 ouvido: e acordar as cinco de novo
+L7 ouvido: experimento numero dois dez habitos durante vinte e um dias
+L8 ouvido: e a regra da internet falhou um dia volta pro dia um
+L9 ouvido: dia um dez de dez
+L10 ouvido: dia dois nove de dez
+L11 ouvido: dia tres ela dormiu em cima do livro de ingles
+L12 ouvido: dia quatro pegou o celular so pra ver a hora
+L13 ouvido: dia um
+L14 ouvido: dia um
+L15 ouvido: dia um
+L16 ouvido: no fim do mes a cobaia ja tinha feito o dia um onze vezes
+L17 ouvido: que nem dieta sempre recomeca na segunda
+L18 ouvido: dos dez habitos sobrou um o copo d agua
+L19 ouvido: ate o dia em que ela esqueceu esse tambem
+L20 ouvido: mas de onde saiu esse numero
+L21 ouvido: de um livro de mil novecentos e sessenta escrito por um cirurgiao plastico
+L22 ouvido: ele percebeu que os pacientes levavam no minimo uns vinte e um dias pra se acostumar com o rosto novo
+L23 ouvido: se acostumar com um nariz novo nao criar um habito
+L24 ouvido: com o tempo o no minimo sumiu e o nariz novo virou qualquer coisa
+L25 ouvido: uma universidade de londres fez o teste de verdade com quase cem pessoas durante doze semanas
+L26 ouvido: cada uma escolheu um habito so e fazia sempre depois da mesma coisa tipo um copo d agua depois do cafe da manha
+L27 ouvido: todo dia elas respondiam se aquilo ja estava automatico
+L28 ouvido: em media o habito ficou automatico depois de sessenta e seis dias
+L29 ouvido: tres vezes o que a cobaia tinha planejado
+L30 ouvido: pra uns dezoito pra outros a previsao passou de oito meses
+L31 ouvido: beber agua virou automatico antes de fazer exercicio
+L32 ouvido: e esquecer um dia quase nao fez diferenca
+L33 ouvido: ninguem precisou voltar pro dia um
+L34 ouvido: em dois mil e vinte e quatro uma revisao de vinte estudos chegou perto disso uns dois meses pra comecar a virar habito e as vezes quase um ano
+L35 ouvido: entao a cobaia tentou do jeito do estudo
+L36 ouvido: um habito so pequeno sempre depois da mesma coisa
+L37 ouvido: o copo d agua logo depois do despertador
+L38 ouvido: e nada de calendario
+L39 ouvido: ela esqueceu no dia doze e no dia trinta e um
+L40 ouvido: e continuou no dia seguinte
+L41 ouvido: dia sessenta e seis
+L42 ouvido: o despertador tocou e ela bebeu a agua antes de abrir os olhos
+L43 ouvido: nem ela percebeu
+L44 ouvido: entao vinte e um dias criam um habito
+L45 ouvido: vinte e um dias sao so o comeco o que funciona e um habito de cada vez pequeno sempre depois da mesma coisa por uns dois meses
+L46 ouvido: e esquecer um dia nao te manda de volta pro dia um
+L47 ouvido: no proximo experimento banho gelado dizem que muda tudo
+L48 ouvido: a cobaia ja esta tremendo
+L49 ouvido: se quiser acompanhar os proximos experimentos se inscreve a cobaia ja esta inscrita agora e um habito

@@ -83,6 +83,18 @@ const GESTOS = {
     const q = Math.sin(Math.PI * clamp(u / dur));
     return { sq: 0.16 * q, maosAlto: q };
   },
+  // tremer de frio (ep02): vibração rápida no corpo e no topete, um pouco encolhida
+  tremer(u, { dur = 2, amp = 1 } = {}) {
+    if (u < 0 || u > dur) return null;
+    const env = Math.min(1, u / 0.2) * Math.min(1, (dur - u) / 0.25) * amp;
+    return { dx: 4 * env * Math.sin(u * 70), rot: 0.02 * env * Math.sin(u * 53), sq: -0.05 * env, topete: 0.25 * env * Math.sin(u * 41), orelha: 0.3 * env };
+  },
+  // beber (ep02): a cabeça inclina para trás e volta; a mão vai à boca pela pose
+  beber(u, { dur = 0.9 } = {}) {
+    if (u < 0 || u > dur) return null;
+    const q = Math.sin(Math.PI * clamp(u / dur));
+    return { rot: -0.1 * q, olhoY: -0.4 * q, palpS: 0.5 * q };
+  },
   // olhada rápida para a câmera (o "você viu isso?")
   olhaCamera(u, { dur = 0.9 } = {}) {
     if (u < 0 || u > dur) return null;

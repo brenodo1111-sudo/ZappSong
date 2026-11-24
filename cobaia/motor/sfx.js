@@ -73,6 +73,22 @@ function sfx(S) {
   X.catraca = (seed) => norm(soma(env(biquad(ruido(n(0.04), seed), 'bp', 4200, 6), (t) => Math.exp(-t / 0.004)), escala(env(biquad(ruido(n(0.04), seed + 1), 'bp', 1800, 4), (t) => Math.exp(-t / 0.006)), 0.6)));
   X.carimbo = (seed) => norm(soma(X.baque(seed, 95), escala(env(biquad(ruido(n(0.25), seed + 1), 'bp', 1500, 0.8), (t) => Math.exp(-t / 0.014)), 1.6), escala(env(biquad(ruido(n(0.25), seed + 3), 'bp', 520, 2), (t) => Math.exp(-t / 0.05)), 2.4)));
   X.ar = (dur = 0.32, f0 = 500, f1 = 1900) => { const len = n(dur); return norm(env(seno(len, (t) => f0 + (f1 - f0) * (t / dur)), (t) => Math.sin(Math.PI * t / dur) ** 2)); };
+  // ---- novos (ep02)
+  X.rasga = (seed, dur = 0.35) => norm(env(biquad(ruido(n(dur), seed), 'bp', 3200, 0.8), (t) => Math.min(1, t / 0.02) * (0.6 + 0.4 * Math.sin(t * 90)) * Math.max(0, 1 - t / dur))); // papel rasgando
+  X.amassa = (seed) => norm(env(biquad(ruido(n(0.3), seed), 'bp', 2400, 1.2), (t) => (0.4 + 0.6 * Math.abs(Math.sin(t * 55))) * Math.exp(-t / 0.12))); // papel amassado caindo
+  X.vidro = (seed) => norm(soma(env(seno(n(0.35), 3150), (t) => Math.exp(-t / 0.06)), escala(env(seno(n(0.35), 4720), (t) => Math.exp(-t / 0.04)), 0.5), escala(X.toc(seed, 1400, 300, 0.01), 0.4))); // copo encostando na madeira
+  X.gole = () => { const len = n(0.22); return norm(env(seno(len, (t) => 180 + 500 * t), (t) => Math.sin(Math.PI * Math.min(1, t / 0.22)) ** 2)); }; // gole d'água
+  X.dentes = (dur, seed) => { const y = new Float32Array(n(dur)); for (let t = 0; t < dur; t += 0.045) { const z = X.toc(seed + Math.round(t * 100), 2600, 900, 0.006); const i0 = n(t); for (let i = 0; i < z.length && i0 + i < y.length; i++) y[i0 + i] += z[i] * 0.5; } return norm(y); }; // dentes batendo de frio
+  // atrito de caneta esferográfica seguindo uma curva de pressão (0..1) no tempo: o som da escrita à mão (ep02).
+  // Grão fino de papel (3-7 kHz, sem ressonância) + um corpo leve (~900 Hz) só quando a pressão é alta.
+  X.atrito = (dur, pressao, seed = 1) => {
+    const len = n(dur), y = new Float32Array(len);
+    const fino = biquad(biquad(ruido(len, seed), 'hp', 2800), 'lp', 7500);
+    const corpo = biquad(ruido(len, seed + 1), 'bp', 900, 1.2);
+    let p = 0; const a = Math.exp(-1 / (S.SR * 0.006));
+    for (let i = 0; i < len; i++) { p = a * p + (1 - a) * pressao(i / S.SR); const gr = 0.8 + 0.4 * Math.sin(i * 0.0021 + seed); y[i] = fino[i] * p * gr + corpo[i] * 0.35 * p * p; }
+    return norm(y);
+  };
   // ---- novos (ep01)
   X.interruptor = (seed) => norm(soma(X.toc(seed, 1500, 300, 0.012), escala(env(biquad(ruido(n(0.06), seed + 4), 'hp', 4000), (t) => Math.exp(-t / 0.002)), 0.8)));
   X.plop = (f = 900) => { const len = n(0.12); return norm(env(seno(len, (t) => f + 1400 * t / 0.12), (t) => Math.sin(Math.PI * Math.min(1, t / 0.12)) * Math.exp(-t / 0.05))); }; // olhos que abrem

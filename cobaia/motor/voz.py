@@ -2,6 +2,7 @@
 
   python motor/voz.py guia    <episodio>            voz-guia Piper com tempos EXATOS por palavra
   python motor/voz.py alinhar <episodio> <arquivo>  alinha a gravação real (qualquer formato)
+  python motor/voz.py falas   <episodio> <pasta>    narração entregue um arquivo por fala (L01.mp3 ... Lnn.mp3)
 
 Saídas em episodios/<ep>/narracao/:
   voz48k.wav     a fala usada na mixagem (48 kHz, mono)
@@ -127,7 +128,33 @@ def regioes_de_fala(x, abaixo=40, junta=0.3, minimo=0.12):
     return [r for r in out if r[1] - r[0] >= minimo]
 
 
-def ancorar_nas_pausas(x, ini, fim, palavras):
+# menor pausa (s) que conta como separação dentro de uma fala. 0,3 s serviu no ep01 (pausas longas);
+# no ep02 o dono leu mais corrido e as listas têm pausas de ~0,2 s. VOZ_PAUSA muda o valor.
+PAUSA_INTERNA = float(os.environ.get('VOZ_PAUSA', '0.14'))  # 0,14 s: ep01 17 ms, ep02 8 ms de erro médio
+
+
+def encostar_na_voz(x, ini, fim, palavras):
+    """Fronteira de fala caída no meio de um silêncio (método por texto, fala corrida): o início vai
+    para onde a voz começa e o fim para onde ela termina. Sem isso a primeira palavra fica adiantada
+    até 0,5 s (ep02: L38, L40, L43)."""
+    a, b = int(ini * SR), int(fim * SR)
+    regs = regioes_de_fala(x[a:b], junta=0.12, minimo=0.05)
+    if not regs:
+        return ini, fim, palavras
+    n_ini = ini + max(0.0, regs[0][0] - 0.03)
+    n_fim = ini + min(fim - ini, regs[-1][1] + 0.05)
+    d = n_ini - ini
+    out = [dict(p) for p in palavras]
+    if out and d > 0.05:
+        out[0]['ini'] = round(max(out[0]['ini'], n_ini + 0.015), 3)
+        for k in range(1, len(out)):
+            out[k]['ini'] = round(max(out[k]['ini'], out[k - 1]['ini'] + 0.04), 3)
+            out[k]['fim'] = round(max(out[k]['fim'], out[k]['ini'] + 0.04), 3)
+        out[0]['fim'] = round(max(out[0]['fim'], out[0]['ini'] + 0.04), 3)
+    return round(n_ini, 3), round(n_fim, 3), out
+
+
+def ancorar_nas_pausas(x, ini, fim, palavras, pausa=None):
     """Corrige as palavras de uma fala usando as pausas internas (v6, 22/11/2026).
 
     O Whisper erra até 0,45 s a primeira palavra depois de uma pausa (estica a palavra por cima
@@ -135,8 +162,11 @@ def ancorar_nas_pausas(x, ini, fim, palavras):
     contíguo de palavras (programação dinâmica: custo = quanto as palavras caem fora do trecho,
     com bônus para cortar em pontuação) e o grupo é esticado para caber exatamente no trecho.
     Trechos curtos sem palavra (respiração, estalo) podem ficar vazios."""
+    pausa = PAUSA_INTERNA if pausa is None else pausa
     a, b = int(ini * SR), int(fim * SR)
-    regs = [[ini + r0, ini + r1] for r0, r1 in regioes_de_fala(x[a:b], junta=0.3, minimo=0.06)]
+    resp = respiracoes(x[a:b], ini)
+    regs = [[ini + r0, ini + r1] for r0, r1 in regioes_de_fala(x[a:b], junta=pausa, minimo=0.06)]
+    regs = [r for r in regs if not any(r[0] >= p - 0.02 and r[1] <= q + 0.02 for p, q in resp)] or regs
     n, R = len(palavras), len(regs)
     if R < 2 or n < 2:
         return palavras, 0
@@ -183,6 +213,12 @@ def ancorar_nas_pausas(x, ini, fim, palavras):
             continue
         esc = (s1 - s0) / (p1 - p0)
         if not (0.55 <= esc <= 1.8):
+            # o trecho tem respiração ou estalo junto: não estica, só põe a primeira palavra no início da voz
+            d = s0 - p0
+            if abs(d) <= 0.5:
+                for k in range(i, j):
+                    out[k]['ini'], out[k]['fim'] = round(palavras[k]['ini'] + d, 3), round(palavras[k]['fim'] + d, 3)
+                mexidas += sum(1 for k in range(i, j)) if abs(d) > 0.08 else 0
             continue
         for k in range(i, j):
             na = s0 + (palavras[k]['ini'] - p0) * esc
@@ -266,7 +302,8 @@ def whisper():
     if _MODELO is None:
         os.environ.setdefault('HF_HOME', os.path.join(RAIZ, '.tools/hf'))
         from faster_whisper import WhisperModel
-        _MODELO = WhisperModel('small', device='cpu', compute_type='int8')
+        # VOZ_MODELO=large-v3-turbo reconhece muito melhor falas curtas e voz cansada (ep02: "Dia um", "Ou dez")
+        _MODELO = WhisperModel(os.environ.get('VOZ_MODELO', 'small'), device='cpu', compute_type='int8')
     return _MODELO
 
 
@@ -466,6 +503,7 @@ def alinhar(ep, origem):
             ant = s
             deslocs.append(abs(s - s0))
             palavras.append({'p': p, 'ini': round(s, 3), 'fim': round(max(s + 0.04, min(e, fim)), 3)})
+        ini, fim, palavras = encostar_na_voz(x, ini, fim, palavras)
         palavras, mx = ancorar_nas_pausas(x, ini, fim, palavras)
         ancoradas += mx
         saida['linhas'][f['id']] = {'ini': round(ini, 3), 'fim': round(fim, 3), 'palavras': palavras}
@@ -550,18 +588,121 @@ def guia(ep):
 
 sintetizar.vozes = {}
 
+# ------------------------------------------------------------------ narração entregue fala por fala (ep02 em diante)
+def respiracoes(x, base=0.0):
+    """Respirações e ruídos de boca: trechos curtos (< 0,25 s) muito abaixo da fala (18 dB ou mais) antes de uma
+    palavra. Medido no ep02 (voz clonada): 15 casos de -20 a -33 dB. Devolve [(ini, fim)] em s (+ base)."""
+    db = db_10ms(x)
+    regs = regioes_de_fala(x, junta=0.1, minimo=0.03)
+    voz_db = db[db > np.percentile(db, 99.5) - 40]
+    if not len(voz_db) or len(regs) < 2:
+        return []
+    med = np.median(voz_db)
+    out = []
+    for i, (p, q) in enumerate(regs[:-1]):
+        pk = db[int(p * 100):int(q * 100) + 1].max()
+        if q - p < 0.25 and pk < med - 18 and regs[i + 1][0] - q > 0.08:
+            out.append((base + p, base + q))
+    return out
+
+def lufs_de(x):
+    tmp = os.path.join(RAIZ, 'saida', 'testes'); os.makedirs(tmp, exist_ok=True)
+    p = os.path.join(tmp, '_lufs.wav'); gravar_wav(p, x)
+    r = subprocess.run([FF, '-hide_banner', '-i', p, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    return float(r[r.rfind('Summary'):].split('I:')[1].split()[0])
+
+
+def montar_falas(ep, pasta):
+    """Monta a narração a partir de um arquivo por fala (Lnn.mp3 = fala Lnn do falas.json).
+
+    Cada fala: corta o silêncio da ponta (deixa 70 ms antes da primeira sílaba e 180 ms depois da última,
+    com fade de 15/70 ms), iguala o volume entre falas pela metade (VOZ_IGUALA, padrão 0,75: sobra um pouco da
+    variação de interpretação) e aplica os ajustes de intenção de falas.json ("ganho_db"). As pausas DENTRO de
+    cada fala não são mexidas (são interpretação). As falas vão para voz48k.wav com 1 s de silêncio entre elas
+    (só um recipiente: quem decide o intervalo no vídeo é a montagem, pelos blocos do episódio).
+    Depois o Whisper (VOZ_MODELO) marca as palavras de cada fala com o texto como dica."""
+    pasta_ep = os.path.join(RAIZ, 'episodios', ep)
+    falas = json.load(open(os.path.join(pasta_ep, 'falas.json')))
+    nar = os.path.join(pasta_ep, 'narracao'); os.makedirs(nar, exist_ok=True)
+    alvo, iguala = -21.0, float(os.environ.get('VOZ_IGUALA', '0.75'))
+    pedacos, posicoes, rel = [np.zeros(int(0.5 * SR), np.float32)], [], []
+    t = 0.5
+    for f in falas:
+        n = int(f['id'][1:])
+        arq = next((os.path.join(pasta, nome) for nome in (f'L{n:02d}.mp3', f'L{n}.mp3', f'L{n:02d}.wav') if os.path.exists(os.path.join(pasta, nome))), None)
+        if not arq:
+            sys.exit(f'falta o arquivo da fala {f["id"]} em {pasta}')
+        r = subprocess.run([FF, '-v', 'error', '-i', arq, '-ac', '1', '-ar', str(SR), '-af', 'highpass=f=40', '-f', 'f32le', '-'], capture_output=True, check=True)
+        x = np.frombuffer(r.stdout, dtype=np.float32).copy()
+        regs = regioes_de_fala(x, junta=0.12, minimo=0.05)
+        a, b = max(0.0, regs[0][0] - 0.07), min(len(x) / SR, regs[-1][1] + 0.18)
+        y = x[int(a * SR):int(b * SR)].copy()
+        fi, fo = int(0.015 * SR), int(0.07 * SR)
+        y[:fi] *= np.linspace(0, 1, fi); y[-fo:] *= np.linspace(1, 0, fo) ** 1.5
+        # respirações: abaixa (não apaga) — tirar de vez deixa buracos e a fala soa colada
+        resp_db = float(os.environ.get('VOZ_RESPIRA_DB', '-10'))
+        nresp = 0
+        for p, q in respiracoes(y):
+            i0, i1, r = int((p - 0.02) * SR), int((q + 0.02) * SR), int(0.015 * SR)
+            env = np.ones(i1 - i0, np.float32) * 10 ** (resp_db / 20)
+            env[:r] = np.linspace(1, env[r], r); env[-r:] = np.linspace(env[-r - 1], 1, r)
+            y[max(0, i0):i1] *= env[:len(y[max(0, i0):i1])]; nresp += 1
+        L = lufs_de(y)
+        g = float(np.clip(iguala * (alvo - L), -3, 3)) + f.get('ganho_db', 0)
+        y *= 10 ** (g / 20)
+        pedacos += [y, np.zeros(SR, np.float32)]
+        posicoes.append((t, t + len(y) / SR))
+        rel.append(f"{f['id']}: arquivo {os.path.basename(arq)} · {len(x)/SR:.2f} s, voz {a:.2f}–{b:.2f} s · {L:.1f} LUFS, ganho {g:+.1f} dB, respirações abaixadas: {nresp}")
+        t += len(y) / SR + 1.0
+    v = np.concatenate(pedacos)
+    pk = np.abs(v).max()
+    if pk > 0.89:
+        v *= 0.89 / pk
+    gravar_wav(os.path.join(nar, 'voz48k.wav'), v)
+    saida = {'arquivo': 'voz48k.wav', 'origem': os.path.relpath(pasta, RAIZ), 'metodo': f"uma fala por arquivo + whisper {os.environ.get('VOZ_MODELO', 'small')} por fala", 'linhas': {}}
+    tot_c = tot_p = 0
+    for f, (ini, fim) in zip(falas, posicoes):
+        ouvido = transcrever_trecho(v, ini, fim, f['texto'])
+        tempo, casados = casar(f['texto'], ouvido, ini, fim)
+        pal = f['texto'].split()
+        tot_c += sum(1 for c in casados if c is True); tot_p += len(pal)
+        palavras, ant = [], None
+        for k, p in enumerate(pal):
+            s, e = tempo[k]
+            if k > 0 and casados[k]:
+                s += CORRECAO_WHISPER
+            if k == 0:
+                s = ini + 0.07  # a primeira sílaba começa 70 ms depois do corte
+            s = min(max(s, ini + 0.04), fim - 0.04)
+            if ant is not None:
+                s = max(s, ant + 0.04)
+            ant = s
+            palavras.append({'p': p, 'ini': round(s, 3), 'fim': round(max(s + 0.04, min(e, fim)), 3)})
+        palavras, _ = ancorar_nas_pausas(v, ini, fim, palavras)
+        saida['linhas'][f['id']] = {'ini': round(ini, 3), 'fim': round(fim, 3), 'palavras': palavras}
+        rel.append(f"{f['id']} ouvido: {' '.join(w for w, _, _ in ouvido)}")
+    json.dump(saida, open(os.path.join(nar, 'tempos.json'), 'w'), ensure_ascii=False, indent=1)
+    rel.insert(0, f'origem: {os.path.relpath(pasta, RAIZ)} ({len(falas)} arquivos, um por fala)')
+    rel.insert(1, f'palavras do texto reconhecidas: {tot_c}/{tot_p} ({tot_c / max(1, tot_p):.0%})')
+    open(os.path.join(nar, 'relatorio.txt'), 'w').write('\n'.join(rel) + '\n')
+    print('\n'.join(rel[:2]))
+
+
 if __name__ == '__main__':
     cmd, ep = sys.argv[1], sys.argv[2]
     if cmd == 'guia':
         guia(ep)
     elif cmd == 'alinhar':
         alinhar(ep, sys.argv[3])
+    elif cmd == 'falas':  # narração em arquivos separados, um por fala (Lnn.mp3)
+        montar_falas(ep, sys.argv[3])
     elif cmd == 'ancorar':  # só reancora as palavras de um tempos.json já feito (sem rodar o Whisper de novo)
         nar = os.path.join(RAIZ, 'episodios', ep, 'narracao')
         x = ler_wav(os.path.join(nar, 'voz48k.wav'))
         d = json.load(open(os.path.join(nar, 'tempos.json')))
         tot = 0
         for lid, l in d['linhas'].items():
+            l['ini'], l['fim'], l['palavras'] = encostar_na_voz(x, l['ini'], l['fim'], l['palavras'])
             l['palavras'], mx = ancorar_nas_pausas(x, l['ini'], l['fim'], l['palavras'])
             tot += mx
         json.dump(d, open(os.path.join(nar, 'tempos.json'), 'w'), ensure_ascii=False, indent=1)

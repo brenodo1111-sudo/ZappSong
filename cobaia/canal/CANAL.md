@@ -54,8 +54,9 @@ Novos experimentos sempre que a Cobaia se recuperar do anterior.
 - `banner_recortes.png` e `banner_como_no_celular.png`
 - `thumbs_no_feed.jpg`: as 3 thumbnails do episódio 1 nos tamanhos do feed (até 168×94)
 - `thumbs_feed_celular_escuro.jpg` e `thumbs_feed_celular_claro.jpg`: as thumbnails no feed do celular, com título (simulação)
+- `ep02_thumbs_no_feed.jpg`, `ep02_thumbs_feed_celular_escuro.jpg` e `ep02_thumbs_feed_celular_claro.jpg`: o mesmo para o episódio 2
 - `marca_dagua_no_video.jpg`
 
 ## 6. Refazer as artes
 
-`node canal/gerar.js` refaz a identidade do canal (perfil, banner, marca-d'água, logo) e confere as medidas. As thumbnails de cada episódio têm gerador próprio (`node canal/thumbs_ep01.js`). As cores e a Cobaia vêm do mesmo código dos vídeos, então a marca nunca fica diferente do desenho.
+`node canal/gerar.js` refaz a identidade do canal (perfil, banner, marca-d'água, logo) e confere as medidas. As thumbnails de cada episódio têm gerador próprio (`node canal/thumbs_ep01.js`, `node canal/thumbs_ep02.js`). As cores e a Cobaia vêm do mesmo código dos vídeos, então a marca nunca fica diferente do desenho.

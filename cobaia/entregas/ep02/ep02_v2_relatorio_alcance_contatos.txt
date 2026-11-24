@@ -1,0 +1,41 @@
+Alcance das mãos (px que faltaram; precisa ser 0):
+  segura o livro (mão esq): 0.0
+  segura o livro (mão dir): 0.0
+  segura o celular (mão dir): 0.0
+  risca o dia 1 (mão dir): 0.0
+  segura o copo (mão dir): 0.0
+  pega o copo (mão dir): 0.0
+  devolve o copo (mão dir): 0.0
+Maior falta em qualquer quadro: 0.0 px
+
+Contatos (o som é posto no mesmo instante):
+  13.570 s  a lista cai e desenrola
+  14.120 s  rolo da lista bate no chão
+  49.010 s  etiqueta: lista do DIA 1
+  52.520 s  etiqueta: lista do DIA 2
+  63.990 s  celular acende
+  66.590 s  calendário arrancado
+  66.940 s  papel amassado cai na pilha
+  68.240 s  calendário arrancado
+  68.590 s  papel amassado cai na pilha
+  71.310 s  calendário arrancado
+  71.660 s  papel amassado cai na pilha
+  78.290 s  giz: onze marcas no vidro
+  83.067 s  calendário novo: SEGUNDA
+  86.590 s  post-it ÁGUA no vidro
+  89.204 s  gole
+  160.198 s  mais um calendário (2 de 3)
+  160.548 s  mais um calendário (3 de 3)
+  210.827 s  copo pousa no criado-mudo
+  213.128 s  calendário arrancado (o último)
+  213.578 s  papel amassado cai na pilha
+  214.760 s  etiqueta DIA 12
+  218.390 s  etiqueta DIA 31
+  220.740 s  etiqueta DIA 32
+  222.588 s  gole
+  225.280 s  etiqueta DIA 66
+  231.097 s  gole
+  232.569 s  copo volta ao criado-mudo
+  242.190 s  carimbo MITO
+  265.460 s  etiqueta PRÓXIMO: BANHO GELADO
+  282.050 s  carimbo pequeno: hábito automático

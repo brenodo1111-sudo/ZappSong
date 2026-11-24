@@ -213,3 +213,87 @@ A correção de +68 ms continua a melhor: testei 40 e 90 ms e as duas pioraram. 
   1. existe uma pergunta aberta nos primeiros 15 s?
   2. o espectador se reconhece na tentativa da Cobaia?
   3. há mais de ~30 s seguidos só de informação, sem reação da Cobaia?
+
+## 23/11/2026 · episódio 2 produzido (v1) com a narração do dono
+
+- **[DONO]** Enviou `Cobaia02.mp3` (raiz da `main`), copiado para `cobaia/entrada/cobaia02.mp3`. São 4 min 9 s e 49 falas, todas na ordem e sem regravações. Desta vez a leitura foi mais corrida: pausa mediana de 0,6 s entre falas (no ep01 eram 2,6 s).
+- **[TESTADO] Alinhamento:**
+  - O método híbrido errou fronteiras por uma fala (L1/L2, L10/L11, L35 a L44) por causa das pausas curtas.
+  - O método por texto (`VOZ_SEPARA=texto`) acertou todas: 96% das palavras.
+  - Duas melhorias no `voz.py`, que valem para todo episódio:
+    - `encostar_na_voz`: a fronteira que cai num silêncio é puxada para onde a voz começa;
+    - pausa interna de 0,18 s (antes 0,3), e grupos que não cabem no trecho são só deslocados, não esticados.
+  - `conferir_sincronia.py` agora ignora estalos de boca (exige 80 ms de voz).
+  - Resultado: ep02 com erro médio de 39 ms e mediana de 10 ms. O ep01, medido de novo com as mesmas regras, ficou em 21 a 26 ms, então nada piorou.
+- **[TESTADO]** Conferência da voz depois do corte: o mix final foi transcrito e comparado com o roteiro, com 93% de casamento. As diferenças são erros do reconhecedor ("pra"/"para", "cobaia"/"kobay") e um trecho que o dono disse diferente: "depois do café" em vez de "depois do café da manhã" (L26). O texto da L26 foi ajustado ao que ele disse, para a legenda bater.
+- **[DECIDIDO] Peças novas:**
+  - `motor/objetos.js`: copo d'água, lista comprida pendurada no vidro, post-it, papel amassado e pilha, marcas de giz, lista de caixinhas, toalha na cabeça e nariz desenhado à mão.
+  - Gestos `tremer` e `beber`.
+  - Sons `rasga`, `amassa`, `vidro`, `gole` e `dentes`.
+- **[DECIDIDO] Mixagem:**
+  - Despertador curto (0,55 s) e abaixo da voz (−23 dB), porque é gatilho, não susto.
+  - Carimbo a −9 dB. Tique só nas cenas de quarto.
+- **Medidas da v1:** 4 min 38 s; −14,1 LUFS; pico real −2,0 dBTP; alcance das mãos 0,0 px em todos os contatos; QA de quadros com 2 avisos, ambos de objeto cruzando a borda durante um movimento de câmera.
+- Entregue em `entregas/ep02/`: 6 partes de 53 a 83 MB, cópia 720p de 23 MB, legendas e `COMO_JUNTAR.md`.
+- **[PENDENTE, dono]** Assistir e dar retorno.
+- **[PENDENTE, Kiro]** Thumbnails e pacote de publicação do ep02 (depois da aprovação do vídeo, como manda o manual).
+
+## 24/11/2026 · episódio 2, versão 2 (narração nova em 49 arquivos, som e imagem refeitos)
+
+- **[DONO]** Refez a narração no Fish Audio, com clonagem profissional da própria voz: 49 arquivos, um por fala, em `Cobaia video 02/` (raiz da `main`). Copiados para `cobaia/entrada/ep02_falas/`. Pedidos:
+  - montagem temporal das falas pela Kiro (~1 s, ajustado pela cena);
+  - tratamento profissional da voz sem mudar o timbre;
+  - design de som com função e camadas;
+  - gráficos sem zoom repetitivo;
+  - escrita à mão refeita;
+  - manter os sons das datas e dos traços (gostou);
+  - corrigir a parte 4 (traços em cima do calendário) e a parte 5 (dias 12 e 31).
+- **[TESTADO] Conferência das 49 falas:**
+  - Cada arquivo foi transcrito sem dica do texto (para não "ouvir o que espera"). Os ambíguos foram reconferidos com um modelo maior (`large-v3-turbo`) e em contexto.
+  - Resultado: as 49 estão presentes, na ordem, com o texto do `GRAVAR.md`.
+  - "Ou dez" (L4) e os três "Dia um" (L13–L15) só são reconhecidos em contexto, por serem curtos e cansados de propósito.
+  - A L26 diz "café da manhã", como no `GRAVAR.md`. O `falas.json` foi restaurado (na v1 tinha sido mudado para "café", seguindo a gravação antiga).
+- **[DECIDIDO] Montagem** (`voz.py falas`):
+  - Cada arquivo é cortado na voz (70 ms antes, 180 ms depois, fades de 15/70 ms) e o volume é igualado entre falas pela metade (0,75).
+  - Respirações curtas são abaixadas 10 dB, não apagadas (13 casos). As pausas dentro das falas não são mexidas, porque são interpretação.
+  - Quem decide o intervalo no vídeo é a montagem (blocos `antes/depois`): ~0,5 s dentro da mesma ideia, ~1 s entre cenas, ~2 s em troca de seção e 3 s no carimbo.
+  - "Dia um" ×3: 0,75 s, 0,9 s e uma pausa de reação de 1,2 s depois do último.
+- **[TESTADO] Sincronia:** erro médio de 8 ms, zero palavras acima de 150 ms. Pausa interna padrão 0,14 s (o ep01 também melhora: 17 ms). Mix final transcrito: 99,8% das palavras do roteiro.
+- **[DECIDIDO] Voz:**
+  - Diagnóstico: voz escura, com 100–400 Hz dominando e 1–2,5 kHz cerca de 10 dB abaixo do normal de narração.
+  - Correção: passa-altas 75 Hz, −2,5 dB em 170 Hz, +2,5 dB em 1,3 kHz, +1,5 dB em 3,2 kHz, de-esser leve, compressão 2:1 e um pega-picos de consoante.
+  - Resultado: limitador do master ativo em só 0,4% do tempo; as falas ficaram com σ de 0,4 dB entre si.
+- **[DECIDIDO] Som:**
+  - Tudo que toca por baixo da voz abaixa 4 dB sozinho (duck), e o ar do laboratório também.
+  - Nova ferramenta `testes/medir_efeitos.py` mede cada efeito contra a voz, com voz e efeitos gravados separados no mesmo ganho do master. Regra: detalhe sob a voz ≤ −15 dB, ação ≤ −8 dB.
+  - Saíram do nível da voz: lista caindo, plops dos calendários, despertadores sob a fala, copo, gole, carimbo "hábito automático" (passou para depois da última palavra).
+- **[DECIDIDO] Escrita à mão** (`motor/escrita.js`):
+  - Letra por letra, com tempo proporcional à largura; a caneta levanta entre palavras e a ponta sobe e desce nos traços.
+  - O som (`X.atrito`) segue a mesma curva de pressão, em −31 dB (≈ −28 dB sob a voz no celular). Antes, a caneta medida no ep01 ficava quase no nível da voz.
+  - O ep01 continua com a escrita original (`CD.ESCRITA.mao = false`).
+- **[DECIDIDO] Gráficos:**
+  - Câmera fixa por página (`CD.camFixa`): enquadra tudo o que a página terá, o mais perto possível (z 1,23 a 1,5), sem respiração. Só o carimbo dá um tranco.
+  - O estudo ganhou uma página própria antes do gráfico (96 bolinhas, 12 semanas, café → água), porque o gráfico ficava ~17 s vazio enquanto a narração apresentava o estudo.
+- **[DECIDIDO] Parte 4:** a contagem de giz foi para (1010, 335), à esquerda dos calendários e abaixo da borda de todos os planos. Cada traço cresce no seu instante, com um som de giz por traço (antes os 11 apareciam de uma vez).
+- **[DECIDIDO] Parte 5:** L39 em dois planos.
+  - Dia 12: o alarme toca e ela volta a dormir ANTES de "Ela esqueceu no dia doze".
+  - Corte seco na pausa da fala para o dia 31, com o alarme e "E no dia trinta e um". No fim ela olha o copo cheio e depois a câmera.
+  - L40: alarme, ela pega o copo em "continuou" e bebe.
+  - O X do calendário agora tem dois traços, com a caneta levantando entre eles, e o som acompanha.
+- **Medidas da v2:** 4 min 56 s; −14,0 LUFS; pico real −1,9 dBTP; alcance das mãos 0,0 px; QA com 1 aviso (o pote aparece aos poucos numa descida da câmera, sem lasca parada).
+- Entregue em `entregas/ep02/`: 7 partes de 32 a 82 MB e uma cópia 720p de 20 MB.
+
+## 24/11/2026 · episódio 2, thumbnails e pacote de publicação
+
+O dono pediu as miniaturas e o resto do pacote ("pode fazer as miniaturas e etc"), entregues com links do GitHub que já mostram o botão de baixar.
+
+- **[DECIDIDO] Thumbnails** (`canal/thumbs_ep02.js`), 3 ideias diferentes para o teste A/B:
+  - A: "DIA 1 / DE NOVO" (a piada que repete; fundo do habitat);
+  - B: carimbo "MITO" no calendário de 21 dias (a resposta; fundo de lousa escura);
+  - C: "21 DIAS?" + flecha até o curativo no nariz (a curiosidade; fundo de papel claro).
+  - Conferidas a 168×94 e no feed claro e escuro. 345 a 450 KB cada.
+- **[DECIDIDO] Títulos:** 1 "21 dias para criar um hábito? A ciência diz outra coisa" (A); 2 "21 dias para criar um hábito é mito. Quanto tempo leva de verdade?" (B); 3 "A regra dos 21 dias para criar hábito veio de um cirurgião plástico" (C).
+- **[DECIDIDO] "Uso de IA" = Não:** a Ajuda do YouTube (conferida em 24/11/2026) lista "clonar a própria voz para narração" entre o que não precisa ser declarado. O manual foi atualizado.
+- **[DECIDIDO] Telas finais cruzadas:** a do ep02 aponta para o ep01. Depois de publicar o ep02, a do ep01 passa a apontar para o ep02.
+- **[TESTADO] Links da descrição:** UCL, BPS e os dois PubMed abrem; os títulos dos PubMed batem pela API do NCBI. O DOI do Lally resolve para a Wiley (que bloqueia robôs com 403, normal).
+- Os textos para copiar do `PUBLICACAO.md` agora ficam em blocos de código: o GitHub mostra um botão de copiar.

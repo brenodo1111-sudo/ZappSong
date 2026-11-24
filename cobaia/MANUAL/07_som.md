@@ -87,6 +87,29 @@ mixagem crua → volume fixo até −14 LUFS → alimiter a 192 kHz (teto −2,0
 - **O render mostra** quanto o limitador trabalhou e os picos que ele mais segurou. Meta: limitador ativo em até ~1% do tempo e redução máxima abaixo de 5 dB. Se algum efeito bater mais forte, **baixe o ganho dele na mixagem** em vez de deixar o limitador esmagar. No episódio 1, o carimbo foi de +1 para −5 dB e o alarme de −4 para −9 dB. Antes eles eram reduzidos 10 dB pelo limitador e abaixavam a voz junto.
 - **Resultado no mp4 do episódio 1:** −14,0 LUFS, pico real −1,7 dBTP, limitador ativo em 1,0% do tempo, redução máxima de 4,9 dB.
 
+## Camadas, duck e medição contra a voz (ep02 v2, padrão daqui em diante)
+
+- **Camadas:**
+
+  | Camada | O que entra | Nível |
+  |---|---|---|
+  | Espaço | ar do laboratório, tique só no quarto | baixo |
+  | Detalhe | caneta, giz, papel, tecido | −15 dB ou menos sob a voz |
+  | Ação | rasgar, amassar, copo, gole, plop, fita | até −8 dB sob a voz |
+  | Marca | vinheta, carimbo, despertador | alto, sozinho |
+
+- **Duck automático:** `som.js` do ep02 calcula quando a voz está falando (`T.falas`) e abaixa 4 dB tudo o que toca por baixo, inclusive o ar. Use `destaque: true` só para o que precisa ficar alto e toca sozinho (vinheta, carimbo).
+- **Som de ação no instante exato da imagem:** X do calendário em dois traços, onze traços de giz com um som cada, ✓ das caixinhas um a um, copo pego e devolvido, gole.
+- **Medir cada efeito contra a voz:** o `conferir.py` não separa efeito e fala quando tocam juntos. Grave as partes com o mesmo ganho do master e meça:
+  ```bash
+  G=<"master: ganho X dB" do log do render>
+  PARTE=voz GANHO=$G node motor/render.js <ep> --versao vNs --so-som
+  PARTE=efeitos GANHO=$G node motor/render.js <ep> --versao vNs --so-som
+  .venv/bin/python testes/medir_efeitos.py <ep> vN
+  ```
+  Os avisos `<<` mostram o que compete com a voz. Dois efeitos no mesmo instante, ou um efeito durante a vinheta, aparecem somados: isso não é erro.
+- **Piada:** a palavra vem primeiro e a ação logo depois (ep02: a lista cai depois de "Ou dez."; o carimbo "hábito automático" depois de "Agora é um hábito.").
+
 ## Checklist de som antes de entregar
 
 - [ ] Cada evento da planilha tem função e acontece numa ação visível ou numa marca do canal.

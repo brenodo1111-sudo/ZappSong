@@ -1,6 +1,6 @@
 # Episódio 2 · "21 dias para criar um hábito" · roteiro de produção
 
-**Versão 3 (22/11/2026), antes da gravação.** Texto para gravar: `GRAVAR.md` (49 falas). Fontes: `FONTES.md`.
+**Produzido em 23/11/2026 (vídeo v1, 4:38) sobre a gravação `Cobaia02.mp3`.** Roteiro versão 3. Texto para gravar: `GRAVAR.md` (49 falas). Fontes: `FONTES.md`.
 **Veredito:** **MITO.** O número não vem de um estudo sobre hábito, e os estudos dão uns dois meses, com muita variação.
 **Duração prevista:** 5 a 6 min.
 
