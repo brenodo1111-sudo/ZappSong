@@ -282,3 +282,18 @@ A correção de +68 ms continua a melhor: testei 40 e 90 ms e as duas pioraram. 
   - O X do calendário agora tem dois traços, com a caneta levantando entre eles, e o som acompanha.
 - **Medidas da v2:** 4 min 56 s; −14,0 LUFS; pico real −1,9 dBTP; alcance das mãos 0,0 px; QA com 1 aviso (o pote aparece aos poucos numa descida da câmera, sem lasca parada).
 - Entregue em `entregas/ep02/`: 7 partes de 32 a 82 MB e uma cópia 720p de 20 MB.
+
+## 24/11/2026 · episódio 2, thumbnails e pacote de publicação
+
+O dono pediu as miniaturas e o resto do pacote ("pode fazer as miniaturas e etc"), entregues com links do GitHub que já mostram o botão de baixar.
+
+- **[DECIDIDO] Thumbnails** (`canal/thumbs_ep02.js`), 3 ideias diferentes para o teste A/B:
+  - A: "DIA 1 / DE NOVO" (a piada que repete; fundo do habitat);
+  - B: carimbo "MITO" no calendário de 21 dias (a resposta; fundo de lousa escura);
+  - C: "21 DIAS?" + flecha até o curativo no nariz (a curiosidade; fundo de papel claro).
+  - Conferidas a 168×94 e no feed claro e escuro. 345 a 450 KB cada.
+- **[DECIDIDO] Títulos:** 1 "21 dias para criar um hábito? A ciência diz outra coisa" (A); 2 "21 dias para criar um hábito é mito. Quanto tempo leva de verdade?" (B); 3 "A regra dos 21 dias para criar hábito veio de um cirurgião plástico" (C).
+- **[DECIDIDO] "Uso de IA" = Não:** a Ajuda do YouTube (conferida em 24/11/2026) lista "clonar a própria voz para narração" entre o que não precisa ser declarado. O manual foi atualizado.
+- **[DECIDIDO] Telas finais cruzadas:** a do ep02 aponta para o ep01. Depois de publicar o ep02, a do ep01 passa a apontar para o ep02.
+- **[TESTADO] Links da descrição:** UCL, BPS e os dois PubMed abrem; os títulos dos PubMed batem pela API do NCBI. O DOI do Lally resolve para a Wiley (que bloqueia robôs com 403, normal).
+- Os textos para copiar do `PUBLICACAO.md` agora ficam em blocos de código: o GitHub mostra um botão de copiar.
