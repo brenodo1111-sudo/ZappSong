@@ -297,3 +297,20 @@ O dono pediu as miniaturas e o resto do pacote ("pode fazer as miniaturas e etc"
 - **[DECIDIDO] Telas finais cruzadas:** a do ep02 aponta para o ep01. Depois de publicar o ep02, a do ep01 passa a apontar para o ep02.
 - **[TESTADO] Links da descrição:** UCL, BPS e os dois PubMed abrem; os títulos dos PubMed batem pela API do NCBI. O DOI do Lally resolve para a Wiley (que bloqueia robôs com 403, normal).
 - Os textos para copiar do `PUBLICACAO.md` agora ficam em blocos de código: o GitHub mostra um botão de copiar.
+
+## 24/11/2026 · episódio 2 aprovado e Arquivo Mestre (`prontmestre/`)
+
+- **[APROVADO pelo dono]** Episódio 2 v2, thumbnails, títulos e pacote de publicação: "APROVADÍSSIMO", "Finalmente chegamos ao nível de qualidade que eu estava procurando", "principalmente da integração entre narração, animações, edição e efeitos sonoros". Pedido dele: **considerar esta versão uma das principais referências de qualidade para os próximos episódios.** O PR #6 foi juntado na `main` (c9bda16).
+- **[DECIDIDO] Referência de qualidade:** ep02 v2. Medidas que viram meta (detalhes em `prontmestre/conhecimento/06_PADRAO_DE_QUALIDADE.md`): sincronia média 8 ms e nenhuma palavra acima de 150 ms; −14,0 LUFS; pico −1,9 dBTP; limitador ativo 0,4% do tempo; σ 0,4 dB entre falas; alcance das mãos 0,0 px; QA com 1 aviso aceito; transcrição do mix 99,8% do roteiro.
+- **[DECIDIDO] Arquivo Mestre** em `prontmestre/` (pedido do dono: cópia independente para recuperar o canal sem a conta da Kiro e sem as conversas antigas). Pacotes `.zip` numerados, cada um com no máximo 20 MB e 70 arquivos, porque os limites práticos dele são: arquivo < 25 MB, até ~80 arquivos e até 30 MB por transferência. Arquivos maiores são divididos em fatias de 19 MB, sem perda, e juntados pelo `restaurar.py`, que confere o SHA-256 de tudo.
+  - O conteúdo de outros canais (motores do Quase Disse e do Bovonel, pacote de edição) não entra; entram só os aprendizados, com a origem explicada.
+  - Para refazer depois de um episódio novo: `python3 prontmestre/ferramentas/montar_arquivo_mestre.py` (ver `prontmestre/conhecimento/02_GUIA_DE_RECUPERACAO.md`, seção "Manter o arquivo atualizado").
+- **[TESTADO] Determinismo:** o som do ep02 renderizado de novo em 24/11 é idêntico byte a byte ao master v2 entregue (SHA-256 `de3b743b…`), e a legenda também. Isso permite refazer o vídeo 1080p a partir do código e da narração.
+- **[CORRIGIDO na auditoria]** Duas ferramentas citadas no manual estavam fora do que o git guarda ou em pasta de outro canal:
+  - `saida/testes/eq_teste.py` (comparação das cadeias de EQ da voz) foi copiado para `testes/eq_teste.py` (aceita o caminho do wav);
+  - `../referencia-bovonel/tools/repeticao.mjs` foi copiado para `testes/repeticao.mjs`, sem mudar a lógica. O Cobaia não depende mais da pasta do Bovonel.
+- **[TESTADO] Restauração só com os pacotes** (pasta vazia, fora do repositório, 24/11/2026): 37 pacotes, todos ≤ 20 MB e ≤ 70 arquivos, `unzip -t` sem erro; `restaurar.py` com `TUDO CONFERIDO` (299 arquivos pelo SHA-256); projeto idêntico ao repositório (218 arquivos); `preparar.sh` do zero; `teste_fidelidade.py` com os quadros, o som, a legenda e as thumbnails idênticos.
+  - Render completo do ep02 no projeto restaurado: mp4 **byte a byte igual** ao master v2 (SHA-256 `fa57ead6…`).
+  - Ep01: imagem e som idênticos ao master v7 (8.713 quadros com PSNR infinito, MD5 do áudio igual); só o contêiner difere.
+  - Refazer o alinhamento do ep02 (`voz.py falas`, com o `large-v3-turbo` baixado de novo) dá `voz48k.wav` idêntico e `tempos.json` equivalente (8 ms de sincronia), mas não idêntico: 12 de 482 palavras mudam mais de 10 ms. **Regra:** não realinhar episódio aprovado; o `tempos.json` aprovado é parte do episódio.
+  - Detalhes: `prontmestre/conhecimento/08_AUDITORIA_E_LIMITES.md`.

@@ -90,7 +90,7 @@ HF_HOME=$(readlink -f .tools/hf) VOZ_MODELO=large-v3-turbo .venv/bin/python moto
 
 ## Tratamento da voz clonada (ep02)
 
-Medido com `testes/analisar_voz.py` e comparado em terços de oitava (`saida/testes/eq_teste.py`). Está configurado no `episodio.js` (`vozEQ`, `vozComp`):
+Medido com `testes/analisar_voz.py` e comparado em terços de oitava (`testes/eq_teste.py`, que compara as cadeias candidatas). Está configurado no `episodio.js` (`vozEQ`, `vozComp`):
 
 ```
 highpass=f=75:p=2, equalizer 170 Hz -2,5 dB (q 0,8), equalizer 1,3 kHz +2,5 dB (q 0,8), equalizer 3,2 kHz +1,5 dB,

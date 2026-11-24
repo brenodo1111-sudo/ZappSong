@@ -1,0 +1,11 @@
+# historico/ · material de origem (só referência)
+
+Nada aqui é necessário para produzir um episódio. Esta pasta guarda de onde vieram as ideias do Cobaia Profissional, para que ninguém precise reconstruir a pesquisa do zero. O que vale hoje está em `conhecimento/` e em `repositorio/cobaia/`.
+
+| Pasta | O que é | Cuidado |
+|---|---|---|
+| `pacote_de_conhecimento_original/` | Os 16 documentos que o dono trouxe antes do canal existir (pasta `2/` do repositório, novembro de 2026): proposta "A Cobaia", pesquisa do MONKE e do mercado, aprendizados do Quase Disse e do Bovonel, método de roteiro, atuação, arte, áudio, render, publicação e o "prompt mestre" para uma Kiro nova. | Foram escritos **antes** das decisões do Cobaia. Vários pontos foram mudados depois (nome `@cobaiatesta`, voz sintética como final, espaçamento das letras, Shorts, thumbnails tiradas de quadros do vídeo). A lista de contradições está em `conhecimento/07_ORIGENS_E_REFERENCIAS.md`, seção 6. Quando houver conflito, vale `conhecimento/` e `repositorio/cobaia/`. |
+| `pesquisa_monke_e_mercado/` | A pesquisa que deu origem ao formato (`33-canal-novo-pesquisa-e-proposta.md`, 19/11/2026) e os dados coletados do canal MONKE (`dados/monke_videos.json`: 53 vídeos com título, duração e visualizações; `dados/detalhes.json`: descrição, capítulos, curtidas e comentários de cada vídeo; `coletar.py` e `ids.txt`: como foram coletados). | A pesquisa não assistiu aos vídeos do MONKE (o YouTube bloqueou o player). As conclusões sobre atuação e ritmo dele não foram verificadas. Os caminhos citados dentro do texto (`/projects/sandbox/novo-canal/...`) eram de outro ambiente e não existem mais. |
+| `gravacoes/Narracaocobaia1.mp3` | A primeira gravação do dono para o episódio 1 (21/11/2026, 4 min 26 s), usada da v1 à v5. | Foi substituída por `Cobaiavideo1.mp3` (v6 e v7), que está em `repositorio/cobaia/entrada/`. |
+
+**O que não está aqui, de propósito:** os motores e arquivos de produção do Quase Disse e do Bovonel, e o pacote de edição do dono (músicas, efeitos, GIFs, fontes de terceiros). Eles continuam no repositório original (`quase-disse/`, `referencia-bovonel/`, pastas `1/` a `7/` e arquivos soltos na raiz). O Cobaia já incorpora o que aproveitou deles, e o pacote de edição não é usado por causa das licenças (ver `conhecimento/08_AUDITORIA_E_LIMITES.md`).

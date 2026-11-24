@@ -12,4 +12,6 @@
 - Som só com função. Não use recursos do pacote de edição sem verificar a licença e registrar em `DECISOES.md`.
 - Antes de entregar: folhas de quadros, `testes/qa_quadros.js`, `testes/conferir_sincronia.py`, `motor/conferir.py` no mp4 (−14 LUFS, pico ≤ −1,5 dBTP) e comparação com a versão anterior. Registre as medidas.
 - Trabalhe numa branch (nunca direto na `main`) e entregue por pull request.
+- **Referência de qualidade: o episódio 2 v2** (aprovado pelo dono em 24/11/2026, "APROVADÍSSIMO"). Todo episódio novo é comparado com ele em sincronia, voz, som e imagem. Repita o padrão de acabamento, não a estrutura nem as piadas: o formato fica, o jeito de contar muda.
+- **Arquivo Mestre (`prontmestre/`):** não mexa nos pacotes à mão. Ao fechar um episódio, atualize `prontmestre/conhecimento/` e rode `python3 prontmestre/ferramentas/montar_arquivo_mestre.py`, que refaz e confere os pacotes (até 20 MB e 70 arquivos cada).
 - **Mantenha o manual vivo:** a cada retorno do dono, erro corrigido, peça nova do motor ou episódio fechado, atualize `cobaia/DECISOES.md` e o capítulo certo de `cobaia/MANUAL/` (ver seção 5 de `00_COMECE_AQUI.md`).

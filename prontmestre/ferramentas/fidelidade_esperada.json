@@ -1,0 +1,41 @@
+{
+ "origem": "Repositório Kerleyteodoro/Canal-novo, commit c9bda16 (ep02 v2 aprovado), renderizado em 24/11/2026 num Linux x86_64 com Node 22.23.4, @napi-rs/canvas 1.1.1, Python 3.11.15, imageio-ffmpeg 0.8.1 (ffmpeg n9.0.2).",
+ "som_aprovado": "O som de ep02-21-dias é idêntico ao master do vídeo v2 entregue ao dono (mesmo SHA-256).",
+ "episodios": {
+  "ep02-21-dias": {
+   "quadros": {
+    "5": "1b74a7e21c49b4da5643aabedf2685e2b0c3001517528ebd743bdb54cc145181",
+    "20": "23279555cf5b5fc6ea85f22de92cfe2c5d3d32b7cf45e95f000e1a4fa6541f5e",
+    "40": "15b72bee19fb176a7c18ed1805d74ee911af6feecaba625c101fd07d88c5ffb4",
+    "55": "f97bd8ed88596b12207354f16d3ac54ccdf443720e6ee455107210c09708f082",
+    "70": "e7e31988f519ce83c9d496751c00a51b1971a14fc180d3bf6534c23e85f4a320",
+    "90": "86d57545896e41c4e5e0ddeb206c677daa4451fff239379866949986ae6f2ce1",
+    "110": "e4905fa632e58312764f75ddc0baec2c581381b8ab38429d4821da2d20c2543c",
+    "140": "2bfb741d1b86a5c26518cb327570a1159c563c704952dbbfced5120f174ab998",
+    "170": "f2702ad6ff01714f022e299eb48e841988768b1f1fd264b31278cde4cf8f70e4",
+    "200": "df5551d8003df6af4f4ab8b63cf27e005c1d37e09292fc58315ad230e229bcae",
+    "220": "1ebe57175b0ddfc55948e3b75900d27fd165d0884e5b11565dbd31738ca40e40",
+    "240": "dc526dd555f387ffcc8173cdcd0e5aa905ffe513f14b8b0bcaa7b250fb69616d",
+    "270": "c38f22c9b15beafbc03ef169069d6768a16bb66e6432e767633488676fcde8c9",
+    "290": "0963a3c7668d44b1e8677a6f9d6cbf8d995dffc52af056a01102835b86ae706e"
+   },
+   "som_wav": "de3b743ba499101a01020b830a81d50453dcc6ab2e9964e7e8697d12d5f4e606",
+   "legenda_srt": "6e5b730ab80e8c9e0c15f97d6821c16e9aca3407b5c0a0618bff841c5180fdd2",
+   "video_720p": "entregas/ep02/ep02_v2_720p_revisao.mp4"
+  },
+  "ep01-acordar-5h": {
+   "quadros": {
+    "10": "fbd4be3ce4a2d170694210531846a799addc2492bcdae8510072d860bf18716b",
+    "100": "f74dca5200eb5922dfca5a5f879ec2408b44c7ce1613803b936033486ecb0eac",
+    "200": "1ade36255ae2cd5d9370bd24acd1f3313ca4860a5960adf6e4ce7acf333f21da",
+    "300": "05f4c283d677b30f1f3ac2a8f8a0bed107a86eb092816d6dbb7e4a64c5d18597"
+   },
+   "video_720p": "entregas/ep01/ep01_v7_720p_revisao.mp4"
+  }
+ },
+ "thumbnails": {
+  "canal/ep02_thumb_A_3840x2160.jpg": "2d9233037c35bf52742f977e56f4ee8039bf8ab7afc6bcf5bdc35ba2b2701a53",
+  "canal/ep02_thumb_B_3840x2160.jpg": "cae9009b668f81c6f849231134b75a5c270cc2415f4d45f2ab90f46cd3d512ce",
+  "canal/ep02_thumb_C_3840x2160.jpg": "a256b6ecb515995ebc498a64db048e2df69486d2c8bb010894dcafe3981e98f7"
+ }
+}

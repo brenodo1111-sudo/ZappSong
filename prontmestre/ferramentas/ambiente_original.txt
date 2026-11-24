@@ -1,0 +1,39 @@
+# Ambiente original do Cobaia Profissional (24/11/2026), para reproduzir exatamente se uma versão nova quebrar algo.
+# Sistema: Amazon Linux 2023.12.20261016, x86_64
+# Node v22.23.4, npm 11.4.2, Python 3.11.15
+# ffmpeg (imageio-ffmpeg): ffmpeg version n9.0.2-17-g2a571b6068-20260930
+# npm: @napi-rs/canvas@1.1.1 (+ @napi-rs/canvas-linux-x64-gnu na mesma versão; ver package-lock.json)
+# Modelos: Systran/faster-whisper-small@536b0662742c02347bc0e980a01041f333bce120; mobiuslabsgmbh/faster-whisper-large-v3-turbo@0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf
+# Vozes Piper (rhasspy/piper-voices, pt/pt_BR): faber/medium sha256 75e913eb463db0b6ac7ddf68d3e4c9ac19ace36dc3b710a81039b448352b8ffc; cadu/medium sha256 d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de
+# Pacotes Python instalados (pip freeze). Para travar tudo: .venv/bin/pip install -r ambiente_original.txt
+anyio==4.16.0
+av==18.1.0
+click==8.5.1
+ctranslate2==4.9.0
+faster-whisper==1.2.1
+filelock==4.2.12
+flatbuffers==25.12.19
+fonttools==4.68.0
+fsspec==2026.9.0
+h11==0.16.0
+hf-xet==1.8.0
+httpcore2==2.16.2
+httpx2==2.16.2
+huggingface_hub==2.4.0
+idna==3.20
+imageio-ffmpeg==0.8.1
+ml_dtypes==0.7.0
+mutagen==1.48.1
+numpy==2.4.6
+onnx==1.23.2
+onnxruntime==1.32.0
+packaging==26.3
+pathvalidate==3.3.1
+pillow==13.0.0
+piper-tts==1.8.0
+protobuf==7.36.2
+PyYAML==6.0.3
+tokenizers==0.23.3
+tqdm==4.70.1
+truststore==0.10.5
+typing_extensions==4.16.0
