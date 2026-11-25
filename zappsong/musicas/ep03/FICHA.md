@@ -29,11 +29,12 @@ As mesmas do ep01: v6 Pro, Avançado, Auto, Modo máximo e Personalizar desligad
 4. Entre 2:30 e 3:20. A introdução pode ser curta: no modo C a música entra no "peguei.", e o que vem antes acontece em silêncio.
 5. Termina em "E o Paçoca?". Um instrumental curto depois é bom: ali ela lê e apaga.
 
-## Registro (preencho quando a música chegar)
+## Registro
 
 | Campo | Valor |
 |---|---|
-| data da geração | |
-| versão escolhida | |
-| duração, BPM e seções medidos | |
-| letra cantada (diferenças) | |
+| data da geração | 25/11/2026, 11:24 UTC (gravado no WAV) |
+| versão escolhida | id `6f2e1200-34c6-4a22-9af5-7d81936f2331`, 3:17 |
+| download | WAV, em duas partes cortadas em 1:39,767 (`captura_corte_losslesscut.png`) |
+| duração, BPM e seções medidos | 3:17,560 · 63 BPM · introdução de 14 s · voz até 3:11 · "Paçoca" bem pronunciado |
+| letra cantada | igual à ficha. O Whisper ouviu "Escrevo" como "Escrevi"; no ouvido está certo |

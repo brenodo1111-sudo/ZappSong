@@ -273,3 +273,17 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[DECIDIDO]** **A ideia do Natal (ep05) está guardada:** mãe e filho, "Já jantou?".
 - **[DECIDIDO]** **Rosto H02 (Diego):** pele clara com sardas, cabelo castanho-claro liso, barba cheia, 31 anos, no carro, de dia. É bem diferente do Caio (H01). A Júlia segura o celular, então não precisa de rosto.
 - **[PENDENTE, dono]** Gerar a música e o rosto do Diego até sábado, 05/12. Mandar os primeiros números do ep01 quando tiver 48 h.
+
+## 25/11/2026 · ep03 "E o Paçoca?" v1 feito
+
+- **[DONO]** Mandou a música (3:17, em duas partes, com o print do corte) e 3 fotos do Diego. "sem pressa, analisa e pode começar".
+- **[TESTADO]** `juntar_partes.py`: o corte repetiu 3502 amostras (73 ms), que foram tiradas. O resultado tem 197,560 s, igual ao print. 274 de 281 palavras foram reconhecidas (97%). "Paçoca" foi bem pronunciado. **O BPM foi conferido contra as outras candidatas antes de aceitar** (a regra do ep02): 63 marcou 0,90, e a seguinte, 126, marcou 0,70.
+- **[TESTADO]** O H02 (Diego) é a mesma pessoa nas 3 fotos e é bem diferente do Caio.
+- **[DECIDIDO]** **Modo C:**
+  - a música nasce no "peguei.", com a subida de 1,2 s só no violão. O arquivo do Suno pula para −15 dBFS em 0,15 s, e é a mesma exceção do ep01 v2;
+  - cada mensagem prática cai na palavra cantada: "chave", "internet", "ok", "moletom" e "pode deixar";
+  - o "digitando…" dele aparece e some três vezes em "apago três vezes", e "e você?" chega em "na quarta eu **mando**";
+  - ela escreve "fica" no instante do "fica" cantado e apaga em "antes de escurecer".
+- **[TESTADO]** O `conferir_leitura` pegou dois rascunhos encostados no começo e a mensagem do moletom no limite do tempo de leitura. Os dois foram corrigidos. O maior trecho sem mensagem nova caiu de 15,3 s para 10,5 s, com um "digitando…" dele em "boa sorte, rapaz".
+- **[TESTADO]** **ep03 v1:** 3:56,9 (o mais longo até agora, porque a música tem 3:17), render em 167 s, −14,0 LUFS, pico real −1,8 dBTP, a música 4 ms atrás do original e sem deriva, nenhum quadro preto e nenhuma imagem parada por mais de 6 s. Só o 1080p, como o dono pediu. O protótipo continua idêntico.
+- **[PENDENTE, dono]** Assistir. As thumbnails e o pacote de publicação vêm depois da aprovação.

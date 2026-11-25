@@ -1,6 +1,11 @@
 # ZappSong · o que baixar e ver
 
-## Agora: o episódio 3, "E o Paçoca?" (sai quarta, 09/12, às 20h)
+## Agora: o episódio 3 pronto para você assistir
+
+- **O vídeo (1080p, 41 MB):** [ep03_v1.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep03/ep03_v1.mp4)
+- **O que acontece em cada palavra da música:** [ROTEIRO.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep03/ROTEIRO.md)
+
+## Antes: a música do episódio 3 para o Suno
 
 Clique no link e no ícone de copiar (os dois quadradinhos no canto direito do arquivo), depois cole no Suno.
 

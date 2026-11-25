@@ -32,7 +32,7 @@
 | 02 | ele | (sem rosto) | Rafa | sim |
 | 02 | ela | M03 (`rostos/M03/M03_01` a `_03`) | Bia (salva como "Bia 💙") | não |
 | 03 | ela | (sem rosto) | Júlia | sim |
-| 03 | ele | H02 (aguardando o dono gerar) | Diego | não |
+| 03 | ele | H02 (`rostos/H02/H02_01` a `_03`) | Diego | não |
 
 Nomes já usados (não repetir): Caio, Marina, Rafa, Bia, Júlia, Diego. Também Lu (citada no ep02), seu Antônio (porteiro no ep03) e Paçoca (o cachorro do ep03). Theo e Lívia eram só do protótipo e estão livres. O canal antigo (vídeos privados) usava Caio e Lara: a Lara também fica fora.
 

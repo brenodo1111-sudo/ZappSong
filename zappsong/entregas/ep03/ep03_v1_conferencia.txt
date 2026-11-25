@@ -1,0 +1,9 @@
+ZappSong · ep03 "E o Paçoca?" · v1 · conferência do arquivo exportado (25/11/2026)
+
+arquivo: ep03_v1.mp4 · 1920x1080 · 30 qps · H.264 CRF 18 · AAC 320k · 3:56,90 · 41,1 MB
+som (medido no mp4): -14,0 LUFS · pico real -1,8 dBTP · música 4 ms atrás do original aos 0:26, 1:56 e 3:26 (sem deriva)
+imagem: nenhum quadro preto; nenhuma imagem parada por mais de 6 s; maior trecho sem mensagem nova: 10,5 s
+música: versão de 3:17 do dono (id 6f2e1200-34c6-4a22-9af5-7d81936f2331), duas partes juntadas por testes/juntar_partes.py
+  (3502 amostras = 73 ms repetidas no corte tiradas; resultado 197,560 s, igual ao print do LosslessCut)
+  63 BPM (conferido contra as outras candidatas); voz de 14,2 s a 191 s; 274 de 281 palavras com tempo (97%)
+leitura: conferir_leitura ep03: 23 ok · 0 aviso(s) · 0 erro(s)
