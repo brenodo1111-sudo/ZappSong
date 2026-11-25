@@ -287,3 +287,22 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[TESTADO]** O `conferir_leitura` pegou dois rascunhos encostados no começo e a mensagem do moletom no limite do tempo de leitura. Os dois foram corrigidos. O maior trecho sem mensagem nova caiu de 15,3 s para 10,5 s, com um "digitando…" dele em "boa sorte, rapaz".
 - **[TESTADO]** **ep03 v1:** 3:56,9 (o mais longo até agora, porque a música tem 3:17), render em 167 s, −14,0 LUFS, pico real −1,8 dBTP, a música 4 ms atrás do original e sem deriva, nenhum quadro preto e nenhuma imagem parada por mais de 6 s. Só o 1080p, como o dono pediu. O protótipo continua idêntico.
 - **[PENDENTE, dono]** Assistir. As thumbnails e o pacote de publicação vêm depois da aprovação.
+
+## 25/11/2026 · ep03 aprovado e pacote de publicação
+
+- **[DONO]** "aprovadaçoooooo, agr as outras coisas".
+- **[DECIDIDO]** **Thumbnails do ep03** (`canal/thumbs_ep03.js`), no formato aprovado:
+  - **A**: "cancelo a internet dia 10", "ok." e "e o paçoca?" grande;
+  - **B**: "SÓ UMA PALAVRA" e ela escrevendo "fica";
+  - **C**: o rosto do Diego, "pode deixar." e "e você?".
+
+  Corrigido no caminho: "PALAVRA" ia até a borda (1912 de 1920 px). **Regra nova: nas thumbnails, as mensagens aparecem na mesma ordem do vídeo.** A primeira versão da A e da C juntava mensagens que, no vídeo, não vêm uma depois da outra. As thumbnails do ep01 e do ep02 continuam iguais bit a bit.
+- **[DECIDIDO]** **Títulos:**
+  1. "E o Paçoca? (o casal se separando por mensagem)" (47);
+  2. "Ele veio buscar as coisas. Ela quase pediu pra ele ficar" (56);
+  3. "Ele perguntou do cachorro, mas era dela que queria saber" (56).
+
+  A descrição tem a letra exata (conferida por script), sem citar o Suno e sem "fictício". Tags com 289 caracteres. O comentário fixado é sobre o "fica" apagado. Uso de IA = Sim, categoria Música, 46 linhas de legenda.
+- **[DECIDIDO]** **Tela final** com "Inscrever-se" e a playlist. Depois de publicar, a tela final do ep02 passa a apontar para o ep03, e a corrente fica ep01 → ep02 → ep03 → playlist.
+- **[PENDENTE, dono]** Programar o ep03 para quarta, 09/12, às 20h, com o `episodios/ep03/PUBLICACAO.md`.
+- **[PENDENTE, Kiro]** Ficha do ep04 (16/12). Usar os números do ep01 assim que o dono mandar.

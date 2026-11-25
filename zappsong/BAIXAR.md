@@ -1,9 +1,18 @@
 # ZappSong · o que baixar e ver
 
-## Agora: o episódio 3 pronto para você assistir
+## Agora: o episódio 3 para publicar (quarta, 09/12, às 20h)
 
-- **O vídeo (1080p, 41 MB):** [ep03_v1.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep03/ep03_v1.mp4)
-- **O que acontece em cada palavra da música:** [ROTEIRO.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep03/ROTEIRO.md)
+**O vídeo que vai para o YouTube:** [ep03_v1.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep03/ep03_v1.mp4) (1080p, 41 MB, um arquivo só)
+
+| O quê | Link |
+|---|---|
+| **Passo a passo da publicação** (título, descrição, tags, configurações, tela final) | [PUBLICACAO.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep03/PUBLICACAO.md) |
+| Thumbnail A (a principal) | [ep03_thumb_A_3840x2160.jpg](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/ep03_thumb_A_3840x2160.jpg) |
+| Thumbnail B | [ep03_thumb_B_3840x2160.jpg](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/ep03_thumb_B_3840x2160.jpg) |
+| Thumbnail C | [ep03_thumb_C_3840x2160.jpg](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/ep03_thumb_C_3840x2160.jpg) |
+| Legendas com a letra | [ep03_legendas_letra.srt](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep03/ep03_legendas_letra.srt) |
+| Como as thumbnails ficam no feed (só para ver) | [escuro](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/previa/ep03_thumbs_feed_celular_escuro.jpg) · [claro](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/previa/ep03_thumbs_feed_celular_claro.jpg) |
+| O que acontece em cada palavra da música | [ROTEIRO.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep03/ROTEIRO.md) |
 
 ## Antes: a música do episódio 3 para o Suno
 
