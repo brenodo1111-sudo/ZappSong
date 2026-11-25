@@ -23,7 +23,7 @@ O `ep01_v3_720p.mp4` é só para revisar no celular. **Não suba o 720p.** As ve
 | **C** | `canal/ep01_thumb_C_3840x2160.jpg` | **O rosto da Marina** e a troca: o "feliz aniversário 🎂" dele e a resposta dela, "ainda é esse número.". É a única com rosto |
 
 - **Formato:** 3840×2160, de 184 a 540 KB cada (o limite é 2 MB).
-- **O texto da thumbnail não repete o título.** O título já diz "1 ano depois" e "ela respondeu", e a thumbnail mostra o que ele não diz.
+- **O texto da thumbnail não repete o título.** O título diz "1 ano depois" e "ela respondeu", e a thumbnail mostra o que ele não diz.
 - **Feitas para o feed:**
   - no máximo 3 palavras fora dos balões;
   - legíveis a 168×94;
@@ -36,19 +36,19 @@ O `ep01_v3_720p.mp4` é só para revisar no celular. **Não suba o 720p.** As ve
 
 ## 2. Título
 
-**Principal:** **Ainda é esse número? 🎵 1 ano depois, no aniversário dela** (56 caracteres)
+**Principal:** **Ainda é esse número? (1 ano depois, no aniversário dela)** (56 caracteres)
 
-O nome da música vem primeiro, porque é a frase de conversa e é o que se busca depois de ouvir. O 🎵 avisa que é uma música (a thumbnail mostra só a conversa), e o resto dá a premissa para quem nunca ouviu.
+O nome da música vem primeiro, porque é a frase de conversa e é o que se busca depois de ouvir. O parêntese dá a premissa para quem nunca ouviu.
 
 ### Teste A/B (título e thumbnail juntos)
 
 | Combinação | Thumbnail | Título | Caracteres |
 |---|---|---|---|
-| 1 (principal) | A | Ainda é esse número? 🎵 1 ano depois, no aniversário dela | 56 |
-| 2 | B | Ele escreveu uma música pra ex e mandou só feliz aniversário | 60 |
-| 3 | C | Ele mandou feliz aniversário pra ex. Ela respondeu isso 🎵 | 57 |
+| 1 (principal) | A | Ainda é esse número? (1 ano depois, no aniversário dela) | 56 |
+| 2 | B | Ele escreveu tudo pra ex e mandou só feliz aniversário | 54 |
+| 3 | C | Ele mandou feliz aniversário pra ex. Ela respondeu isso | 55 |
 
-Os três são fiéis ao vídeo: a música é o que ele escreve e apaga, ele manda só "feliz aniversário", e ela responde. Os três dizem que é música ("🎵" ou "uma música"), porque as thumbnails mostram só a conversa. Nenhum usa "fake" nem "conversa falsa".
+Os três são fiéis ao vídeo: ele escreve e apaga a música inteira, manda só "feliz aniversário", e ela responde. Nenhum usa "fake" nem "conversa falsa".
 
 **Como fazer:**
 1. Publique com a combinação 1.

@@ -175,3 +175,22 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
   2. "Ele escreveu uma música pra ex e mandou só feliz aniversário" (60);
   3. "Ele mandou feliz aniversário pra ex. Ela respondeu isso 🎵" (57).
 - **[TESTADO]** **ep01 v3:** a v2 com o logo N. O som é idêntico ao da v2 amostra a amostra: −14,0 LUFS e pico de −1,6 dBTP. **O arquivo para o YouTube passa a ser o `entregas/ep01/ep01_v3.mp4`.**
+
+## 25/11/2026 · títulos de volta, descrição do canal e regra de trabalho
+
+- **[DONO]** "vc comecou a fazer por conta propria isso e bom vc analisar, mas eu notei foi as thumbs antes agr melhorou viu", "os titulos de antes tava melhor... entao me de o titulos antigos sem mecher em mas nada" e "quero uma descriacao melhor pro canal vc mesmo disse ne nao sitar coisas de fake e ficticios".
+- **[DONO]** **Os títulos voltaram a ser os da primeira versão, sem nenhuma mudança:**
+  1. "Ainda é esse número? (1 ano depois, no aniversário dela)";
+  2. "Ele escreveu tudo pra ex e mandou só feliz aniversário";
+  3. "Ele mandou feliz aniversário pra ex. Ela respondeu isso".
+
+  As thumbnails v2 ficam, porque o dono aprovou. Elas continuam iguais bit a bit.
+- **[DONO]** **O ep01 v3 é o vídeo final**, e o dono já baixou. Ele não será trocado: 33.424.433 bytes, 3:25,6.
+  Conferi no próprio arquivo:
+  - as trilhas de vídeo e de som têm a mesma duração;
+  - não há quadro preto nem imagem parada;
+  - o único silêncio é o de 1,2 s logo depois que a música acaba, de propósito;
+  - −14,0 LUFS;
+  - quadros a cada 6 s do começo ao fim, todos certos.
+- **[DECIDIDO]** **A descrição do canal foi reescrita** sem "fake", "falso", "fictício" e sem falar de IA. O aviso de IA que o YouTube exige continua no envio de cada vídeo (Uso de IA = Sim).
+- **[DONO]** **Regra de trabalho:** quando o dono pede para conferir ou melhorar uma coisa, mexer **só nela**. O que mais a Kiro achar que pode melhorar, ela sugere e espera a resposta antes de aplicar. Nesta rodada, os títulos foram mudados sem ele pedir.

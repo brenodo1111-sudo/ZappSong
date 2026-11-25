@@ -24,15 +24,21 @@ O canal é o seu antigo, reutilizado (decisão permanente). Os vídeos antigos c
 
 ## 3. Descrição do canal
 
-**Personalização → Informações básicas → Descrição.** A primeira frase é a da descrição antiga, que é sua. Copie:
+**Personalização → Informações básicas → Descrição.** Copie:
 
 ```text
 Toda música vira uma conversa.
 
-Músicas originais e histórias contadas em mensagens: o que a pessoa escreve, apaga, manda e nunca manda, sincronizado com a música. Cada vídeo é uma história nova, com personagens novos.
+No ZappSong, cada música conta uma história por mensagens: o que alguém escreve, apaga, manda e nunca manda, no ritmo da música.
 
-Letras e roteiros do ZappSong. As músicas são geradas com IA (Suno) a partir das nossas letras. Histórias e personagens fictícios.
+Saudade, amor, ex, o "visto" sem resposta e a mensagem que ficou no rascunho. Uma história nova em cada vídeo, com músicas originais.
+
+Se inscreve e ativa o sininho 🔔 pra não perder a próxima conversa.
 ```
+
+- As duas primeiras linhas aparecem na página do canal antes do "mais".
+- Não aparece "fake", "falso" nem "fictício", para não quebrar a história.
+- O aviso de IA que o YouTube exige fica no envio de cada vídeo (Uso de IA = Sim), e não aqui.
 
 ## 4. Outras configurações
 

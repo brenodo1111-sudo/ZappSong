@@ -80,7 +80,7 @@ async function main() {
   // ---------------------------------------------------------------- prévias
   // feed do celular (miniatura na largura da tela, com título e duração) e os tamanhos pequenos reais
   const perfil = await loadImage(path.join(OUT, 'perfil_800x800.png'));
-  const titulos = { A: 'Ainda é esse número? 🎵 1 ano depois, no aniversário dela', B: 'Ele escreveu uma música pra ex e mandou só feliz aniversário', C: 'Ele mandou feliz aniversário pra ex. Ela respondeu isso 🎵' };
+  const titulos = { A: 'Ainda é esse número? (1 ano depois, no aniversário dela)', B: 'Ele escreveu tudo pra ex e mandou só feliz aniversário', C: 'Ele mandou feliz aniversário pra ex. Ela respondeu isso' };
   for (const [modo, fundo, texto, sub] of [['escuro', '#0f0f0f', '#f1f1f1', '#aaaaaa'], ['claro', '#ffffff', '#0f0f0f', '#606060']]) {
     const W = 720, TH = 405, IT = TH + 150, p = createCanvas(W, IT * 3), h = p.getContext('2d');
     h.fillStyle = fundo; h.fillRect(0, 0, W, p.height);
