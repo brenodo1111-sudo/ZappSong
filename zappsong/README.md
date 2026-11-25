@@ -10,7 +10,7 @@ Canal do YouTube que une músicas originais (criadas pelo dono no Suno) e histó
 - Shorts ficam para o futuro;
 - as músicas são feitas por ele, à mão, no Suno pago;
 - antologia: personagens diferentes a cada vídeo, sem casal fixo;
-- as decisões de criação são da Kiro (rostos, nomes, histórias, logo A).
+- as decisões de criação são da Kiro (rostos, nomes, histórias, logo N com a nota musical).
 
 O detalhe está em `DECISOES.md`.
 

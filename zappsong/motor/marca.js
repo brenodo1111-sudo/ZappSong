@@ -24,6 +24,18 @@ function logoA(g, cx, cy, s) {
   alt.forEach((a, i) => { const bw = 17 * s, bx = x + 38 * s + i * 25.5 * s, bh = a * h * 0.6; rr(g, bx, y + h / 2 - bh / 2, bw, bh, bw / 2); g.fill(); });
   g.restore();
 }
+// N · "o balão com a nota" (25/11/2026, substitui o A como logo do canal): o mesmo balão de mensagem, com uma nota musical.
+// O A (barras de áudio) era lido como "mensagem de voz", e no ep01 nem há mensagem de voz. A nota diz "música" sozinha.
+function logoN(g, cx, cy, s) {
+  const w = 220 * s, h = 168 * s, x = cx - w / 2, y = cy - h / 2 - 12 * s;
+  g.save(); g.fillStyle = gradiente(g, x, y, x + w, y + h); balao(g, x, y, w, h); g.fill();
+  g.fillStyle = '#fff'; g.strokeStyle = '#fff'; g.lineCap = 'round'; g.lineJoin = 'round';
+  const nx = cx - 22 * s, ny = y + h * 0.70; // cabeça da nota
+  g.beginPath(); g.ellipse(nx, ny, 25 * s, 19 * s, -0.42, 0, Math.PI * 2); g.fill();
+  g.lineWidth = 13 * s; g.beginPath(); g.moveTo(nx + 21 * s, ny - 6 * s); g.lineTo(nx + 21 * s, y + h * 0.17); g.stroke();
+  g.beginPath(); g.moveTo(nx + 21 * s, y + h * 0.17); g.quadraticCurveTo(nx + 50 * s, y + h * 0.27, nx + 62 * s, y + h * 0.44); g.stroke();
+  g.restore();
+}
 // B · "Z de onda": o Z do Zapp é uma onda sonora em zigue-zague (zap = choque, mensagem; onda = música)
 function logoB(g, cx, cy, s) {
   const w = 220 * s, h = 168 * s, x = cx - w / 2, y = cy - h / 2 - 12 * s;
@@ -76,16 +88,16 @@ function fundo(g, t, energia = 0, { W = 1920, H = 1080, paleta = [COR.violeta, C
 function hexA(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
 
 // cartão "tocando agora": liga a conversa à música (nome da faixa, onda e tempo)
-function tocando(g, t, { x = 60, y = 900, titulo = '', ini = 0, dur = 1, energia = 0, alfa = 1, barras = 22 } = {}) { // barras: 19 cabem com tempo de 3 dígitos (2:17)
+function tocando(g, t, { x = 60, y = 900, titulo = '', ini = 0, dur = 1, energia = 0, alfa = 1, barras = 22, logo = logoA } = {}) { // barras: 19 cabem com tempo de 3 dígitos (2:17)
   if (alfa <= 0) return;
   const w = 400, h = 116, q = clamp((t - ini) / dur);
   g.save(); g.globalAlpha = alfa;
   g.fillStyle = 'rgba(17,21,29,0.78)'; rr(g, x, y, w, h, 26); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.07)'; g.lineWidth = 2; g.stroke();
-  logoA(g, x + 58, y + 58, 0.3);
+  logo(g, x + 58, y + 58, 0.3);
   g.fillStyle = COR.branco; g.font = '600 26px Inter, Emoji'; g.textBaseline = 'alphabetic'; g.fillText(titulo, x + 108, y + 48);
   for (let i = 0; i < barras; i++) { const hh = 6 + 22 * hash(i + Math.floor(t * 8) * 0.13) * (0.4 + energia); g.fillStyle = i / barras < q ? '#b9acff' : 'rgba(255,255,255,0.25)'; rr(g, x + 108 + i * 11, y + 82 - hh / 2, 6, hh, 3); g.fill(); }
   const s = Math.max(0, Math.floor(t - ini)); g.fillStyle = COR.cinza; g.font = '500 20px Inter'; g.textAlign = 'right';
   g.fillText(`${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, x + w - 22, y + 90); g.textAlign = 'left';
   g.restore();
 }
-module.exports = { COR, logoA, logoB, logoC, palavra, fundo, tocando, balao, gradiente };
+module.exports = { COR, logoA, logoN, logoB, logoC, palavra, fundo, tocando, balao, gradiente };

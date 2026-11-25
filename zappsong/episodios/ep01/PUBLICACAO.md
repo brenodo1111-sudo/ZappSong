@@ -1,28 +1,29 @@
 # Episódio 1 · "Ainda é esse número?" · pacote de publicação
 
-Feito em 25/11/2026 para o vídeo final (v2). Os textos para copiar estão em caixas cinza. No GitHub, cada caixa tem um botão de copiar no canto direito.
+Feito em 25/11/2026 para o vídeo final (**v3**: a v2 com o logo novo do canal; o som é idêntico). Os textos para copiar estão em caixas cinza. No GitHub, cada caixa tem um botão de copiar no canto direito.
 
 **Antes do primeiro envio,** configure o canal com o `canal/CANAL.md` (foto, banner, descrição). Faça isso uma vez só.
 
 ## 0. O arquivo que vai para o YouTube
 
-**`zappsong/entregas/ep01/ep01_v2.mp4`**
+**`zappsong/entregas/ep01/ep01_v3.mp4`**
 
 - 1920×1080, 30 qps, 3:25, 33 MB, −14,0 LUFS;
 - é um arquivo só, sem partes para juntar;
-- [baixar](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep01/ep01_v2.mp4).
+- [baixar](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep01/ep01_v3.mp4).
 
-O `ep01_v2_720p.mp4` é só para revisar no celular. **Não suba o 720p.**
+O `ep01_v3_720p.mp4` é só para revisar no celular. **Não suba o 720p.** As versões v1 e v2 que estão na pasta são antigas: também não suba.
 
 ## 1. Thumbnails
 
 | Opção | Arquivo | A ideia |
 |---|---|---|
-| **A** (principal) | `canal/ep01_thumb_A_3840x2160.jpg` | **"1 ANO DEPOIS"**: o último "tá." dela e, embaixo, o "feliz aniversário 🎂" dele, lido. A história inteira em duas mensagens, no fundo noturno |
-| **B** | `canal/ep01_thumb_B_3840x2160.jpg` | **"ELE APAGOU TUDO"**: o campo de texto com o rascunho do 1º refrão ("marina, eu sei que faz um ano e que fui eu que fui embora. eu só queria"). Curiosidade, no fundo claro |
-| **C** | `canal/ep01_thumb_C_3840x2160.jpg` | **"ELA RESPONDEU"**: o rosto da Marina e a resposta dela, "ainda é esse número.". É a única com rosto |
+| **A** (principal) | `canal/ep01_thumb_A_3840x2160.jpg` | **A própria conversa**, com o cabeçalho "Marina · digitando…": o "tá." de 25/11/2025, o "HOJE" e o "feliz aniversário 🎂" dele, lido. Sem texto de fora, como as thumbnails do Biollo que funcionaram |
+| **B** | `canal/ep01_thumb_B_3840x2160.jpg` | **"ELE APAGOU"** e a tela da conversa com a Marina, com o rascunho do 1º refrão no campo ("marina, eu sei que faz um ano e que fui eu que fui embora. eu só queria"). Curiosidade, no fundo claro |
+| **C** | `canal/ep01_thumb_C_3840x2160.jpg` | **O rosto da Marina** e a troca: o "feliz aniversário 🎂" dele e a resposta dela, "ainda é esse número.". É a única com rosto |
 
-- **Formato:** 3840×2160, de 224 a 620 KB cada (o limite é 2 MB).
+- **Formato:** 3840×2160, de 184 a 540 KB cada (o limite é 2 MB).
+- **O texto da thumbnail não repete o título.** O título já diz "1 ano depois" e "ela respondeu", e a thumbnail mostra o que ele não diz.
 - **Feitas para o feed:**
   - no máximo 3 palavras fora dos balões;
   - legíveis a 168×94;
@@ -35,19 +36,19 @@ O `ep01_v2_720p.mp4` é só para revisar no celular. **Não suba o 720p.**
 
 ## 2. Título
 
-**Principal:** **Ainda é esse número? (1 ano depois, no aniversário dela)** (56 caracteres)
+**Principal:** **Ainda é esse número? 🎵 1 ano depois, no aniversário dela** (56 caracteres)
 
-O nome da música vem primeiro, porque é a frase de conversa e é o que se busca depois de ouvir. O parêntese dá a premissa para quem nunca ouviu.
+O nome da música vem primeiro, porque é a frase de conversa e é o que se busca depois de ouvir. O 🎵 avisa que é uma música (a thumbnail mostra só a conversa), e o resto dá a premissa para quem nunca ouviu.
 
 ### Teste A/B (título e thumbnail juntos)
 
 | Combinação | Thumbnail | Título | Caracteres |
 |---|---|---|---|
-| 1 (principal) | A | Ainda é esse número? (1 ano depois, no aniversário dela) | 56 |
-| 2 | B | Ele escreveu tudo pra ex e mandou só feliz aniversário | 54 |
-| 3 | C | Ele mandou feliz aniversário pra ex. Ela respondeu isso | 55 |
+| 1 (principal) | A | Ainda é esse número? 🎵 1 ano depois, no aniversário dela | 56 |
+| 2 | B | Ele escreveu uma música pra ex e mandou só feliz aniversário | 60 |
+| 3 | C | Ele mandou feliz aniversário pra ex. Ela respondeu isso 🎵 | 57 |
 
-Os três são fiéis ao vídeo: ele escreve e apaga a música inteira, manda só "feliz aniversário", e ela responde. Nenhum usa "fake" nem "conversa falsa".
+Os três são fiéis ao vídeo: a música é o que ele escreve e apaga, ele manda só "feliz aniversário", e ela responde. Os três dizem que é música ("🎵" ou "uma música"), porque as thumbnails mostram só a conversa. Nenhum usa "fake" nem "conversa falsa".
 
 **Como fazer:**
 1. Publique com a combinação 1.
@@ -165,7 +166,7 @@ Ele puxa a conversa que o final deixa aberta. O ChatGPT levantou essa pergunta n
 
 ## 7. Tela final
 
-- **Quando:** de **3:19,6 a 3:25,6** (6 s). Nesse trecho a conversa escurece e a marca ZappSong fica no centro, com a metade de baixo livre.
+- **Quando:** de **3:19,6 a 3:25,6** (6 s). Nesse trecho a conversa escurece e a marca ZappSong (logo novo) fica no centro, com a metade de baixo livre.
 - **Agora:** use só o elemento **Inscrever-se**, na metade de baixo, à esquerda ou à direita da marca. Os vídeos antigos estão privados, então ainda não há outro vídeo para indicar.
 - **Quando sair o ep02:** volte nesta tela final e acrescente **Vídeo específico → ep02**.
 
@@ -177,7 +178,7 @@ Ele puxa a conversa que o final deixa aberta. O ChatGPT levantou essa pergunta n
 
 ## 9. Lista final antes de clicar em Publicar
 
-- [ ] Vídeo: `ep01_v2.mp4` (o de 33 MB, não o 720p)
+- [ ] Vídeo: `ep01_v3.mp4` (o de 33 MB, não o 720p)
 - [ ] Título da combinação 1
 - [ ] Thumbnail A
 - [ ] Descrição colada

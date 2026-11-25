@@ -2,7 +2,7 @@
 
 ## Agora: o episódio 1 para publicar
 
-**O vídeo que vai para o YouTube:** [ep01_v2.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep01/ep01_v2.mp4) (1080p, 33 MB, um arquivo só)
+**O vídeo que vai para o YouTube:** [ep01_v3.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep01/ep01_v3.mp4) (1080p, 33 MB, um arquivo só)
 
 | O quê | Link |
 |---|---|
@@ -15,8 +15,10 @@
 | Foto do perfil | [perfil_800x800.png](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/perfil_800x800.png) |
 | Banner | [banner_2560x1440.jpg](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/banner_2560x1440.jpg) |
 | Marca-d'água | [marca_dagua_300x300.png](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/marca_dagua_300x300.png) |
+| Logo antigo e novo lado a lado | [logo_antes_depois.png](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/propostas/logo_antes_depois.png) |
+| Banner com as áreas de corte (só para ver) | [banner_recortes.png](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/previa/banner_recortes.png) |
 | Como as thumbnails ficam no feed (só para ver) | [escuro](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/previa/ep01_thumbs_feed_celular_escuro.jpg) · [claro](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/previa/ep01_thumbs_feed_celular_claro.jpg) |
-| Para ver no celular antes (720p, não subir) | [ep01_v2_720p.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep01/ep01_v2_720p.mp4) |
+| Para ver no celular antes (720p, não subir) | [ep01_v3_720p.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep01/ep01_v3_720p.mp4) |
 
 ## Antes: a música do episódio 1 para o Suno
 

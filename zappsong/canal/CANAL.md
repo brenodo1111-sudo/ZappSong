@@ -1,6 +1,6 @@
 # Configurar o canal @zappsong no YouTube · passo a passo
 
-O canal é o seu antigo, reutilizado (decisão permanente). Os vídeos antigos continuam **privados**: não apague nenhum. Tudo o que você precisa subir está nesta pasta (`zappsong/canal/`), e nenhuma arte precisa ser editada. As artes saem de `node canal/gerar.js`, com o logo A e as cores dos vídeos.
+O canal é o seu antigo, reutilizado (decisão permanente). Os vídeos antigos continuam **privados**: não apague nenhum. Tudo o que você precisa subir está nesta pasta (`zappsong/canal/`), e nenhuma arte precisa ser editada. As artes saem de `node canal/gerar.js`, com o logo do canal (o balão com a nota musical) e as cores dos vídeos.
 
 ## 1. Nome e identificador
 
@@ -13,8 +13,8 @@ O canal é o seu antigo, reutilizado (decisão permanente). Os vídeos antigos c
 
 | Onde | Arquivo | Medida | Regra do YouTube |
 |---|---|---|---|
-| Foto do perfil | `perfil_800x800.png` | 800×800, 388 KB | até 15 MB. Aparece com 98 px |
-| Banner | `banner_2560x1440.jpg` | 2560×1440, 100 KB | mínimo 2048×1152, até 6 MB. O logo e a frase ficam dentro da área segura do centro |
+| Foto do perfil | `perfil_800x800.png` | 800×800, 392 KB | até 15 MB. Aparece com 98 px |
+| Banner | `banner_2560x1440.jpg` | 2560×1440, 104 KB | mínimo 2048×1152, até 6 MB. O logo, a frase e uma conversa curta ("vc ainda ouve aquela música?" / "toda vez") ficam dentro da área segura do centro |
 | Marca-d'água | `marca_dagua_300x300.png` | 300×300, 32 KB, fundo transparente | quadrada, pelo menos 150×150, menos de 1 MB |
 
 - **Foto do perfil:** substitui a foto antiga. A prévia `previa/perfil_tamanhos_reais.png` mostra o logo a 98, 40 e 24 px, no fundo escuro e no claro. Ele continua legível até no menor.

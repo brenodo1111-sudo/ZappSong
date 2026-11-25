@@ -125,15 +125,15 @@ async function preparar() { await conversa.preparar(); }
 function desenhar(g, t) {
   const e = 0.25 + 0.75 * clamp((energia(t) - 0.45) / 0.5); // a música fica entre 0,5 e 0,95: o fundo respira nessa faixa
   M.fundo(g, t, t < MUS || t > FIM_MUSICA ? 0.15 : e);
-  g.save(); g.globalAlpha = 0.9; M.logoA(g, 112, 92, 0.34); M.palavra(g, 160, 88, 40); g.restore();
+  g.save(); g.globalAlpha = 0.9; M.logoN(g, 112, 92, 0.34); M.palavra(g, 160, 88, 40); g.restore();
   conversa.desenhar(g, t, { energia: e });
   const a = clamp(Math.min(fr(t, MUS + 0.5, MUS + 1.5), 1 - fr(t, FIM_MUSICA - 1.5, FIM_MUSICA)));
-  M.tocando(g, t, { x: 60, y: 912, titulo: 'Ainda é esse número?', ini: MUS, dur: FIM_MUSICA - MUS, energia: e, alfa: a, barras: 19 });
+  M.tocando(g, t, { x: 60, y: 912, titulo: 'Ainda é esse número?', ini: MUS, dur: FIM_MUSICA - MUS, energia: e, alfa: a, barras: 19, logo: M.logoN });
   // tela final (YouTube): a conversa escurece e a marca fica; o lado direito livre para os elementos
   const q = fr(t, FIM_HISTORIA, FIM_HISTORIA + 1.2);
   if (q > 0) {
     g.fillStyle = `rgba(7,9,13,${0.9 * q})`; g.fillRect(0, 0, 1920, 1080);
-    g.save(); g.globalAlpha = q; M.logoA(g, 960, 470, 1.0); M.palavra(g, 960, 640, 88, { alinha: 'center' }); g.restore();
+    g.save(); g.globalAlpha = q; M.logoN(g, 960, 470, 1.0); M.palavra(g, 960, 640, 88, { alinha: 'center' }); g.restore();
   }
   if (t < 0.5) { g.fillStyle = `rgba(0,0,0,${1 - fr(t, 0, 0.5)})`; g.fillRect(0, 0, 1920, 1080); }
   if (t > duracao - 1.0) { g.fillStyle = `rgba(0,0,0,${fr(t, duracao - 1.0, duracao)})`; g.fillRect(0, 0, 1920, 1080); }

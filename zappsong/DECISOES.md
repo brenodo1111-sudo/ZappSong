@@ -160,3 +160,18 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[DECIDIDO]** **Identidade do canal** (`canal/gerar.js`, `canal/CANAL.md`): perfil, banner e marca-d'água com o logo A. A descrição do canal começa com a frase da descrição antiga do dono, "Toda música vira uma conversa.".
 - **[DECIDIDO]** O canal antigo usava os nomes Caio e Lara. O Caio do ep01 repete o nome, mas os vídeos antigos estão privados, então não há confusão. A Lara entrou na lista de nomes que não serão usados.
 - **[PENDENTE, dono]** Configurar o canal (`CANAL.md`), publicar com o `PUBLICACAO.md` e, depois de 48 h, mandar a retenção aos 30 s, a retenção média, a taxa de cliques e de onde veio o público.
+
+## 25/11/2026 · revisão das thumbnails, dos títulos, do logo e do banner
+
+- **[DONO]** "em questao das thumb e isso mesmo, agora logo do canal no banner e isso mesmo? pq pra mim nao fez sentido.. confere titulos e thumbs ai por favor".
+- **[DECIDIDO]** **O dono tinha razão sobre o logo.** O A (barras de áudio no balão) foi pensado para o modo A, a música mandada como mensagem de áudio. Quem vê sem saber disso lê "mensagem de voz", e no ep01 nem existe mensagem de voz. O logo novo, **N**, é o mesmo balão com uma **nota musical**: lê "mensagem + música" sozinho e continua legível a 24 px (`propostas/logo_antes_depois.png`). Cores e escrita da marca não mudaram. O N já está no perfil, no banner, na marca-d'água e no vídeo (v3). **Isso substitui a escolha do logo A.**
+- **[DECIDIDO]** **O banner não dizia o que o canal é:** só tinha o logo e a frase sobre um fundo borrado. O novo mantém a marca e a frase e acrescenta uma conversa curta, "vc ainda ouve aquela música?" / "toda vez". Tudo fica dentro da área segura (conferido em `canal/previa/banner_recortes.png`).
+- **[DECIDIDO]** **Thumbnails v2:**
+  - eram "arte de YouTube" (texto grande e balões soltos). Agora são **a própria tela da conversa, com o cabeçalho do contato** (foto, "Marina", "digitando…"), como as do Biollo que funcionaram;
+  - **o texto de fora não repete o título:** a A ficou sem texto, a B ficou com "ELE APAGOU" (antes "ELE APAGOU TUDO") e a C perdeu o "ELA RESPONDEU";
+  - corrigidos o balão da C saindo pela borda e a faixa vazia na B.
+- **[DECIDIDO]** **Títulos v2:** os três agora dizem que é música, porque a thumbnail só mostra a conversa:
+  1. "Ainda é esse número? 🎵 1 ano depois, no aniversário dela" (56);
+  2. "Ele escreveu uma música pra ex e mandou só feliz aniversário" (60);
+  3. "Ele mandou feliz aniversário pra ex. Ela respondeu isso 🎵" (57).
+- **[TESTADO]** **ep01 v3:** a v2 com o logo N. O som é idêntico ao da v2 amostra a amostra: −14,0 LUFS e pico de −1,6 dBTP. **O arquivo para o YouTube passa a ser o `entregas/ep01/ep01_v3.mp4`.**

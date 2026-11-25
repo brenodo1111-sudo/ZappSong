@@ -1,4 +1,4 @@
-// IDENTIDADE DO CANAL ZappSong no YouTube (25/11/2026), com o logo A ("o balão que toca").
+// IDENTIDADE DO CANAL ZappSong no YouTube (25/11/2026), com o logo N (o balão com a nota; v2, 25/11/2026).
 //   node canal/gerar.js  ->  canal/perfil_800x800.png, banner_2560x1440.jpg, marca_dagua_300x300.png, logo_horizontal.png
 //                            e as prévias em canal/previa/
 // Medidas da Ajuda do YouTube: perfil 800×800 (aparece com 98 px), banner mínimo 2048×1152 com a área segura central de
@@ -18,7 +18,7 @@ const rel = [];
 {
   const c = createCanvas(800, 800), g = c.getContext('2d');
   M.fundo(g, 3.0, 0.35, { W: 800, H: 800 });
-  M.logoA(g, 400, 418, 2.35);
+  M.logoN(g, 400, 418, 2.35);
   rel.push(['perfil_800x800.png', salva(c, 'perfil_800x800.png')]);
   // prévia nos tamanhos reais (98, 40 e 24 px), no fundo escuro e no claro
   const p = createCanvas(700, 300), h = p.getContext('2d');
@@ -40,11 +40,15 @@ const rel = [];
     g.fillStyle = lado === 'dir' ? M.COR.violeta : '#2a3040'; M.balao(g, x, y, w, w * 0.42, { cauda: lado }); g.fill();
   });
   g.restore();
-  // área segura: 1235×338 no centro
-  M.logoA(g, 936, 704, 0.95);
-  M.palavra(g, 1046, 690, 128);
-  g.fillStyle = '#c9cfda'; g.font = '500 42px Inter'; g.textBaseline = 'middle'; g.textAlign = 'left';
-  g.fillText('Toda música vira uma conversa.', 1052, 790);
+  // área segura: 1235×338 no centro (x 662–1897, y 551–889). À esquerda a marca; à direita, uma conversa que mostra
+  // o que o canal é: mensagem e música juntas (v2: o banner antigo só tinha o logo e a frase, e não dizia o que era o canal)
+  M.logoN(g, 770, 724, 0.78);
+  M.palavra(g, 880, 708, 100);
+  g.fillStyle = '#c9cfda'; g.font = '500 36px Inter'; g.textBaseline = 'middle'; g.textAlign = 'left';
+  g.fillText('Toda música vira uma conversa.', 886, 798);
+  const { balao } = require('./desenho');
+  balao(g, 1388, 612, 'vc ainda ouve aquela música?', { tam: 32, hora: '23:58' });
+  balao(g, 1870, 712, 'toda vez', { meu: true, tam: 32, hora: '23:59', lida: true });
   rel.push(['banner_2560x1440.jpg', salva(c, 'banner_2560x1440.jpg', 'image/jpeg', 92)]);
   // prévia dos recortes: TV (tudo), computador (2560×423 no centro), celular (1546×423) e a área segura
   const p = createCanvas(1280, 720), h = p.getContext('2d');
@@ -60,13 +64,13 @@ const rel = [];
 // ------------------------------------------------------------------ marca-d'água: o logo com fundo transparente
 {
   const c = createCanvas(300, 300), g = c.getContext('2d');
-  M.logoA(g, 150, 160, 1.15);
+  M.logoN(g, 150, 160, 1.15);
   rel.push(['marca_dagua_300x300.png', salva(c, 'marca_dagua_300x300.png')]);
 }
 // ------------------------------------------------------------------ logo horizontal (redes sociais), fundo transparente
 {
   const c = createCanvas(1400, 360), g = c.getContext('2d');
-  M.logoA(g, 190, 190, 1.1);
+  M.logoN(g, 190, 190, 1.1);
   M.palavra(g, 340, 176, 150);
   rel.push(['logo_horizontal.png', salva(c, 'logo_horizontal.png')]);
 }
