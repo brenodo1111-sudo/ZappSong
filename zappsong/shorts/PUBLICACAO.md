@@ -152,6 +152,18 @@ Tudo o que aparece na miniatura está dentro do próprio Short, na mesma ordem, 
 
 Lembrete: em "Atributos", **Uso de IA = Sim**.
 
+## 7b. Legendas de cada Short
+
+São as linhas cantadas, com ♪, cortadas da legenda aprovada do vídeo longo e presas ao canto do trecho do Short. As mensagens não entram, porque já estão escritas na tela.
+
+| Short | Arquivo | Linhas |
+|---|---|---|
+| ep01 | [`entregas/ep01/ep01_short_legendas_letra.srt`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep01/ep01_short_legendas_letra.srt) | 12 |
+| ep02 | [`entregas/ep02/ep02_short_legendas_letra.srt`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep02/ep02_short_legendas_letra.srt) | 12 |
+| ep03 | [`entregas/ep03/ep03_short_legendas_letra.srt`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep03/ep03_short_legendas_letra.srt) | 11 |
+
+Como pôr: no Studio, abra o Short → **Legendas** → **Adicionar idioma** → Português → **Enviar arquivo** → **Com sincronização** → escolha o `.srt` do mesmo episódio. Use o `_short_`: o `.srt` do longo tem outros tempos e fica fora de sincronia no Short.
+
 ## 8. Depois de publicar
 
 1. Cole o link do vídeo longo no comentário fixado e fixe o comentário.
@@ -164,6 +176,7 @@ Lembrete: em "Atributos", **Uso de IA = Sim**.
 - [ ] Miniatura `epNN_short_thumb_2160x3840.jpg` (Detalhes → Miniatura → Enviar arquivo)
 - [ ] Título e descrição colados (sem hashtags)
 - [ ] Tags coladas
+- [ ] Legenda `epNN_short_legendas_letra.srt` enviada "Com sincronização"
 - [ ] Não é para crianças
 - [ ] Uso de IA: **Sim**
 - [ ] Categoria: Música

@@ -383,3 +383,9 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[TESTADO]** Pela Ajuda do YouTube, as tags (campo oculto) "têm papel mínimo na descoberta" (support.google.com/youtube/answer/146402). As hashtags ficam visíveis e levam a uma página com todos os vídeos que usam a mesma hashtag (support.google.com/youtube/answer/6390658). Vídeo vertical de até 3 min vira Short sozinho, então `#Shorts` não é preciso. `#musica` e `#musicatriste` têm milhões de vídeos, e um canal pequeno não aparece nessas páginas.
 - **[DECIDIDO]** As hashtags saíram das 6 descrições: os 3 Shorts (`shorts/PUBLICACAO.md`) e os 3 longos (`episodios/ep01..ep03/PUBLICACAO.md`). Nada mais mudou nos textos, nas tags nem nos comentários. **Regra: as descrições do ZappSong não levam hashtags.** As palavras-chave vão no campo Tags.
 - **[PENDENTE, dono]** O ep01 já está publicado: no Studio, abrir o vídeo → Detalhes → apagar a última linha da descrição (`#musica #musicatriste #conversa`) → Salvar. O ep02 e o ep03 estão programados: fazer o mesmo antes de 02/12 e 09/12 (as linhas são `#musica #declaracao #melhoramigo` e `#musica #musicatriste #termino`). Editar a descrição não muda o vídeo nem a data.
+
+## 25/11/2026 · legendas dos Shorts
+
+- **[DONO]** Achou as legendas dos longos, mas não as dos Shorts, e pediu os arquivos para baixar.
+- **[DECIDIDO]** `testes/legendas_short.py` corta a legenda aprovada de cada longo na janela do Short (`episodios/shorts.json`), a partir de MUS + musica_de (34,55 s, 38,20 s e 49,50 s), o mesmo ponto do corte do áudio. Nada termina no último 0,5 s (o escurecimento). Saem `entregas/epNN/epNN_short_legendas_letra.srt`: 12, 12 e 11 linhas.
+- **[TESTADO]** A 1ª linha do ep01 ("Escrevo "oi", apago o "oi"") começa em 0,09 s, igual ao canto (28,09 s da música). Todas terminam antes de 38,8 s. A última de cada Short é a última frase cantada do trecho.
