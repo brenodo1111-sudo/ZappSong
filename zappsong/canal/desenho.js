@@ -47,4 +47,20 @@ function cabecalho(g, x, y, w, h, { nome, status = '', destaque = false, foto = 
   g.fillStyle = TEMA.nome; g.font = FONTE(650, h * 0.3); g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.fillText(nome, ax + r + 28 * s, cy - 2 * s);
   g.fillStyle = destaque ? TEMA.destaque : TEMA.status; g.font = FONTE(500, h * 0.2); g.fillText(status, ax + r + 28 * s, cy + h * 0.25);
 }
-module.exports = { balao, chip, titulo, coral, cabecalho };
+// mensagem de áudio recebida, grande (ep02): botão, barras, duração e hora. prog 0..1 = quanto já tocou
+function audio(g, x, y, { tam = 80, dur = '2:37', hora = '', prog = 0, tocando = false, semente = 11 } = {}) {
+  const { hash } = require('../motor/util');
+  const h = tam * 2.3, w = tam * 12, r = tam * 0.62;
+  g.fillStyle = TEMA.outro; rr(g, x, y, w, h, r); g.fill();
+  g.beginPath(); g.moveTo(x + tam * 0.6, y); g.lineTo(x - tam * 0.32, y); g.quadraticCurveTo(x + tam * 0.04, y + tam * 0.2, x, y + tam * 0.7); g.closePath(); g.fill();
+  const cx = x + tam * 1.15, cy = y + h * 0.44, cr = tam * 0.62;
+  g.fillStyle = '#e9edf3'; g.beginPath(); g.arc(cx, cy, cr, 0, Math.PI * 2); g.fill(); g.fillStyle = TEMA.outro;
+  if (tocando) { g.fillRect(cx - cr * 0.34, cy - cr * 0.4, cr * 0.24, cr * 0.8); g.fillRect(cx + cr * 0.1, cy - cr * 0.4, cr * 0.24, cr * 0.8); }
+  else { g.beginPath(); g.moveTo(cx - cr * 0.28, cy - cr * 0.44); g.lineTo(cx + cr * 0.46, cy); g.lineTo(cx - cr * 0.28, cy + cr * 0.44); g.closePath(); g.fill(); }
+  const x0 = x + tam * 2.2, x1 = x + w - tam * 0.7, n = 30, bw = (x1 - x0) / n;
+  for (let i = 0; i < n; i++) { const hb = tam * (0.22 + 0.7 * Math.pow(hash(i + semente), 1.4)); g.fillStyle = i / n < prog ? TEMA.destaque : 'rgba(233,237,243,0.35)'; rr(g, x0 + i * bw + 2, cy - hb / 2, bw - 6, hb, 3); g.fill(); }
+  g.font = FONTE(500, tam * 0.42); g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.fillStyle = TEMA.outroHora;
+  g.fillText(dur, x0, y + h - tam * 0.36); g.textAlign = 'right'; g.fillText(hora, x + w - tam * 0.6, y + h - tam * 0.36); g.textAlign = 'left';
+  return { w, h };
+}
+module.exports = { balao, chip, titulo, coral, cabecalho, audio };

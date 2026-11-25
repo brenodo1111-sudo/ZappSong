@@ -1,10 +1,18 @@
 # ZappSong · o que baixar e ver
 
-## Agora: o episódio 2 pronto para você assistir
+## Agora: o episódio 2 para publicar (quarta, 02/12, às 20h)
 
-- **Para ver no celular (11 MB):** [ep02_v2_720p.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep02/ep02_v2_720p.mp4)
-- **Em 1080p (o arquivo final, 34 MB):** [ep02_v2.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep02/ep02_v2.mp4)
-- **O que acontece em cada palavra da música:** [ROTEIRO.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep02/ROTEIRO.md)
+**O vídeo que vai para o YouTube:** [ep02_v2.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep02/ep02_v2.mp4) (1080p, 34 MB, um arquivo só)
+
+| O quê | Link |
+|---|---|
+| **Passo a passo da publicação** (título, descrição, tags, configurações, tela final, playlist) | [PUBLICACAO.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep02/PUBLICACAO.md) |
+| Thumbnail A (a principal) | [ep02_thumb_A_3840x2160.jpg](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/ep02_thumb_A_3840x2160.jpg) |
+| Thumbnail B | [ep02_thumb_B_3840x2160.jpg](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/ep02_thumb_B_3840x2160.jpg) |
+| Thumbnail C | [ep02_thumb_C_3840x2160.jpg](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/ep02_thumb_C_3840x2160.jpg) |
+| Legendas com a letra | [ep02_legendas_letra.srt](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep02/ep02_legendas_letra.srt) |
+| Como as thumbnails ficam no feed (só para ver) | [escuro](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/previa/ep02_thumbs_feed_celular_escuro.jpg) · [claro](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/previa/ep02_thumbs_feed_celular_claro.jpg) |
+| O que acontece em cada palavra da música | [ROTEIRO.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep02/ROTEIRO.md) |
 
 ## Antes: a música do episódio 2 para o Suno
 

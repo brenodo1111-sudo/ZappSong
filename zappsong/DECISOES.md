@@ -241,3 +241,21 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[TESTADO]** Na primeira versão, o trecho mais longo sem nada acontecendo na tela era de 34 s, no 1º verso e no 1º refrão. Com os rascunhos novos e o "digitando…" dela, o maior caiu para 13 s.
 - **[TESTADO]** **ep02 v2:** 3:23,4, render em 149 s, −14,0 LUFS, pico real −1,8 dBTP, a música 4 ms atrás do original e sem deriva, nenhum quadro preto e nenhuma imagem parada por mais de 6 s. Entrega em `entregas/ep02/`, com as legendas da letra.
 - **[PENDENTE, dono]** Assistir no celular. Thumbnails, títulos e o pacote de publicação vêm depois da aprovação.
+
+## 25/11/2026 · ep02 aprovado e pacote de publicação
+
+- **[DONO]** "ficou muito bom ta aprovadissimo". Sobre a versão leve: "essa versao mas leve ai e necessaria... eu nem escuta ela aqui no pc". **[DECIDIDO]** Ela não é necessária. Era só uma cópia para revisar no celular. **A partir do ep03, entrego só o 1080p**, a menos que ele peça. As cópias que já existem ficam onde estão.
+- **[DECIDIDO]** **Thumbnails do ep02** (`canal/thumbs_ep02.js`), no formato aprovado no ep01, com a tela e o contato no topo:
+  - **A**: "azul ou preta?", "azul" e o áudio de 2:37 tocando, sem texto de fora;
+  - **B**: "MELHOR AMIGA" e ele escrevendo "eu também";
+  - **C**: o rosto da Bia, "fiz uma coisa." e o áudio.
+
+  Corrigido no caminho: "AMIGA" saía cortado na borda. O áudio também ficou maior na A. As thumbnails do ep01 continuam iguais bit a bit (o `canal/desenho.js` só ganhou a peça do áudio).
+- **[DECIDIDO]** **Títulos**, no mesmo jeito do ep01 (o nome da música e a premissa):
+  1. "Escuta até o fim (ela mandou uma música pro melhor amigo)" (57);
+  2. "Ele ia sair com outra. Ela mandou essa música antes" (51);
+  3. "Ela se declarou pro melhor amigo numa música" (44).
+- **[DECIDIDO]** Descrição com a letra exata cantada, conferida por script, sem citar o Suno e sem "fictício". 355 caracteres de tags, o comentário fixado sobre o "vem de azul.", Uso de IA = Sim, categoria Música e as 46 linhas de legenda.
+- **[DECIDIDO]** **Tela final** com "Inscrever-se" e o ep01. Depois de publicar, pôr o ep02 na tela final do ep01. **Playlist** pública "ZappSong · histórias em música", com todos os episódios: quem gostou de um continua ouvindo o próximo.
+- **[PENDENTE, dono]** Programar o ep02 para quarta, 02/12, às 20h, com o `episodios/ep02/PUBLICACAO.md`.
+- **[PENDENTE, Kiro]** Ficha do ep03 na quinta, 26/11, como no `PLANEJAMENTO.md`. Usar os primeiros números do ep01 se já existirem.
