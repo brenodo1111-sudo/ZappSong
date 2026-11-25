@@ -10,8 +10,45 @@ const M = require('./marca');
 const { clamp, fr, rr } = require('./util');
 
 const W = 1080, H = 1920;
-// zonas seguras do Shorts: topo (~150 px) e base (~260 px) ficam com os botões e a legenda do app
-const LAYOUT = { x0: 30, x1: 1050, topo: 190, base: 1500 };
+// LAYOUTS por versão. Sem --versao (ou com outra versão), vale o mais novo (short_v2). O short_v1 fica aqui para o
+// arquivo entregue poder ser refeito igual.
+//   short_v1 (25/11/2026): zonas do app estimadas (topo ~150 px, base ~260 px). Os prints do dono mostraram que o
+//            cabeçalho da conversa, as bolhas da direita e a cartela ficavam embaixo dos botões do app.
+//   short_v2 (25/11/2026): medido nos prints do app do YouTube no celular (quadro 1080x1920):
+//            topo   barra do app y 75–170 e a 2ª linha de botões y 195–315 (largura toda)
+//            direita a coluna de botões x 950–1080, de y 1080 até o fim
+//            base   avatar + @canal + "Inscrever-se" y 1700–1800, título y 1815–1875, barra de progresso y 1905–1920
+//            Por isso: cabeçalho da conversa a partir de y 360; coluna inteira estreitada para x 30–944 (balões,
+//            pontinha, campo e botão de enviar terminam em x ≤ 926); "tocando agora", logo e cartela entre y 1494 e
+//            1660, à esquerda de x 920. A logo sai do topo (ficava embaixo da barra do app) e vai para o lado do
+//            "tocando agora".
+const LAYOUTS = {
+  short_v1: {
+    coluna: { x0: 30, x1: 1050, topo: 190, base: 1500 },
+    logo: { cx: 92, cy: 92, x: 140, y: 88, comPlayer: false },
+    tocando: { x: 340, y: 1590 },
+    cartela: { x: 60, y: 1570, w: 960, h: 170 },
+  },
+  short_v2: {
+    coluna: { x0: 30, x1: 944, topo: 360, base: 1430 },
+    logo: { cx: 548, cy: 1592, x: 596, y: 1588, comPlayer: true },
+    tocando: { x: 40, y: 1530 },
+    cartela: { x: 40, y: 1494, w: 880, h: 166 },
+  },
+};
+// zonas cobertas pelo app (short_v2), usadas na conferência (testes/conferir_zonas_short.js)
+const ZONAS_APP = [
+  { nome: 'topo · barra do app', x0: 0, x1: 1080, y0: 75, y1: 170 },
+  { nome: 'topo · 2ª linha de botões', x0: 0, x1: 1080, y0: 195, y1: 315 },
+  { nome: 'direita · botões', x0: 950, x1: 1080, y0: 1080, y1: 1920 },
+  { nome: 'base · @canal e Inscrever-se', x0: 0, x1: 1080, y0: 1700, y1: 1800 },
+  { nome: 'base · título', x0: 0, x1: 1080, y0: 1815, y1: 1875 },
+  { nome: 'base · barra de progresso', x0: 0, x1: 1080, y0: 1905, y1: 1920 },
+];
+// limites com folga: nada da história fora daqui
+const LIMITES = { topo: 340, direita: 930, direitaDesde: 1060, base: 1680 };
+const LAYOUT = LAYOUTS.short_v2.coluna; // compatibilidade
+let A = LAYOUTS.short_v2;
 
 function janela(raiz, ep, E) {
   const j = JSON.parse(fs.readFileSync(path.join(raiz, 'episodios/shorts.json'), 'utf-8'))[ep];
@@ -19,27 +56,33 @@ function janela(raiz, ep, E) {
   return { ...j, de: E.MUS + j.musica_de, ate: E.MUS + j.musica_ate };
 }
 
-function configurar(E) {
+function configurar(E, versao) {
   const c = E.conversa;
   if (!c) throw new Error('o episódio não exporta conversa (necessário para o corte vertical)');
-  c.L = { ...c.L, ...LAYOUT }; c.L.w = c.L.x1 - c.L.x0;
+  A = LAYOUTS[versao] || LAYOUTS.short_v2;
+  c.L = { ...c.L, ...A.coluna }; c.L.w = c.L.x1 - c.L.x0;
+  for (const m of [...(c.r.historico || []), ...c.r.eventos]) delete m._med; // a largura mudou: mede os balões de novo
 }
 
-function desenhar(g, t, E, J) {
+function desenhar(g, t, E, J, { semFundo = false } = {}) {
   const e = 0.25 + 0.75 * clamp((E.energia(t) - 0.45) / 0.5);
-  M.fundo(g, t, t < E.MUS || t > E.FIM_MUSICA ? 0.15 : e, { W, H });
-  g.save(); g.globalAlpha = 0.9; M.logoN(g, 92, 92, 0.34); M.palavra(g, 140, 88, 40); g.restore();
-  E.conversa.desenhar(g, t, { energia: e });
+  if (semFundo) { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); } // conferência das zonas: só o que é da história
+  else M.fundo(g, t, t < E.MUS || t > E.FIM_MUSICA ? 0.15 : e, { W, H });
   const cart = fr(t, J.ate - J.cartela_s, J.ate - J.cartela_s + 0.5);
   const a = clamp(Math.min(fr(t, J.de, J.de + 0.6), 1 - fr(t, J.ate - J.cartela_s - 0.5, J.ate - J.cartela_s)));
-  M.tocando(g, t, { x: 340, y: 1590, titulo: J.titulo, ini: E.MUS, dur: E.FIM_MUSICA - E.MUS, energia: e, alfa: a, barras: 19, logo: M.logoN });
+  const lg = A.logo;
+  if (!lg.comPlayer) { g.save(); g.globalAlpha = 0.9; M.logoN(g, lg.cx, lg.cy, 0.34); M.palavra(g, lg.x, lg.y, 40); g.restore(); }
+  E.conversa.desenhar(g, t, { energia: e });
+  M.tocando(g, t, { x: A.tocando.x, y: A.tocando.y, titulo: J.titulo, ini: E.MUS, dur: E.FIM_MUSICA - E.MUS, energia: e, alfa: a, barras: 19, logo: M.logoN });
+  if (lg.comPlayer && a > 0) { g.save(); g.globalAlpha = 0.9 * a; M.logoN(g, lg.cx, lg.cy, 0.34); M.palavra(g, lg.x, lg.y, 40); g.restore(); }
   if (cart > 0) { // cartela final: leva ao vídeo completo, sem contar o desfecho
+    const k = A.cartela;
     g.save(); g.globalAlpha = cart;
-    g.fillStyle = 'rgba(17,21,29,0.92)'; rr(g, 60, 1570, 960, 170, 40); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 2; g.stroke();
-    M.logoN(g, 160, 1655, 0.5);
+    g.fillStyle = 'rgba(17,21,29,0.92)'; rr(g, k.x, k.y, k.w, k.h, 40); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 2; g.stroke();
+    M.logoN(g, k.x + 100, k.y + k.h / 2, 0.5);
     g.fillStyle = '#f4f6fb'; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
-    g.font = '700 46px Sora'; g.fillText('Vídeo completo no canal', 250, 1650);
-    g.font = '500 32px Inter'; g.fillStyle = '#b9acff'; g.fillText('@zappsong · o final está lá', 250, 1700);
+    g.font = '700 46px Sora'; g.fillText('Vídeo completo no canal', k.x + 190, k.y + 80);
+    g.font = '500 32px Inter'; g.fillStyle = '#b9acff'; g.fillText('@zappsong · o final está lá', k.x + 190, k.y + 130);
     g.restore();
   }
   const f = fr(t, J.de, J.de + 0.3); if (f < 1) { g.fillStyle = `rgba(0,0,0,${1 - f})`; g.fillRect(0, 0, W, H); }
@@ -60,4 +103,4 @@ function audio(FF, wavEp, de, ate, saida, nome) {
   console.log(`áudio do Short: ganho ${G.toFixed(2)} dB sobre o master do longo`);
   return fim;
 }
-module.exports = { W, H, LAYOUT, janela, configurar, desenhar, audio };
+module.exports = { W, H, LAYOUT, LAYOUTS, ZONAS_APP, LIMITES, janela, configurar, desenhar, audio };

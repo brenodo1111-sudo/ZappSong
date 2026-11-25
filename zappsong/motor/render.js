@@ -1,6 +1,6 @@
 // Render de um episódio do ZappSong: imagem quadro a quadro + áudio -> mp4 1080p.
 //   node motor/render.js <episodio> [--versao v1] [--quadros 3.2,10.5] [--escala 0.5] [--de 0 --ate 20]
-//   node motor/render.js <episodio> --vertical [--versao short_v1]   Short 1080x1920 (janela em episodios/shorts.json; ver motor/vertical.js)
+//   node motor/render.js <episodio> --vertical [--versao short_v2]   Short 1080x1920 (janela em episodios/shorts.json; ver motor/vertical.js)
 // O episódio (episodios/<ep>/episodio.js) exporta:
 //   FPS, duracao, preparar() (async, opcional), desenhar(g, t), audio() -> caminho do wav final (música + sons da interface)
 // Saídas em saida/<ep>/. Codificação herdada do Cobaia (H.264 CRF 18, AAC 320k), com -tune film (a interface tem
@@ -22,7 +22,7 @@ const E = require(path.join(RAIZ, 'episodios', ep, 'episodio.js'));
 const vertical = opt('vertical', false) === true;
 const V = vertical ? require('./vertical') : null;
 const J = vertical ? V.janela(RAIZ, ep, E) : null;
-if (vertical) V.configurar(E);
+if (vertical) V.configurar(E, versao);
 const saida = path.join(RAIZ, 'saida', ep);
 fs.mkdirSync(saida, { recursive: true });
 

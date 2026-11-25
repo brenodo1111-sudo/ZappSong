@@ -1,0 +1,12 @@
+ZappSong · ep03 "E o Paçoca?" · Short v2 · conferência do arquivo exportado (25/11/2026)
+
+arquivo: ep03_short_v2.mp4 · 1080x1920 (vertical) · 30 qps · H.264 CRF 18 · AAC 320k · 40.60 s · 5.0 MB
+o que mudou do v1: só o layout, para fugir dos botões do app do YouTube (medidos nos prints do dono). Mesmo trecho, mesmo roteiro, mesma sincronia, mesmo som
+layout: conversa em x 30–944 (antes 30–1050) e y 360–1430 (antes 190–1500); "tocando agora" em x 40, y 1530; logo ao lado dele (antes no topo); cartela em x 40–920, y 1494–1660 (antes 60–1020, 1570–1740)
+trecho: 33,4 s a 74,0 s da música (0:49,5 a 1:30,1 do vídeo longo); o que mostra: "ok.", "e o paçoca?", "se você disser fica"; para antes do moletom, do "e você?" e do "cuido."
+som (medido no mp4): -14,0 LUFS · pico real -1.9 dBTP · fade de entrada de 0,25 s e de saída de 1,2 s
+imagem: quadro preto só nos primeiros 0,1 s (fade de entrada), dentro dos fades; nenhuma imagem parada por mais de 6 s (freezedetect padrão)
+zonas do app: 0 quadros com conteúdo da história acima de y 340, à direita de x 930 (de y 1060 para baixo) ou abaixo de y 1680, conferidos todos os quadros (testes/conferir_zonas_short.js); folha para olhar em shorts/conferencia/ep03_short_v2_zonas.jpg
+cartela final: "Vídeo completo no canal" nos últimos 3 s
+longos: quadros 30, 90 e 150 s de ep01, ep02 e ep03 iguais bit a bit aos de antes da mudança (sha256)
+sem legenda queimada além da própria conversa; música do dono, mesma sincronia do vídeo longo

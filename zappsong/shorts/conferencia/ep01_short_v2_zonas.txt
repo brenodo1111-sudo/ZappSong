@@ -1,0 +1,4 @@
+ep01 short_v2: 1230 quadros conferidos (1 a cada 1)
+  topo     0 quadros com conteúdo fora do limite
+  direita  0 quadros com conteúdo fora do limite
+  base     0 quadros com conteúdo fora do limite
