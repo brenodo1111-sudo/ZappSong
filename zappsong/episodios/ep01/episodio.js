@@ -12,7 +12,7 @@ const { Conversa } = require('../../motor/chat');
 const M = require('../../motor/marca');
 const S = require('../../motor/som');
 const { carregar } = require('../../motor/partitura');
-const { fr, clamp } = require('../../motor/util');
+const { fr, clamp, hash } = require('../../motor/util');
 
 const RAIZ = path.join(__dirname, '../..');
 const FF = path.join(RAIZ, '.tools/bin/ffmpeg');
@@ -24,11 +24,12 @@ if (!fs.existsSync(MUSICA)) { // a música inteira não vai para o git: é refei
   if (r.status !== 0) throw new Error('juntar_partes: ' + r.stdout + r.stderr);
 }
 const FPS = 30;
-const MUS = 4.0;                                  // a música começa aos 4 s: antes dela, o gancho em silêncio
+// v2: a música nasce no instante em que ele desiste da frase do gancho e começa a apagar (antes, entrava aos 4 s com a
+// frase ainda sendo escrita). Ela cresce de −18 dB até o volume normal em 1,2 s (FADE), só no violão da introdução.
+const MUS = 6.55, FADE = 1.2;
 const P = carregar(path.join(RAIZ, 'musicas/ep01/musica.json'), MUS);
 const w = P.w, b = P.b;
 const FIM_MUSICA = P.fim;                         // 176,36 s
-const duracao = 203;
 
 // ------------------------------------------------------------------ marcos (no tempo do vídeo)
 const T = {
@@ -42,7 +43,7 @@ const dig = (txt, cps = 7) => [...txt].length / cps;
 
 // ------------------------------------------------------------------ roteiro
 const roteiro = {
-  pov: 'caio', inicio: '23:58', statusInicial: 'visto por último hoje às 23:41',
+  pov: 'caio', inicio: '23:58', statusInicial: 'visto por último hoje às 23:41', digitacao: 'humana', campoLinhas: 4,
   pessoas: { caio: { nome: 'Caio' }, marina: { nome: 'Marina', foto: path.join(__dirname, 'marina_perfil.jpg') } },
   historico: [
     { tipo: 'data', txt: '25 DE NOVEMBRO DE 2025' },
@@ -61,15 +62,18 @@ const escreveApaga = (t0, txt, t1, fica = '', apaga = 0.06) => {
   rascunho([[t0, ''], [t0 + dig(txt), txt], [t1, txt], [t1 + Math.max(0.25, nApaga * apaga), fica]]);
 };
 
-// gancho, antes da música: a conversa de um ano atrás, e ele quase pergunta
-escreveApaga(1.0, 'nem sei se ainda é esse número', MUS + 0.6);
+// gancho, antes da música: a conversa de um ano atrás, e ele quase pergunta. Hesita antes de "esse número";
+// segura a frase inteira quase 1 s e, quando começa a apagar, a música entra (MUS)
+const g1 = 'nem sei se ainda é', g2 = 'nem sei se ainda é esse número';
+rascunho([[1.2, ''], [3.45, g1], [4.15, g1], [5.65, g2], [MUS, g2], [MUS + 1.25, '']]);
 // introdução (15 s de violão): o motivo da noite
 escreveApaga(b(5), 'faz um ano hoje', b(11));
 E.push({ tipo: 'relogio', t: P.musica(24.0), hora: '23:59' });
 // "Escrevo 'oi', apago o 'oi'"
 rascunho([[w('Escrevo "oi", apago o "oi"', 'Escrevo'), ''], [w('Escrevo "oi", apago o "oi"', 'oi'), 'oi'], [w('Escrevo "oi", apago o "oi"', 'apago'), 'oi'], [w('Escrevo "oi", apago o "oi"', 'apago') + 0.25, '']]);
 // "Escrevo um texto e apago depois"
-escreveApaga(w('Escrevo um texto e apago depois', 'Escrevo'), 'eu sei que é tarde', w('Escrevo um texto e apago depois', 'depois') + 0.5);
+// ele apaga quando ela fica online (v1: apagava antes de terminar de escrever)
+escreveApaga(w('Escrevo um texto e apago depois', 'Escrevo'), 'eu sei que é tarde', w('Você online do outro lado', 'online'));
 // "Você online do outro lado"
 E.push({ tipo: 'status', t: w('Você online do outro lado', 'online'), txt: 'online' });
 // 1º refrão: o texto longo, que ele segura até o relógio virar meia-noite e apaga em "e eu ainda sou um pouco seu"
@@ -110,6 +114,7 @@ E.push({ tipo: 'msg', id: 'sorriso', de: 'caio', t: f2 + 4.6, txt: '🙂', hora:
 E.push({ tipo: 'digita', de: 'marina', ini: f2 + 5.7, fim: f2 + 7.3 });
 E.push({ tipo: 'msg', id: 'eusei', de: 'marina', t: f2 + 7.4, txt: 'eu sei.', hora: '00:05' });
 const FIM_HISTORIA = f2 + 7.4 + 4.0;              // ~4 s com "eu sei." na tela
+const duracao = Math.round((FIM_HISTORIA + 7.2) * 10) / 10; // 7,2 s de tela final
 const conversa = new Conversa(roteiro);
 
 // ------------------------------------------------------------------ imagem
@@ -144,10 +149,13 @@ function sonsInterface(mesa) {
   mesa.porLeito(S.biquad(S.ruidoRosa(S.n(durac), 5), 'lp', 900), 0, (t) => S.dB(-52) * Math.min(1, t / 0.5) * (t < MUS ? 1 : t > FIM_MUSICA ? fr(t, FIM_MUSICA, FIM_MUSICA + 1.5) : 0), () => 0, 0.05, { nome: 'quarto em silêncio' });
   const naMusica = (t) => t >= MUS && t <= FIM_MUSICA;
   for (const e of E) {
-    if (e.escrita) for (let k = 1; k < e.escrita.length; k++) { // um toque por letra escrita ou apagada; apagar segurando = toques a cada 70 ms
-      const [t0, a] = e.escrita[k - 1], [t1, bb, pausa = 0] = e.escrita[k], nn = Math.abs([...bb].length - [...a].length);
-      const passo = Math.max((t1 - t0 - pausa) / Math.max(1, nn), 0.07), qt = Math.min(nn, Math.floor((t1 - t0 - pausa) / passo) || nn);
-      for (let i = 0; i < qt; i++) mesa.por(toque(Math.round(e.escrita[0][0] * 10) + k * 7 + i), t0 + pausa + passo * (i + 0.5), { g: naMusica(t0) ? -38 : -40, pan: 0.1 });
+    if (e.escrita) { // um toque por tecla, nos mesmos instantes da imagem (conversa.teclas); apagar segurando = no máximo 1 toque a cada 70 ms
+      let ult = -1, i = 0;
+      for (const q of conversa.teclas(e)) {
+        i++; if (q.tipo === 'apaga' && q.t - ult < 0.07) continue; ult = q.t;
+        const var_ = (hash(i * 3.7 + q.t) - 0.5) * 4; // ±2 dB: dedo não bate sempre igual
+        mesa.por(toque(Math.round(q.t * 100) + i), q.t, { g: (naMusica(q.t) ? -38 : -34) + var_, pan: 0.1 }); // −34 no silêncio (v1: −40, sumia no volume baixo)
+      }
     }
     if (e.de === roteiro.pov && e.tipo === 'msg') mesa.por(envio(), e.t, { g: naMusica(e.t) ? -28 : -31, nome: 'enviou' });
     if (e.de && e.de !== roteiro.pov && e.tipo === 'msg') mesa.por(chega(), e.t, { g: -24, nome: 'chegou mensagem' });
@@ -166,7 +174,7 @@ function audio(saida) {
   sonsInterface(mesa); mesa.sala(0.5, 0.4, 0.2);
   const ui = path.join(saida, 'ep01_interface.wav'); gravaWav(ui, mesa);
   const fim = path.join(saida, 'ep01_som.wav'), ms = Math.round(MUS * 1000);
-  const cadeia = (G) => `[0:a]adelay=${ms}|${ms},apad[m];[m][1:a]amix=inputs=2:normalize=0:duration=longest,atrim=0:${duracao},volume=${G.toFixed(2)}dB,aresample=192000,alimiter=limit=${Math.pow(10, -2 / 20).toFixed(4)}:attack=4:release=90:level=false:asc=1,aresample=48000`;
+  const cadeia = (G) => `[0:a]volume='if(lt(t,${FADE}),pow(10,(-18+18*t/${FADE})/20),1)':eval=frame,adelay=${ms}|${ms},apad[m];[m][1:a]amix=inputs=2:normalize=0:duration=longest,atrim=0:${duracao},volume=${G.toFixed(2)}dB,aresample=192000,alimiter=limit=${Math.pow(10, -2 / 20).toFixed(4)}:attack=4:release=90:level=false:asc=1,aresample=48000`;
   const medir = (G) => { const r = spawnSync(FF, ['-hide_banner', '-i', MUSICA, '-i', ui, '-filter_complex', cadeia(G) + ',ebur128', '-f', 'null', '-'], { encoding: 'utf-8' }); return parseFloat(r.stderr.match(/I:\s+(-?[\d.]+) LUFS/g).pop().match(/-?[\d.]+/)[0]); };
   let G = -14 - medir(0);
   for (let k = 0; k < 3; k++) { const d = -14 - medir(G); if (Math.abs(d) < 0.1) break; G += d; }

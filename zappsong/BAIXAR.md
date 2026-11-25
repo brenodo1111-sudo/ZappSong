@@ -1,10 +1,11 @@
 # ZappSong · o que baixar e ver
 
-## Agora: o episódio 1 pronto para você assistir
+## Agora: o episódio 1, versão 2 (a aprovada)
 
-- **Para ver no celular (mais leve, 11 MB):** [ep01_v1_720p.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep01/ep01_v1_720p.mp4)
-- **Em 1080p (o arquivo final, 34 MB):** [ep01_v1.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep01/ep01_v1.mp4)
+- **Para ver no celular (11 MB):** [ep01_v2_720p.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep01/ep01_v2_720p.mp4)
+- **Em 1080p (o arquivo final, 33 MB):** [ep01_v2.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep01/ep01_v2.mp4)
 - **O que acontece em cada palavra da música:** [ROTEIRO.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep01/ROTEIRO.md)
+- A versão 1, para comparar: [ep01_v1_720p.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep01/ep01_v1_720p.mp4)
 
 ## Antes: a música do episódio 1 para o Suno
 

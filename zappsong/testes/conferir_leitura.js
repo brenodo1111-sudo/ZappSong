@@ -29,7 +29,14 @@ for (const m of msgs) {
   if (!dg.length) avisos.push(`mensagem "${m.txt}" (${f(m.t)} s) chega sem "digitando…" logo antes`);
 }
 for (const { e, ini } of escritas) {
-  const k = e.escrita; let maior = '', tMaior = ini;
+  const k = e.escrita;
+  // ep01 v1: dois rascunhos tinham a escrita terminando DEPOIS da hora de apagar, e a frase inteira nunca ficava na tela
+  for (let i = 1; i < k.length; i++) if (k[i][0] < k[i - 1][0]) erros.push(`rascunho "${k[i - 1][1]}": o tempo volta de ${f(k[i - 1][0])} para ${f(k[i][0])} s (a escrita não termina antes de apagar)`);
+  for (let i = 1; i < k.length - 1; i++) { // o texto completo precisa ficar parado pelo menos 0,6 s antes de começar a apagar
+    const [, a] = k[i], [tb, b, p = 0] = k[i + 1];
+    if (b === a && k[i + 2] && [...k[i + 2][1]].length < [...a].length && tb + (k[i + 2][2] || 0) - k[i][0] < 0.6) erros.push(`rascunho "${a}": fica completo só ${f(tb - k[i][0])} s antes de apagar (mínimo 0,6 s)`);
+  }
+  let maior = '', tMaior = ini;
   for (let i = 1; i < k.length; i++) {
     const [ta, a] = k[i - 1], [tb, b] = k[i];
     if ([...b].length > [...maior].length) { maior = b; tMaior = tb; }

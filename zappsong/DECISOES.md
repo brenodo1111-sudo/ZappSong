@@ -118,3 +118,26 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 
   Entrega em `entregas/ep01/`, com a cópia de 720p e a conferência.
 - **[PENDENTE, dono]** Assistir no celular, com som, e dar o retorno. Thumbnails, títulos e publicação só depois do vídeo aprovado (regra do Cobaia).
+
+## 25/11/2026 · ep01 v2: análise do retorno e aprovação
+
+- **[DONO]** "eu mesmo gostei, mas vc que tem que analisar pra mim... a ideia e sua entao so vc que aprova". Ele mandou a análise que pediu ao ChatGPT/Codex. A aprovação de criação é da Kiro.
+- **[TESTADO]** As medições do ChatGPT foram refeitas no mp4 v1 e **batem**:
+  - os toques da digitação na abertura têm picos entre −50 e −43 dBFS, a cada 0,14 s exatos;
+  - a música entra com −7 dBFS de uma vez aos 4,15 s (o 1º toque do violão está a 0,15 s do arquivo do Suno).
+
+  Os estudos que ele citou não foram conferidos, e as decisões abaixo se apoiam nas medições, não neles.
+- **[TESTADO]** **Erro meu na v1, que nem o ChatGPT nem o `conferir_leitura` pegaram:** a frase do gancho "nem sei se ainda é esse número" **nunca ficava inteira na tela**. O roteiro mandava apagar aos 4,6 s, mas a escrita só terminava aos 5,29 s. Com isso, a frase chegava completa e, no quadro seguinte, pulava para o meio do apagamento. O mesmo aconteceu com "eu sei que é tarde". O `conferir_leitura` agora dá erro quando o tempo volta dentro de um rascunho ou quando a frase completa fica parada menos de 0,6 s.
+- **[TESTADO]** **Outro problema que eu achei:** o rascunho longo do 1º refrão ("marina, eu sei que faz um ano...") só aparecia pelo fim, porque o campo tinha uma linha e o começo sumia para a esquerda. Era o rascunho mais importante e não dava para ler inteiro. O campo agora cresce até 4 linhas, como nos apps (`campoLinhas`).
+- **[DECIDIDO]** O que entra na v2, e por quê:
+  1. **A música nasce do primeiro apagamento** (proposta do ChatGPT, aceita). Ela entra aos 0:06,55, no instante em que o Caio desiste da frase e começa a apagar. Assim a música tem uma causa na tela: a canção assume o que ele não mandou. A abertura com "vc vem hoje? 🎂 / acho melhor não / desculpa / tá." fica igual.
+  2. **A música cresce de −18 dB até o volume normal em 1,2 s.** Só o violão da introdução é tocado, nenhuma voz. É a **única exceção** à regra "a música não é mexida": um fade curto de entrada quando a música nasce de um gesto na tela. Medido: a música agora sobe de −24 para −5 dBFS em ~1,7 s, em vez de pular para −7.
+  3. **Hesitação antes de "esse número"** (proposta do ChatGPT, aceita): pausa de 0,7 s depois de "nem sei se ainda é". Depois, a frase inteira fica 0,9 s parada antes de apagar.
+  4. **Digitação humana** (`digitacao: 'humana'`): o ritmo é irregular, com pausa maior depois de espaço e pontuação. A imagem e o som usam os mesmos instantes (`conversa.teclas`). Medido: intervalos de 0,07 a 0,28 s (v1: 0,14 fixo).
+  5. **Digitação no silêncio +6 dB** (de −40 para −34; picos até −36 dBFS). Na música, ela continua a −38, porque a música manda.
+  6. "eu sei que é tarde" agora é apagado quando ela fica **online** (em "Você online"), em vez de antes de terminar de escrever.
+- **[DECIDIDO]** **Rejeitado: manter a voz aos 0:19.** Com a música nascendo do apagamento e a hesitação, a voz entra aos **0:21,6**. Esses 2,6 s a mais compram a causa da música. "faz um ano hoje" continua nos 15 s de violão.
+- **[DECIDIDO]** **Não mudou:** o final ("ainda é esse número." / "obrigada por lembrar" / "eu nunca esqueci" apagado / "🙂" / "eu sei."), o volume geral (−14 LUFS) e a ordem da história. O ChatGPT também mediu o final e achou que funciona.
+- **[TESTADO]** **ep01 v2:** 3:25,6, render em 142 s, −14,0 LUFS, pico real −1,6 dBTP, a música 4 ms atrás do original e sem deriva, e a leitura sem erros. O protótipo continua idêntico byte a byte (as novidades do motor são opcionais).
+- **[DECIDIDO]** **A Kiro aprova a v2 como a versão do ep01.** O próximo passo são as thumbnails A/B/C, os títulos e o pacote de publicação, seguindo a regra do Cobaia (só com o vídeo pronto).
+- **[PROPOSTA]** O teste que o ChatGPT sugeriu, de perguntar a 2 ou 3 pessoas depois de 20 s "Pra você, de quem era essa música?", é bom e de graça. Se o dono puder, que mostre a v2 a alguém, no celular e em volume baixo. A resposta esperada é "era o que ele queria dizer pra Marina".

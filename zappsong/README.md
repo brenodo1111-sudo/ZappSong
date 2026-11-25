@@ -2,7 +2,7 @@
 
 Canal do YouTube que une músicas originais (criadas pelo dono no Suno) e histórias contadas por conversas de mensagens realistas, sincronizadas com a música.
 
-**Estado (24/11/2026): ep01 "Ainda é esse número?" v1 renderizado, aguardando o retorno do dono. Links em [`BAIXAR.md`](BAIXAR.md).** Comece por [`DIAGNOSTICO.md`](DIAGNOSTICO.md), depois [`PROPOSTA.md`](PROPOSTA.md). A pesquisa está em [`PESQUISA.md`](PESQUISA.md), e o diário de decisões em [`DECISOES.md`](DECISOES.md).
+**Estado (25/11/2026): ep01 "Ainda é esse número?" v2 aprovado. Próximo: thumbnails, títulos e publicação. Links em [`BAIXAR.md`](BAIXAR.md).** Comece por [`DIAGNOSTICO.md`](DIAGNOSTICO.md), depois [`PROPOSTA.md`](PROPOSTA.md). A pesquisa está em [`PESQUISA.md`](PESQUISA.md), e o diário de decisões em [`DECISOES.md`](DECISOES.md).
 
 **Decisões permanentes do dono:**
 - o canal é o `@zappsong` antigo, reutilizado;

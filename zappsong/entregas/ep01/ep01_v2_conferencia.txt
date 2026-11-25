@@ -1,0 +1,12 @@
+ZappSong · ep01 "Ainda é esse número?" · v2 · conferência do arquivo exportado (25/11/2026)
+
+arquivo: ep01_v2.mp4 · 1920x1080 · 30 qps · H.264 CRF 18 · AAC 320k · 3:25,60 · 32 MB
+cópia para revisão: ep01_v2_720p.mp4 · 11 MB
+
+som (medido no mp4):
+  loudness integrada  -14,0 LUFS · pico real -1,6 dBTP (limite -1,5)
+  digitação da abertura: picos até -36 dBFS (v1: -43), intervalos de 0,07 a 0,28 s e pausa de 0,8 s antes de "esse número"
+  entrada da música: sobe de -24 para -5 dBFS em ~1,7 s a partir de 6,55 s (v1: -7 dBFS de uma vez, aos 4,15 s)
+  sincronia: música 4 ms atrás do original aos 0:17, 1:37 e 2:52 (sem deriva)
+
+leitura: conferir_leitura ep01: 15 ok · 0 aviso(s) · 0 erro(s)
