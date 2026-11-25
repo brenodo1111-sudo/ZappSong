@@ -12,6 +12,7 @@
 - **Antologia: personagens diferentes a cada vídeo, sem casal fixo** ("diferentes mesmo e nao casal"). Nunca proponha dupla fixa nem temporada com o mesmo casal.
 - **As decisões de criação são da Kiro** ("quem vai decidir e vc"): rostos, nomes, histórias, logo. Gastos, publicação e contas continuam com o dono.
 - **Rostos:** cada rosto de IA é um personagem de **um** episódio e não volta em outro papel. De um episódio para o seguinte, mudam pelo menos dois traços. As fotos do dono estão autorizadas, mas como um personagem qualquer, não fixo. Registro e receita: `zappsong/referencias/personagens/README.md`. Os rostos usados e os nomes ficam na tabela de lá, e os nomes nunca se repetem.
+- **Publicação: um vídeo por semana, toda quarta-feira, às 20h (horário de Brasília).** O motivo e o calendário estão em `zappsong/PLANEJAMENTO.md`. A ficha do episódio seguinte sai na quinta, e o vídeo vai para aprovação na terça.
 - **Logo N (o balão de mensagem com uma nota musical)**, decidido em 25/11/2026. Substitui o logo A (barras de áudio), que era lido como "mensagem de voz".
 - As referências ficam em `zappsong/referencias/personagens/rostos/` e as capturas do Suno em `zappsong/referencias/suno/capturas/`.
 - Aproveite técnica e método dos projetos anteriores. Não copie personagens, roteiros nem identidade visual do Cobaia, do Quase Disse ou do Bovonel.

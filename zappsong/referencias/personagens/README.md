@@ -29,8 +29,10 @@
 |---|---|---|---|---|
 | 01 | ele | H01 | Caio | sim |
 | 01 | ela | M02 | Marina | não |
+| 02 | ele | (sem rosto) | Rafa | sim |
+| 02 | ela | M03 (aguardando o dono gerar) | Bia (salva como "Bia 💙") | não |
 
-Nomes já usados (não repetir): Caio, Marina. Theo e Lívia eram só do protótipo e estão livres. O canal antigo (vídeos privados) usava Caio e Lara: a Lara também fica fora.
+Nomes já usados (não repetir): Caio, Marina, Rafa, Bia. Lu também, que é só citada no ep02. Theo e Lívia eram só do protótipo e estão livres. O canal antigo (vídeos privados) usava Caio e Lara: a Lara também fica fora.
 
 ## Receita para gerar um rosto novo
 
@@ -40,3 +42,19 @@ Mantenha o mesmo jeito de foto dos rostos recebidos. Ele combina com o app no mo
 
 - Para cada personagem: **1 foto de frente** (é a foto de perfil) e, se a história tiver foto enviada, **mais 2 ou 3 da mesma pessoa**. Use a função de manter o personagem da ferramenta, ou a mesma semente (seed).
 - Envie para `rostos/<código>/` (H02, M03…). Eu confiro a consistência e o tamanho de 76 px e escrevo a linha na tabela.
+
+## M03 · Bia (ep02)
+
+**Ela precisa ser bem diferente da Marina (M02),** que é a anterior. Mudam a pele, o cabelo e os óculos. A Marina tem pele clara, cabelo longo, liso e ondulado, e sardas.
+
+Cole na ferramenta de IA:
+
+> Foto de celular realista, tipo selfie, de uma brasileira fictícia de 24 anos. Pele negra, marrom-escura. Cabelo crespo e volumoso, preto, na altura do queixo. Óculos redondos de armação fina dourada. Uma pinta pequena na bochecha esquerda. Sorriso tímido de boca fechada, olhando para a câmera. Moletom azul-marinho liso. Quarto à noite com luz quente de abajur e um violão encostado na parede, desfocado ao fundo. Do peito para cima, rosto no centro, formato quadrado. Não deve se parecer com nenhuma pessoa famosa.
+
+- **1 foto de frente,** que vira a foto de perfil. Se der, **mais 2 da mesma pessoa** (rindo e olhando para o lado), para a thumbnail.
+- Use a função de manter o personagem ou a mesma semente (seed), como fez com a Marina.
+- **Por que esses detalhes:**
+  - o violão diz que é ela quem faz músicas;
+  - o moletom azul combina com a história da camisa azul sem chamar atenção;
+  - os óculos e o cabelo crespo e curto fazem ela se distinguir da Marina até na foto pequena de 76 px.
+- Envie para `rostos/M03/` (ou junto com a música, que eu organizo).

@@ -1,6 +1,20 @@
 # ZappSong · o que baixar e ver
 
-## Agora: o episódio 1 para publicar
+## Agora: o episódio 2, "Escuta até o fim" (sai quarta, 02/12, às 20h)
+
+Clique no link, depois no ícone de copiar ("Copy raw file", os dois quadradinhos no canto direito do arquivo) e cole no Suno.
+
+| Passo | Arquivo | Onde vai no Suno |
+|---|---|---|
+| 1 | [o passo a passo](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep02/1_LEIA_PRIMEIRO.txt) | é a lista de cada opção, de cima para baixo |
+| 2 | [a letra](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep02/2_letra.txt) | Letra da música |
+| 3 | [os estilos](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep02/3_estilos.txt) | Estilos |
+| 4 | [excluir estilos](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep02/4_excluir_estilos.txt) | Mais opções › Excluir estilos |
+| rosto | [a receita da Bia](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/referencias/personagens/README.md#m03--bia-ep02) | na ferramenta de IA de imagem |
+
+A história e o porquê das escolhas: [IDEIAS.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep02/IDEIAS.md). O calendário e a frequência: [PLANEJAMENTO.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/PLANEJAMENTO.md).
+
+## Episódio 1 (publicado em 25/11, às 20h)
 
 **O vídeo que vai para o YouTube:** [ep01_v3.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep01/ep01_v3.mp4) (1080p, 33 MB, um arquivo só)
 

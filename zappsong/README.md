@@ -2,7 +2,7 @@
 
 Canal do YouTube que une músicas originais (criadas pelo dono no Suno) e histórias contadas por conversas de mensagens realistas, sincronizadas com a música.
 
-**Estado (25/11/2026): ep01 pronto para publicar. Pacote em [`episodios/ep01/PUBLICACAO.md`](episodios/ep01/PUBLICACAO.md), canal em [`canal/CANAL.md`](canal/CANAL.md), links em [`BAIXAR.md`](BAIXAR.md).** Comece por [`DIAGNOSTICO.md`](DIAGNOSTICO.md), depois [`PROPOSTA.md`](PROPOSTA.md). A pesquisa está em [`PESQUISA.md`](PESQUISA.md), e o diário de decisões em [`DECISOES.md`](DECISOES.md).
+**Estado (25/11/2026): ep01 programado para hoje, 20h. ep02 "Escuta até o fim" com a ficha pronta, aguardando a música e o rosto da Bia. Um vídeo por semana, às quartas, 20h ([`PLANEJAMENTO.md`](PLANEJAMENTO.md)). Links em [`BAIXAR.md`](BAIXAR.md).** Comece por [`DIAGNOSTICO.md`](DIAGNOSTICO.md), depois [`PROPOSTA.md`](PROPOSTA.md). A pesquisa está em [`PESQUISA.md`](PESQUISA.md), e o diário de decisões em [`DECISOES.md`](DECISOES.md).
 
 **Decisões permanentes do dono:**
 - o canal é o `@zappsong` antigo, reutilizado;

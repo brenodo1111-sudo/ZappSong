@@ -201,3 +201,19 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
   - o arquivo tinha só 300×300.
 
   **[DECIDIDO]** A nova é a `canal/marca_dagua_600x600.png`: 600×600, com o desenho inteiro dentro do quadrado e o balão sem a linha (opção `limpo` no `logoN`). Ela ganhou uma borda branca, que separa o logo do fundo escuro e roxo do vídeo. A antiga (300×300) saiu da pasta, para ninguém subir a errada. O perfil, o banner, as thumbnails e o vídeo não mudaram: os arquivos continuam iguais bit a bit.
+
+## 25/11/2026 · ep01 aprovado e programado, frequência decidida, ep02 começado
+
+- **[DONO]** "fico aprovado o modelo e eu programei para sair hj dia 25 as 20hrs, frequência e dias vai ser vc que ira definir... vamos pro proximo video mas nao faz de qualque jeito nao".
+- **[DECIDIDO]** **Um vídeo por semana, às quartas, 20h.** Fontes e motivos em `PLANEJAMENTO.md`:
+  - a Ajuda do YouTube pede uma programação sustentável e com dias fixos;
+  - a vidIQ (10,2 milhões de canais) sugere um vídeo por semana como base;
+  - a AIR (282 canais) achou o melhor resultado total em canais de música com 3 a 4 vídeos por mês;
+  - estudos de streaming mostram que a música calma é mais ouvida à noite.
+
+  Revisar o dia e a hora depois de uns 6 episódios, com o mapa "Quando seus espectadores estão no YouTube". Pensar em dois vídeos por semana só em janeiro e só com bons números. Especiais de Natal (23/12) e da virada (30/12) entram no calendário.
+- **[DECIDIDO]** **ep02 = "Escuta até o fim"**: melhores amigos, modo A (a música é o áudio que ela manda), voz feminina, quem segura o celular é quem recebe, e o final é esperançoso ("vem de azul."). A tabela do que muda em relação ao ep01, as ideias de reserva e o porquê estão em `episodios/ep02/IDEIAS.md`.
+- **[TESTADO]** **"Vai de azul" foi descartado como nome.** Já existe uma música com esse nome (Dendê & Band), e no Brasil "vai de azul / vai de rosa" lembra a frase política de 2019. Não achei nenhuma música chamada "Escuta até o fim". O tema "amigo apaixonado" voltou com "Seu Melhor Amigo" (Zé Neto & Cristiano, 2026), e o ângulo do ZappSong é outro: a amiga fala, e ele responde.
+- **[DECIDIDO]** **Ficha do ep02** em `musicas/ep02/`. A voz é feminina, e o estilo é pop acústico com MPB, violão de nylon e 84 BPM, para soar diferente do ep01. "sertanejo", "funk" e "male vocals" vão em Excluir estilos. Sem stems.
+- **[DECIDIDO]** **Rosto M03 (Bia):** pele negra, cabelo crespo curto, óculos dourados, moletom azul-marinho e um violão ao fundo. Ela fica bem diferente da Marina (M02), inclusive a 76 px. O Rafa segura o celular, então não precisa de rosto. A receita está em `referencias/personagens/README.md`.
+- **[PENDENTE, dono]** Gerar a música e o rosto da Bia até sábado, 28/11.
