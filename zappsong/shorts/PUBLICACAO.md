@@ -57,8 +57,6 @@ Faz um ano. Ele sabe o número de cor e não consegue mandar nada.
 A história inteira, com a música até o fim, está no vídeo completo aqui no canal: ZappSong.
 
 🎵 "Ainda é esse número?" · ZappSong
-
-#Shorts #musica #musicatriste
 ```
 
 **Tags:** `ainda é esse número, música triste, mensagem apagada, ex, meia-noite, história em mensagens, música brasileira, zappsong`
@@ -87,8 +85,6 @@ Desde a sétima série dividindo o fone. Ele pede ajuda para escolher, e ela res
 O que ela gravou depois está no vídeo completo aqui no canal: ZappSong.
 
 🎵 "Escuta até o fim" · ZappSong
-
-#Shorts #musica #amizade
 ```
 
 **Tags:** `escuta até o fim, vai de azul, música de amizade, amor não dito, áudio de amor, história em mensagens, música brasileira, zappsong`
@@ -117,8 +113,6 @@ Domingo, 14h. Ele veio buscar a última caixa. Por mensagem, os dois resolvem a 
 O final, o que ela escreve e apaga, está no vídeo completo aqui no canal: ZappSong.
 
 🎵 "E o Paçoca?" · ZappSong
-
-#Shorts #musica #musicatriste
 ```
 
 **Tags:** `e o paçoca, música de separação, quem fica com o cachorro, fim de namoro, música triste, história em mensagens, música brasileira, zappsong`
@@ -168,7 +162,7 @@ Lembrete: em "Atributos", **Uso de IA = Sim**.
 
 - [ ] Arquivo `epNN_short_v2.mp4` (nunca o v1)
 - [ ] Miniatura `epNN_short_thumb_2160x3840.jpg` (Detalhes → Miniatura → Enviar arquivo)
-- [ ] Título e descrição colados (com `#Shorts` na descrição)
+- [ ] Título e descrição colados (sem hashtags)
 - [ ] Tags coladas
 - [ ] Não é para crianças
 - [ ] Uso de IA: **Sim**
