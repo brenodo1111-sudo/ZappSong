@@ -318,3 +318,61 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[TESTADO]** Medido nos mp4: os três em 1080×1920, 30 qps; ep01 41,0 s, ep02 33,7 s, ep03 40,6 s; −14,0 LUFS nos três; pico real −2,0, −2,4 e −1,9 dBTP; nenhum quadro preto e nenhuma imagem parada por mais de 6 s. Os quadros de 30, 90 e 150 s dos três longos ficaram iguais bit a bit (sha256) antes e depois da mudança, e `entregas/ep01/ep01_v3.mp4`, `ep02_v2.mp4`, `ep03_v1.mp4` e o protótipo não foram tocados.
 - **[DECIDIDO]** **Datas** (horário de Brasília): Short do ep01 na sexta, 27/11, do ep02 na sexta, 04/12 e do ep03 na sexta, 11/12, sempre às 18h, dois dias depois de cada longo (25/11, 02/12 e 09/12, às 20h). Títulos, descrições, tags e comentários fixados em `shorts/PUBLICACAO.md`: sem "fake", sem citar o Suno, "Uso de IA" = Sim.
 - **[PENDENTE, dono]** Assistir aos Shorts, programar nas datas acima e colar o link do vídeo longo no comentário fixado depois de publicar.
+
+## 25/11/2026 · Shorts v2 (fora dos botões do app) e miniaturas dos Shorts
+
+- **[DONO]** Mandou prints do app do YouTube no celular (tela 1152×2048; o vídeo ocupa x 37–1114 e y 0–1910, quase 1:1 com 1080×1920). No v1, três coisas ficavam embaixo dos botões do app:
+  - o cabeçalho da conversa (nome e "online"/"visto por último"/"digitando…", que fazem parte da história) ficava embaixo da 2ª linha de botões do topo;
+  - as mensagens da direita e o botão de enviar ficavam embaixo da coluna de botões;
+  - a cartela "Vídeo completo no canal" ficava embaixo do @canal e do título.
+
+  Pediu também uma miniatura para cada Short.
+- **[TESTADO]** **Medidas das zonas do app**, no quadro 1080×1920:
+  - topo: a barra do app em y 75–170 e, às vezes, a 2ª linha ("Inscrições", "Live", "Trends") em y 195–315;
+  - direita: os botões em x 950–1080, de y 1080 até o fim;
+  - base: avatar, @canal e "Inscrever-se" em y 1700–1800, o título em y 1815–1875 e a barra de progresso em y 1905–1920.
+- **[DECIDIDO]** **Layout do short_v2** (`motor/vertical.js`, `LAYOUTS.short_v2`):
+
+  | | v1 | v2 |
+  |---|---|---|
+  | coluna da conversa | x 30–1050, y 190–1500 | x 30–944, y 360–1430 |
+  | cabeçalho (nome e status) | y 190–358 | y 360–528 |
+  | ponta das mensagens da direita | até x 1032 | até x 926 |
+  | botão de enviar | até x 1020 | até x 914 |
+  | "tocando agora" | x 340, y 1590–1706 | x 40, y 1530–1646 |
+  | logo ZappSong | no topo (y ≈ 70–115, embaixo da barra do app) | ao lado do "tocando agora" (x 511–810, y ≈ 1560–1620) |
+  | cartela final | x 60–1020, y 1570–1740 | x 40–920, y 1494–1660 |
+
+  - A coluna foi estreitada inteira, de cima a baixo, e não só embaixo: a tela da conversa continua um retângulo só. O texto das mensagens ficou no mesmo tamanho (42 px). As frases longas quebram um pouco antes.
+  - A coluna ficou 240 px mais baixa. Ela perdeu altura no espaço vazio que havia entre o cabeçalho e as primeiras mensagens: a lista gruda no fim, então o que se lê não mudou. No ep02 e no ep03, uma mensagem antiga a mais sai por cima.
+  - **A logo saiu do topo.** No topo, ela ficaria sempre embaixo da barra do app, e entre a 2ª linha (y 315) e o cabeçalho (y 360) não cabe. Ela foi para o lado do "tocando agora", que é um lugar livre e à vista, e some junto com ele quando entra a cartela (a cartela tem a própria logo).
+  - O v1 continua com o layout dele (`LAYOUTS.short_v1`): `--versao short_v1` refaz quadros iguais bit a bit aos do v1 (conferido em 3 quadros do ep01).
+- **[DECIDIDO]** **O início do ep01 ficou como estava** (`musica_de` 28,0 s). O primeiro "nada se mexe" não vem do corte:
+  - o "oi" é escrito de 0,1 a 0,9 s, junto com o "Escrevo 'oi'" cantado (a linha vai de 28,09 a 30,60 s da música), e é apagado em 1,7 s;
+  - a parada vai de 1,7 a 3,8 s, quando começa "eu sei que é tarde";
+  - depois de 28,0 s, o único lugar entre frases é de 30,60 a 31,80 s. Começar ali tiraria o "Escrevo 'oi', apago o 'oi'", que é o gancho escolhido para esse Short (a letra diz o que a tela faz). Seria trocar 2 s de pausa pela melhor imagem do começo.
+- **[TESTADO]** **Os três short_v2** (`entregas/<ep>/<ep>_short_v2.mp4`, medido nos mp4):
+
+  | Short | duração | som | pico real |
+  |---|---|---|---|
+  | ep01 | 41,0 s | −14,0 LUFS | −2,0 dBTP |
+  | ep02 | 33,7 s | −14,0 LUFS | −2,4 dBTP |
+  | ep03 | 40,6 s | −14,0 LUFS | −1,9 dBTP |
+
+  - Todos em 1080×1920, 30 qps. O som é o mesmo do v1.
+  - Quadro preto só dentro dos fades: os primeiros 0,1 s e, no ep01, os últimos 0,07 s.
+  - Nenhuma imagem parada por mais de 6 s com o `freezedetect` padrão. Com uma tolerância mais frouxa (n=0,003), o v2 tem 1 trecho de pouco mais de 6 s por episódio (ep01 e ep02; ep03 nenhum), contra 4, 2 e 2 trechos no v1, porque a conversa sobe menos.
+  - As entregas e os quadros dos longos não mudaram: o mesmo trecho, o mesmo roteiro, a mesma sincronia e o mesmo fim.
+- **[TESTADO]** **Conferência das zonas** (`testes/conferir_zonas_short.js`). O script desenha todos os quadros sem o fundo e conta os pixels claros fora dos limites com folga: acima de y 340, à direita de x 930 a partir de y 1060 e abaixo de y 1680.
+  - Resultado: 0 quadros nos três short_v2 (1230, 1011 e 1218 quadros conferidos).
+  - No v1, o mesmo teste acusa 122 de 123 quadros no topo e na direita.
+  - As folhas `shorts/conferencia/<ep>_short_v2_zonas.jpg` têm um quadro a cada 3 s, mais um com a cartela, e mostram as zonas em vermelho. Conferidas olhando: nada da história fica embaixo do vermelho em nenhum quadro, nem nos últimos 3 s. A folha do v1 (`ep01_short_v1_zonas.jpg`) ficou para comparar.
+- **[TESTADO]** **Os longos não mudaram.** Os quadros 30, 90 e 150 s do ep01, do ep02 e do ep03, renderizados agora, têm o mesmo sha256 dos de antes dos Shorts (9 de 9). As entregas dos longos não foram regravadas.
+- **[DECIDIDO]** **Miniaturas dos Shorts** (`canal/thumbs_shorts.js`, `canal/<ep>_short_thumb_2160x3840.jpg`). Seguem o formato aprovado dos longos: a tela da conversa com o contato e uma frase grande. Só entra o que aparece dentro do Short, na ordem do vídeo:
+  - **ep01 · "ELA ESTÁ ONLINE"**: "desculpa", "tá.", a Marina online e o texto longo que ele escreve no 1º refrão, antes de apagar;
+  - **ep02 · "ELA MANDOU UMA MÚSICA"**: "fiz uma coisa.", "escuta até o fim, sem responder no meio. por favor", o áudio tocando (0:48) e ele começando "bia, eu";
+  - **ep03 · "ELA NÃO MANDOU"**: "ok.", "e o paçoca?" e ela escrevendo "ele chora na porta. eu também" (ela apaga dentro do Short). Não aparecem o "fica" apagado, o "e você?" nem o "cuido.".
+
+  As frases não repetem os títulos dos Shorts e não usam "fake". O texto importante fica entre y 250 e 1430 de 1920 (13% a 74%), com pelo menos 70 px de margem. O script confere margem, sobreposição e zona, e o resultado deu "ok" nos três. Conferidas olhando, também em 180×320 e na prateleira com o título por cima (`canal/previa/shorts_thumbs_prateleira.jpg`). Corrigido no caminho: a quebra automática deixava "eu" sozinho no fim da linha do campo, e agora as linhas são quebradas à mão.
+- **[DECIDIDO]** `shorts/PUBLICACAO.md` aponta para o short_v2 e ganhou a seção da miniatura. O v1 não deve ser subido.
+- **[PENDENTE, dono]** Se o Short do ep01 (v1) já foi enviado como privado: excluir esse rascunho privado no Studio (não dá para trocar o arquivo) e subir o `ep01_short_v2.mp4` com a miniatura. Uso de IA = Sim.

@@ -23,8 +23,8 @@ O detalhe está em `DECISOES.md`.
 | `testes/conferir_leitura.js` | tempo de leitura das mensagens e dos rascunhos, rascunhos sobrepostos, relógio |
 | `testes/tabela_roteiro.js` | a tabela "o que acontece em cada palavra" de um episódio |
 | `motor/partitura.js` | as âncoras na música: palavra cantada, linha, batida |
-| `entregas/<ep>/` | os vídeos entregues (1080p e 720p), os Shorts verticais (`<ep>_short_v1.mp4`) e a conferência |
-| `shorts/` | `PUBLICACAO.md`: pacote e calendário de publicação dos Shorts. As janelas de corte estão em `episodios/shorts.json` e o motor vertical em `motor/vertical.js` (`node motor/render.js <ep> --vertical --versao short_v1`) |
+| `entregas/<ep>/` | os vídeos entregues (1080p e 720p), os Shorts verticais (`<ep>_short_v2.mp4`; o `short_v1` fica só como registro) e a conferência |
+| `shorts/` | `PUBLICACAO.md`: pacote e calendário de publicação dos Shorts. As janelas de corte estão em `episodios/shorts.json` e o motor vertical em `motor/vertical.js` (`node motor/render.js <ep> --vertical --versao short_v2`). A conferência das zonas do app: `testes/conferir_zonas_short.js` e as folhas em `shorts/conferencia/`. Miniaturas dos Shorts: `canal/thumbs_shorts.js` |
 | `canal/` | identidade do canal (`gerar.js`, `CANAL.md`), thumbnails por episódio (`thumbs_ep01.js`) e prévias. `propostas.js` faz as pranchas antigas de logo e paleta |
 | `propostas/` | o que foi gerado para o dono avaliar |
 | `referencias/personagens/` | os rostos de IA (`rostos/H01`, `M01`, `M02`…), as regras do elenco e os nomes já usados |
