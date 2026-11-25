@@ -195,3 +195,9 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[DECIDIDO]** **A descrição do canal foi reescrita** sem "fake", "falso", "fictício" e sem falar de IA. O aviso de IA que o YouTube exige continua no envio de cada vídeo (Uso de IA = Sim).
 - **[DONO]** **Regra de trabalho:** quando o dono pede para conferir ou melhorar uma coisa, mexer **só nela**. O que mais a Kiro achar que pode melhorar, ela sugere e espera a resposta antes de aplicar. Nesta rodada, os títulos foram mudados sem ele pedir.
 - **[DONO]** "quero uai eu pago a suno entendeu, entao eu nao preciso patrocinar ela nao". Tirei da descrição do ep01 as linhas "Letra e roteiro: ZappSong. Música gerada com IA (Suno), a partir da letra." e "História e personagens fictícios.". Nada mais mudou. **[TESTADO]** A Ajuda do Suno confirma que, no plano pago, não é preciso dar crédito ao Suno (help.suno.com/en/articles/2410177). Regra: nas descrições, não citar o Suno. O aviso de IA continua só no campo "Uso de IA = Sim" do envio.
+- **[DONO]** "a marca d agua ficou legal não, qualidade muito ruim". **[TESTADO]** A marca-d'água tinha três problemas:
+  - a pontinha do balão saía pela borda de baixo do quadrado e ficava cortada;
+  - havia uma linha fina sem cor entre o corpo do balão e a pontinha;
+  - o arquivo tinha só 300×300.
+
+  **[DECIDIDO]** A nova é a `canal/marca_dagua_600x600.png`: 600×600, com o desenho inteiro dentro do quadrado e o balão sem a linha (opção `limpo` no `logoN`). Ela ganhou uma borda branca, que separa o logo do fundo escuro e roxo do vídeo. A antiga (300×300) saiu da pasta, para ninguém subir a errada. O perfil, o banner, as thumbnails e o vídeo não mudaram: os arquivos continuam iguais bit a bit.

@@ -26,9 +26,18 @@ function logoA(g, cx, cy, s) {
 }
 // N · "o balão com a nota" (25/11/2026, substitui o A como logo do canal): o mesmo balão de mensagem, com uma nota musical.
 // O A (barras de áudio) era lido como "mensagem de voz", e no ep01 nem há mensagem de voz. A nota diz "música" sozinha.
-function logoN(g, cx, cy, s) {
+// limpo: desenha o corpo e a pontinha em dois preenchimentos. No balao() original os dois contornos giram em sentidos
+// opostos, e a faixa de 2 px onde se encostam fica vazia (uma linha fina, visível em tamanho grande). O vídeo do ep01
+// usa o original (ali a linha some, menor que um pixel). contorno: largura de uma borda branca (marca-d'água).
+function logoN(g, cx, cy, s, { limpo = false, contorno = 0 } = {}) {
   const w = 220 * s, h = 168 * s, x = cx - w / 2, y = cy - h / 2 - 12 * s;
-  g.save(); g.fillStyle = gradiente(g, x, y, x + w, y + h); balao(g, x, y, w, h); g.fill();
+  g.save(); g.fillStyle = gradiente(g, x, y, x + w, y + h);
+  if (limpo) {
+    const corpo = () => { rr(g, x, y, w, h, h * 0.42); };
+    const ponta = () => { const X = (f) => x + f * w; g.beginPath(); g.moveTo(X(0.16), y + h - h * 0.2); g.lineTo(X(0.16), y + h - 2); g.quadraticCurveTo(X(0.16), y + h + h * 0.2, X(0.07), y + h + h * 0.3); g.quadraticCurveTo(X(0.27), y + h + h * 0.22, X(0.36), y + h - 2); g.lineTo(X(0.36), y + h - h * 0.2); g.closePath(); };
+    if (contorno) { g.save(); g.strokeStyle = '#ffffff'; g.lineWidth = contorno * 2; g.lineJoin = 'round'; corpo(); g.stroke(); ponta(); g.stroke(); g.restore(); }
+    corpo(); g.fill(); ponta(); g.fill();
+  } else { balao(g, x, y, w, h); g.fill(); }
   g.fillStyle = '#fff'; g.strokeStyle = '#fff'; g.lineCap = 'round'; g.lineJoin = 'round';
   const nx = cx - 22 * s, ny = y + h * 0.70; // cabeça da nota
   g.beginPath(); g.ellipse(nx, ny, 25 * s, 19 * s, -0.42, 0, Math.PI * 2); g.fill();

@@ -15,11 +15,11 @@ O canal é o seu antigo, reutilizado (decisão permanente). Os vídeos antigos c
 |---|---|---|---|
 | Foto do perfil | `perfil_800x800.png` | 800×800, 392 KB | até 15 MB. Aparece com 98 px |
 | Banner | `banner_2560x1440.jpg` | 2560×1440, 104 KB | mínimo 2048×1152, até 6 MB. O logo, a frase e uma conversa curta ("vc ainda ouve aquela música?" / "toda vez") ficam dentro da área segura do centro |
-| Marca-d'água | `marca_dagua_300x300.png` | 300×300, 32 KB, fundo transparente | quadrada, pelo menos 150×150, menos de 1 MB |
+| Marca-d'água | `marca_dagua_600x600.png` | 600×600, 90 KB, fundo transparente, com borda branca | quadrada, pelo menos 150×150, menos de 1 MB |
 
 - **Foto do perfil:** substitui a foto antiga. A prévia `previa/perfil_tamanhos_reais.png` mostra o logo a 98, 40 e 24 px, no fundo escuro e no claro. Ele continua legível até no menor.
 - **Banner:** o YouTube mostra uma tela de recorte. Não mexa, porque o arquivo já está centralizado. A prévia `previa/banner_recortes.png` mostra o que aparece no computador e no celular.
-- **Marca-d'água:** em "Horário de exibição", escolha **Fim do vídeo**. Assim ela não cobre a conversa durante a música.
+- **Marca-d'água:** em "Horário de exibição", escolha **Fim do vídeo**. Assim ela não cobre a conversa durante a música. A prévia `previa/marca_dagua_no_video.png` mostra como ela fica no canto do vídeo. Se você já tinha subido a de 300×300, troque por esta.
 - **`logo_horizontal.png`** (fundo transparente) serve para redes sociais. Não precisa subir no YouTube.
 
 ## 3. Descrição do canal
@@ -54,6 +54,7 @@ Se inscreve e ativa o sininho 🔔 pra não perder a próxima conversa.
 
 - `perfil_tamanhos_reais.png`
 - `banner_recortes.png`
+- `marca_dagua_no_video.png`
 - `ep01_thumbs_feed_celular_escuro.jpg`, `ep01_thumbs_feed_celular_claro.jpg` e `ep01_thumbs_no_feed.jpg`
 
 ## 6. Refazer as artes

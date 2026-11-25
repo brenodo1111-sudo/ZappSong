@@ -62,10 +62,13 @@ const rel = [];
 }
 
 // ------------------------------------------------------------------ marca-d'água: o logo com fundo transparente
+// v2 (25/11/2026): 600×600 (o YouTube reduz e fica mais nítido em tela de alta densidade), a pontinha inteira dentro do
+// quadrado (na v1 ela saía pela borda de baixo), sem a linha entre o corpo e a pontinha e com borda branca, que separa o
+// logo do fundo escuro e roxo dos vídeos.
 {
-  const c = createCanvas(300, 300), g = c.getContext('2d');
-  M.logoN(g, 150, 160, 1.15);
-  rel.push(['marca_dagua_300x300.png', salva(c, 'marca_dagua_300x300.png')]);
+  const c = createCanvas(600, 600), g = c.getContext('2d');
+  M.logoN(g, 300, 268, 2.15, { limpo: true, contorno: 14 });
+  rel.push(['marca_dagua_600x600.png', salva(c, 'marca_dagua_600x600.png')]);
 }
 // ------------------------------------------------------------------ logo horizontal (redes sociais), fundo transparente
 {
