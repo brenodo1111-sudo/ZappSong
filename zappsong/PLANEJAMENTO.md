@@ -47,10 +47,10 @@ No ep02, a ficha sai hoje (quarta, 25/11), um dia antes do normal, para dar temp
 | Data (quarta, 20h) | Episódio | Situação |
 |---|---|---|
 | 25/11 | ep01 "Ainda é esse número?" | programado pelo dono |
-| 02/12 | ep02 "Escuta até o fim" | ficha pronta: `musicas/ep02/FICHA.md` |
-| 09/12 | ep03 | a decidir com os números do ep01 e do ep02 |
+| 02/12 | ep02 "Escuta até o fim" | pronto; o dono programa |
+| 09/12 | ep03 "E o Paçoca?" | ficha pronta: `musicas/ep03/FICHA.md` |
 | 16/12 | ep04 | a decidir |
-| 23/12 | ep05, **especial de Natal** | a história se passa na noite de Natal |
+| 23/12 | ep05, **especial de Natal** | ideia guardada: mãe e filho, "Já jantou?" (`episodios/ep03/IDEIAS.md`) |
 | 30/12 | ep06, **especial da virada** | a história se passa na meia-noite do Ano-Novo |
 
 - **Natal e Ano-Novo** são as datas em que mais gente pensa em mandar mensagem para alguém. A Ajuda do YouTube também sugere usar feriados na programação.

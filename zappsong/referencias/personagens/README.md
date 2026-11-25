@@ -31,8 +31,10 @@
 | 01 | ela | M02 | Marina | não |
 | 02 | ele | (sem rosto) | Rafa | sim |
 | 02 | ela | M03 (`rostos/M03/M03_01` a `_03`) | Bia (salva como "Bia 💙") | não |
+| 03 | ela | (sem rosto) | Júlia | sim |
+| 03 | ele | H02 (aguardando o dono gerar) | Diego | não |
 
-Nomes já usados (não repetir): Caio, Marina, Rafa, Bia. Lu também, que é só citada no ep02. Theo e Lívia eram só do protótipo e estão livres. O canal antigo (vídeos privados) usava Caio e Lara: a Lara também fica fora.
+Nomes já usados (não repetir): Caio, Marina, Rafa, Bia, Júlia, Diego. Também Lu (citada no ep02), seu Antônio (porteiro no ep03) e Paçoca (o cachorro do ep03). Theo e Lívia eram só do protótipo e estão livres. O canal antigo (vídeos privados) usava Caio e Lara: a Lara também fica fora.
 
 ## Receita para gerar um rosto novo
 
@@ -58,3 +60,15 @@ Cole na ferramenta de IA:
   - o moletom azul combina com a história da camisa azul sem chamar atenção;
   - os óculos e o cabelo crespo e curto fazem ela se distinguir da Marina até na foto pequena de 76 px.
 - Envie para `rostos/M03/` (ou junto com a música, que eu organizo).
+
+## H02 · Diego (ep03)
+
+**Ele precisa ser bem diferente do Caio (H01).** O Caio tem pele morena clara, cabelo preto cacheado, barba curta e foi fotografado no quarto, à noite. No Diego mudam a pele, o cabelo, a barba, a idade e o lugar (no carro, de dia).
+
+Cole na ferramenta de IA:
+
+> Foto de celular realista, tipo selfie, de um brasileiro fictício de 31 anos. Pele clara com sardas leves, cabelo castanho-claro liso e curto, um pouco bagunçado, barba castanha cheia e bem aparada, olhos castanho-esverdeados. Expressão cansada com meio sorriso triste, olhando para a câmera. Camiseta cinza-mescla lisa. Dentro de um carro, de dia, luz natural suave de tarde entrando pela janela, banco do carro desfocado ao fundo. Do peito para cima, rosto no centro, formato quadrado. Não deve se parecer com nenhuma pessoa famosa.
+
+- **1 foto de frente,** que vira a foto de perfil. Se der, **mais 2 da mesma pessoa** (olhando pela janela do carro e com um meio sorriso), para a thumbnail.
+- **Por que esses detalhes:** o carro de dia é o lugar de onde ele canta ("Eu tô no carro com a caixa no banco"). A barba cheia, o cabelo claro e liso e a pele clara com sardas fazem ele se distinguir do Caio até na foto pequena de 76 px.
+- Envie para `rostos/H02/` (ou junto com a música, que eu organizo).

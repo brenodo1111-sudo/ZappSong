@@ -259,3 +259,17 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[DECIDIDO]** **Tela final** com "Inscrever-se" e o ep01. Depois de publicar, pôr o ep02 na tela final do ep01. **Playlist** pública "ZappSong · histórias em música", com todos os episódios: quem gostou de um continua ouvindo o próximo.
 - **[PENDENTE, dono]** Programar o ep02 para quarta, 02/12, às 20h, com o `episodios/ep02/PUBLICACAO.md`.
 - **[PENDENTE, Kiro]** Ficha do ep03 na quinta, 26/11, como no `PLANEJAMENTO.md`. Usar os primeiros números do ep01 se já existirem.
+
+## 25/11/2026 · ep03 "E o Paçoca?" começado
+
+- **[DONO]** "analisa sem pressa e vamos para o proximo".
+- **[TESTADO]** Ainda não há números: o ep01 sai hoje às 20h. A escolha seguiu a variedade e as referências. Reviso quando o dono mandar a retenção e a taxa de cliques.
+- **[DECIDIDO]** **ep03 = "E o Paçoca?"**: um casal se separando hoje, domingo às 14h, resolvendo por mensagem a caixa, a chave, a internet e o cachorro.
+  - **Modo C**: a música é o coração dele (voz masculina), e ela não ouve. Os rascunhos dela são o coração dela, e ele não vê;
+  - **o final é triste**: ele pergunta "e você?", ela escreve "fica" e apaga, e manda só "cuido.";
+  - a tabela do que muda em relação aos dois primeiros está em `episodios/ep03/IDEIAS.md`. Mudam a relação, de quem é a música, a hora (de dia), o final e o som (violão de aço, vassourinha, 96 BPM, "piano ballad" excluído).
+- **[TESTADO]** Nenhuma música com o nome "E o Paçoca?". "Quem fica com o pet" é uma dúvida real e comum nas separações (há vários artigos jurídicos sobre isso).
+- **[DECIDIDO]** **O dueto (modo D) ficou para depois.** Guias de Suno relatam que, com marcações de voz masculina e feminina, muitas vezes uma voz só canta tudo, e isso não aparece nas capturas da conta. Antes, um teste curto, só se o dono quiser.
+- **[DECIDIDO]** **A ideia do Natal (ep05) está guardada:** mãe e filho, "Já jantou?".
+- **[DECIDIDO]** **Rosto H02 (Diego):** pele clara com sardas, cabelo castanho-claro liso, barba cheia, 31 anos, no carro, de dia. É bem diferente do Caio (H01). A Júlia segura o celular, então não precisa de rosto.
+- **[PENDENTE, dono]** Gerar a música e o rosto do Diego até sábado, 05/12. Mandar os primeiros números do ep01 quando tiver 48 h.
