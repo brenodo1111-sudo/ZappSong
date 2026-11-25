@@ -67,8 +67,6 @@ A música é tudo o que ele escreve e apaga. Na tela, só vai o que ele teve cor
 Você já escreveu uma mensagem inteira e apagou antes de mandar? Conta aqui embaixo.
 
 🎵 "Ainda é esse número?" · ZappSong
-Letra e roteiro: ZappSong. Música gerada com IA (Suno), a partir da letra.
-História e personagens fictícios.
 
 Letra:
 Onze e cinquenta e oito no relógio

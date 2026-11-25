@@ -41,7 +41,7 @@
 
 - **Mexa só no que ele pediu.** Quando ele pede para conferir ou melhorar uma coisa (por exemplo, as thumbnails), não mude outras (títulos, logo, vídeo) por conta própria. Aponte o que achar e espere a resposta. Ele reclamou disso em 25/11/2026.
 - **Depois que ele baixa um arquivo para publicar, não troque mais esse arquivo.**
-- Nos textos públicos (títulos, descrição do canal e dos vídeos) não use "fake", "falso" nem "fictício". O aviso de IA vai só no campo "Uso de IA" do envio.
+- Nos textos públicos (títulos, descrição do canal e dos vídeos) não use "fake", "falso" nem "fictício", e não cite o Suno (o plano pago não exige crédito). O aviso de IA vai só no campo "Uso de IA" do envio.
 
 - As regras gerais valem aqui também (`.kiro/steering/canal-cobaia.md`):
   - português simples;
