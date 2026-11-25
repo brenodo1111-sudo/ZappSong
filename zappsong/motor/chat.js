@@ -68,7 +68,7 @@ class Conversa {
       const horaW = g.measureText(m.hora || '00:00').width + (m.de === this.r.pov ? 40 : 0) + 18;
       const ultima = g.measureText ? (g.font = FONTE(420, F.msg), g.measureText(linhas[linhas.length - 1]).width) : 0;
       const cabeNaLinha = ultima + horaW <= maxTxt;
-      w = Math.max(larg, cabeNaLinha ? ultima + horaW : larg, horaW) + 56;
+      w = Math.max(larg, cabeNaLinha ? ultima + horaW : larg, horaW) + 56 + (m.tipo === 'apagada' ? 52 : 0); // ícone 🚫 + texto em itálico
       h = linhas.length * F.linha + 30 + (cabeNaLinha ? 0 : 30);
     }
     m._med = { w, h, linhas };
@@ -79,7 +79,9 @@ class Conversa {
   itens(t) {
     const todos = [...(this.r.historico || []).map((m, i) => ({ ...m, tipo: m.tipo || 'msg', t: -100 + i, id: m.id || 'h' + i })),
       ...this.r.eventos.filter((e) => ['msg', 'audio', 'apagada', 'data'].includes(e.tipo))];
-    return todos.filter((m) => m.t <= t).sort((a, b) => a.t - b.t);
+    // msg com apagadaEm (ep02): chega com o texto e, nesse instante, vira "Mensagem apagada" no mesmo lugar
+    const vis = todos.map((m) => (m.apagadaEm !== undefined && t >= m.apagadaEm ? (m._apagada || (m._apagada = { ...m, tipo: 'apagada', _med: undefined })) : m));
+    return vis.filter((m) => m.t <= t).sort((a, b) => a.t - b.t);
   }
   digitando(t) { return this.r.eventos.filter((e) => e.tipo === 'digita').map((e) => clamp(Math.min(fr(t, e.ini, e.ini + 0.18), 1 - fr(t, e.fim, e.fim + 0.15)))).reduce((a, b) => Math.max(a, b), 0); }
   status(t) {

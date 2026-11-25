@@ -149,7 +149,7 @@ def letra_cantada(voz, letra):
     primeiras = {next((k for k, (lj, _) in enumerate(alvo) if lj == li and tempos[k]), None) for li in range(len(linhas))}
     for k, tp in enumerate(tempos):
         if k not in primeiras or not tp or tp[1] - tp[0] <= 0.8: continue
-        i0, i1 = int((tp[0] - atraso) / dt), int((tp[1] - 0.25 - atraso) / dt)
+        i0, i1 = max(0, int((tp[0] - atraso) / dt)), min(len(fl), int((tp[1] - 0.25 - atraso) / dt))  # ep02: a voz começa no 0 s
         if i1 > i0 + 2: tp[0] = round(float((i0 + np.argmax(fl[i0:i1])) * dt + atraso), 2)
     res = []
     for li, l in enumerate(linhas):

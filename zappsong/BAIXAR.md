@@ -1,6 +1,12 @@
 # ZappSong · o que baixar e ver
 
-## Agora: o episódio 2, "Escuta até o fim" (sai quarta, 02/12, às 20h)
+## Agora: o episódio 2 pronto para você assistir
+
+- **Para ver no celular (11 MB):** [ep02_v2_720p.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep02/ep02_v2_720p.mp4)
+- **Em 1080p (o arquivo final, 34 MB):** [ep02_v2.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep02/ep02_v2.mp4)
+- **O que acontece em cada palavra da música:** [ROTEIRO.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep02/ROTEIRO.md)
+
+## Antes: a música do episódio 2 para o Suno
 
 Clique no link, depois no ícone de copiar ("Copy raw file", os dois quadradinhos no canto direito do arquivo) e cole no Suno.
 

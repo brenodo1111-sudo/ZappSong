@@ -1,0 +1,10 @@
+ZappSong · ep02 "Escuta até o fim" · v2 · conferência do arquivo exportado (25/11/2026)
+
+arquivo: ep02_v2.mp4 · 1920x1080 · 30 qps · H.264 CRF 18 · AAC 320k · 3:23,40 · 33,8 MB
+cópia para revisão: ep02_v2_720p.mp4 · 11,2 MB
+som (medido no mp4): -14,0 LUFS · pico real -1,8 dBTP · música 4 ms atrás do original aos 0:31, 1:41 e 2:51 (sem deriva)
+imagem: nenhum quadro preto; nenhuma imagem parada por mais de 6 s; quadros a cada 6 s conferidos
+música: versão de 2:37 do dono (id 306b263c-e42d-4398-9368-38633d3bdce4), duas partes juntadas por testes/juntar_partes.py
+  (2024 amostras = 42,2 ms repetidas no corte tiradas; resultado 157,200 s, igual ao print do LosslessCut)
+  63 BPM; voz de 1,3 s a 141,1 s; 261 de 270 palavras cantadas com tempo (97%)
+leitura: conferir_leitura ep02: 17 ok · 0 aviso(s) · 0 erro(s)

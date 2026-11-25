@@ -30,7 +30,7 @@
 | 01 | ele | H01 | Caio | sim |
 | 01 | ela | M02 | Marina | não |
 | 02 | ele | (sem rosto) | Rafa | sim |
-| 02 | ela | M03 (aguardando o dono gerar) | Bia (salva como "Bia 💙") | não |
+| 02 | ela | M03 (`rostos/M03/M03_01` a `_03`) | Bia (salva como "Bia 💙") | não |
 
 Nomes já usados (não repetir): Caio, Marina, Rafa, Bia. Lu também, que é só citada no ep02. Theo e Lívia eram só do protótipo e estão livres. O canal antigo (vídeos privados) usava Caio e Lara: a Lara também fica fora.
 

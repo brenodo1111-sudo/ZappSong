@@ -217,3 +217,27 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[DECIDIDO]** **Ficha do ep02** em `musicas/ep02/`. A voz é feminina, e o estilo é pop acústico com MPB, violão de nylon e 84 BPM, para soar diferente do ep01. "sertanejo", "funk" e "male vocals" vão em Excluir estilos. Sem stems.
 - **[DECIDIDO]** **Rosto M03 (Bia):** pele negra, cabelo crespo curto, óculos dourados, moletom azul-marinho e um violão ao fundo. Ela fica bem diferente da Marina (M02), inclusive a 76 px. O Rafa segura o celular, então não precisa de rosto. A receita está em `referencias/personagens/README.md`.
 - **[PENDENTE, dono]** Gerar a música e o rosto da Bia até sábado, 28/11.
+
+## 25/11/2026 · ep02 "Escuta até o fim" v2 feito
+
+- **[DONO]** Escolheu a versão de **2:37** ("a segunda... no meio foi muito boa"). A voz entra em 2 s e o final tem instrumental. Mandou o WAV em duas partes, com o print do corte e 3 fotos da Bia.
+- **[TESTADO]** `juntar_partes.py` de novo: o corte repetiu 2024 amostras (42,2 ms), que foram tiradas. O resultado tem 157,200 s, igual ao print.
+- **[TESTADO]** O alinhamento reconheceu 261 de 270 palavras (97%), sem stems. Duas correções no caminho:
+  - **o andamento saía 94,8 BPM** com `--bpm 60-110`. Medindo as candidatas, 63,2 bate muito mais forte (0,60 contra 0,24), e as linhas caem uma por compasso. **Regra: medir as candidatas antes de aceitar o BPM.** Para estas baladas, use `--bpm 55-75`;
+  - a voz começa em 1,3 s, e a correção do início da 1ª palavra buscava um índice negativo. O script agora limita a busca ao começo do arquivo.
+- **[TESTADO]** **Uma âncora pegou um erro real:** "Nem precisa falar" foi ouvido como "e precisa falar", e a `partitura` deu erro em vez de chutar. A âncora passou a usar o começo da linha (`P.l`).
+- **[DECIDIDO]** **Modo A de verdade:**
+  - a música começa no play do áudio, aos 0:21,4. Não precisou de fade: o arquivo do Suno já começa baixo e sobe sozinho em 0,2 s;
+  - **o arco do Rafa** são 6 rascunhos que ele escreve e apaga, cada um mais perto de dizer o que sente. Todos ficam presos à letra: "kkkkk" em "açaí", "eu só ligava pra" em "contar das outras", "bia, eu" depois do 1º refrão, "não tô rindo" em "Se você rir", "o filme ruim era de propósito" em "o filme ruim", e "eu também" em "Bater por mim", apagado em "Nem precisa falar";
+  - ela manda "esquece isso" em "Se amanhã ficar estranho" e apaga em "ficar calada";
+  - ele reage com ❤ em "Escutou até o fim?";
+  - no instrumental final ele escreve, apaga e manda "escutei." no fim exato do áudio.
+- **[TESTADO]** **Motor:**
+  - `apagadaEm`: a mensagem chega com o texto e vira "Mensagem apagada" no mesmo lugar;
+  - o balão apagado ganhou largura para o ícone, porque a hora encostava no texto;
+  - o `conferir_leitura` conta a mensagem apagada até ela sumir.
+
+  O protótipo continua idêntico byte a byte, e o ep01 passa na conferência.
+- **[TESTADO]** Na primeira versão, o trecho mais longo sem nada acontecendo na tela era de 34 s, no 1º verso e no 1º refrão. Com os rascunhos novos e o "digitando…" dela, o maior caiu para 13 s.
+- **[TESTADO]** **ep02 v2:** 3:23,4, render em 149 s, −14,0 LUFS, pico real −1,8 dBTP, a música 4 ms atrás do original e sem deriva, nenhum quadro preto e nenhuma imagem parada por mais de 6 s. Entrega em `entregas/ep02/`, com as legendas da letra.
+- **[PENDENTE, dono]** Assistir no celular. Thumbnails, títulos e o pacote de publicação vêm depois da aprovação.

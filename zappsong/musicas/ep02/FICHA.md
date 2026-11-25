@@ -61,12 +61,13 @@ A história está em `../../episodios/ep02/IDEIAS.md`: modo A, a música é o á
 - **"…" › Download › WAV**, só da escolhida, uma vez. Stems não são necessários.
 - Envie na branch `zappsong-proposta`. Se passar de 25 MB, corte em duas partes e mande o print do corte. O `testes/juntar_partes.py` junta e tira a repetição.
 
-## Registro (preencho quando a música chegar)
+## Registro
 
 | Campo | Valor |
 |---|---|
-| data da geração | |
-| versão escolhida | |
-| vezes no Criar | |
-| duração, BPM e seções medidos | |
-| letra cantada (diferenças) | |
+| data da geração | 25/11/2026, 07:51 UTC (gravado no WAV) |
+| versão escolhida | a de **2:37** (a outra tinha 2:27). id `306b263c-e42d-4398-9368-38633d3bdce4` |
+| vezes no Criar | 1 |
+| download | WAV, em duas partes cortadas em 1:18,209 (`captura_corte_losslesscut.png`) |
+| duração, BPM e seções medidos | 2:37,200 · 63 BPM · a voz entra em 1,3 s e acaba em 2:21 · instrumental de 9 s depois do 1º refrão e de 16 s no final |
+| letra cantada | igual à ficha. O Whisper ouviu "Nem precisa falar" como "e precisa falar"; no ouvido está certo |

@@ -23,7 +23,7 @@ const fimHist = E.FIM_HISTORIA ?? E.duracao;
 for (const m of msgs) {
   if (m.de === r.pov) continue;
   const prox = Math.min(...msgs.filter((x) => x.t > m.t).map((x) => x.t), ...escritas.filter((x) => x.ini > m.t).map((x) => x.ini), fimHist);
-  const precisa = leitura(m.txt), tem = prox - m.t;
+  const precisa = leitura(m.txt), tem = Math.min(prox, m.apagadaEm ?? Infinity) - m.t; // mensagem apagada: conta até sumir
   (tem >= precisa ? ok : erros).push(`mensagem "${m.txt}" (${f(m.t)} s): ${f(tem)} s na tela antes do próximo acontecimento, precisa ${f(precisa)} s`);
   const dg = ev.filter((d) => d.tipo === 'digita' && d.de === m.de && d.fim <= m.t + 0.05 && d.fim >= m.t - 0.4);
   if (!dg.length) avisos.push(`mensagem "${m.txt}" (${f(m.t)} s) chega sem "digitando…" logo antes`);
