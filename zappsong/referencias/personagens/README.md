@@ -30,7 +30,7 @@
 | 01 | ele | H01 | Caio | sim |
 | 01 | ela | M02 | Marina | não |
 
-Nomes já usados (não repetir): Caio, Marina. Theo e Lívia eram só do protótipo e estão livres.
+Nomes já usados (não repetir): Caio, Marina. Theo e Lívia eram só do protótipo e estão livres. O canal antigo (vídeos privados) usava Caio e Lara: a Lara também fica fora.
 
 ## Receita para gerar um rosto novo
 

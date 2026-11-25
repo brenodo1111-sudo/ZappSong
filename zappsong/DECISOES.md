@@ -141,3 +141,22 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[TESTADO]** **ep01 v2:** 3:25,6, render em 142 s, −14,0 LUFS, pico real −1,6 dBTP, a música 4 ms atrás do original e sem deriva, e a leitura sem erros. O protótipo continua idêntico byte a byte (as novidades do motor são opcionais).
 - **[DECIDIDO]** **A Kiro aprova a v2 como a versão do ep01.** O próximo passo são as thumbnails A/B/C, os títulos e o pacote de publicação, seguindo a regra do Cobaia (só com o vídeo pronto).
 - **[PROPOSTA]** O teste que o ChatGPT sugeriu, de perguntar a 2 ou 3 pessoas depois de 20 s "Pra você, de quem era essa música?", é bom e de graça. Se o dono puder, que mostre a v2 a alguém, no celular e em volume baixo. A resposta esperada é "era o que ele queria dizer pra Marina".
+
+## 25/11/2026 · pacote de publicação do ep01 e identidade do canal
+
+- **[DONO]** "cade a que vai ficar no youtube? ja pode me entregar o restante tmb".
+- **[DECIDIDO]** **O arquivo para o YouTube é o `entregas/ep01/ep01_v2.mp4`** (1080p, 33 MB). É um arquivo só, porque está abaixo do limite de 95 MB por arquivo: não precisa dividir em partes como no Cobaia. O 720p é só para revisar.
+- **[DECIDIDO]** **Thumbnails** (`canal/thumbs_ep01.js`), três ideias diferentes:
+  - **A**, "1 ANO DEPOIS", com "tá." e "feliz aniversário 🎂", no fundo noturno;
+  - **B**, "ELE APAGOU TUDO", com o rascunho do 1º refrão no campo de texto, no fundo claro;
+  - **C**, "ELA RESPONDEU", com o rosto da Marina e "ainda é esse número.".
+
+  Conferidas no feed escuro e no claro e a 168×94. A C saiu com "RESPONDEU" cortado na borda e foi corrigida.
+- **[DECIDIDO]** **Títulos:** o principal é o nome da música com a premissa, "Ainda é esse número? (1 ano depois, no aniversário dela)". Os do teste A/B usam a premissa sozinha. Todos têm até 56 caracteres e nenhum usa "fake".
+- **[DECIDIDO]** **Uso de IA = Sim, e categoria Música.** A Ajuda do YouTube pede a declaração quando a IA "cria músicas que sejam o foco principal do vídeo" (conferido em 25/11/2026). A descrição diz "Música gerada com IA (Suno), a partir da letra" e "História e personagens fictícios", que é honesto sem quebrar a imersão.
+- **[TESTADO]** **Monetização:** a Ajuda do Suno diz que músicas feitas com o plano Pro ou Premier ativo têm direito de uso comercial, inclusive no YouTube. A do ep01 foi feita e baixada com o Pro.
+- **[DECIDIDO]** **Legendas** só com a letra cantada (`testes/legendas_letra.py`): 43 linhas, presas ao canto, de 0:21,6 a 2:48. As mensagens já estão escritas na tela. **Sem capítulos**, porque é uma música.
+- **[DECIDIDO]** **Tela final** de 3:19,6 a 3:25,6, só com o "Inscrever-se", porque os vídeos antigos estão privados. O vídeo do ep02 entra lá quando sair.
+- **[DECIDIDO]** **Identidade do canal** (`canal/gerar.js`, `canal/CANAL.md`): perfil, banner e marca-d'água com o logo A. A descrição do canal começa com a frase da descrição antiga do dono, "Toda música vira uma conversa.".
+- **[DECIDIDO]** O canal antigo usava os nomes Caio e Lara. O Caio do ep01 repete o nome, mas os vídeos antigos estão privados, então não há confusão. A Lara entrou na lista de nomes que não serão usados.
+- **[PENDENTE, dono]** Configurar o canal (`CANAL.md`), publicar com o `PUBLICACAO.md` e, depois de 48 h, mandar a retenção aos 30 s, a retenção média, a taxa de cliques e de onde veio o público.

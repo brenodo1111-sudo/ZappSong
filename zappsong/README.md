@@ -2,7 +2,7 @@
 
 Canal do YouTube que une músicas originais (criadas pelo dono no Suno) e histórias contadas por conversas de mensagens realistas, sincronizadas com a música.
 
-**Estado (25/11/2026): ep01 "Ainda é esse número?" v2 aprovado. Próximo: thumbnails, títulos e publicação. Links em [`BAIXAR.md`](BAIXAR.md).** Comece por [`DIAGNOSTICO.md`](DIAGNOSTICO.md), depois [`PROPOSTA.md`](PROPOSTA.md). A pesquisa está em [`PESQUISA.md`](PESQUISA.md), e o diário de decisões em [`DECISOES.md`](DECISOES.md).
+**Estado (25/11/2026): ep01 pronto para publicar. Pacote em [`episodios/ep01/PUBLICACAO.md`](episodios/ep01/PUBLICACAO.md), canal em [`canal/CANAL.md`](canal/CANAL.md), links em [`BAIXAR.md`](BAIXAR.md).** Comece por [`DIAGNOSTICO.md`](DIAGNOSTICO.md), depois [`PROPOSTA.md`](PROPOSTA.md). A pesquisa está em [`PESQUISA.md`](PESQUISA.md), e o diário de decisões em [`DECISOES.md`](DECISOES.md).
 
 **Decisões permanentes do dono:**
 - o canal é o `@zappsong` antigo, reutilizado;
@@ -24,7 +24,7 @@ O detalhe está em `DECISOES.md`.
 | `testes/tabela_roteiro.js` | a tabela "o que acontece em cada palavra" de um episódio |
 | `motor/partitura.js` | as âncoras na música: palavra cantada, linha, batida |
 | `entregas/<ep>/` | os vídeos entregues (1080p e 720p) e a conferência |
-| `canal/propostas.js` | as pranchas de logo e paleta |
+| `canal/` | identidade do canal (`gerar.js`, `CANAL.md`), thumbnails por episódio (`thumbs_ep01.js`) e prévias. `propostas.js` faz as pranchas antigas de logo e paleta |
 | `propostas/` | o que foi gerado para o dono avaliar |
 | `referencias/personagens/` | os rostos de IA (`rostos/H01`, `M01`, `M02`…), as regras do elenco e os nomes já usados |
 | `musicas/<ep>/FICHA.md` | a ficha do Suno de cada música: letra, estilos, configurações e registro |
