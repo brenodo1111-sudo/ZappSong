@@ -21,6 +21,10 @@
 - **As músicas são feitas pelo dono, à mão, no Suno pago.** Nunca gere música nem diga que opera o Suno.
 - Para cada música, a Kiro entrega a letra, o estilo, as configurações e as orientações, numa ficha em `zappsong/musicas/<ep>/FICHA.md`. Use só os controles que aparecem nas capturas da conta dele (`zappsong/referencias/suno/SUNO.md`) e nunca invente controle.
 - As capturas estão em português por causa da **tradução automática do Chrome**: o site é em inglês. As marcações da letra vão em inglês (`[Verse]`, `[Chorus]`, `[Outro]`).
+- **O dono envia pelo GitHub na branch `zappsong-proposta`** (é a branch padrão do repositório). Antes de dizer que um arquivo não chegou, faça `git fetch --all` e olhe todas as branches.
+- Música em partes (limite de 25 MB do GitHub): junte sempre com `zappsong/testes/juntar_partes.py`. O LosslessCut repete uns 34 ms no corte.
+- Análise da música: `analisar_musica.py <musica> <saida.json> --voz <musica> --letra <letra_cantada.txt> --bpm 60-100` (em balada, sem `--bpm` o andamento sai dobrado). Sem stems funciona: no ep01, 96% das palavras foram reconhecidas na mixagem.
+- Antes de cada render: `node zappsong/testes/conferir_leitura.js <ep>` sem erro.
 - O plano dele é o **Pro**. Use **v6 Pro**, o modo **Avançado** e **Personalizar Desligado**, sem a varinha: o "Meu gosto" da conta tem o perfil do Bovonel (crime real, fala em inglês). Os stems saem por **Editar › Get stems**.
 - Depois que ele mandar o áudio, a conversa se adapta à música, e a música não é mexida.
 - Cada download do Suno conta no limite mensal dele (Pro 20, Premier 60), e os stems contam junto com a música. Peça para ele baixar só a versão escolhida, com os stems.

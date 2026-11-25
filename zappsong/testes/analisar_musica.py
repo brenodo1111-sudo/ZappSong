@@ -3,7 +3,10 @@
 """
 ANÁLISE DA MÚSICA (ZappSong): transforma o áudio que o dono gerou no Suno num mapa de tempo para a conversa.
 
-    .venv/bin/python testes/analisar_musica.py <musica.wav|mp3> <saida.json> [--voz faixa_de_voz.wav] [--letra letra.txt]
+    .venv/bin/python testes/analisar_musica.py <musica.wav|mp3> <saida.json> [--voz faixa_de_voz.wav] [--letra letra.txt] [--bpm 60-100]
+
+  --bpm MIN-MAX limita a busca do andamento. Use em balada: o violão dedilhado marca as colcheias, e sem limite
+  o andamento sai dobrado (ep01: 145 em vez de 72,5).
 
 Sai:
   - duração, andamento (BPM) e o instante de cada batida e de cada compasso;
@@ -15,7 +18,7 @@ Sai:
   - uma imagem <saida>.png com tudo isso desenhado, para planejar a conversa em cima da música.
 
 Estado (24/11/2026): batidas, energia, seções e silêncios testados na trilha sintética do protótipo.
-O alinhamento da letra cantada ainda NÃO foi testado com uma música real (falta a primeira música do Suno).
+Ep01 (24/11/2026): primeira música real. Sem stems, --voz pode ser a própria música: o Whisper reconheceu a letra na mixagem.
 """
 import difflib
 import json
@@ -45,7 +48,7 @@ def espectro(x, n=2048, passo=512):
     return np.abs(np.fft.rfft(fr * jan, axis=1)), passo / SR
 
 
-def batidas(x):
+def batidas(x, faixa=(60, 180)):
     S, dt = espectro(x)
     logS = np.log1p(10 * S)
     f = np.fft.rfftfreq(2048, 1 / SR)
@@ -57,7 +60,7 @@ def batidas(x):
     vivo = np.convolve(S.sum(1)[1:] > np.percentile(S.sum(1), 60), np.ones(20) / 20, 'same') > 0.5
     eixo = np.arange(len(fluxo))
     melhor = (-1e9, 100.0, 0.0)
-    for bpm in np.arange(60, 180.01, 0.25):
+    for bpm in np.arange(faixa[0], faixa[1] + 0.01, 0.25):
         per = 60 / bpm / dt
         prior = np.exp(-0.5 * (np.log2(bpm / 100) / 0.6) ** 2)  # leve preferência pela faixa de 70 a 140
         for f in np.arange(0, per, max(0.5, per / 24)):
@@ -123,13 +126,31 @@ def letra_cantada(voz, letra):
     mod = WhisperModel(os.environ.get('VOZ_MODELO', 'large-v3-turbo'), device='cpu', compute_type='int8')
     texto = open(letra, encoding='utf-8').read()
     linhas = [l.strip() for l in texto.splitlines() if l.strip() and not l.strip().startswith('[')]  # [Refrão] etc. são marcações
-    segs, _ = mod.transcribe(voz, language='pt', word_timestamps=True, initial_prompt=' '.join(linhas)[:800], vad_filter=False)
+    # Sem a letra como dica e sem condicionar no trecho anterior: com voz cantada (ep01, 24/11/2026) a dica fazia o
+    # Whisper "pular" o último refrão; sem ela, 97% das palavras saíram certas. Segmentos depois do fim do canto que não
+    # casam com a letra (alucinação do tipo "Legenda ...") somem no casamento com a letra.
+    segs, _ = mod.transcribe(voz, language='pt', word_timestamps=True, condition_on_previous_text=False, beam_size=5, vad_filter=False,
+                             initial_prompt=(' '.join(linhas)[:800] if os.environ.get('VOZ_DICA') else None))
     ouvidas = [(w.word.strip(), w.start, w.end) for s in segs for w in s.words]
-    alvo = [(li, p) for li, l in enumerate(linhas) for p in l.split()]
+    # "meia-noite" vira "meia" e "noite": o Whisper ouve duas palavras
+    alvo = [(li, p) for li, l in enumerate(linhas) for q in l.split() for p in q.split('-') if p]
     sm = difflib.SequenceMatcher(a=[norm(p) for _, p in alvo], b=[norm(w) for w, _, _ in ouvidas], autojunk=False)
     tempos = [None] * len(alvo)
     for a, b, n in sm.get_matching_blocks():
-        for k in range(n): tempos[a + k] = ouvidas[b + k][1:]
+        for k in range(n): tempos[a + k] = list(ouvidas[b + k][1:])
+    # No canto, o Whisper costuma esticar a 1ª palavra de cada trecho para trás, até o fim do trecho anterior
+    # (ep01: "Ficou" com 1,7 s). Palavra longa demais: o início vai para o ataque mais forte da voz (350 Hz a 3,5 kHz)
+    # dentro dela. Conferido no ep01: a mediana do erro nos inícios de linha ficou em -40 ms.
+    x = ler(voz); S, dt = espectro(x, 1024, 128)
+    f = np.fft.rfftfreq(1024, 1 / SR); banda = (f > 350) & (f < 3500)
+    fl = np.maximum(0, np.diff(np.log1p(10 * S[:, banda]), axis=0)).sum(1); atraso = (64 + 512) / SR
+    # Só na 1ª palavra reconhecida de cada linha: no meio da linha, palavra longa é nota longa (melisma), e o ataque mais
+    # forte dentro dela pode ser a 2ª sílaba.
+    primeiras = {next((k for k, (lj, _) in enumerate(alvo) if lj == li and tempos[k]), None) for li in range(len(linhas))}
+    for k, tp in enumerate(tempos):
+        if k not in primeiras or not tp or tp[1] - tp[0] <= 0.8: continue
+        i0, i1 = int((tp[0] - atraso) / dt), int((tp[1] - 0.25 - atraso) / dt)
+        if i1 > i0 + 2: tp[0] = round(float((i0 + np.argmax(fl[i0:i1])) * dt + atraso), 2)
     res = []
     for li, l in enumerate(linhas):
         ps = [{'p': p, 'ini': tempos[i][0], 'fim': tempos[i][1]} if tempos[i] else {'p': p} for i, (lj, p) in enumerate(alvo) if lj == li]
@@ -168,7 +189,8 @@ def main():
         print(__doc__); return 2
     opc = lambda k: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else None
     x = ler(a[0]); dur = len(x) / SR
-    bpm, bat, _, _ = batidas(x)
+    fx = tuple(float(v) for v in opc('--bpm').split('-')) if opc('--bpm') else (60, 180)
+    bpm, bat, _, _ = batidas(x, fx)
     e, db = energia(x)
     trocas, _ = secoes(x, e)
     sil = silencios(db)

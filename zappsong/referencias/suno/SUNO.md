@@ -1,6 +1,6 @@
 # Suno · guia dos controles da conta do dono
 
-Feito a partir das **89 capturas** da conta dele (24/11/2026, 16:54 a 17:12), em `capturas/captura_01.png` a `captura_89.png`. Só entra aqui o que aparece nelas. Quando uma informação não aparece, está escrito **"não aparece nas capturas"**.
+Feito a partir das **93 capturas** da conta dele (24/11/2026), em `capturas/captura_01.png` a `captura_93.png`. As 90 a 93 são da primeira música: o Download e a lista com as duas versões. Só entra aqui o que aparece nelas. Quando uma informação não aparece, está escrito **"não aparece nas capturas"**.
 
 ## 0. Três coisas que mudam o jeito de usar
 
@@ -72,11 +72,13 @@ Feito a partir das **89 capturas** da conta dele (24/11/2026, 16:54 a 17:12), em
   - Open in Studio (Novo).
 - **Publicar, Compartilhar.**
 - **Criar visual ▸:** Cover art, Video clip.
-- **Download.** O que ele oferece (MP3, WAV, vídeo) **não aparece nas capturas**.
+- **Download** (capturas 90 e 91): abre a janela "Download '<título>'", com as opções **M4A**, **MP3** (marcado), **WAV**, **Vídeo MP4** e **Stems e MIDI** (com "Gerenciar"). O botão é **Desbloquear e baixar**. Embaixo, o rodapé mostra **Plano Pró**, **Downloads** (um número cortado na captura: não dá para saber se é o que resta ou o que já foi usado) e **Refresca 23/12/2026** (quando o limite renova).
 - **Gerenciar ▸:** Detalhes da música, Permitir remixes (ligado), Downloads (ligado), Permitir comentários (ligado), Fixar no perfil (desligado), Ir para o espaço de trabalho.
 - Adicionar à fila, Adicionar à lista de reprodução, Rádio de músicas, Relatório, Mova para o lixo.
 
-**Os stems saem por Editar ▸ Get stems**, não pelo Download. O que a janela do Get stems mostra (quantas trilhas, custo) não aparece nas capturas.
+**Os stems aparecem em dois lugares:** em Editar ▸ Get stems (Pro) e na janela do Download, em "Stems e MIDI". Nenhuma captura mostra o que vem dentro (quantas trilhas, custo).
+
+**No ep01 não foram precisos:** o Whisper reconheceu 96% das palavras cantadas direto na música inteira. Peça os stems só se uma música tiver muita coisa tocando por cima da voz.
 
 **Regra de economia** (da pesquisa, `../../PESQUISA.md` §4; confirmar na tela do plano): os downloads têm limite por mês, e os stems contam junto. **Baixe só a versão escolhida**, uma vez: a música inteira e os stems.
 
@@ -93,10 +95,10 @@ Feito a partir das **89 capturas** da conta dele (24/11/2026, 16:54 a 17:12), em
 
 ## 5. O que ainda não vi (mande quando passar por essas telas)
 
-1. A janela do **Download** aberta.
-2. A janela do **Get stems**.
-3. A tela de **resultado** depois de "Criar": quantas versões saem e quanto custou.
-4. A tela do **plano** (créditos por mês e downloads restantes).
+1. ~~A janela do Download~~ (capturas 90 e 91).
+2. A janela do **Get stems** ou do "Stems e MIDI".
+3. ~~Quantas versões saem por Criar~~: duas (capturas 92 e 93). O custo em créditos ainda não apareceu.
+4. A tela do **plano**, com o número de downloads restantes inteiro.
 5. Se puder, uma captura das **Mais opções com a tradução do Chrome desligada**, para os nomes originais.
 
 ## 6. A ficha de cada música

@@ -125,12 +125,15 @@ Se depois de **3 vezes no Criar** nenhuma servir, não mude as configurações. 
 2. **"…" › Editar › Get stems.** Tire uma captura dessa janela também. Preciso pelo menos da **voz** separada do instrumental (é o que permite prender cada mensagem à palavra cantada).
 3. Envie os arquivos para `zappsong/musicas/ep01/` no GitHub (**Add file › Upload files**, na branch `zappsong-diagnostico`). O GitHub pelo navegador só aceita arquivos de até 25 MB. Se um WAV passar disso, mande um link do Google Drive.
 
-## Registro (preencho quando você mandar)
+## Registro
 
 | Campo | Valor |
 |---|---|
-| data da geração | |
-| link da versão escolhida | |
-| vezes no Criar | |
-| downloads usados no mês | |
-| duração, BPM e seções medidos | |
+| data da geração | 24/11/2026, 22:48 UTC (está gravado no próprio WAV) |
+| versão escolhida | a de **2:52** (a outra do mesmo Criar tinha 2:47). id `7ef2201e-d357-4058-9c68-11c34b7afcbd` |
+| vezes no Criar | 1 (saem 2 versões por vez, capturas 92 e 93) |
+| download | WAV, pela janela Download (captura 91). Stems não baixados |
+| downloads no mês | o rodapé do Download mostra um número cortado ("22" ou parecido) na captura 90. O limite renova em 23/12/2026 |
+| como chegou | em duas partes, cortadas no LosslessCut em 1:07,976 (`captura_corte_losslesscut.png`), por causa do limite de 25 MB do GitHub |
+| duração, BPM e seções medidos | 2:52,360 · 72,5 BPM · voz de 0:15,1 a 2:41 · introdução de 15 s · final instrumental de 11 s. Mapa completo: `musica.json` |
+| letra cantada | igual à da ficha, com uma repetição a mais de "Ainda é esse número?" no fim (`letra_cantada.txt`). "Tomara que seja, sim" soa como "assim". O `[Bridge]` não foi cantado |

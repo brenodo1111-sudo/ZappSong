@@ -36,10 +36,12 @@ class Conversa {
   async preparar() {
     for (const [id, p] of Object.entries(this.r.pessoas)) if (p.foto) this.fotos[id] = await loadImage(p.foto);
   }
-  // relógio na tela: a hora de início mais o tempo do vídeo (a história pode pular horas com eventos 'relogio')
+  // relógio na tela: a hora de início mais o tempo do vídeo. Eventos { tipo: 'relogio', t, hora: '00:00' } acertam o
+  // relógio no instante t (a história anda mais rápido que o vídeo); depois dele, o relógio volta a contar normal.
   hora(t) {
-    const [h, m] = this.r.inicio.split(':').map(Number);
-    const tot = h * 60 + m + Math.floor(t / 60);
+    const ac = this.r.eventos.filter((e) => e.tipo === 'relogio' && e.t <= t).sort((a, b) => a.t - b.t).pop();
+    const [h, m] = (ac ? ac.hora : this.r.inicio).split(':').map(Number);
+    const tot = h * 60 + m + Math.floor((t - (ac ? ac.t : 0)) / 60);
     return `${String(Math.floor(tot / 60) % 24).padStart(2, '0')}:${String(tot % 60).padStart(2, '0')}`;
   }
 
@@ -86,20 +88,24 @@ class Conversa {
     if (this.digitando(t) > 0.5) return { txt: 'digitando…', t: 0, destaque: true };
     return base;
   }
-  campo(t) { // o texto no campo do pov: interpola entre estados (escrevendo letra a letra ou apagando)
+  // O texto no campo do pov: interpola entre estados (escrevendo letra a letra ou apagando).
+  // Um evento { tipo: 'rascunho', t, escrita } é o que ele escreve e apaga sem mandar: o campo mostra, a lista não.
+  // Conta por caractere de verdade (emoji = 1), para nunca desenhar meio emoji.
+  campo(t) {
     for (const e of this.r.eventos) {
       if (!e.escrita || t < e.escrita[0][0] || t >= e.t) continue;
       const k = e.escrita; let i = 0;
       while (i < k.length - 1 && t >= k[i + 1][0]) i++;
-      const [t0, a] = k[i], prox = k[i + 1];
-      if (!prox) return a;
-      const [t1, b] = prox;
+      const a = [...k[i][1]], t0 = k[i][0], prox = k[i + 1];
+      if (!prox) return a.join('');
+      const t1 = prox[0], b = [...prox[1]], j = (x) => x.join('');
+      const comeca = (x, y) => y.every((c, n) => x[n] === c);
       const q = fr(t, t0 + (prox[2] || 0), t1); // prox[2]: pausa antes de começar a mudar (pensando)
-      if (b.startsWith(a)) return b.slice(0, a.length + Math.round((b.length - a.length) * q));
-      if (a.startsWith(b)) return a.slice(0, a.length - Math.round((a.length - b.length) * q));
-      const comum = [...a].findIndex((c, j) => b[j] !== c), c0 = comum < 0 ? Math.min(a.length, b.length) : comum; // apaga até o comum e escreve o resto
+      if (comeca(b, a)) return j(b.slice(0, a.length + Math.round((b.length - a.length) * q)));
+      if (comeca(a, b)) return j(a.slice(0, a.length - Math.round((a.length - b.length) * q)));
+      const comum = a.findIndex((c, n) => b[n] !== c), c0 = comum < 0 ? Math.min(a.length, b.length) : comum; // apaga até o comum e escreve o resto
       const total = (a.length - c0) + (b.length - c0), n = Math.round(total * q);
-      return n <= a.length - c0 ? a.slice(0, a.length - n) : b.slice(0, c0 + n - (a.length - c0));
+      return n <= a.length - c0 ? j(a.slice(0, a.length - n)) : j(b.slice(0, c0 + n - (a.length - c0)));
     }
     return '';
   }

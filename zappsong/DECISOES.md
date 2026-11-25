@@ -89,3 +89,32 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
   O B parece marca de tecnologia, e o C some quando fica pequeno. Cores e fontes ficam como no `PROPOSTA.md` §4.
 - **[DECIDIDO]** **Ep01 = "Ainda é esse número?"**, no modo B (rascunho), com voz masculina. As três ideias e o porquê da escolha estão em `episodios/ep01/IDEIAS.md`, e a ficha do Suno em `musicas/ep01/FICHA.md`. As outras duas ideias ficam de reserva: uma amizade no modo A e uma separação no modo C, para variar a situação e o modo.
 - **[PENDENTE, dono]** Gerar a música com a ficha, baixar só a versão escolhida, com os stems, e mandar as capturas das janelas do Download e do Get stems.
+
+## 24/11/2026 · a primeira música chegou e o ep01 v1 foi feito
+
+- **[DONO]** Gerou "Ainda é esse número?" com a ficha e escolheu a versão de 2:52. Baixou em WAV e cortou em duas partes no LosslessCut para caber no limite de 25 MB do GitHub, com a captura do corte (1:07,976 e total 2:52,360). Disse: "escutei ainda não ficou faltando nada... então já pode começar". Os arquivos foram de novo para a branch `zappsong-proposta` e foram trazidos para esta, organizados com `git mv` em `musicas/ep01/` e `referencias/suno/capturas/captura_90` a `_93`.
+- **[TESTADO]** **O corte do LosslessCut repete 34,5 ms** (1654 amostras): o fim da parte 1 é igual, amostra por amostra, ao começo da parte 2. Juntando direto, a música ficaria 34 ms mais longa e com um soluço. O `testes/juntar_partes.py` acha a repetição exata e tira. O resultado tem 172,360 s, igual à captura dele, e o salto na junção é 20 (o típico em volta é 875). Se não achar a igualdade exata, ele para com erro. Regra: **música em partes sempre passa pelo `juntar_partes.py`**.
+- **[TESTADO]** **Sem stems, o alinhamento funcionou na música inteira.** O Whisper large-v3-turbo reconheceu 237 de 246 palavras (96%). Três ajustes no `analisar_musica.py`:
+  - sem a letra como dica e sem condicionar no trecho anterior. Com a dica, ele pulava o último refrão;
+  - "meia-noite" é contada como duas palavras;
+  - a 1ª palavra de cada linha vinha esticada para trás (até 1,7 s). Agora o início vai para o ataque mais forte da voz dentro dela. Depois disso, os inícios de linha ficaram a 2 ms (mediana) do ataque da voz.
+- **[TESTADO]** O andamento saiu **145 BPM** (dobrado, porque o violão marca as colcheias). O certo é **72,5**: as linhas caem uma por compasso, a cada 3,3 s. A opção nova `--bpm 60-100` limita a busca. Regra: em balada, use `--bpm`.
+- **[TESTADO]** O Suno cantou a letra como estava, com uma repetição a mais de "Ainda é esse número?" no fim (`musicas/ep01/letra_cantada.txt`). Também não cantou a palavra "Bridge": `[Bridge]` funciona.
+- **[DECIDIDO]** A música começa aos 0:04 do vídeo. Antes dela, em silêncio, aparece a conversa de um ano atrás ("vc vem hoje? 🎂" / "acho melhor não" / "desculpa" / "tá."), e ele escreve e apaga "nem sei se ainda é esse número". Os 15 s de introdução de violão ficam com "faz um ano hoje", escrito e apagado.
+- **[DECIDIDO]** No modo B, o que a letra diz que ele escreve, ele escreve na tela, **na palavra cantada**: "oi", "lembra da gente?", "parabéns", "feliz aniversário". Onde a letra não diz o que ele escreve, a tela mostra o que a letra esconde ("eu sei que é tarde", "eu ainda penso em vc"). As ações dela (online, digitando, sair, ler) nunca repetem a letra. O relógio vira 00:00 em "meia-noite" e anda até 00:05 no fim. A tabela completa está em `episodios/ep01/ROTEIRO.md`.
+- **[TESTADO]** **Motor:**
+  - eventos `relogio` (o relógio do celular pode pular) e `rascunho` (texto escrito e apagado sem mandar);
+  - o campo de texto conta por caractere de verdade, para nunca desenhar meio emoji;
+  - `motor/partitura.js`: as âncoras `P.w(linha, palavra)`, `P.l`, `P.b` e `P.musica`. Âncora que não existe é erro;
+  - `testes/conferir_leitura.js` (14 caracteres por segundo + 0,8 s): pegou um rascunho 0,03 s curto, que foi encurtado;
+  - `testes/tabela_roteiro.js`.
+
+  O protótipo continua saindo idêntico byte a byte.
+- **[TESTADO]** **ep01 v1:** 3:23, 1080p30, 33,5 MB, render em 158 s.
+  - Som medido no mp4: −14,0 LUFS e pico real −1,7 dBTP, com ganho fixo de +2,0 dB e limitador a 192 kHz;
+  - a música está 4 ms atrás do original, igual no começo, no meio e no fim (sem deriva);
+  - quadros conferidos nos momentos de sincronia, inclusive tirados do próprio mp4;
+  - uma falha corrigida no caminho: a energia do fundo lia além do fim do mapa da música, e o render parava aos 170 s.
+
+  Entrega em `entregas/ep01/`, com a cópia de 720p e a conferência.
+- **[PENDENTE, dono]** Assistir no celular, com som, e dar o retorno. Thumbnails, títulos e publicação só depois do vídeo aprovado (regra do Cobaia).
