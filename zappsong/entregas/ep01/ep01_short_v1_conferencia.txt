@@ -1,0 +1,9 @@
+ZappSong · ep01 "Ainda é esse número?" · Short v1 · conferência do arquivo exportado (25/11/2026)
+
+arquivo: ep01_short_v1.mp4 · 1080x1920 (vertical) · 30 qps · H.264 CRF 18 · AAC 320k · 41.00 s · 4.0 MB
+trecho: 28,0 s a 69,0 s da música (0:34,6 a 1:15,6 do vídeo longo); o que mostra: ele escreve e apaga até "E eu ainda sou um pouco seu"; para antes de enviar e de ela responder
+som (medido no mp4): -14,0 LUFS · pico real -2,0 dBTP · fade de entrada de 0,25 s e de saída de 1,2 s
+imagem: nenhum quadro preto (blackdetect); nenhuma imagem parada por mais de 6 s
+cartela final: "Vídeo completo no canal" nos últimos 3 s
+longos: quadros 30, 90 e 150 s de ep01, ep02 e ep03 iguais bit a bit aos de antes da mudança (sha256)
+sem legenda queimada além da própria conversa; música do dono, mesma sincronia do vídeo longo
