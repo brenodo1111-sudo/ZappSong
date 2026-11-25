@@ -8,7 +8,7 @@
 
 - **O canal é o `@zappsong` antigo dele**, reutilizado. Não crie nem proponha outro canal.
 - **Os vídeos antigos estão privados e ficam preservados.** Nunca sugira apagar.
-- **Shorts ficam para o futuro.** Produza só os vídeos principais (16:9) até o dono pedir Shorts.
+- **Shorts:** o dono pediu em 25/11/2026 um Short por episódio (ep01 a ep03), vertical, depois do vídeo longo (sexta, 18h). Pacote em `zappsong/shorts/PUBLICACAO.md`. Fora esses, produza os vídeos principais (16:9).
 - **Antologia: personagens diferentes a cada vídeo, sem casal fixo** ("diferentes mesmo e nao casal"). Nunca proponha dupla fixa nem temporada com o mesmo casal.
 - **As decisões de criação são da Kiro** ("quem vai decidir e vc"): rostos, nomes, histórias, logo. Gastos, publicação e contas continuam com o dono.
 - **Rostos:** cada rosto de IA é um personagem de **um** episódio e não volta em outro papel. De um episódio para o seguinte, mudam pelo menos dois traços. As fotos do dono estão autorizadas, mas como um personagem qualquer, não fixo. Registro e receita: `zappsong/referencias/personagens/README.md`. Os rostos usados e os nomes ficam na tabela de lá, e os nomes nunca se repetem.

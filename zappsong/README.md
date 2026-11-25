@@ -7,7 +7,7 @@ Canal do YouTube que une músicas originais (criadas pelo dono no Suno) e histó
 **Decisões permanentes do dono:**
 - o canal é o `@zappsong` antigo, reutilizado;
 - os vídeos antigos ficam privados, sem apagar;
-- Shorts ficam para o futuro;
+- Shorts: um por episódio (ep01 a ep03), depois do vídeo longo; pacote em `shorts/PUBLICACAO.md`;
 - as músicas são feitas por ele, à mão, no Suno pago;
 - antologia: personagens diferentes a cada vídeo, sem casal fixo;
 - as decisões de criação são da Kiro (rostos, nomes, histórias, logo N com a nota musical).
@@ -23,7 +23,8 @@ O detalhe está em `DECISOES.md`.
 | `testes/conferir_leitura.js` | tempo de leitura das mensagens e dos rascunhos, rascunhos sobrepostos, relógio |
 | `testes/tabela_roteiro.js` | a tabela "o que acontece em cada palavra" de um episódio |
 | `motor/partitura.js` | as âncoras na música: palavra cantada, linha, batida |
-| `entregas/<ep>/` | os vídeos entregues (1080p e 720p) e a conferência |
+| `entregas/<ep>/` | os vídeos entregues (1080p e 720p), os Shorts verticais (`<ep>_short_v1.mp4`) e a conferência |
+| `shorts/` | `PUBLICACAO.md`: pacote e calendário de publicação dos Shorts. As janelas de corte estão em `episodios/shorts.json` e o motor vertical em `motor/vertical.js` (`node motor/render.js <ep> --vertical --versao short_v1`) |
 | `canal/` | identidade do canal (`gerar.js`, `CANAL.md`), thumbnails por episódio (`thumbs_ep01.js`) e prévias. `propostas.js` faz as pranchas antigas de logo e paleta |
 | `propostas/` | o que foi gerado para o dono avaliar |
 | `referencias/personagens/` | os rostos de IA (`rostos/H01`, `M01`, `M02`…), as regras do elenco e os nomes já usados |

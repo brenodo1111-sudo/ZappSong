@@ -30,6 +30,10 @@ O primeiro sai na quarta, 25/11, às 20h, como o dono já programou. Os seguinte
 - **quando o Studio tiver dados:** depois de uns 6 episódios, olhar em Analytics → Público → "Quando seus espectadores estão no YouTube" e ajustar o dia e a hora pelo nosso público;
 - **para dois vídeos por semana:** só se, no começo de janeiro, a retenção e a taxa de cliques estiverem boas e a produção semanal estiver tranquila. O segundo dia seria o domingo às 20h.
 
+## Shorts (27/11/2026)
+
+Um Short por episódio, **dois dias depois do vídeo longo, sexta, às 18h** (27/11, 04/12 e 11/12). O calendário completo e os textos estão em `shorts/PUBLICACAO.md`.
+
 ## O ritmo de cada semana
 
 | Dia | Quem | O quê |

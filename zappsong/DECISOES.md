@@ -306,3 +306,15 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[DECIDIDO]** **Tela final** com "Inscrever-se" e a playlist. Depois de publicar, a tela final do ep02 passa a apontar para o ep03, e a corrente fica ep01 → ep02 → ep03 → playlist.
 - **[PENDENTE, dono]** Programar o ep03 para quarta, 09/12, às 20h, com o `episodios/ep03/PUBLICACAO.md`.
 - **[PENDENTE, Kiro]** Ficha do ep04 (16/12). Usar os números do ep01 assim que o dono mandar.
+
+## 25/11/2026 · Shorts dos ep01, ep02 e ep03
+
+- **[DONO]** Aprovou a proposta: um Short por episódio, com o trecho mais forte da música (30 a 50 s), vertical 1080×1920, com o mesmo roteiro e a mesma sincronia, terminando antes do desfecho para levar ao vídeo completo. Pediu também as datas dos Shorts. Trabalho na branch `zappsong-shorts`, criada de `origin/zappsong-diagnostico`.
+- **[DECIDIDO]** **Como foi feito:** `node motor/render.js <ep> --vertical --versao short_v1` (`motor/vertical.js`). A coluna do celular ocupa a tela (fora das zonas do app: topo e base), o "tocando agora" fica embaixo e, nos últimos 3 s, entra a cartela "Vídeo completo no canal". O áudio é cortado do master do longo, com fade de entrada de 0,25 s e de saída de 1,2 s, e o ganho é refeito para −14 LUFS no trecho. Sem a flag, o render dos longos é o mesmo de antes. Nos episódios só foram acrescentados `conversa` e `energia` ao `module.exports`.
+- **[DECIDIDO]** **Trechos** (`episodios/shorts.json`, tempos de música):
+  - **ep01**, 28,0 a 69,0 s (41,0 s): de "Escrevo oi, apago o oi" até o fim do 1º refrão. O gancho é ele escrever e apagar, e a frase mais forte é "E eu ainda sou um pouco seu". Para antes do envio e da resposta dela;
+  - **ep02**, 16,8 a 50,5 s (33,7 s): de "Você me liga pra contar das outras" até o fim do 1º "Vai de azul". Tem o "azul ou preta?" e o áudio dela começando. Para antes do "eu te amo";
+  - **ep03**, 33,4 a 74,0 s (40,6 s): da caixa do correio ao 1º refrão. Tem o "ok.", o "e o paçoca?" e o "fica". Para antes do moletom, do "e você?" e do "cuido.".
+- **[TESTADO]** Medido nos mp4: os três em 1080×1920, 30 qps; ep01 41,0 s, ep02 33,7 s, ep03 40,6 s; −14,0 LUFS nos três; pico real −2,0, −2,4 e −1,9 dBTP; nenhum quadro preto e nenhuma imagem parada por mais de 6 s. Os quadros de 30, 90 e 150 s dos três longos ficaram iguais bit a bit (sha256) antes e depois da mudança, e `entregas/ep01/ep01_v3.mp4`, `ep02_v2.mp4`, `ep03_v1.mp4` e o protótipo não foram tocados.
+- **[DECIDIDO]** **Datas** (horário de Brasília): Short do ep01 na sexta, 27/11, do ep02 na sexta, 04/12 e do ep03 na sexta, 11/12, sempre às 18h, dois dias depois de cada longo (25/11, 02/12 e 09/12, às 20h). Títulos, descrições, tags e comentários fixados em `shorts/PUBLICACAO.md`: sem "fake", sem citar o Suno, "Uso de IA" = Sim.
+- **[PENDENTE, dono]** Assistir aos Shorts, programar nas datas acima e colar o link do vídeo longo no comentário fixado depois de publicar.
