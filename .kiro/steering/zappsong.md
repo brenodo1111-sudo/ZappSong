@@ -7,7 +7,7 @@
 ## Decisões permanentes do dono (24/11/2026), não pergunte de novo
 
 - **O canal é o `@zappsong` antigo dele**, reutilizado. Não crie nem proponha outro canal.
-- **Os vídeos antigos estão privados e ficam preservados.** Nunca sugira apagar.
+- **Os vídeos antigos foram apagados pelo próprio dono em 26/11/2026** (ficaram privados de 21/11 a 26/11). O que sobrou deles está em `zappsong/PESQUISA.md` §1, `zappsong/propostas/canal_antigo_thumbs.jpg` e `zappsong/ANALYTICS.md`.
 - **Shorts ficam para o futuro.** Produza só os vídeos principais (16:9) até o dono pedir Shorts.
 - **Antologia: personagens diferentes a cada vídeo, sem casal fixo** ("diferentes mesmo e nao casal"). Nunca proponha dupla fixa nem temporada com o mesmo casal.
 - **As decisões de criação são da Kiro** ("quem vai decidir e vc"): rostos, nomes, histórias, logo. Gastos, publicação e contas continuam com o dono.
@@ -45,6 +45,15 @@
 - **Nas thumbnails, as mensagens aparecem na mesma ordem do vídeo** (nada de juntar mensagens que não vêm uma depois da outra).
 - **Entregue só o vídeo em 1080p.** O dono assiste no PC, e a cópia em 720p não é usada (25/11/2026). Faça a 720p só se ele pedir.
 - Nos textos públicos (títulos, descrição do canal e dos vídeos) não use "fake", "falso" nem "fictício", e não cite o Suno (o plano pago não exige crédito). O aviso de IA vai só no campo "Uso de IA" do envio.
+
+## Como ler o Analytics (27/11/2026, detalhe em `zappsong/ANALYTICS.md`)
+
+- **Não julgue um episódio antes de 28 dias publicado e de umas 500 impressões.** Com menos, o CTR não diz nada: 7 cliques em 38 impressões dão um intervalo de 9% a 33%. Não julgue o formato antes da revisão de uns 6 episódios (`PLANEJAMENTO.md`).
+- **Não proponha privatizar, apagar nem trocar a miniatura de um vídeo em avaliação** antes desse prazo. Quem decide é o dono.
+- Separe sempre fato, conta, hipótese e limite. Compare com o mesmo filtro (aba Vídeos) e a mesma janela (28 dias), leia o CTR por origem e dê o intervalo quando o número for pequeno.
+- Janelas de 7, 28, 90 e 365 dias se sobrepõem: subtraia uma da outra antes de falar em subida ou queda.
+- Um pico vindo da "Página do canal" num dia em que o dono mexeu no canal é, provavelmente, o dono. Pergunte antes de chamar de público.
+- No export, o "Total" inclui conteúdo apagado, e as linhas não. Não atribua o total à única linha que sobrou.
 
 - As regras gerais valem aqui também (`.kiro/steering/canal-cobaia.md`):
   - português simples;

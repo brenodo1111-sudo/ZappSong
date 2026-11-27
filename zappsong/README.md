@@ -2,11 +2,11 @@
 
 Canal do YouTube que une músicas originais (criadas pelo dono no Suno) e histórias contadas por conversas de mensagens realistas, sincronizadas com a música.
 
-**Estado (25/11/2026): ep01 sai hoje, 20h. ep02 (02/12) e ep03 (09/12) prontos para programar. Próximo: ep04. Um vídeo por semana, às quartas, 20h ([`PLANEJAMENTO.md`](PLANEJAMENTO.md)). Links em [`BAIXAR.md`](BAIXAR.md).** Comece por [`DIAGNOSTICO.md`](DIAGNOSTICO.md), depois [`PROPOSTA.md`](PROPOSTA.md). A pesquisa está em [`PESQUISA.md`](PESQUISA.md), e o diário de decisões em [`DECISOES.md`](DECISOES.md).
+**Estado (27/11/2026): ep01 publicado em 25/11, 20h. Análise do Analytics em [`ANALYTICS.md`](ANALYTICS.md). ep02 (02/12) e ep03 (09/12) prontos para programar. Próximo: ep04. Um vídeo por semana, às quartas, 20h ([`PLANEJAMENTO.md`](PLANEJAMENTO.md)). Links em [`BAIXAR.md`](BAIXAR.md).** Comece por [`DIAGNOSTICO.md`](DIAGNOSTICO.md), depois [`PROPOSTA.md`](PROPOSTA.md). A pesquisa está em [`PESQUISA.md`](PESQUISA.md), e o diário de decisões em [`DECISOES.md`](DECISOES.md).
 
 **Decisões permanentes do dono:**
 - o canal é o `@zappsong` antigo, reutilizado;
-- os vídeos antigos ficam privados, sem apagar;
+- os vídeos antigos foram apagados pelo dono em 26/11/2026 (antes ficavam privados). O registro deles está em `PESQUISA.md` §1;
 - Shorts ficam para o futuro;
 - as músicas são feitas por ele, à mão, no Suno pago;
 - antologia: personagens diferentes a cada vídeo, sem casal fixo;
@@ -29,6 +29,7 @@ O detalhe está em `DECISOES.md`.
 | `referencias/personagens/` | os rostos de IA (`rostos/H01`, `M01`, `M02`…), as regras do elenco e os nomes já usados |
 | `musicas/<ep>/FICHA.md` | a ficha do Suno de cada música: letra, estilos, configurações e registro |
 | `referencias/suno/` | `SUNO.md` (o guia dos controles da conta do dono) e as 89 `capturas/` |
+| `analytics/<data>/` | exports e prints do YouTube Studio que o dono mandou. A leitura está em `ANALYTICS.md` |
 | `assets/fontes/` | Inter, Sora e Noto Color Emoji (todas OFL, com as licenças) |
 
 ```bash

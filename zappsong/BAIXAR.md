@@ -1,5 +1,9 @@
 # ZappSong · o que baixar e ver
 
+## Leitura: o que o Analytics mostra (27/11)
+
+[ANALYTICS.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/ANALYTICS.md): fatos, hipóteses, limites e conclusões sobre os vídeos antigos e o ep01.
+
 ## Agora: o episódio 3 para publicar (quarta, 09/12, às 20h)
 
 **O vídeo que vai para o YouTube:** [ep03_v1.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep03/ep03_v1.mp4) (1080p, 41 MB, um arquivo só)

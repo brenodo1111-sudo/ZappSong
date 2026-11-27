@@ -306,3 +306,18 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[DECIDIDO]** **Tela final** com "Inscrever-se" e a playlist. Depois de publicar, a tela final do ep02 passa a apontar para o ep03, e a corrente fica ep01 → ep02 → ep03 → playlist.
 - **[PENDENTE, dono]** Programar o ep03 para quarta, 09/12, às 20h, com o `episodios/ep03/PUBLICACAO.md`.
 - **[PENDENTE, Kiro]** Ficha do ep04 (16/12). Usar os números do ep01 assim que o dono mandar.
+
+## 27/11/2026 · Analytics do canal antigo e do ep01
+
+- **[DONO]** Contou a linha do tempo: os 3 vídeos antigos foram feitos num dia só e agendados com os Shorts, e depois o canal ficou abandonado. Em **21/11** ele deixou tudo privado, em **25/11** publicou o ep01, em **26/11 apagou de vez o conteúdo antigo** e em **27/11** viu um movimento no histórico. Pediu uma análise imparcial, sem mudar a estratégia. Mandou o export de 7 dias e 4 prints (106 a 109).
+- **[FATO]** **Os vídeos antigos não existem mais.** Isso substitui o "nunca apagar" de 24/11, e a regra do steering foi atualizada para dizer o que aconteceu.
+- **[FATO]** Material guardado em `analytics/2026-11-27/`. Os 3 CSVs são o export de **7 dias** (sem série diária). Os de 365, 90 e 28 dias não chegaram.
+- **[TESTADO]** A leitura completa está em `ANALYTICS.md`. O principal:
+  - o painel e o modo avançado batem, e a diferença é o filtro (Vídeos × todo o conteúdo);
+  - "ligado ao ep01" é o total com o conteúdo apagado, mais a única linha que sobrou. O ep01 tem 1 visualização e 0 impressões;
+  - o total de 365 dias (1.197) é a soma das visualizações públicas antigas (1.196) mais a 1 do ep01, e 92% veio dos Shorts. Em 28 dias, os Shorts fizeram 3 visualizações;
+  - **11 das 19 visualizações dos 28 dias caíram em 21/11, o dia da privatização**, 9 delas pela página do canal e com 2:56 de média;
+  - fora esse dia, houve cerca de 1 visualização a cada 3 dias, quase só pela pesquisa e curta (0:45). A página inicial e os sugeridos deram 4 impressões em 28 dias.
+- **[HIPÓTESE]** O pico de 21/11 foi a visita do próprio dono (falta ele confirmar). Os dados não mostram um vídeo antigo encontrando público. Mostram também que ainda não havia dado para julgar o formato.
+- **[DECIDIDO]** Nada muda na estratégia, na identidade, no calendário, na estrutura nem na produção. Entraram no steering regras de leitura: não julgar um episódio antes de 28 dias e de umas 500 impressões, e não propor privatizar ou apagar um vídeo em avaliação.
+- **[PENDENTE, dono]** Responder as 3 perguntas do fim de `ANALYTICS.md`. A primeira é se ele assistiu aos vídeos antigos em 21/11.
