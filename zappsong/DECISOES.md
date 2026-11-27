@@ -330,3 +330,39 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[DECIDIDO]** **A primeira música alegre:** pop animado com guitarra limpa, baixo saltado e palmas, 104 BPM pedido. As três primeiras saíram mais lentas que o pedido, então o estilo diz "upbeat" e "slow ballad" e "sad" entram em Excluir estilos. A ficha está em `musicas/ep04/`.
 - **[DECIDIDO]** Elenco: Carol segura o celular (sem rosto), e Gabriel é o contato, com o rosto **H03** (receita em `referencias/personagens/README.md`). Mudam a pele, o cabelo, a barba e a idade em relação ao Diego.
 - **[PENDENTE, dono]** Gerar a música, baixar só a escolhida, gerar o rosto H03 e mandar tudo na `zappsong-proposta`.
+
+## 27/11/2026 · ep04 v1
+
+- **[DONO]** Mandou a música (2:34, em duas partes, com o print do corte) e 2 fotos do Gabriel. "te enviei, pode começar". Desta vez os arquivos vieram na `zappsong-diagnostico`.
+- **[TESTADO]** `juntar_partes.py`: o corte repetiu 2668 amostras (55,6 ms), que foram tiradas. O resultado tem 154,400 s, igual ao print.
+- **[TESTADO]** **A música saiu alegre, como a ficha pedia.**
+  - **Andamento:** 106 BPM, conferido contra as outras candidatas. 53 BPM marcou mais (2,40 contra 2,06), mas é a metade: as linhas cabem uma por compasso a 106, cantadas a umas 4,5 sílabas por segundo, e 212 (1,66) são as colcheias.
+  - **Sem introdução:** a voz entra aos 0,7 s.
+  - **Letra:** cantada igual à ficha. O "kkk" saiu "cacacá".
+- **[TESTADO]** O Whisper não achou o "Um, dois, três", que é a âncora principal do vídeo.
+  - Uma 2ª passada só no trecho achou "Um" em 80,40, "dois" em 81,06 e "três" em 82,76 s. Esses tempos caem em cima das batidas 80,49, 81,06 e 82,76.
+  - Os 7 tempos foram gravados no `musica.json`, marcados com a fonte. O resultado é 339 de 340 palavras com tempo.
+- **[TESTADO]** O H03 (Gabriel) é a mesma pessoa nas 2 fotos e é bem diferente do Diego. A foto de frente virou o perfil (`episodios/ep04/gabriel_perfil.jpg`).
+- **[DECIDIDO]** **Sem a subida de 1,2 s:**
+  - a exceção do ep01 e do ep03 comeria a primeira palavra, porque a voz entra aos 0,7 s;
+  - a música nasce no instante em que a Carol apaga o primeiro "chegou bem?", aos 0:07,9;
+  - leva só um anti-estalo de 50 ms.
+- **[DECIDIDO]** **Modo B, como na ficha:**
+  - "adorei hoje", "foi legal" e "kkk" aparecem e somem na palavra cantada;
+  - no 1º refrão ela escreve "o guarda-chuva tá comigo, se quiser buscar" e apaga em "a desculpa";
+  - o "digitando…" dele aparece e some em "Digitando, parou, voltou de novo";
+  - o relógio vira o minuto em "quarenta segundos";
+  - **no "três", os dois mandam "chegou bem?"**;
+  - na ponte, "vc me deixou NA PORTA" cai em "porta";
+  - no último refrão ela manda "adorei hoje" e a frase do título;
+  - no fim vem "não leva.".
+- **[TESTADO]** O `conferir_leitura` pegou 6 erros na primeira versão e todos foram corrigidos:
+  - dois rascunhos encostados;
+  - mensagens dele trocadas cedo demais;
+  - o "adorei hoje" completo só 0,5 s;
+  - duas mensagens dela com pouco tempo no campo.
+
+  O maior trecho sem nada novo na conversa tem 9,4 s.
+- **[DECIDIDO]** **Motor:** o cartão "tocando agora" ganhou a opção `largura`, porque o título deste episódio passava da borda. O padrão continua 400, então o ep01, o ep02 e o ep03 não mudam, e o protótipo continua idêntico byte a byte (`99eab352…`).
+- **[TESTADO]** **ep04 v1:** 3:03,5, render em 140 s, −14,0 LUFS, pico real −1,9 dBTP, a música 4 ms atrás do original e sem deriva, nenhum quadro preto e nenhuma imagem parada por mais de 6 s. Só o 1080p. A entrega está em `entregas/ep04/`, com as legendas da letra (52 linhas).
+- **[PENDENTE, dono]** Assistir. As thumbnails e o pacote de publicação vêm depois da aprovação.

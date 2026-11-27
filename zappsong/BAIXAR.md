@@ -1,16 +1,15 @@
 # ZappSong · o que baixar e ver
 
-## Agora: a música do episódio 4 (sai quarta, 16/12, às 20h)
+## Agora: o episódio 4 para assistir (sai quarta, 16/12, às 20h)
 
-**Comece por aqui:** [1_LEIA_PRIMEIRO.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep04/1_LEIA_PRIMEIRO.txt) (o passo a passo no Suno)
+**O vídeo:** [ep04_v1.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep04/ep04_v1.mp4) (1080p, 32 MB, 3:03)
 
 | O quê | Link |
 |---|---|
-| Letra (cole em "Letra da música") | [2_letra.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep04/2_letra.txt) |
-| Estilos (cole em "Estilos") | [3_estilos.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep04/3_estilos.txt) |
-| Excluir estilos | [4_excluir_estilos.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep04/4_excluir_estilos.txt) |
-| Rosto do Gabriel (receita "H03 · Gabriel") | [personagens/README.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/referencias/personagens/README.md#h03--gabriel-ep04) |
-| A história e o porquê | [IDEIAS.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep04/IDEIAS.md) |
+| O que acontece em cada palavra da música | [ROTEIRO.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep04/ROTEIRO.md) |
+| A conferência do arquivo | [ep04_v1_conferencia.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/entregas/ep04/ep04_v1_conferencia.txt) |
+
+As thumbnails e o pacote de publicação vêm depois da sua aprovação.
 
 ## O episódio 3 para publicar (quarta, 09/12, às 20h)
 

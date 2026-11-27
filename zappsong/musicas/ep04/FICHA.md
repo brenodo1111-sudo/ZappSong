@@ -33,8 +33,8 @@ As mesmas dos outros episódios: v6 Pro, Avançado, Auto, Modo máximo e Persona
 
 | Campo | Valor |
 |---|---|
-| data da geração | |
-| versão escolhida | |
-| download | |
-| duração, BPM e seções medidos | |
-| letra cantada | |
+| data da geração | 27/11/2026, 20:01 UTC (gravado no WAV) |
+| versão escolhida | id `582a0683-8fc4-4d30-8ee7-1ae72f84d9d5`, 2:34 |
+| download | WAV, em duas partes cortadas em 1:24,083 (`captura_corte_losslesscut.png`) |
+| duração, BPM e seções medidos | 2:34,400 · 106 BPM (conferido contra 53 e 212) · sem introdução: a voz entra aos 0,7 s · voz até 2:27 · 6 s de instrumental no fim |
+| letra cantada | igual à ficha. O "kkk" é cantado "cacacá". Sete palavras (o "kkk", "quarenta", "três", "enviar" e o "Um, dois, três") só foram achadas numa 2ª passada do Whisper no trecho, e os tempos estão no `musica.json` |

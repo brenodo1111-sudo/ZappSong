@@ -1,0 +1,11 @@
+ZappSong · ep04 "O guarda-chuva tá comigo" · v1 · conferência do arquivo exportado (27/11/2026)
+
+arquivo: ep04_v1.mp4 · 1920x1080 · 30 qps · H.264 CRF 18 · AAC 320k · 3:03,50 · 31,7 MB
+som (medido no mp4): -14,0 LUFS · pico real -1,9 dBTP · música 4 ms atrás do original aos 0:18, 1:23 e 2:28 (sem deriva)
+imagem: nenhum quadro preto; nenhuma imagem parada por mais de 6 s; maior trecho sem nada novo na conversa: 9,4 s
+música: versão de 2:34 do dono (id 582a0683-8fc4-4d30-8ee7-1ae72f84d9d5), duas partes juntadas por testes/juntar_partes.py
+  (2668 amostras = 55,6 ms repetidas no corte tiradas; resultado 154,400 s, igual ao print do LosslessCut)
+  106 BPM (conferido contra 53 e 212); voz de 0,7 s a 147 s; 339 de 340 palavras com tempo
+  ("kkk", "quarenta", "três", "enviar" e "Um, dois, três" numa 2ª passada do Whisper só no trecho)
+leitura: conferir_leitura ep04: 20 ok · 0 aviso(s) · 0 erro(s)
+protótipo: idêntico byte a byte (SHA-256 99eab352d07eb690…)
