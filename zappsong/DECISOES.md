@@ -385,3 +385,5 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[DECIDIDO]** **Tela final** de 2:56,3 a 3:03,5, com "Inscrever-se" e a playlist. Depois de publicar, a tela final do ep03 troca a playlist pelo ep04, e a corrente fica ep01 → ep02 → ep03 → ep04 → playlist.
 - **[PENDENTE, dono]** Programar o ep04 para quarta, 16/12, às 20h, com o `episodios/ep04/PUBLICACAO.md`.
 - **[PENDENTE, Kiro]** Ficha do ep05, o especial de Natal (23/12): mãe e filho, "Já jantou?".
+
+- **[DONO]** "nos proximo quero que mande alem dos trem que vc me mando isso ai viu tmb". **Regra nova (steering):** no pacote de publicação, a descrição inteira vai colada na resposta do chat, além dos links.
