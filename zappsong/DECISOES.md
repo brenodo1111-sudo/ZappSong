@@ -366,3 +366,22 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[DECIDIDO]** **Motor:** o cartão "tocando agora" ganhou a opção `largura`, porque o título deste episódio passava da borda. O padrão continua 400, então o ep01, o ep02 e o ep03 não mudam, e o protótipo continua idêntico byte a byte (`99eab352…`).
 - **[TESTADO]** **ep04 v1:** 3:03,5, render em 140 s, −14,0 LUFS, pico real −1,9 dBTP, a música 4 ms atrás do original e sem deriva, nenhum quadro preto e nenhuma imagem parada por mais de 6 s. Só o 1080p. A entrega está em `entregas/ep04/`, com as legendas da letra (52 linhas).
 - **[PENDENTE, dono]** Assistir. As thumbnails e o pacote de publicação vêm depois da aprovação.
+
+## 27/11/2026 · ep04 aprovado e pacote de publicação
+
+- **[DONO]** "ta aprovado".
+- **[DECIDIDO]** **Thumbnails do ep04** (`canal/thumbs_ep04.js`), no formato aprovado:
+  - **A**: os dois "chegou bem?" no mesmo minuto e o "kkkkkkkk" dele;
+  - **B**: "MANDO PRIMEIRO?" e ela escrevendo "adorei hoje";
+  - **C**: o Gabriel rindo, "vc me deixou NA PORTA" e "cheguei, aliás. ensopado".
+
+  As mensagens seguem a ordem do vídeo, e o "não leva." ficou de fora porque é o final. Na primeira versão da C, a mensagem dele estava partida em dois balões, que no vídeo é um só; foi corrigido. As thumbnails do ep01 ao ep03 não mudaram.
+- **[DECIDIDO]** **Títulos:**
+  1. "O guarda-chuva tá comigo (depois do primeiro encontro)" (54);
+  2. "Ela apagou "adorei hoje" duas vezes antes de mandar" (51);
+  3. "Ele deixou ela na porta e perguntou se ela chegou bem" (53).
+
+  O 2 trocou "Depois do primeiro encontro, quem manda mensagem primeiro?", que repetia o "PRIMEIRO?" da thumbnail B. A descrição tem a letra exata (52 linhas, conferida por script), sem citar o Suno e sem "fictício". Tags com 278 caracteres. Uso de IA = Sim, categoria Música, 52 linhas de legenda.
+- **[DECIDIDO]** **Tela final** de 2:56,3 a 3:03,5, com "Inscrever-se" e a playlist. Depois de publicar, a tela final do ep03 troca a playlist pelo ep04, e a corrente fica ep01 → ep02 → ep03 → ep04 → playlist.
+- **[PENDENTE, dono]** Programar o ep04 para quarta, 16/12, às 20h, com o `episodios/ep04/PUBLICACAO.md`.
+- **[PENDENTE, Kiro]** Ficha do ep05, o especial de Natal (23/12): mãe e filho, "Já jantou?".

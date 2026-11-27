@@ -1,15 +1,16 @@
 # ZappSong · o que baixar e ver
 
-## Agora: o episódio 4 para assistir (sai quarta, 16/12, às 20h)
+## Agora: o episódio 4 para publicar (quarta, 16/12, às 20h)
 
-**O vídeo:** [ep04_v1.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep04/ep04_v1.mp4) (1080p, 32 MB, 3:03)
+**O vídeo que vai para o YouTube:** [ep04_v1.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep04/ep04_v1.mp4) (1080p, 32 MB, um arquivo só)
 
 | O quê | Link |
 |---|---|
-| O que acontece em cada palavra da música | [ROTEIRO.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep04/ROTEIRO.md) |
-| A conferência do arquivo | [ep04_v1_conferencia.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/entregas/ep04/ep04_v1_conferencia.txt) |
-
-As thumbnails e o pacote de publicação vêm depois da sua aprovação.
+| **Passo a passo da publicação** (título, descrição, tags, configurações, tela final) | [PUBLICACAO.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep04/PUBLICACAO.md) |
+| Thumbnail A (a principal) | [ep04_thumb_A_3840x2160.jpg](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/ep04_thumb_A_3840x2160.jpg) |
+| Thumbnail B | [ep04_thumb_B_3840x2160.jpg](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/ep04_thumb_B_3840x2160.jpg) |
+| Thumbnail C | [ep04_thumb_C_3840x2160.jpg](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/ep04_thumb_C_3840x2160.jpg) |
+| Legendas da letra (.srt) | [ep04_legendas_letra.srt](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep04/ep04_legendas_letra.srt) |
 
 ## O episódio 3 para publicar (quarta, 09/12, às 20h)
 

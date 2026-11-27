@@ -49,7 +49,7 @@ No ep02, a ficha sai hoje (quarta, 25/11), um dia antes do normal, para dar temp
 | 25/11 | ep01 "Ainda é esse número?" | programado pelo dono |
 | 02/12 | ep02 "Escuta até o fim" | pronto; o dono programa |
 | 09/12 | ep03 "E o Paçoca?" | pronto; o dono programa |
-| 16/12 | ep04 "O guarda-chuva tá comigo" | v1 pronta para o dono assistir (27/11) |
+| 16/12 | ep04 "O guarda-chuva tá comigo" | pronto; o dono programa |
 | 23/12 | ep05, **especial de Natal** | ideia guardada: mãe e filho, "Já jantou?" (`episodios/ep03/IDEIAS.md`) |
 | 30/12 | ep06, **especial da virada** | a história se passa na meia-noite do Ano-Novo |
 
