@@ -321,3 +321,12 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[HIPÓTESE]** O pico de 21/11 foi a visita do próprio dono (falta ele confirmar). Os dados não mostram um vídeo antigo encontrando público. Mostram também que ainda não havia dado para julgar o formato.
 - **[DECIDIDO]** Nada muda na estratégia, na identidade, no calendário, na estrutura nem na produção. Entraram no steering regras de leitura: não julgar um episódio antes de 28 dias e de umas 500 impressões, e não propor privatizar ou apagar um vídeo em avaliação.
 - **[PENDENTE, dono]** Responder as 3 perguntas do fim de `ANALYTICS.md`. A primeira é se ele assistiu aos vídeos antigos em 21/11.
+
+## 27/11/2026 · ep04, a ficha do Suno
+
+- **[DONO]** "esquece tudo isso lembra so do que ta no canal agr e vamos para o video 4". O canal antigo e a análise dele saem das decisões (regra no steering). O `ANALYTICS.md` fica guardado, sem uso.
+- **[DECIDIDO]** **ep04 = "O guarda-chuva tá comigo"**: o primeiro encontro, modo B (a música é o que a Carol pensa), voz feminina e o primeiro final feliz e engraçado do canal. Às 18h52, depois de um temporal, ela não sabe se manda mensagem primeiro, e os dois mandam "chegou bem?" no mesmo segundo. A tabela do que muda e o porquê estão em `episodios/ep04/IDEIAS.md`.
+- **[TESTADO]** **"Chegou bem?" foi descartado como nome:** já existe uma música com esse nome e o mesmo tema (Davi Shamá). Não achei nenhuma música chamada "O guarda-chuva tá comigo".
+- **[DECIDIDO]** **A primeira música alegre:** pop animado com guitarra limpa, baixo saltado e palmas, 104 BPM pedido. As três primeiras saíram mais lentas que o pedido, então o estilo diz "upbeat" e "slow ballad" e "sad" entram em Excluir estilos. A ficha está em `musicas/ep04/`.
+- **[DECIDIDO]** Elenco: Carol segura o celular (sem rosto), e Gabriel é o contato, com o rosto **H03** (receita em `referencias/personagens/README.md`). Mudam a pele, o cabelo, a barba e a idade em relação ao Diego.
+- **[PENDENTE, dono]** Gerar a música, baixar só a escolhida, gerar o rosto H03 e mandar tudo na `zappsong-proposta`.

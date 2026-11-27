@@ -33,8 +33,10 @@
 | 02 | ela | M03 (`rostos/M03/M03_01` a `_03`) | Bia (salva como "Bia 💙") | não |
 | 03 | ela | (sem rosto) | Júlia | sim |
 | 03 | ele | H02 (`rostos/H02/H02_01` a `_03`) | Diego | não |
+| 04 | ela | (sem rosto) | Carol | sim |
+| 04 | ele | H03 (a gerar, `rostos/H03/`) | Gabriel | não |
 
-Nomes já usados (não repetir): Caio, Marina, Rafa, Bia, Júlia, Diego. Também Lu (citada no ep02), seu Antônio (porteiro no ep03) e Paçoca (o cachorro do ep03). Theo e Lívia eram só do protótipo e estão livres. O canal antigo (vídeos privados) usava Caio e Lara: a Lara também fica fora.
+Nomes já usados (não repetir): Caio, Marina, Rafa, Bia, Júlia, Diego, Carol, Gabriel. Também Lu (citada no ep02), seu Antônio (porteiro no ep03) e Paçoca (o cachorro do ep03). Theo e Lívia eram só do protótipo e estão livres. O canal antigo (vídeos privados) usava Caio e Lara: a Lara também fica fora.
 
 ## Receita para gerar um rosto novo
 
@@ -72,3 +74,15 @@ Cole na ferramenta de IA:
 - **1 foto de frente,** que vira a foto de perfil. Se der, **mais 2 da mesma pessoa** (olhando pela janela do carro e com um meio sorriso), para a thumbnail.
 - **Por que esses detalhes:** o carro de dia é o lugar de onde ele canta ("Eu tô no carro com a caixa no banco"). A barba cheia, o cabelo claro e liso e a pele clara com sardas fazem ele se distinguir do Caio até na foto pequena de 76 px.
 - Envie para `rostos/H02/` (ou junto com a música, que eu organizo).
+
+## H03 · Gabriel (ep04)
+
+**Ele precisa ser bem diferente do Diego (H02),** que é o anterior. O Diego tem pele clara com sardas, cabelo castanho-claro liso, barba cheia e 31 anos, e foi fotografado no carro. No Gabriel mudam a pele, o cabelo, a barba e a idade.
+
+Cole na ferramenta de IA:
+
+> Foto de celular realista, tipo selfie, de um brasileiro fictício de 26 anos. Pele negra, marrom-escura. Cabelo crespo preto, curto, com degradê nas laterais. Rosto sem barba. Uma covinha na bochecha direita. Sorriso largo e aberto, olhando para a câmera. Camiseta verde-oliva lisa. Numa calçada de cidade no fim da tarde, luz dourada de sol baixo, prédios e árvores desfocados ao fundo. Do peito para cima, rosto no centro, formato quadrado. Não deve se parecer com nenhuma pessoa famosa.
+
+- **1 foto de frente,** que vira a foto de perfil. Se der, **mais 2 da mesma pessoa** (rindo de olho fechado e olhando para o lado), para a thumbnail.
+- **Por que esses detalhes:** o sorriso largo e a covinha são de quem acabou de ter um bom encontro. A pele negra, o cabelo crespo curto e o rosto sem barba fazem ele se distinguir do Diego até na foto pequena de 76 px.
+- Envie para `rostos/H03/` (ou junto com a música, que eu organizo).

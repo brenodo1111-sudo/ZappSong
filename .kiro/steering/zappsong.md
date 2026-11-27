@@ -46,14 +46,17 @@
 - **Entregue só o vídeo em 1080p.** O dono assiste no PC, e a cópia em 720p não é usada (25/11/2026). Faça a 720p só se ele pedir.
 - Nos textos públicos (títulos, descrição do canal e dos vídeos) não use "fake", "falso" nem "fictício", e não cite o Suno (o plano pago não exige crédito). O aviso de IA vai só no campo "Uso de IA" do envio.
 
-## Como ler o Analytics (27/11/2026, detalhe em `zappsong/ANALYTICS.md`)
+## O canal antigo ficou para trás (27/11/2026)
+
+- **O dono pediu para esquecer o canal antigo e a análise dele** ("esquece tudo isso, lembra só do que tá no canal agora"). Decida só pelo que está no canal agora (ep01 em diante) e pelo que já está pronto. Não use os vídeos antigos, os números deles nem o `ANALYTICS.md` como argumento, e não volte ao assunto.
+
+## Como ler o Analytics dos episódios novos
 
 - **Não julgue um episódio antes de 28 dias publicado e de umas 500 impressões.** Com menos, o CTR não diz nada: 7 cliques em 38 impressões dão um intervalo de 9% a 33%. Não julgue o formato antes da revisão de uns 6 episódios (`PLANEJAMENTO.md`).
 - **Não proponha privatizar, apagar nem trocar a miniatura de um vídeo em avaliação** antes desse prazo. Quem decide é o dono.
 - Separe sempre fato, conta, hipótese e limite. Compare com o mesmo filtro (aba Vídeos) e a mesma janela (28 dias), leia o CTR por origem e dê o intervalo quando o número for pequeno.
 - Janelas de 7, 28, 90 e 365 dias se sobrepõem: subtraia uma da outra antes de falar em subida ou queda.
 - Um pico vindo da "Página do canal" num dia em que o dono mexeu no canal é, provavelmente, o dono. Pergunte antes de chamar de público.
-- No export, o "Total" inclui conteúdo apagado, e as linhas não. Não atribua o total à única linha que sobrou.
 
 - As regras gerais valem aqui também (`.kiro/steering/canal-cobaia.md`):
   - português simples;
