@@ -7,6 +7,7 @@
 | O quê | Link |
 |---|---|
 | **Passo a passo da publicação** (título, descrição, tags, configurações, tela final) | [PUBLICACAO.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep04/PUBLICACAO.md) |
+| **Descrição** (para copiar) | [DESCRICAO.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep04/DESCRICAO.txt) |
 | Thumbnail A (a principal) | [ep04_thumb_A_3840x2160.jpg](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/ep04_thumb_A_3840x2160.jpg) |
 | Thumbnail B | [ep04_thumb_B_3840x2160.jpg](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/ep04_thumb_B_3840x2160.jpg) |
 | Thumbnail C | [ep04_thumb_C_3840x2160.jpg](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/ep04_thumb_C_3840x2160.jpg) |

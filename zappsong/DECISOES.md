@@ -387,3 +387,4 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[PENDENTE, Kiro]** Ficha do ep05, o especial de Natal (23/12): mãe e filho, "Já jantou?".
 
 - **[DONO]** "nos proximo quero que mande alem dos trem que vc me mando isso ai viu tmb". **Regra nova (steering):** no pacote de publicação, a descrição inteira vai colada na resposta do chat, além dos links.
+- **[DONO]** "nao chat vc entendeu errado so o link da descricao ja ta bom". A regra foi corrigida: a descrição vai num `DESCRICAO.txt` próprio, e a resposta leva só o link.

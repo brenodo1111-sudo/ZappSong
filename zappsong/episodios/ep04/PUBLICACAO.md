@@ -48,6 +48,8 @@ Os três são fiéis ao vídeo: ela apaga o "adorei hoje" no pré-refrão e no 2
 
 ## 3. Descrição
 
+Também está sozinha em [`DESCRICAO.txt`](DESCRICAO.txt), para copiar.
+
 ```text
 18h52. Ela acabou de voltar do primeiro encontro, com o guarda-chuva dele na mão. E agora, quem manda mensagem primeiro?
 
