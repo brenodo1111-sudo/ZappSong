@@ -35,6 +35,8 @@
 | 03 | ele | H02 (`rostos/H02/H02_01` a `_03`) | Diego | não |
 | 04 | ela | (sem rosto) | Carol | sim |
 | 04 | ele | H03 (`rostos/H03/H03_01` e `_02`) | Gabriel | não |
+| 05 | o filho | (sem rosto) | (sem nome: "filho", "menino") | sim |
+| 05 | a mãe | M04 (a gerar, `rostos/M04/`) | salva como "Mãe ❤️" | não |
 
 Nomes já usados (não repetir): Caio, Marina, Rafa, Bia, Júlia, Diego, Carol, Gabriel. Também Lu (citada no ep02), seu Antônio (porteiro no ep03) e Paçoca (o cachorro do ep03). Theo e Lívia eram só do protótipo e estão livres. O canal antigo (vídeos privados) usava Caio e Lara: a Lara também fica fora.
 
@@ -86,3 +88,15 @@ Cole na ferramenta de IA:
 - **1 foto de frente,** que vira a foto de perfil. Se der, **mais 2 da mesma pessoa** (rindo de olho fechado e olhando para o lado), para a thumbnail.
 - **Por que esses detalhes:** o sorriso largo e a covinha são de quem acabou de ter um bom encontro. A pele negra, o cabelo crespo curto e o rosto sem barba fazem ele se distinguir do Diego até na foto pequena de 76 px.
 - Envie para `rostos/H03/` (ou junto com a música, que eu organizo).
+
+## M04 · Mãe (ep05, especial de Natal)
+
+**Ela precisa ser bem diferente do Gabriel (H03),** que é o anterior: rapaz de 26 anos, pele negra, cabelo crespo curto, sem barba, na rua ao pôr do sol. Na mãe mudam o gênero, a idade, o cabelo, os óculos e o lugar.
+
+Cole na ferramenta de IA:
+
+> Foto de celular realista, tipo selfie, de uma brasileira fictícia de 56 anos. Pele morena clara, rosto redondo e simpático, ruguinhas nos cantos dos olhos. Cabelo castanho-escuro com fios grisalhos, na altura dos ombros, preso de lado com uma presilha. Óculos de leitura de armação vermelha fina. Brincos pequenos de pérola. Sorriso largo e carinhoso, olhando para a câmera. Blusa estampada de florzinhas, em tons de vinho. Numa cozinha de casa do interior à noite, azulejo claro e panelas desfocadas ao fundo, luz quente. Do peito para cima, rosto no centro, formato quadrado. Não deve se parecer com nenhuma pessoa famosa.
+
+- **1 foto de frente,** que vira a foto de perfil. Se der, **mais 2 da mesma pessoa** (rindo e mexendo numa panela), para a thumbnail.
+- **Por que esses detalhes:** a cozinha é de onde vem o "já jantou?" e o "guardei um prato pra vc". Os óculos vermelhos, os fios grisalhos e a blusa de florzinha fazem ela ser reconhecida como mãe até na foto pequena de 76 px.
+- Envie para `rostos/M04/` (ou junto com a música, que eu organizo).

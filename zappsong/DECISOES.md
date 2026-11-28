@@ -388,3 +388,12 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 
 - **[DONO]** "nos proximo quero que mande alem dos trem que vc me mando isso ai viu tmb". **Regra nova (steering):** no pacote de publicação, a descrição inteira vai colada na resposta do chat, além dos links.
 - **[DONO]** "nao chat vc entendeu errado so o link da descricao ja ta bom". A regra foi corrigida: a descrição vai num `DESCRICAO.txt` próprio, e a resposta leva só o link.
+
+## 27/11/2026 · ep05, especial de Natal, a ficha do Suno
+
+- **[DONO]** "agora vamos para o proximo".
+- **[DECIDIDO]** **ep05 = "Já jantou?"** (a ideia guardada desde o ep03): mãe e filho, modo C (a música é tudo o que ele não conta), voz masculina jovem, na noite de 24/12. Ele mente "já, mãe" todo dia, e a música e a tela seguem a mentira. No último refrão ele finalmente manda "não jantei, mãe. tô com saudade". Depois da música, ela responde "eu sei." e "abre a porta.": ela veio com a ceia. É a primeira história sem romance. A tabela do que muda e o porquê estão em `episodios/ep05/IDEIAS.md`.
+- **[TESTADO]** Não achei nenhuma música brasileira chamada "Já jantou?". A frase aparece, em chinês, numa letra do Jackson Wang, com outra história.
+- **[DECIDIDO]** **Som:** MPB com violão, sanfona suave e celesta, 88 BPM pedido. "forró", "sertanejo" e "piseiro" vão em Excluir estilos, para a sanfona não puxar para dança, e "children choir" e "jingle bells" evitam o Natal de propaganda. A ficha está em `musicas/ep05/`.
+- **[DECIDIDO]** Elenco: o filho segura o celular, sem rosto e sem nome. A mãe é o contato "Mãe ❤️", com o rosto **M04** (receita em `referencias/personagens/README.md`). Em relação ao Gabriel, mudam o gênero, a idade, o cabelo, os óculos e o lugar.
+- **[PENDENTE, dono]** Gerar a música, baixar só a escolhida, gerar o rosto M04 e mandar tudo.
