@@ -513,9 +513,25 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[FATO]** A música é a versão `0ed53073-6239-4f72-850c-77d750233090`, de 2:44 (pedido: 2:40–3:30). O andamento medido é 96,5 BPM (pedido 96), conferido contra 48,25 e 193. A letra saiu igual à ficha, e as 291 palavras têm tempo. 27 delas vieram da 2ª passada do Whisper, porque ele ouve "vô" como "vou".
 - **[DECIDIDO]** **`testes/juntar_partes.py`:** a janela de busca no começo da 2ª parte caiu de 10 ms para 1 ms. O corte do ep07 repetiu só 291 amostras (6,1 ms), menos que a janela antiga, e o script parava com erro. A igualdade exata de toda a sobra continua obrigatória.
 - **[TESTADO]** Com o script novo, ep01 a ep06 saem idênticos byte a byte ao script antigo.
-- **[FATO]** As fotos do H05 vieram com os nomes trocados: a de perto (a que vira foto de perfil) era a `_02`. Troquei os nomes, e agora a `H05_01.png` é a de perto. A foto de perfil é `episodios/ep07/vo_perfil.jpg`.
+- **[FATO]** As fotos do H05 vieram com os nomes trocados: a de perto (a que vira foto de perfil) era a `_02`. Troquei os nomes, e agora a `H05_01.png` é a de perto, e a `H05_02.png` é a selfie de longe, rindo, no sofá de crochê. A foto de perfil (`episodios/ep07/vo_perfil.jpg`) sai da `H05_01` (conferido pixel a pixel).
 - **[TESTADO]** **Quem canta cada linha:** medi a altura da voz linha por linha (`testes/quem_canta.py ep07`). 29 de 35 linhas saem claramente na voz pedida. Em 6 linhas dele, a medição fica no meio, provavelmente porque a voz dela entra junto no refrão. A medição não decide, e o dono confere ouvindo (os tempos estão na conferência).
 - **[DECIDIDO]** **Na tela:** ele escreve em MAIÚSCULA e sem acento, e ela digita mais rápido (9 letras por segundo, contra 7). A música começa quando ele fica online pela primeira vez (0:06,5). No instrumental, ele fica "digitando…" e ela quase pergunta "vô?". A primeira mensagem dele em letra pequena e com acento chega em "Tô com saudade, neta" (2:23,4), e ela põe um ❤ nela em "acento". Depois da música vêm "COMO VOLTA AS LETRA GRANDE" e "kkkkkkkkk VÔ", e ele volta a digitar. Tudo usa só o que a interface já tem.
 - **[TESTADO]** Na 1ª montagem, a abertura ficava 6 s parada (a conferência de imagem parada acusou de 0,5 s a 6,5 s). Agora a Duda escreve "aprendeu, vô? 😄" e apaga antes da música. O maior trecho sem nada novo caiu para 6,4 s.
 - **[TESTADO]** O mp4 tem 3:07,9, −14,0 LUFS e pico real de −1,4 dBTP. A música fica 4 ms atrás do original, sem deriva. A leitura dá 38 ok e 0 erro. O protótipo continua idêntico byte a byte. Tudo está em `entregas/ep07/ep07_v1_conferencia.txt`.
 - **[PENDENTE, dono]** Ver a v1, ouvir as 6 linhas marcadas e aprovar. Depois vem o pacote de publicação (thumbs, títulos, descrição, tags, tela final).
+
+## 29/11/2026 · ep07, pacote de publicação
+
+- **[DONO]** "ta aprovado" (a v1 do ep07).
+- **[DECIDIDO]** **Thumbnails** (`canal/thumbs_ep07.js`):
+  - A: o "O" sozinho, o "AQUI E O VO TA CHEGANDO AI" e o "tá chegando vô kkkkk";
+  - B: "VÔ NO ZAP" e a piada da carinha (😡, "TO FELIZ", "vô essa carinha é de bravo kkkkk");
+  - C: a selfie `H05_02` no sofá, com "vô eu ligo domingo, prometo" / "DOMINGO E LONGE".
+
+  As mensagens seguem a ordem do vídeo, e a virada (a primeira mensagem em letra pequena) ficou de fora.
+- **[DECIDIDO]** **Títulos:** "Aqui é o vô (a primeira mensagem do avô)" (40), "O avô ganhou um celular no Natal e só escreve em maiúscula" (58) e "A neta prometeu ligar no domingo e o avô respondeu" (50).
+- **[TESTADO]** **Descrição** em `episodios/ep07/DESCRICAO.txt`, sem hashtags e sem citar o Suno. A letra é igual à cantada (35 linhas, conferidas por script contra o `musica.json`). Ficaram de fora a linha que avisa o Suno do dueto e os nomes das partes. Tem 1794 caracteres.
+- **[DECIDIDO]** Tags com 291 caracteres. Comentário fixado: "Qual foi a primeira mensagem que seu avô ou sua avó te mandou? A do Vô Bené foi "O" 😂👴🏾".
+- **[DECIDIDO]** **Tela final** de 3:00,7 a 3:07,9, com "Inscrever-se" e a playlist. Depois de publicar, a tela final do ep06 troca a playlist pelo ep07.
+- **[PENDENTE, dono]** Programar o ep07 para quarta, 06/01/2027, às 20h, com o `episodios/ep07/PUBLICACAO.md`.
+- **[PENDENTE]** Nada planejado depois do ep07. A próxima ficha segue o §5 do `RUMO_DO_CANAL.md`: depois de um dueto engraçado à tarde, vem outra voz, outro andamento e outro horário, e o final não pode repetir o do ep06 nem o do ep07.
