@@ -1,35 +1,39 @@
 1
-00:00:00,000 --> 00:00:03,300
-♪ E guardo a fome e o medo ♪
-
-2
-00:00:06,120 --> 00:00:09,310
+00:00:00,150 --> 00:00:03,340
 ♪ Esse ano eu disse que não dava pra ir ♪
 
-3
-00:00:09,360 --> 00:00:12,890
+2
+00:00:03,390 --> 00:00:06,920
 ♪ Que era muito trabalho, que ficava pra depois ♪
 
-4
-00:00:12,940 --> 00:00:16,270
+3
+00:00:06,970 --> 00:00:10,300
 ♪ A verdade é que a passagem tá cara ♪
 
-5
-00:00:16,320 --> 00:00:20,180
+4
+00:00:10,350 --> 00:00:14,210
 ♪ E eu tenho vergonha de chegar sem nada ♪
 
-6
-00:00:20,230 --> 00:00:23,310
+5
+00:00:14,260 --> 00:00:17,340
 ♪ Lá a mesa é grande, aqui cabe um prato ♪
 
-7
-00:00:23,360 --> 00:00:27,050
+6
+00:00:17,390 --> 00:00:21,080
 ♪ A tia pergunta da namorada que eu não tenho ♪
 
-8
-00:00:27,100 --> 00:00:30,650
+7
+00:00:21,130 --> 00:00:24,680
 ♪ O pai finge que não liga, mas pergunta de mim ♪
 
-9
-00:00:30,700 --> 00:00:34,920
+8
+00:00:24,730 --> 00:00:28,950
 ♪ E a mãe guarda um prato no forno pra mim ♪
+
+9
+00:00:30,630 --> 00:00:32,400
+♪ Já jantou? ♪
+
+10
+00:00:32,450 --> 00:00:36,330
+♪ É o jeito dela de dizer saudade ♪
