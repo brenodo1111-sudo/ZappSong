@@ -544,3 +544,74 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[PENDENTE, dono]**
   - O comentário fixado e o "Vídeo relacionado" do Short do ep01 foram publicados?
   - Os Shorts do ep02 e do ep03 já foram enviados ou programados?
+
+## 29/11/2026 · Shorts do ep04 e do ep05 (short_v3, em loop)
+
+- **[DONO]** Pediu os Shorts do ep04 e do ep05 com o que a referência de desempenho propôs (P1, P2, T1, T2, T4 e T5), sem mudar nada dos Shorts do ep01 ao ep03 nem dos longos. Datas: ep04 na sexta, 18/12, às 18h; ep05 na **quinta, 24/12, às 18h**. Contou que o Short do ep01 ficou **sem comentário fixado** (o comentário só pode ser publicado depois que o vídeo sai).
+- **[DECIDIDO]** **Modo novo `short_v3`** (`motor/vertical.js`, `LAYOUTS.short_v3`): o mesmo layout do v2 (as mesmas zonas do app), em loop:
+  - sem o escurecimento do começo: o quadro 0 já mostra a conversa acesa, com o "tocando agora" e a logo;
+  - sem a cartela e sem escurecer no fim. O link para o longo fica no "Vídeo relacionado" e no comentário;
+  - áudio com fade de entrada de 20 ms e de saída de 150 ms (no v1 e no v2: 0,25 s e 1,2 s);
+  - a janela tem um número inteiro de compassos, para o ritmo seguir no recomeço.
+
+  O v1 e o v2 não mudaram. No ep04 e no ep05, só foram acrescentados `conversa` e `energia` ao `module.exports`, como no ep01 ao ep03.
+- **[DECIDIDO]** **As janelas** (`episodios/shorts.json`). Medi, quadro a quadro, o que muda na coluna da conversa nos dois longos inteiros e comparei todas as janelas entre frases cantadas, de 20 a 40 s, antes do desfecho. Não inventei nenhum acontecimento: o Short é o mesmo roteiro do longo.
+  - **ep04, de 21,06 a 48,23 s da música** (0:28,96 a 0:56,13 do longo), 27,2 s, 48 batidas (12 compassos):
+    - começa com ela escrevendo "obrigada pelo guarda-chuva", em "Com o celular na mão";
+    - tem o "adorei hoje" trocado por "foi legal kkk" e apagado, cada um na palavra cantada;
+    - no refrão, ela escreve devagar "o guarda-chuva tá comigo, se quiser buscar" (o M2);
+    - termina com o rascunho no campo, no fim do 2º "O guarda-chuva tá comigo";
+    - ela não manda nenhuma mensagem, então a lista é a mesma no começo e no fim.
+  - **Por que 27,2 s e não 30:** logo depois, o rascunho fica parado 7,6 s (45,5 a 53,2 s da música) e, antes, o campo fica vazio até 20,3 s. Esticar para 29,0 s dá 4 s parado. Começar em 18,6 s dá 29,2 s, mas o 1º segundo fica sem nada (contra o T4). Fiquei com o P2 e o T4, e o T5 ficou 2,8 s abaixo.
+  - **ep05, de 63,88 a 98,916 s da música** (1:13,38 a 1:48,42 do longo), 35,0 s, 10 compassos:
+    - começa com "não jantei" no campo, apagado em "E guardo a fome";
+    - tem "tá trabalhando muito?" / "bastante";
+    - tem "mãe a verdade é que", escrito devagar em "A verdade é que a passagem tá cara" e apagado em "sem nada" (o M2);
+    - termina com a tia, o pai e "guardei um prato pra vc", no fim de "E a mãe guarda um prato no forno pra mim".
+  - Os dois param antes do desfecho: no ep04, antes do "chegou bem?" dos dois, do "adorei hoje" enviado e do "não leva."; no ep05, antes de ela sumir do online, da verdade enviada e do "eu sei. abre a porta.".
+- **[TESTADO]** **Medido nos mp4** (`entregas/<ep>/<ep>_short_v3_conferencia.txt`):
+
+  | Short | duração | som | pico real | sem nada novo | maior trecho | zonas |
+  |---|---|---|---|---|---|---|
+  | ep04 | 27,17 s (815 quadros) | −14,0 LUFS | −2,0 dBTP | 9 de 28 s (32 %) | 3 s | 0 de 815 quadros |
+  | ep05 | 35,03 s (1051 quadros) | −14,0 LUFS | −2,0 dBTP | 13 de 36 s (36 %) | 3 s | 0 de 1051 quadros |
+
+  - Os dois em 1080×1920, 30 qps.
+  - Nenhum quadro preto (blackdetect: 0). O quadro 0 tem a mesma luz do resto (luma média 28,5 e 29,0).
+  - Nenhuma imagem parada por mais de 6 s (freezedetect padrão).
+  - Para comparar, na mesma medida: ep01 44 % e 7 s, ep02 71 % e 7 s, ep03 54 % e 6 s.
+- **[TESTADO]** **O loop** (último quadro × quadro 0, pixels com diferença acima de 20 de 255):
+  - **ep04:** 0,52 % da coluna da conversa e 2,52 % do quadro. A lista, o cabeçalho ("visto por último hoje às 18:52") e o relógio (18:52) são os mesmos. Mudam o campo ("o guarda-chuva tá comigo" × "obriga"), o tempo do player (0:48 × 0:21) e o fundo animado. O áudio termina no 2º tempo do compasso, 0,4 s depois de "comigo", e volta no mesmo tempo do compasso, 40 ms antes de "Com";
+  - **ep05:** 33,5 % da conversa e 21,7 % do quadro. O cabeçalho ("Mãe ❤ online") e o relógio (20:01) são os mesmos. A lista subiu com as 5 mensagens do trecho, e o campo passa de vazio para "não jantei". Toda janela do longo com ação acumula mensagens, e chegar mais perto exigiria inventar. O áudio termina 0,7 s depois de "pra mim", 0,1 s antes do compasso, e volta no "E" de "E guardo", na mesma posição do compasso.
+- **[TESTADO]** **O que não podia mudar não mudou** (sha256):
+  - os quadros 30, 90 e 150 s do ep01 ao ep05 longos, antes e depois: 15 de 15 iguais;
+  - 3 quadros de cada `short_v1` e `short_v2` do ep01 ao ep03: 18 de 18 iguais. A cadeia de áudio do v1 e do v2 gera o mesmo texto de filtro de antes;
+  - as miniaturas dos Shorts do ep01 ao ep03 e a prateleira `canal/previa/shorts_thumbs_prateleira.jpg`: iguais;
+  - as legendas dos Shorts do ep01 ao ep03, refeitas com o script novo: iguais;
+  - o `ritmo_antes_de_publicar.md` do ep02 e do ep03, refeito: igual;
+  - nenhum mp4 entregue antes foi regravado.
+- **[DECIDIDO]** **Ferramentas:**
+  - `legendas_short.py` não corta o último meio segundo no modo loop: 12 linhas no ep04 e 9 no ep05;
+  - `conferir_zonas_short.js` põe o quadro 0 e o último na folha do v3;
+  - o `ritmo_short.py` não precisou mudar, porque a coluna do v3 é a do v2.
+- **[DECIDIDO]** **Miniaturas** (`canal/thumbs_shorts.js`, conferência "ok" nas duas, olhadas também em 180×320, `canal/previa/shorts_thumbs_prateleira_ep04_ep05.jpg`):
+  - **ep04 · "ELA VAI MANDAR?"**: "trouxe guarda-chuva. vai cair um temporal", "exagerado", o Gabriel "visto por último hoje às 18:52" e o rascunho "o guarda-chuva tá comigo, se quiser buscar";
+  - **ep05 · "ELE QUASE CONTOU"**: "tá trabalhando muito?", "bastante" e ele escrevendo "mãe a verdade é que".
+- **[DECIDIDO]** **Pacote** (`shorts/PUBLICACAO.md` §5b e §5c, calendário atualizado):
+  - títulos: "Ela escreve "adorei hoje", acha demais e apaga" (46) e "Ele escreve "mãe a verdade é que" e apaga, na noite de Natal" (60). Sem "fake", sem citar o Suno, descrições sem hashtags, Uso de IA = Sim;
+  - **comentário fixado (T2):** ep04 "Qual mensagem você já escreveu e apagou depois de um encontro?"; ep05 "Na sua casa, quem pergunta "já jantou?" todo dia?". O link vai numa 2ª frase opcional. O aviso "publicar e fixar logo depois que o Short sair, às 18h" foi para as seções do ep02 ao ep05, sem mudar os textos aprovados;
+  - no ep03, o comentário aprovado não é pergunta: ficou uma **sugestão** ("Num término, quem ficou com o cachorro: você ou a outra pessoa?") para o dono escolher.
+- **[DECIDIDO]** **Exceção de data:** o Short do ep05 sai na **quinta, 24/12, às 18h**, um dia depois do longo. A história se passa na noite de 24/12, e a sexta seria o dia 25.
+- **[DECIDIDO]** `desempenho/shorts/REFERENCIA.md` v1.1:
+  - o que entra no ep04 e no ep05 (P1, P2, T1, T2, T4 e T5);
+  - o ep02 e o ep03 ficam como estão: eles testam o P2 e o T3 com a tela parada;
+  - o ep01 ficou sem comentário fixado, então os 0 comentários não testam o texto;
+  - **[LIMITE]** o ep04 e o ep05 mudam várias coisas ao mesmo tempo, então a comparação vai ser "pacote de mudanças × base ep01–03".
+
+  No `HISTORICO.csv`, a obs do ep01 virou "sem comentário fixado".
+- **[PENDENTE, dono]**
+  - Assistir aos dois Shorts.
+  - Programar o ep04 para 18/12 e o ep05 para 24/12, às 18h, com o Vídeo relacionado.
+  - Publicar e fixar as perguntas logo que cada um sair.
+  - Escolher se troca o comentário do ep03 pela sugestão.
+- **[PENDENTE, Kiro]** Analisar os dois com 28 dias e comparar o pacote com o ep01 ao ep03.
