@@ -2,7 +2,7 @@
 
 **Quando:** **quinta, 24/12/2026, às 18h** (horário de Brasília), véspera de Natal. O longo sai antes, na quarta, 23/12, às 20h. Programe em Visibilidade → Programar.
 
-Este é o único Short que não sai na sexta. A história se passa na noite de Natal, e a sexta seria o dia 25.
+Com o ep06 (quinta 31/12), são dois Shorts que não saem na sexta. A história se passa na noite de Natal, e a sexta seria o dia 25.
 
 ## 0. O arquivo que vai para o YouTube
 
