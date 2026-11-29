@@ -46,6 +46,7 @@
 - **Mexa só no que ele pediu.** Quando ele pede para conferir ou melhorar uma coisa (por exemplo, as thumbnails), não mude outras (títulos, logo, vídeo) por conta própria. Aponte o que achar e espere a resposta. Ele reclamou disso em 25/11/2026.
 - **Depois que ele baixa um arquivo para publicar, não troque mais esse arquivo.**
 - **Nas thumbnails, as mensagens aparecem na mesma ordem do vídeo** (nada de juntar mensagens que não vêm uma depois da outra).
+- **Os Shorts seguem o mesmo pacote dos longos** (29/11/2026): cada Short tem `zappsong/shorts/<ep>/PUBLICACAO.md` e `zappsong/shorts/<ep>/DESCRICAO.txt`. Na resposta, mande só links clicáveis: o pacote e a descrição como página do GitHub (`/blob/`), e o vídeo, a miniatura e a legenda para baixar (`/raw/`). Não mande tabelas nem detalhes técnicos que o dono não pediu.
 - **No pacote de publicação, a descrição também vai num arquivo próprio**, `zappsong/episodios/<ep>/DESCRICAO.txt`, e o link dele entra na resposta, junto com os links de sempre (vídeo, thumbnails, legenda, `PUBLICACAO.md`). Não cole a descrição no chat: o dono só quer o link (27/11/2026).
 - **Entregue só o vídeo em 1080p.** O dono assiste no PC, e a cópia em 720p não é usada (25/11/2026). Faça a 720p só se ele pedir.
 - Nos textos públicos (títulos, descrição do canal e dos vídeos) não use "fake", "falso" nem "fictício", e não cite o Suno (o plano pago não exige crédito). O aviso de IA vai só no campo "Uso de IA" do envio.

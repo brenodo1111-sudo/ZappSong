@@ -675,3 +675,9 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
   - Programar o `ep04_short_v2.mp4` para 18/12 e o `ep05_short_v2.mp4` para 24/12, às 18h, com o Vídeo relacionado. Se algum v3 já foi enviado como rascunho, excluir esse rascunho e subir o v2.
   - Publicar e fixar as perguntas logo que cada um sair.
 - **[PENDENTE, Kiro]** Analisar os dois com 28 dias e comparar com o ep01 ao ep03.
+
+## 29/11/2026 · pacote dos Shorts no formato definitivo
+
+- **[DONO]** "prefiro clicar no link e ir até a página, você deixou tudo certinho, só faltou o da publicação e faltou ajeitar para o jeito que eu falei que vai ser o definitivo".
+- **[DECIDIDO]** Do ep04 em diante, cada Short tem o pacote no mesmo formato dos longos: `shorts/ep04/PUBLICACAO.md` + `shorts/ep04/DESCRICAO.txt`, e o mesmo para o ep05. Os pacotes apontam só para o short_v2. O `shorts/PUBLICACAO.md` virou o calendário e o índice, e as seções 5b e 5c agora são links para essas páginas. Os textos (título, descrição, tags, pergunta do comentário) não mudaram. A 2ª frase opcional do comentário, com o link, saiu, e a pergunta vai sozinha. Regra no steering.
+- **[PENDENTE, dono]** As descrições dos longos do ep04 e do ep05 (`episodios/ep04/DESCRICAO.txt` e `ep05`) ainda terminam com hashtags, feitas antes da regra "sem hashtags". Não mexi: perguntar.

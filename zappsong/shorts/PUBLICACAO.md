@@ -1,6 +1,6 @@
 # Shorts dos episódios 1 a 5 · pacote de publicação
 
-Feito em 25/11/2026 e atualizado no mesmo dia para a **versão short_v2** (layout fora dos botões do app do YouTube) e as miniaturas. Em 29/11/2026 entraram os Shorts do ep04 e do ep05 (seções 5b e 5c). Eles foram feitos primeiro na versão short_v3 (em loop, sem a cartela), que o dono recusou no mesmo dia. **Agora os cinco Shorts são short_v2**, o formato do canal. Os textos para copiar estão em caixas cinza. Cada Short é um corte vertical do vídeo longo aprovado, com a mesma música e a mesma sincronia. Para quem quer ver como foi feito: `motor/vertical.js` e `episodios/shorts.json`.
+Pacote dos Shorts. Do ep04 em diante, cada Short tem a sua página, no mesmo formato dos vídeos longos: `shorts/<ep>/PUBLICACAO.md` e a descrição em `shorts/<ep>/DESCRICAO.txt`. O formato de todos é o **short_v2**. Os textos para copiar estão em caixas cinza.
 
 **Regra:** o Short sai **depois** do vídeo longo, dois dias depois, e leva para ele. Não publique o Short antes do longo.
 
@@ -25,7 +25,7 @@ Os Shorts saem 2 dias depois de cada longo, às sextas, às 18h. Programe em Vis
 
 ## 2. Os arquivos
 
-**Suba o `short_v2` nos cinco.** **Não suba o `ep04_short_v3.mp4` nem o `ep05_short_v3.mp4`**: o formato em loop foi recusado em 29/11/2026, e os arquivos ficam na pasta só como registro. O `short_v1` também não deve ser subido: nele, o nome do contato e o "online"/"digitando…", as mensagens da direita e a cartela final ficavam embaixo dos botões do app do YouTube. Os arquivos v1 e v3 continuam na pasta só como registro.
+**Suba sempre o `short_v2`.** Os arquivos `short_v1` e `short_v3` que estão nas pastas são versões antigas, guardadas só como registro.
 
 | Short | Arquivo | Formato | Duração | Som |
 |---|---|---|---|---|
@@ -143,99 +143,11 @@ Num término, quem ficou com o cachorro: você ou a outra pessoa? O vídeo compl
 
 ## 5b. Short do ep04 · "O guarda-chuva tá comigo"
 
-**Quando:** **sexta, 18/12/2026, às 18h** (o longo sai na quarta, 16/12, às 20h).
-
-**Arquivo:** [`entregas/ep04/ep04_short_v2.mp4`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep04/ep04_short_v2.mp4) (1080×1920, 30 qps, 39,0 s, −14,0 LUFS, pico −2,0 dBTP). Conferência: `entregas/ep04/ep04_short_v2_conferencia.txt`.
-
-**Atenção:** não suba o `ep04_short_v3.mp4`. Ele é a versão em loop, recusada em 29/11/2026, e fica na pasta só como registro.
-
-**O trecho** (de "Tirei o tênis molhado e sentei no chão" ao fim do 1º refrão, "Mas é a desculpa pra você voltar"): ela escreve "obrigada pelo guarda-chuva" e apaga, escreve "adorei hoje", troca por "foi legal kkk" e apaga tudo, e no refrão escreve "o guarda-chuva tá comigo, se quiser buscar", volta para "o guarda-chuva tá comigo" e apaga em "a desculpa pra você voltar". Ela não manda nada. Para antes de ele ficar online, do "chegou bem?" dos dois, do "adorei hoje" enviado e do "não leva.".
-
-**Título** (46 caracteres):
-
-```text
-Ela escreve "adorei hoje", acha demais e apaga
-```
-
-**Descrição:**
-
-```text
-18h52. Ela acabou de voltar do primeiro encontro, com o guarda-chuva dele. Escreve, troca e apaga tudo antes de mandar.
-
-Quem manda mensagem primeiro? O final está no vídeo completo aqui no canal: ZappSong.
-
-🎵 "O guarda-chuva tá comigo" · ZappSong
-```
-
-**Tags:** `o guarda-chuva tá comigo, primeiro encontro, adorei hoje, mensagem apagada, quem manda primeiro, música romântica, história em mensagens, música brasileira, zappsong`
-
-**Comentário fixado** (teste T2: uma pergunta, sem link; a 2ª frase, com o link, é opcional):
-
-```text
-Qual mensagem você já escreveu e apagou depois de um encontro?
-```
-
-2ª frase opcional (troque o texto entre colchetes pelo link do vídeo longo):
-
-```text
-A história inteira, com o final, está aqui: [LINK DO VÍDEO LONGO ep04]
-```
-
-**Quando:** publicar e fixar logo depois que o Short sair, às 18h.
-
-**Configurações:** as mesmas da seção 6 (Não é para crianças, **Uso de IA = Sim**, Música, Português, Vídeo relacionado = o longo do ep04 "O guarda-chuva tá comigo").
-
-**Miniatura:** [`canal/ep04_short_thumb_2160x3840.jpg`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/canal/ep04_short_thumb_2160x3840.jpg), com "ELA VAI MANDAR?" (seção 7).
-
-**Legenda:** [`entregas/ep04/ep04_short_legendas_letra.srt`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep04/ep04_short_legendas_letra.srt), 16 linhas (seção 7b).
+O pacote tem página própria: [`shorts/ep04/PUBLICACAO.md`](https://github.com/tinaluciano/ZappSong/blob/zappsong-shorts/zappsong/shorts/ep04/PUBLICACAO.md). A descrição fica em [`shorts/ep04/DESCRICAO.txt`](https://github.com/tinaluciano/ZappSong/blob/zappsong-shorts/zappsong/shorts/ep04/DESCRICAO.txt).
 
 ## 5c. Short do ep05 · "Já jantou?" (especial de Natal)
 
-**Quando:** **quinta, 24/12/2026, às 18h**, véspera de Natal (o longo sai na quarta, 23/12, às 20h). É a exceção da seção 1: a história se passa na noite de Natal, e a sexta seria o dia 25.
-
-**Arquivo:** [`entregas/ep05/ep05_short_v2.mp4`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep05/ep05_short_v2.mp4) (1080×1920, 30 qps, 37,9 s, −14,1 LUFS, pico −2,3 dBTP). Conferência: `entregas/ep05/ep05_short_v2_conferencia.txt`.
-
-**Atenção:** não suba o `ep05_short_v3.mp4`. Ele é a versão em loop, recusada em 29/11/2026, e fica na pasta só como registro.
-
-**O trecho** (de "Esse ano eu disse que não dava pra ir" a "É o jeito dela de dizer saudade", no 2º refrão): a mãe pergunta "tá trabalhando muito?" e ele responde "bastante", escreve "mãe a verdade é que" e apaga, ela conta da tia, do pai e do prato guardado, e ele manda "obrigado mãe ❤". Para antes do "o sinal aqui tá ruim", de ela sumir do online, da verdade enviada e do "eu sei." / "abre a porta.".
-
-**Título** (60 caracteres):
-
-```text
-Ele escreve "mãe a verdade é que" e apaga, na noite de Natal
-```
-
-**Descrição:**
-
-```text
-Noite de Natal. Todo dia a mãe pergunta "já jantou?", e todo dia ele responde "já". Hoje ele quase conta a verdade.
-
-O final está no vídeo completo aqui no canal: ZappSong.
-
-🎵 "Já jantou?" · ZappSong
-```
-
-**Tags:** `já jantou, mãe e filho, natal, saudade de casa, morar longe, música de natal, história em mensagens, música brasileira, zappsong`
-
-**Comentário fixado** (teste T2: uma pergunta, sem link; a 2ª frase, com o link, é opcional):
-
-```text
-Na sua casa, quem pergunta "já jantou?" todo dia?
-```
-
-2ª frase opcional (troque o texto entre colchetes pelo link do vídeo longo):
-
-```text
-O vídeo completo, com o final, está aqui: [LINK DO VÍDEO LONGO ep05]
-```
-
-**Quando:** publicar e fixar logo depois que o Short sair, às 18h.
-
-**Configurações:** as mesmas da seção 6 (Não é para crianças, **Uso de IA = Sim**, Música, Português, Vídeo relacionado = o longo do ep05 "Já jantou?").
-
-**Miniatura:** [`canal/ep05_short_thumb_2160x3840.jpg`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/canal/ep05_short_thumb_2160x3840.jpg), com "ELE QUASE CONTOU" (seção 7).
-
-**Legenda:** [`entregas/ep05/ep05_short_legendas_letra.srt`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep05/ep05_short_legendas_letra.srt), 10 linhas (seção 7b).
+O pacote tem página própria: [`shorts/ep05/PUBLICACAO.md`](https://github.com/tinaluciano/ZappSong/blob/zappsong-shorts/zappsong/shorts/ep05/PUBLICACAO.md). A descrição fica em [`shorts/ep05/DESCRICAO.txt`](https://github.com/tinaluciano/ZappSong/blob/zappsong-shorts/zappsong/shorts/ep05/DESCRICAO.txt).
 
 ## 6. Configurações do envio (iguais em todos)
 
@@ -290,7 +202,7 @@ Como pôr: no Studio, abra o Short → **Legendas** → **Adicionar idioma** →
 
 ## 9. Lista final antes de programar (cada Short)
 
-- [ ] Arquivo `epNN_short_v2.mp4` nos cinco (nunca o v1 nem o v3)
+- [ ] Arquivo `epNN_short_v2.mp4`
 - [ ] Miniatura `epNN_short_thumb_2160x3840.jpg` (Detalhes → Miniatura → Enviar arquivo)
 - [ ] Título e descrição colados (sem hashtags)
 - [ ] Tags coladas
