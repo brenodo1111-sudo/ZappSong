@@ -1,4 +1,4 @@
-// MINIATURAS dos Shorts do ep01, ep02 e ep03 (25/11/2026), no formato aprovado das thumbnails dos longos: a tela da
+// MINIATURAS dos Shorts do ep01, ep02 e ep03 (25/11/2026) e do ep04 e ep05 (29/11/2026, short_v3), no formato aprovado das thumbnails dos longos: a tela da
 // conversa é a miniatura, com uma frase-gancho grande. Vertical 9:16, 2160x3840 (o máximo que o YouTube Studio aceita).
 //   node canal/thumbs_shorts.js  ->  canal/epNN_short_thumb_2160x3840.jpg e as prévias em canal/previa/
 // Regras:
@@ -14,6 +14,11 @@
 //          "bia, eu" no campo (o último rascunho dentro do Short). Nada do que vem depois.
 //   ep03 · "ELA NÃO MANDOU": "ok." / "e o paçoca?" e ela escrevendo "ele chora na porta. eu também" (rascunho que ela
 //          apaga dentro do Short). Nada do "fica" apagado, do "e você?" nem do "cuido.".
+//   ep04 · "ELA VAI MANDAR?": "trouxe guarda-chuva. vai cair um temporal" / "exagerado" (de mais cedo, na tela desde o
+//          quadro 0), o Gabriel "visto por último hoje às 18:52" e o rascunho "o guarda-chuva tá comigo, se quiser buscar"
+//          (19–22 s do Short). Nada do "chegou bem?" dos dois, do "adorei hoje" enviado nem do "não leva.".
+//   ep05 · "ELE QUASE CONTOU": "tá trabalhando muito?" / "bastante" e ele escrevendo "mãe a verdade é que" (13–19 s do
+//          Short, antes de apagar). Nada do sumiço dela, do "não jantei, mãe" enviado nem do "eu sei. abre a porta.".
 const fs = require('fs');
 const path = require('path');
 const { createCanvas, loadImage, GlobalFonts } = require('@napi-rs/canvas');
@@ -31,6 +36,8 @@ const TITULOS = { // títulos dos Shorts (shorts/PUBLICACAO.md): o gancho não p
   ep01: 'Ele escreve e apaga a mesma mensagem até a meia-noite',
   ep02: 'Ele perguntou "azul ou preta?" e ela quase disse a verdade',
   ep03: 'Ele pergunta do cachorro, mas é dela que quer saber',
+  ep04: 'Ela escreve "adorei hoje", acha demais e apaga',
+  ep05: 'Ele escreve "mãe a verdade é que" e apaga, na noite de Natal',
 };
 
 // quebra um texto em linhas que cabem em max (fonte já escolhida)
@@ -103,7 +110,8 @@ function tela(g, y0, y1, contato, blocos) {
 }
 
 async function main() {
-  const perfil = { ep01: 'episodios/ep01/marina_perfil.jpg', ep02: 'episodios/ep02/bia_perfil.jpg', ep03: 'episodios/ep03/diego_perfil.jpg' };
+  const perfil = { ep01: 'episodios/ep01/marina_perfil.jpg', ep02: 'episodios/ep02/bia_perfil.jpg', ep03: 'episodios/ep03/diego_perfil.jpg',
+    ep04: 'episodios/ep04/gabriel_perfil.jpg', ep05: 'episodios/ep05/mae_perfil.jpg' };
   const foto = {}; for (const [k, f] of Object.entries(perfil)) foto[k] = await loadImage(path.join(RAIZ, f));
   const feitos = [], relatorio = [];
   const nova = () => { const c = createCanvas(2 * W, 2 * H), g = c.getContext('2d'); g.scale(2, 2); return [c, g]; };
@@ -150,6 +158,34 @@ async function main() {
     feitos.push(['ep03', c, B]);
   }
 
+  // ---------------------------------------------------------------- ep04 · ELA VAI MANDAR? (short_v3)
+  {
+    const [c, g] = nova(), B = []; fundo(g); marca(g, B);
+    const y = gancho(g, 'ELA VAI', 'MANDAR?', 250, B);
+    const T = tela(g, y + 40, 1430, { nome: 'Gabriel', status: 'visto por último hoje às 18:52', foto: foto.ep04 }, B);
+    g.save(); rr(g, T.x, T.topo, T.w, 1430 - T.topo, 56); g.clip();
+    let yy = T.topo + 40;
+    yy += balaoLinhas(g, T.x + 46, yy, 'trouxe guarda-chuva. vai cair um temporal', { tam: 52, hora: '15:41', max: 640 }).h + 30;
+    balao(g, T.x + T.w - 46, yy, 'exagerado', { meu: true, tam: 58, hora: '15:43', lida: true });
+    g.fillStyle = TEMA.cabecalho; const yc = 1430 - 250; g.fillRect(T.x, yc, T.w, 1430 - yc); g.fillStyle = TEMA.linha; g.fillRect(T.x, yc, T.w, 2);
+    campo(g, T.x + 26, yc + 26, T.w - 26, ['o guarda-chuva tá comigo,', 'se quiser buscar'], { tam: 52 });
+    g.restore();
+    feitos.push(['ep04', c, B]);
+  }
+  // ---------------------------------------------------------------- ep05 · ELE QUASE CONTOU (short_v3)
+  {
+    const [c, g] = nova(), B = []; fundo(g); marca(g, B);
+    const y = gancho(g, 'ELE QUASE', 'CONTOU', 250, B);
+    const T = tela(g, y + 40, 1430, { nome: 'Mãe ❤️', status: 'online', destaque: true, foto: foto.ep05 }, B);
+    g.save(); rr(g, T.x, T.topo, T.w, 1430 - T.topo, 56); g.clip();
+    balao(g, T.x + 46, T.topo + 46, 'tá trabalhando muito?', { tam: 62, hora: '20:01' });
+    balao(g, T.x + T.w - 46, T.topo + 46 + 62 * 1.9 + 34, 'bastante', { meu: true, tam: 62, hora: '20:01', lida: true });
+    g.fillStyle = TEMA.cabecalho; const yc = 1430 - 190; g.fillRect(T.x, yc, T.w, 1430 - yc); g.fillStyle = TEMA.linha; g.fillRect(T.x, yc, T.w, 2);
+    campo(g, T.x + 26, yc + 26, T.w - 26, ['mãe a verdade é que'], { tam: 56 });
+    g.restore();
+    feitos.push(['ep05', c, B]);
+  }
+
   // ---------------------------------------------------------------- conferência dos blocos: margem, sobreposição, zona
   for (const [ep, , B] of feitos) {
     const erros = [];
@@ -173,10 +209,11 @@ async function main() {
   }
   // ---------------------------------------------------------------- prévias: prateleira de Shorts e 180x320
   // prateleira (como na página inicial e no canal): título e visualizações por cima da parte de baixo da miniatura
-  {
-    const tw = 300, th = 533, p = createCanvas(3 * tw + 4 * 24, th + 48 + 380), h = p.getContext('2d');
+  // ep01 a ep03 na prateleira aprovada (o mesmo arquivo de antes); ep04 e ep05 numa prateleira própria
+  const prateleira = (lista, arquivo) => {
+    const tw = 300, th = 533, p = createCanvas(lista.length * tw + (lista.length + 1) * 24, th + 48 + 380), h = p.getContext('2d');
     h.fillStyle = '#0f0f0f'; h.fillRect(0, 0, p.width, p.height);
-    feitos.forEach(([ep, c], i) => {
+    lista.forEach(([ep, c], i) => {
       const x = 24 + i * (tw + 24), y = 24;
       h.save(); rr(h, x, y, tw, th, 14); h.clip(); h.drawImage(c, x, y, tw, th);
       const gr = h.createLinearGradient(0, y + th * 0.66, 0, y + th); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.85)');
@@ -188,7 +225,9 @@ async function main() {
       h.drawImage(c, x + (tw - 180) / 2, y + th + 30, 180, 320); // o tamanho pequeno de verdade
     });
     h.fillStyle = '#aaa'; h.font = '400 16px Inter'; h.fillText('em cima: prateleira de Shorts (título e visualizações por cima) · embaixo: 180x320', 24, p.height - 12);
-    fs.writeFileSync(path.join(PREV, 'shorts_thumbs_prateleira.jpg'), p.toBuffer('image/jpeg', 90));
-  }
+    fs.writeFileSync(path.join(PREV, arquivo), p.toBuffer('image/jpeg', 90));
+  };
+  prateleira(feitos.filter(([ep]) => ['ep01', 'ep02', 'ep03'].includes(ep)), 'shorts_thumbs_prateleira.jpg');
+  prateleira(feitos.filter(([ep]) => ['ep04', 'ep05'].includes(ep)), 'shorts_thumbs_prateleira_ep04_ep05.jpg');
 }
 main();
