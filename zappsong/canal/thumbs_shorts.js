@@ -22,8 +22,8 @@
 //   ep06 · "ELE VAI RESPONDER?" (short_v2, 30/11/2026): "lembra da virada de 2016? a gente prometeu terminar a nossa música" /
 //          "terminei." / o áudio tocando (0:56) e o Pedro escrevendo "eu sei que não era" (11–21 s do Short, antes de
 //          apagar). Nada da virada, do "feliz ano novo, irmão", do "ju?" nem da guitarra.
-//   ep07 · "NÃO É BRONCA!" (short_v2, dueto): a Duda "tá chegando vô kkkkk", o vô "NAO E BRONCA E ESSE
-//          APARELHO" / "ELE NAO DEIXA A LETRA PEQUENA" e a Duda escrevendo "aperta a setinha do c" (2–6 s do Short).
+//   ep07 · "NÃO É BRONCA!" (short_v2, dueto): a Duda "mas tá tudo gritando, parece bronca 😂" (já na tela quando o Short abre; o
+//          "tá chegando vô kkkkk" de antes sai para caber), o vô "NAO E BRONCA E ESSE APARELHO" / "ELE NAO DEIXA A LETRA PEQUENA" e a Duda escrevendo "aperta a setinha do c" (2–6 s do Short).
 //          Nada da letra pequena dele, do "tô com saudade, neta" nem do ❤ dela.
 const fs = require('fs');
 const path = require('path');
@@ -55,16 +55,19 @@ function quebrar(g, txt, max) {
   ls.push(l); return ls;
 }
 // balão de mais de uma linha (o balao() do desenho.js é de uma linha só), no mesmo desenho
-function balaoLinhas(g, x, y, txt, { tam = 60, hora = '', max = 600 } = {}) {
+function balaoLinhas(g, x, y, txt, { tam = 60, hora = '', max = 600, meu = false } = {}) {
   g.font = FONTE(450, tam); const ls = quebrar(g, txt, max), lh = tam * 1.28;
   const tw = Math.max(...ls.map((l) => g.measureText(l).width));
   g.font = FONTE(500, tam * 0.42); const hw = g.measureText(hora).width;
   const pad = tam * 0.62, w = Math.max(tw, g.measureText(ls[ls.length - 1]).width + hw + tam * 0.5) + pad * 2, h = ls.length * lh + tam * 1.25;
-  g.fillStyle = TEMA.outro; rr(g, x, y, w, h, tam * 0.62); g.fill();
-  g.beginPath(); g.moveTo(x + tam * 0.6, y); g.lineTo(x - tam * 0.32, y); g.quadraticCurveTo(x + tam * 0.04, y + tam * 0.2, x, y + tam * 0.7); g.closePath(); g.fill();
-  g.fillStyle = TEMA.outroTexto; g.font = FONTE(450, tam); g.textBaseline = 'middle'; g.textAlign = 'left';
+  if (meu) { x -= w; hora = hora; }
+  g.fillStyle = meu ? TEMA.eu : TEMA.outro; rr(g, x, y, w, h, tam * 0.62); g.fill();
+  g.beginPath();
+  if (meu) { g.moveTo(x + w - tam * 0.6, y); g.lineTo(x + w + tam * 0.32, y); g.quadraticCurveTo(x + w - tam * 0.04, y + tam * 0.2, x + w, y + tam * 0.7); } else { g.moveTo(x + tam * 0.6, y); g.lineTo(x - tam * 0.32, y); g.quadraticCurveTo(x + tam * 0.04, y + tam * 0.2, x, y + tam * 0.7); }
+  g.closePath(); g.fill();
+  g.fillStyle = meu ? TEMA.euTexto : TEMA.outroTexto; g.font = FONTE(450, tam); g.textBaseline = 'middle'; g.textAlign = 'left';
   ls.forEach((l, i) => g.fillText(l, x + pad, y + tam * 0.95 + i * lh));
-  g.fillStyle = TEMA.outroHora; g.font = FONTE(500, tam * 0.42); g.textAlign = 'right'; g.fillText(hora, x + w - pad, y + h - tam * 0.5); g.textAlign = 'left';
+  g.fillStyle = meu ? TEMA.euHora : TEMA.outroHora; g.font = FONTE(500, tam * 0.42); g.textAlign = 'right'; g.fillText(hora, x + w - pad, y + h - tam * 0.5); g.textAlign = 'left';
   return { w, h };
 }
 // campo de mensagem com o rascunho, o cursor e o botão de enviar. linhas: o mesmo texto do vídeo, quebrado à mão
@@ -216,10 +219,10 @@ async function main() {
     const y = gancho(g, 'NÃO É', 'BRONCA!', 250, B);
     const T = tela(g, y + 40, 1430, { nome: 'Vô Bené 👴🏾', status: 'online', destaque: true, foto: foto.ep07 }, B);
     g.save(); rr(g, T.x, T.topo, T.w, 1430 - T.topo, 56); g.clip();
-    let yy = T.topo + 30;
-    balao(g, T.x + T.w - 46, yy, 'tá chegando vô kkkkk', { meu: true, tam: 46, hora: '15:12', lida: true }); yy += 46 * 1.9 + 14;
-    yy += balaoLinhas(g, T.x + 46, yy, 'NAO E BRONCA E ESSE APARELHO', { tam: 46, hora: '15:12', max: 760 }).h + 14;
-    yy += balaoLinhas(g, T.x + 46, yy, 'ELE NAO DEIXA A LETRA PEQUENA', { tam: 46, hora: '15:12', max: 760 }).h + 14;
+    let yy = T.topo + 18;
+    yy += balaoLinhas(g, T.x + T.w - 46, yy, 'mas tá tudo gritando, parece bronca 😂', { tam: 46, hora: '15:12', max: 640, meu: true }).h + 8;
+    yy += balaoLinhas(g, T.x + 46, yy, 'NAO E BRONCA E ESSE APARELHO', { tam: 46, hora: '15:12', max: 760 }).h + 8;
+    yy += balaoLinhas(g, T.x + 46, yy, 'ELE NAO DEIXA A LETRA PEQUENA', { tam: 46, hora: '15:12', max: 760 }).h + 8;
     g.fillStyle = TEMA.cabecalho; const yc = 1430 - 190; g.fillRect(T.x, yc, T.w, 1430 - yc); g.fillStyle = TEMA.linha; g.fillRect(T.x, yc, T.w, 2);
     campo(g, T.x + 26, yc + 26, T.w - 26, ['aperta a setinha do c'], { tam: 54 });
     g.restore();
