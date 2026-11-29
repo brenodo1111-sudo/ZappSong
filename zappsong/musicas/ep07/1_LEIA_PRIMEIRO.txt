@@ -1,0 +1,71 @@
+ZAPPSONG · EPISÓDIO 7 · "AQUI É O VÔ"
+Passo a passo no Suno (suno.com/create). Sai na quarta, 06/01/2027, às 20h.
+
+ARQUIVOS DESTA PASTA
+  1_LEIA_PRIMEIRO.txt     este passo a passo
+  2_letra.txt             copie tudo e cole em "Letra da música"
+  3_estilos.txt           copie tudo e cole em "Estilos"
+  4_excluir_estilos.txt   copie tudo e cole em "Excluir estilos"
+Para copiar: abra o arquivo no GitHub e clique no ícone de copiar (os dois quadradinhos), e no Suno, Ctrl+V (cola).
+
+O QUE MUDA DOS OUTROS EPISÓDIOS
+  - É O PRIMEIRO DUETO: o avô (voz de homem mais velho) e a neta (voz de moça) cantam um de cada vez.
+    Cada um canta as mensagens que manda. Por isso o Gênero Vocal fica SEM NADA marcado.
+  - É UM SAMBA ALEGRE E ENGRAÇADO, de tarde: cavaquinho, pandeiro e violão de 7 cordas.
+  - O dueto é mais difícil para o Suno. Pode precisar de mais tentativas que o normal.
+
+NA TELA CRIAR, DE CIMA PARA BAIXO
+  [ ] Aba: Músicas
+  [ ] Modo: Avançado
+  [ ] Modelo: v6 (o v6 Pro, com o ✓)
+  [ ] Não use + Áudio, + Voz nem + Inspiração
+  [ ] Letra da música: cole o 2_letra.txt (a 1ª linha, em inglês e entre colchetes, avisa que é dueto: deixe ela)
+  [ ] Estilos: cole o 3_estilos.txt
+  [ ] Não use a varinha ✦ (nem na letra, nem nos estilos)
+  [ ] Abra "Mais opções":
+        Excluir estilos ....... cole o 4_excluir_estilos.txt (atenção: é outro texto, sem "female vocals")
+        Gênero Vocal .......... NENHUM marcado. Se ficou "Macho" do ep06, clique nele de novo para desmarcar.
+                                Se não desmarcar, recarregue a página (F5) e cole tudo de novo.
+        Duração ............... Auto
+        Modo máximo ........... Desligado
+        Estranheza ............ no meio (se mexeu, aperte o ↺)
+        Influência de estilo .. no meio
+        Variedade ............. Normal
+        Personalizar .......... DESLIGADO
+  [ ] Título da música: Aqui é o vô
+  [ ] Salvar em: ZappSong
+  [ ] Criar
+
+COMO ESCOLHER A VERSÃO (ouça no fone)
+  [ ] O MAIS IMPORTANTE: cada linha na voz certa. O avô canta as linhas dele, e a neta as dela.
+      Se a neta cantar uma linha do avô (ou o contrário), essa versão não serve: a mensagem na tela
+      vai sair do lado errado.
+      Para conferir rápido: "Aqui é o vô, tá chegando aí?" é ele; "Tá chegando, vô, mas tá tudo gritando" é ela;
+      "Vô, eu ligo no domingo" é ela; "Domingo é longe, neta" é ele; "Tô com saudade, neta" é ele;
+      "Eu também, vô, eu ligo hoje" é ela.
+  [ ] A voz do avô parece de um senhor (mais grave e com um pouco de rouquidão), e a da neta, de moça.
+  [ ] É samba alegre, com cavaquinho. Não virou sertanejo, pagode romântico lento nem balada.
+  [ ] As palavras claras, principalmente as que viram mensagem na tela:
+        "Aqui é o vô, tá chegando aí?"
+        "Cada letra grandona, parece bronca"
+        "Levei uma semana pra aprender a te escrever"
+        "O café sobra na garrafa, eu ainda passo pra dois"
+        "Domingo é longe, neta, aqui é o vô"
+        "A amarela vermelhinha" e "essa carinha é de bravo"
+        "Me espera um pouquinho, que eu escrevo devagar"
+        "Tô com saudade, neta, olha, saiu pequeno"
+  [ ] Tem um pedaço só instrumental depois de "que eu escrevo devagar" (é ali que ele fica digitando na tela).
+  [ ] Duração entre 2:40 e 3:30. Se passar de 3:30, prefira outra versão.
+  [ ] Na dúvida entre duas, mande o link das duas.
+  Se depois de 3 vezes no Criar nenhuma servir, não mude nada: me diga o que saiu errado
+  (por exemplo: "a moça cantou o refrão inteiro").
+
+DEPOIS: BAIXAR SÓ A ESCOLHIDA, UMA VEZ
+  [ ] "…" > Download > WAV > Desbloquear e baixar.
+  [ ] Envie como nos outros: Add file > Upload files.
+      Se passar de 25 MB, corte em duas partes e mande o print do corte.
+
+O ROSTO DO VÔ BENÉ (o contato; quem segura o celular é a neta, a Duda, sem rosto)
+  [ ] Gere a foto com a receita do arquivo "referencias/personagens/README.md", no item "H05 · Vô Bené".
+      1 foto de frente (a foto de perfil) e, se der, mais 1 ou 2 da mesma pessoa.
+  [ ] Envie junto com a música.

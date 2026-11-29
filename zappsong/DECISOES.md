@@ -484,3 +484,25 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[DECIDIDO]** **Tela final** de 5:05,2 a 5:12,4, com "Inscrever-se" e a playlist. Depois de publicar, a tela final do ep05 troca a playlist pelo ep06.
 - **[PENDENTE, dono]** Programar o ep06 para quarta, 30/12, às 20h, com o `episodios/ep06/PUBLICACAO.md`.
 - **[PENDENTE]** Nada planejado depois do ep06. O `PLANEJAMENTO.md` manda rever dia e hora depois de uns 6 episódios.
+
+## 29/11/2026 · o rumo do canal e a ficha do ep07
+
+- **[DONO]** "pode pesquisar sem pressa e observa o rumo que o canal tá tomando, não quero que você se perca, e você tem total liberdade para isso, e então seguimos para o próximo vídeo".
+- **[FATO]** A leitura está em `RUMO_DO_CANAL.md`. Olhei os 6 episódios em sequência, a página oficial de monetização do YouTube (29/11/2026) e guias de dueto no Suno v6. Os números do Studio ficaram de fora: o ep01 ainda não tem 28 dias.
+- **[TESTADO]** A página oficial cita, como conteúdo que não monetiza, "personagens na mesma situação com o mesmo desfecho" e, desde julho de 2026, "fórmulas emocionais repetidas". O revisor olha os vídeos mais novos.
+- **[DECIDIDO]** **Onde o canal começa a se repetir:**
+  - o ep05 e o ep06 têm o mesmo final (o segredo revelado no silêncio, com "eu sei.");
+  - em 3 dos 6 finais alguém vai até o outro;
+  - a mensagem fica sem ler duas vezes seguidas;
+  - 5 de 6 músicas são lentas, e só o ep04 é leve;
+  - os dois últimos têm voz de homem;
+  - o ep06 tem 5:12;
+  - o modo D nunca foi usado.
+
+  As regras para as próximas fichas estão no §5 do `RUMO_DO_CANAL.md`, e uma linha no steering manda conferir.
+- **[FATO]** A partir de 1º/02/2027, um canal novo vai precisar de 8.000 horas de exibição (hoje são 4.000) e 1.000 inscritos para entrar no Programa de Parcerias.
+- **[DECIDIDO]** **ep07 = "Aqui é o vô"**, que sai em 06/01/2027. O Vô Bené ganhou o celular no Natal e manda a primeira mensagem para a neta, a Duda, tudo em maiúscula. É o primeiro dueto (modo D) e o primeiro episódio engraçado. É um samba com cavaquinho, de tarde. A virada é a primeira mensagem dele em letra pequena e com acento ("tô com saudade, neta"). O final é uma risada: "COMO VOLTA AS LETRA GRANDE". Não tem segredo revelado nem visita. A história está em `episodios/ep07/IDEIAS.md`.
+- **[TESTADO]** Não achei nenhuma música chamada "Aqui é o vô". O emoji 👴🏾 do nome do contato e o 😡 aparecem inteiros na fonte do vídeo.
+- **[DECIDIDO]** **Dueto no Suno:** o Gênero Vocal fica sem nada marcado. A letra troca de voz a cada 2 linhas no máximo, e cada parte diz quem canta (`[Verse 1: Male Vocal, Grandpa]`). A 1ª linha avisa que é um dueto. A 1ª coisa a conferir na versão é se cada linha saiu na voz certa. A ficha está em `musicas/ep07/`.
+- **[DECIDIDO]** Elenco: a Duda segura o celular, sem rosto. O Vô Bené (Benedito) é o contato "Vô Bené 👴🏾", com o rosto **H05**. É o primeiro rosto de dia: a primeira selfie torta dele, com os óculos na testa. A receita está em `referencias/personagens/README.md`.
+- **[PENDENTE, dono]** Gerar a música (pode precisar de mais tentativas, por ser dueto), baixar só a escolhida, gerar o rosto H05 e mandar tudo.

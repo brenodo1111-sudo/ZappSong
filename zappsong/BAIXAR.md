@@ -1,6 +1,19 @@
 # ZappSong · o que baixar e ver
 
-## Agora: o episódio 6, especial da virada, para publicar (quarta, 30/12, às 20h)
+## Agora: a música do episódio 7, "Aqui é o vô" (sai quarta, 06/01/2027, às 20h)
+
+**Comece por aqui:** [1_LEIA_PRIMEIRO.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep07/1_LEIA_PRIMEIRO.txt) (o passo a passo no Suno)
+
+| O quê | Link |
+|---|---|
+| Letra (cole em "Letra da música") | [2_letra.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep07/2_letra.txt) |
+| Estilos (cole em "Estilos") | [3_estilos.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep07/3_estilos.txt) |
+| Excluir estilos | [4_excluir_estilos.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep07/4_excluir_estilos.txt) |
+| Rosto do Vô Bené (receita "H05 · Vô Bené") | [personagens/README.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/referencias/personagens/README.md#h05--vô-bené-ep07) |
+| A história e o porquê | [IDEIAS.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep07/IDEIAS.md) |
+| O rumo do canal (a leitura dos 6 primeiros) | [RUMO_DO_CANAL.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/RUMO_DO_CANAL.md) |
+
+## O episódio 6, especial da virada, para publicar (quarta, 30/12, às 20h)
 
 **O vídeo que vai para o YouTube:** [ep06_v1.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep06/ep06_v1.mp4) (1080p, 48 MB, um arquivo só)
 
