@@ -416,3 +416,22 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[TESTADO]** O `conferir_leitura` pegou 5 erros e todos foram corrigidos. Três trechos sem nada novo passavam de 12 s (até 17,7 s) e ganharam o "digitando…" dela, o pavê e um rascunho dele. O maior agora tem 9,0 s.
 - **[TESTADO]** **ep05 v1:** 3:56,6, render em 161 s, −14,0 LUFS, pico real −1,8 dBTP, a música 4 ms atrás do original e sem deriva, nenhum quadro preto e nenhuma imagem parada por mais de 6 s. Só o 1080p. A entrega está em `entregas/ep05/`, com as legendas da letra. O protótipo continua idêntico.
 - **[PENDENTE, dono]** Assistir. As thumbnails e o pacote de publicação vêm depois da aprovação.
+
+## 28/11/2026 · ep05 aprovado e pacote de publicação
+
+- **[DONO]** "ta aprovado".
+- **[DECIDIDO]** **Thumbnails do ep05** (`canal/thumbs_ep05.js`), no formato aprovado:
+  - **A**: "já jantou? ❤️" e "já mãe" de ontem, e o de hoje sem resposta;
+  - **B**: "PELA PRIMEIRA VEZ" e ele escrevendo "não jantei, mãe.";
+  - **C**: a mãe na cozinha, "já jantou? ❤️" e "já mãe".
+
+  A surpresa do fim fica fora. Na primeira versão, a A tinha três dias e os balões ficavam pequenos no feed; ficou com dois, maiores.
+- **[DECIDIDO]** **Títulos:**
+  1. "Já jantou? (a mãe na noite de Natal)" (36);
+  2. "Todo dia ela pergunta se ele jantou. Todo dia ele mente" (55);
+  3. "No Natal, ele finalmente contou a verdade pra mãe" (49).
+
+  A descrição está em `episodios/ep05/DESCRICAO.txt` (regra nova), com a letra exata (46 linhas, conferida por script), sem citar o Suno e sem "fictício". Tags com 261 caracteres. Uso de IA = Sim, categoria Música, 46 linhas de legenda.
+- **[DECIDIDO]** **Tela final** de 3:49,4 a 3:56,6, com "Inscrever-se" e a playlist. Depois de publicar, a tela final do ep04 troca a playlist pelo ep05.
+- **[PENDENTE, dono]** Programar o ep05 para quarta, 23/12, às 20h, com o `episodios/ep05/PUBLICACAO.md`.
+- **[PENDENTE, Kiro]** Ficha do ep06, o especial da virada (30/12). Não pode ser outro "ex à meia-noite".

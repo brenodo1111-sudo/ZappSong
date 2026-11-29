@@ -1,15 +1,17 @@
 # ZappSong · o que baixar e ver
 
-## Agora: o episódio 5, especial de Natal, para assistir (sai quarta, 23/12, às 20h)
+## Agora: o episódio 5, especial de Natal, para publicar (quarta, 23/12, às 20h)
 
-**O vídeo:** [ep05_v1.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep05/ep05_v1.mp4) (1080p, 41 MB, 3:57)
+**O vídeo que vai para o YouTube:** [ep05_v1.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep05/ep05_v1.mp4) (1080p, 41 MB, um arquivo só)
 
 | O quê | Link |
 |---|---|
-| O que acontece em cada palavra da música | [ROTEIRO.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep05/ROTEIRO.md) |
-| A conferência do arquivo | [ep05_v1_conferencia.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/entregas/ep05/ep05_v1_conferencia.txt) |
-
-As thumbnails e o pacote de publicação vêm depois da sua aprovação.
+| **Passo a passo da publicação** (título, tags, configurações, tela final) | [PUBLICACAO.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep05/PUBLICACAO.md) |
+| **Descrição** (para copiar) | [DESCRICAO.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep05/DESCRICAO.txt) |
+| Thumbnail A (a principal) | [ep05_thumb_A_3840x2160.jpg](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/ep05_thumb_A_3840x2160.jpg) |
+| Thumbnail B | [ep05_thumb_B_3840x2160.jpg](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/ep05_thumb_B_3840x2160.jpg) |
+| Thumbnail C | [ep05_thumb_C_3840x2160.jpg](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/ep05_thumb_C_3840x2160.jpg) |
+| Legendas da letra (.srt) | [ep05_legendas_letra.srt](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep05/ep05_legendas_letra.srt) |
 
 ## O episódio 4 para publicar (quarta, 16/12, às 20h)
 
