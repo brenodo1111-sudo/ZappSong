@@ -517,3 +517,30 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[DECIDIDO]** **Tela final** de 3:49,4 a 3:56,6, com "Inscrever-se" e a playlist. Depois de publicar, a tela final do ep04 troca a playlist pelo ep05.
 - **[PENDENTE, dono]** Programar o ep05 para quarta, 23/12, às 20h, com o `episodios/ep05/PUBLICACAO.md`.
 - **[PENDENTE, Kiro]** Ficha do ep06, o especial da virada (30/12). Não pode ser outro "ex à meia-noite".
+
+## 29/11/2026 · primeira análise de desempenho dos Shorts (referência)
+
+- **[DONO]** Mandou 14 prints do Studio do Short do ep01 e uma análise em PDF (`analise do youtube studio do shorts/`). Pediu que isso vire a referência de desempenho dos Shorts, separada dos longos e usada como contexto para eles. Não quer conclusões sobre os longos ainda. Quer recomendações tiradas dos dados de cada vídeo e a comparação de cada Short novo com essa referência.
+- **[DECIDIDO]** A pasta nova é `desempenho/`, com `shorts/` e `longos/` separados. O método está em `desempenho/README.md`. A referência viva é `desempenho/shorts/REFERENCIA.md` (v1), o histórico fica em `desempenho/shorts/HISTORICO.csv`, e a análise do ep01 em `desempenho/shorts/ep01_short/`, com os prints e o PDF. A regra também foi para o steering.
+- **[DECIDIDO]** Duas ferramentas novas:
+  - `testes/curva_retencao_print.py` lê a curva de retenção do print, porque o Studio não a exporta. Conferida contra os 5 pontos do PDF, deu no máximo 0,5 ponto de erro;
+  - `testes/ritmo_short.py` junta, segundo a segundo, a curva com o que muda na tela, com os acontecimentos do roteiro e com a letra.
+- **[TESTADO]** O principal do ep01 (~31 h, 355 pessoas, 54,3 % continuaram):
+  - com a tela parada, a perda foi de **5,9 % por segundo**; com a tela mudando, de **3,1 %** (de 10 s até 3 s antes do fim);
+  - a escrita da mensagem longa (16–26 s) teve a menor perda (2,8 % por segundo);
+  - os 7 s parados (9–16 s) e os 6 s parados (27–34 s) perderam o dobro disso;
+  - a cartela final perdeu 22 % por segundo;
+  - **o primeiro quadro do Short é preto**, por causa dos 0,3 s de escurecimento.
+- **[TESTADO]** O PDF disse "gancho forte", e isso não se confirma. 45,7 % passaram para o próximo vídeo no início, abaixo dos 60 % de um estudo de fora com 3,3 bilhões de visualizações. O "desfecho esticado" do PDF, na verdade, é a mensagem parada e a cartela, porque o Short não tem desfecho. A tabela do que se confirma está na `ANALISE.md` §5.
+- **[TESTADO]** `ritmo_short.py` antes de publicar:
+  - **ep02:** 71 % dos segundos sem nada novo e um trecho de 7 s parado;
+  - **ep03:** 54 % sem nada novo e 6 s parado.
+
+  Os dois também começam com o quadro preto.
+- **[PROPOSTA]** Para o ep04 em diante:
+  - quadro 0 aceso;
+  - nenhum trecho de mais de 3 s sem nada novo;
+  - testes T1 a T5 (`REFERENCIA.md` §4): loop no lugar da cartela, pergunta no comentário fixado, "digitando…" sozinho, abertura mais legível e duração de ~30 a 35 s.
+- **[PENDENTE, dono]**
+  - O comentário fixado e o "Vídeo relacionado" do Short do ep01 foram publicados?
+  - Os Shorts do ep02 e do ep03 já foram enviados ou programados?

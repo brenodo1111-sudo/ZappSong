@@ -7,7 +7,8 @@ Canal do YouTube que une músicas originais (criadas pelo dono no Suno) e histó
 **Decisões permanentes do dono:**
 - o canal é o `@zappsong` antigo, reutilizado;
 - os vídeos antigos foram apagados pelo dono em 26/11/2026 (antes ficavam privados). O registro deles está em `PESQUISA.md` §1;
-- Shorts: um por episódio, depois do vídeo longo; pacote em `shorts/PUBLICACAO.md`; desempenho em `desempenho/shorts/`;
+- Shorts: um por episódio, depois do vídeo longo; pacote em `shorts/PUBLICACAO.md`;
+- desempenho: `desempenho/` (Shorts e longos separados; a referência dos Shorts é `desempenho/shorts/REFERENCIA.md`);
 - as músicas são feitas por ele, à mão, no Suno pago;
 - antologia: personagens diferentes a cada vídeo, sem casal fixo;
 - as decisões de criação são da Kiro (rostos, nomes, histórias, logo N com a nota musical).
