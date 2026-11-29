@@ -38,7 +38,7 @@
 | 05 | o filho | (sem rosto) | (sem nome: "filho", "menino") | sim |
 | 05 | a mãe | M04 (`rostos/M04/M04_01` e `_02`) | salva como "Mãe ❤️" | não |
 | 06 | ele | (sem rosto) | Pedro | sim |
-| 06 | o amigo | H04 (a gerar, `rostos/H04/`) | Juninho (salvo como "Juninho 🎸") | não |
+| 06 | o amigo | H04 (`rostos/H04/H04_01` e `_02`) | Juninho (salvo como "Juninho 🎸") | não |
 
 Nomes já usados (não repetir): Caio, Marina, Rafa, Bia, Júlia, Diego, Carol, Gabriel, Pedro, Juninho. Também Lu (citada no ep02), seu Antônio (porteiro no ep03) e Paçoca (o cachorro do ep03). Theo e Lívia eram só do protótipo e estão livres. O canal antigo (vídeos privados) usava Caio e Lara: a Lara também fica fora.
 

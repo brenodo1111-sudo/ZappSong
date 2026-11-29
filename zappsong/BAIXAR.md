@@ -1,15 +1,14 @@
 # ZappSong · o que baixar e ver
 
-## Agora: a música do episódio 6, especial da virada (sai quarta, 30/12, às 20h)
+## Agora: o episódio 6, especial da virada, para ver e aprovar (sai quarta, 30/12, às 20h)
 
-**Comece por aqui:** [1_LEIA_PRIMEIRO.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep06/1_LEIA_PRIMEIRO.txt) (o passo a passo no Suno)
+**O vídeo:** [ep06_v1.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep06/ep06_v1.mp4) (1080p, 48 MB, 5:12)
 
 | O quê | Link |
 |---|---|
-| Letra (cole em "Letra da música") | [2_letra.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep06/2_letra.txt) |
-| Estilos (cole em "Estilos") | [3_estilos.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep06/3_estilos.txt) |
-| Excluir estilos | [4_excluir_estilos.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep06/4_excluir_estilos.txt) |
-| Rosto do Juninho (receita "H04 · Juninho") | [personagens/README.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/referencias/personagens/README.md#h04--juninho-ep06-especial-da-virada) |
+| O que acontece em cada palavra da música | [ROTEIRO.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep06/ROTEIRO.md) |
+| As conferências do arquivo | [ep06_v1_conferencia.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/entregas/ep06/ep06_v1_conferencia.txt) |
+| Legendas da letra (.srt) | [ep06_legendas_letra.srt](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep06/ep06_legendas_letra.srt) |
 | A história e o porquê | [IDEIAS.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep06/IDEIAS.md) |
 
 ## O episódio 5, especial de Natal, para publicar (quarta, 23/12, às 20h)

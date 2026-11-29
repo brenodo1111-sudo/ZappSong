@@ -33,8 +33,10 @@ As mesmas dos outros episódios: v6 Pro, Avançado, Auto, Modo máximo e Persona
 
 | Campo | Valor |
 |---|---|
-| data da geração | |
-| versão escolhida | |
-| download | |
-| duração, BPM e seções medidos | |
-| letra cantada | |
+| data da geração | 29/11/2026, 14:12 UTC (gravado no WAV) |
+| versão escolhida | id `d271c1ae-2cf5-4d4e-a5fe-d518e2a3fa06`, 4:03 |
+| download | WAV, em duas partes cortadas em 2:03,805 (`captura_corte_losslesscut.png`) |
+| duração, BPM e seções medidos | 4:03,120 · 70,25 BPM (pedido 84; conferido contra 84, 105 e 140,5) · a voz entra em 0,16 s, sem introdução · voz até 3:54,8 · 8 s de instrumental no fim, que acaba ainda soando |
+| letra cantada | igual à ficha. 363 de 363 palavras com tempo (356 na 1ª passada, 7 na 2ª, só nos trechos) |
+
+**O que saiu diferente da ficha:** a música tem 4:03, acima dos 2:40–3:30 pedidos, e o andamento ficou em 70 BPM. O vídeo ficou com 5:12. Não refiz: a letra está inteira e clara, e o último refrão cresce como o pedido.

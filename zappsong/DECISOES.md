@@ -449,3 +449,19 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[DONO]** "viu tmb que falei pra nao mecher na inteendidade do canl , e isso de # sim pode tirar".
 - **[DECIDIDO]** **O ep06 fica sem nada novo na tela.** A mensagem "travada com o reloginho" seria um elemento novo da interface, e o dono pediu para não mexer na identidade do canal. A tensão do fim passa a usar o que o app já mostra: o Juninho fica offline na virada, e a mensagem do Pedro fica sem ler (tiques cinzas) até depois da música. A história, a letra e o estilo não mudaram. A regra foi para o steering: a identidade do canal (interface, conversa presa à letra, "tocando agora", marca e tela final) só muda com proposta aprovada.
 - **[DECIDIDO]** **As hashtags saíram das descrições do ep04 e do ep05** (`DESCRICAO.txt` e a caixa do `PUBLICACAO.md`). Nada mais mudou nos textos. A regra "sem hashtags" foi para o steering desta branch também.
+
+## 29/11/2026 · ep06 v1, "Pra mim não era"
+
+- **[DONO]** "te enviei agr pode começar": a música em duas partes, o print do corte e duas fotos do H04.
+- **[FATO]** Os arquivos estavam na raiz do repositório e foram para `musicas/ep06/` (`parte_01_suno.wav`, `parte_02_suno.wav`, `captura_corte_losslesscut.png`) e `referencias/personagens/rostos/H04/` (`H04_01.png`, `H04_02.png`).
+- **[TESTADO]** **O H04 confere com a receita** nas duas fotos: a mesma pessoa, cabelo cacheado preso num coque, cavanhaque, argola na orelha, camiseta preta, laje à noite com luzinhas e violão. A foto de perfil (`episodios/ep06/juninho_perfil.jpg`) sai da selfie, com o coque inteiro.
+- **[TESTADO]** `juntar_partes.py`: o corte repetiu 667 amostras (13,9 ms), que foram tiradas. O resultado tem 243,120 s, igual ao print (2:03,805 + 1:59,315).
+- **[TESTADO]** **BPM conferido contra as outras candidatas** (a regra do ep02): 70,25 marcou 0,57, contra 0,21 do 84 pedido, 0,38 do 105 e 0,47 do 140,5 (o dobro). As linhas caem a cada um ou dois compassos de 3,4 s. Saiu mais lento que o pedido, como nas baladas.
+- **[TESTADO]** 356 de 363 palavras na 1ª passada. As 7 que faltavam ("dezessete", "a", "e aí", "era", "você estiver") saíram de uma 2ª passada do Whisper só nos trechos e foram gravadas no `musica.json` com a nota `fonte`. O "e aí" é âncora de um rascunho.
+- **[DECIDIDO]** **Som:** a voz entra em 0,16 s, então não tem subida longa (só 50 ms contra o clique, como no ep04); o play do áudio é a causa na tela, como no ep02. O arquivo do Suno acaba ainda soando (−22 dBFS): a música sai em 1,5 s no fim, para não cortar seco.
+- **[DECIDIDO]** **Mais tempo para o histórico:** a briga de 2025 fica sozinha na tela até os 0:07, e a 1ª mensagem nova chega aos 0:11. O "vc vendeu a guitarra?" é a pista do final e precisa ser lido.
+- **[DECIDIDO]** **A virada usa só o que o app já tem:** o relógio (23:59 em "Daqui a pouco o ano vira", 00:00 em "virando"), o status ("visto por último hoje às 23:59", que vira "ontem às 23:59" à meia-noite), o separador de data "1 DE JAN." antes da mensagem dele, os tiques cinzas e o ❤ no áudio, que já existia no ep02. Nada novo na tela.
+- **[DECIDIDO]** **O fim:** depois de "tá aqui. o refrão ainda é seu", o Pedro escreve "afina ela que eu tô chegando" e o vídeo acaba antes de ele mandar ("ela" é a guitarra).
+- **[FATO]** A música tem 4:03 (a ficha pedia até 3:30) e o vídeo ficou com 5:12, o mais longo até agora. Não pedi outra versão: a letra está inteira e clara.
+- **[TESTADO]** ep06 v1: −14,1 LUFS, pico real −2,7 dBTP, música 4 ms atrás em três pontos, sem quadro preto nem imagem parada, maior trecho sem nada novo 9,6 s, `conferir_leitura` 24 ok e 0 erro, protótipo idêntico (99eab352d07eb690…).
+- **[PENDENTE, dono]** Ver o `entregas/ep06/ep06_v1.mp4` e aprovar ou pedir ajustes. Depois da aprovação: thumbnails, títulos, `PUBLICACAO.md` e `DESCRICAO.txt` (sem hashtags).
