@@ -1,6 +1,6 @@
 # Shorts dos episódios 1 a 5 · pacote de publicação
 
-Feito em 25/11/2026 e atualizado no mesmo dia para a **versão short_v2** (layout fora dos botões do app do YouTube) e as miniaturas. Em 29/11/2026 entraram os Shorts do ep04 e do ep05, na **versão short_v3** (em loop, sem a cartela; seções 5b e 5c). Os textos para copiar estão em caixas cinza. Cada Short é um corte vertical do vídeo longo aprovado, com a mesma música e a mesma sincronia. Para quem quer ver como foi feito: `motor/vertical.js` e `episodios/shorts.json`.
+Feito em 25/11/2026 e atualizado no mesmo dia para a **versão short_v2** (layout fora dos botões do app do YouTube) e as miniaturas. Em 29/11/2026 entraram os Shorts do ep04 e do ep05 (seções 5b e 5c). Eles foram feitos primeiro na versão short_v3 (em loop, sem a cartela), que o dono recusou no mesmo dia. **Agora os cinco Shorts são short_v2**, o formato do canal. Os textos para copiar estão em caixas cinza. Cada Short é um corte vertical do vídeo longo aprovado, com a mesma música e a mesma sincronia. Para quem quer ver como foi feito: `motor/vertical.js` e `episodios/shorts.json`.
 
 **Regra:** o Short sai **depois** do vídeo longo, dois dias depois, e leva para ele. Não publique o Short antes do longo.
 
@@ -15,9 +15,9 @@ Feito em 25/11/2026 e atualizado no mesmo dia para a **versão short_v2** (layou
 | 5 | quarta, 09/12/2026 | 20h | ep03 longo "E o Paçoca?" | `entregas/ep03/ep03_v1.mp4` |
 | 6 | sexta, 11/12/2026 | 18h | **Short do ep03** | `entregas/ep03/ep03_short_v2.mp4` |
 | 7 | quarta, 16/12/2026 | 20h | ep04 longo "O guarda-chuva tá comigo" | `entregas/ep04/ep04_v1.mp4` |
-| 8 | sexta, 18/12/2026 | 18h | **Short do ep04** | `entregas/ep04/ep04_short_v3.mp4` |
+| 8 | sexta, 18/12/2026 | 18h | **Short do ep04** | `entregas/ep04/ep04_short_v2.mp4` |
 | 9 | quarta, 23/12/2026 | 20h | ep05 longo "Já jantou?" (especial de Natal) | `entregas/ep05/ep05_v1.mp4` |
-| 10 | **quinta, 24/12/2026** | 18h | **Short do ep05** | `entregas/ep05/ep05_short_v3.mp4` |
+| 10 | **quinta, 24/12/2026** | 18h | **Short do ep05** | `entregas/ep05/ep05_short_v2.mp4` |
 
 Os Shorts saem 2 dias depois de cada longo, às sextas, às 18h. Programe em Visibilidade → Programar.
 
@@ -25,19 +25,19 @@ Os Shorts saem 2 dias depois de cada longo, às sextas, às 18h. Programe em Vis
 
 ## 2. Os arquivos
 
-**Suba o `short_v2`.** O `short_v1` não deve ser subido: nele, o nome do contato e o "online"/"digitando…", as mensagens da direita e a cartela final ficavam embaixo dos botões do app do YouTube. Os arquivos v1 continuam na pasta só como registro.
+**Suba o `short_v2` nos cinco.** **Não suba o `ep04_short_v3.mp4` nem o `ep05_short_v3.mp4`**: o formato em loop foi recusado em 29/11/2026, e os arquivos ficam na pasta só como registro. O `short_v1` também não deve ser subido: nele, o nome do contato e o "online"/"digitando…", as mensagens da direita e a cartela final ficavam embaixo dos botões do app do YouTube. Os arquivos v1 e v3 continuam na pasta só como registro.
 
 | Short | Arquivo | Formato | Duração | Som |
 |---|---|---|---|---|
 | ep01 | `entregas/ep01/ep01_short_v2.mp4` | 1080×1920, 30 qps | 41,0 s | −14,0 LUFS, pico −2,0 dBTP |
 | ep02 | `entregas/ep02/ep02_short_v2.mp4` | 1080×1920, 30 qps | 33,7 s | −14,0 LUFS, pico −2,4 dBTP |
 | ep03 | `entregas/ep03/ep03_short_v2.mp4` | 1080×1920, 30 qps | 40,6 s | −14,0 LUFS, pico −1,9 dBTP |
-| ep04 | `entregas/ep04/ep04_short_v3.mp4` | 1080×1920, 30 qps | 27,2 s | −14,0 LUFS, pico −2,0 dBTP |
-| ep05 | `entregas/ep05/ep05_short_v3.mp4` | 1080×1920, 30 qps | 35,0 s | −14,0 LUFS, pico −2,0 dBTP |
+| ep04 | `entregas/ep04/ep04_short_v2.mp4` | 1080×1920, 30 qps | 39,0 s | −14,0 LUFS, pico −2,0 dBTP |
+| ep05 | `entregas/ep05/ep05_short_v2.mp4` | 1080×1920, 30 qps | 37,9 s | −14,1 LUFS, pico −2,3 dBTP |
 
-Links para baixar: [ep01](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep01/ep01_short_v2.mp4) · [ep02](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep02/ep02_short_v2.mp4) · [ep03](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep03/ep03_short_v2.mp4) · [ep04](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep04/ep04_short_v3.mp4) · [ep05](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep05/ep05_short_v3.mp4)
+Links para baixar: [ep01](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep01/ep01_short_v2.mp4) · [ep02](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep02/ep02_short_v2.mp4) · [ep03](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep03/ep03_short_v2.mp4) · [ep04](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep04/ep04_short_v2.mp4) · [ep05](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep05/ep05_short_v2.mp4)
 
-Os Shorts do ep01 ao ep03 (short_v2) terminam com a cartela "Vídeo completo no canal" nos últimos 3 s. Os do ep04 e do ep05 (short_v3) **não têm cartela**: começam com a conversa já acesa e o fim emenda com o começo (loop). Neles, o caminho para o longo é só o "Vídeo relacionado" e o comentário fixado. A conferência de cada um está em `entregas/<ep>/<ep>_short_v2_conferencia.txt`, e a folha com as zonas do app desenhadas em vermelho está em `shorts/conferencia/<ep>_short_v2_zonas.jpg`.
+Os cinco Shorts (short_v2) começam com um escurecimento curto, têm o "tocando agora" embaixo e terminam com a cartela "Vídeo completo no canal" nos últimos 3 s. A conferência de cada um está em `entregas/<ep>/<ep>_short_v2_conferencia.txt`, e a folha com as zonas do app desenhadas em vermelho está em `shorts/conferencia/<ep>_short_v2_zonas.jpg`.
 
 ### Se você já enviou o Short do ep01 (v1) como privado
 
@@ -145,9 +145,11 @@ Num término, quem ficou com o cachorro: você ou a outra pessoa? O vídeo compl
 
 **Quando:** **sexta, 18/12/2026, às 18h** (o longo sai na quarta, 16/12, às 20h).
 
-**Arquivo:** [`entregas/ep04/ep04_short_v3.mp4`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep04/ep04_short_v3.mp4) (1080×1920, 30 qps, 27,2 s, −14,0 LUFS, pico −2,0 dBTP). Conferência: `entregas/ep04/ep04_short_v3_conferencia.txt`.
+**Arquivo:** [`entregas/ep04/ep04_short_v2.mp4`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep04/ep04_short_v2.mp4) (1080×1920, 30 qps, 39,0 s, −14,0 LUFS, pico −2,0 dBTP). Conferência: `entregas/ep04/ep04_short_v2_conferencia.txt`.
 
-**O trecho:** ela escreve "obrigada pelo guarda-chuva" e apaga, escreve "adorei hoje", troca por "foi legal kkk" e apaga tudo, e no refrão escreve "o guarda-chuva tá comigo, se quiser buscar". Ela não manda nada. Para antes do "chegou bem?" dos dois, do "adorei hoje" enviado e do "não leva.".
+**Atenção:** não suba o `ep04_short_v3.mp4`. Ele é a versão em loop, recusada em 29/11/2026, e fica na pasta só como registro.
+
+**O trecho** (de "Tirei o tênis molhado e sentei no chão" ao fim do 1º refrão, "Mas é a desculpa pra você voltar"): ela escreve "obrigada pelo guarda-chuva" e apaga, escreve "adorei hoje", troca por "foi legal kkk" e apaga tudo, e no refrão escreve "o guarda-chuva tá comigo, se quiser buscar", volta para "o guarda-chuva tá comigo" e apaga em "a desculpa pra você voltar". Ela não manda nada. Para antes de ele ficar online, do "chegou bem?" dos dois, do "adorei hoje" enviado e do "não leva.".
 
 **Título** (46 caracteres):
 
@@ -185,15 +187,17 @@ A história inteira, com o final, está aqui: [LINK DO VÍDEO LONGO ep04]
 
 **Miniatura:** [`canal/ep04_short_thumb_2160x3840.jpg`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/canal/ep04_short_thumb_2160x3840.jpg), com "ELA VAI MANDAR?" (seção 7).
 
-**Legenda:** [`entregas/ep04/ep04_short_legendas_letra.srt`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep04/ep04_short_legendas_letra.srt), 12 linhas (seção 7b).
+**Legenda:** [`entregas/ep04/ep04_short_legendas_letra.srt`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep04/ep04_short_legendas_letra.srt), 16 linhas (seção 7b).
 
 ## 5c. Short do ep05 · "Já jantou?" (especial de Natal)
 
 **Quando:** **quinta, 24/12/2026, às 18h**, véspera de Natal (o longo sai na quarta, 23/12, às 20h). É a exceção da seção 1: a história se passa na noite de Natal, e a sexta seria o dia 25.
 
-**Arquivo:** [`entregas/ep05/ep05_short_v3.mp4`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep05/ep05_short_v3.mp4) (1080×1920, 30 qps, 35,0 s, −14,0 LUFS, pico −2,0 dBTP). Conferência: `entregas/ep05/ep05_short_v3_conferencia.txt`.
+**Arquivo:** [`entregas/ep05/ep05_short_v2.mp4`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep05/ep05_short_v2.mp4) (1080×1920, 30 qps, 37,9 s, −14,1 LUFS, pico −2,3 dBTP). Conferência: `entregas/ep05/ep05_short_v2_conferencia.txt`.
 
-**O trecho:** ele apaga "não jantei", a mãe pergunta "tá trabalhando muito?" e ele responde "bastante", escreve "mãe a verdade é que" e apaga, e ela conta da tia, do pai e do prato guardado. Para antes de ela sumir do online, da verdade enviada e do "eu sei." / "abre a porta.".
+**Atenção:** não suba o `ep05_short_v3.mp4`. Ele é a versão em loop, recusada em 29/11/2026, e fica na pasta só como registro.
+
+**O trecho** (de "Esse ano eu disse que não dava pra ir" a "É o jeito dela de dizer saudade", no 2º refrão): a mãe pergunta "tá trabalhando muito?" e ele responde "bastante", escreve "mãe a verdade é que" e apaga, ela conta da tia, do pai e do prato guardado, e ele manda "obrigado mãe ❤". Para antes do "o sinal aqui tá ruim", de ela sumir do online, da verdade enviada e do "eu sei." / "abre a porta.".
 
 **Título** (60 caracteres):
 
@@ -231,7 +235,7 @@ O vídeo completo, com o final, está aqui: [LINK DO VÍDEO LONGO ep05]
 
 **Miniatura:** [`canal/ep05_short_thumb_2160x3840.jpg`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/canal/ep05_short_thumb_2160x3840.jpg), com "ELE QUASE CONTOU" (seção 7).
 
-**Legenda:** [`entregas/ep05/ep05_short_legendas_letra.srt`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep05/ep05_short_legendas_letra.srt), 9 linhas (seção 7b).
+**Legenda:** [`entregas/ep05/ep05_short_legendas_letra.srt`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep05/ep05_short_legendas_letra.srt), 10 linhas (seção 7b).
 
 ## 6. Configurações do envio (iguais em todos)
 
@@ -273,8 +277,8 @@ São as linhas cantadas, com ♪, cortadas da legenda aprovada do vídeo longo e
 | ep01 | [`entregas/ep01/ep01_short_legendas_letra.srt`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep01/ep01_short_legendas_letra.srt) | 12 |
 | ep02 | [`entregas/ep02/ep02_short_legendas_letra.srt`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep02/ep02_short_legendas_letra.srt) | 12 |
 | ep03 | [`entregas/ep03/ep03_short_legendas_letra.srt`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep03/ep03_short_legendas_letra.srt) | 11 |
-| ep04 | [`entregas/ep04/ep04_short_legendas_letra.srt`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep04/ep04_short_legendas_letra.srt) | 12 |
-| ep05 | [`entregas/ep05/ep05_short_legendas_letra.srt`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep05/ep05_short_legendas_letra.srt) | 9 |
+| ep04 | [`entregas/ep04/ep04_short_legendas_letra.srt`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep04/ep04_short_legendas_letra.srt) | 16 |
+| ep05 | [`entregas/ep05/ep05_short_legendas_letra.srt`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep05/ep05_short_legendas_letra.srt) | 10 |
 
 Como pôr: no Studio, abra o Short → **Legendas** → **Adicionar idioma** → Português → **Enviar arquivo** → **Com sincronização** → escolha o `.srt` do mesmo episódio. Use o `_short_`: o `.srt` do longo tem outros tempos e fica fora de sincronia no Short.
 
@@ -286,7 +290,7 @@ Como pôr: no Studio, abra o Short → **Legendas** → **Adicionar idioma** →
 
 ## 9. Lista final antes de programar (cada Short)
 
-- [ ] Arquivo `epNN_short_v2.mp4` no ep01 a ep03 (nunca o v1); `epNN_short_v3.mp4` no ep04 e no ep05
+- [ ] Arquivo `epNN_short_v2.mp4` nos cinco (nunca o v1 nem o v3)
 - [ ] Miniatura `epNN_short_thumb_2160x3840.jpg` (Detalhes → Miniatura → Enviar arquivo)
 - [ ] Título e descrição colados (sem hashtags)
 - [ ] Tags coladas
