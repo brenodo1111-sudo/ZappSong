@@ -397,3 +397,22 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[DECIDIDO]** **Som:** MPB com violão, sanfona suave e celesta, 88 BPM pedido. "forró", "sertanejo" e "piseiro" vão em Excluir estilos, para a sanfona não puxar para dança, e "children choir" e "jingle bells" evitam o Natal de propaganda. A ficha está em `musicas/ep05/`.
 - **[DECIDIDO]** Elenco: o filho segura o celular, sem rosto e sem nome. A mãe é o contato "Mãe ❤️", com o rosto **M04** (receita em `referencias/personagens/README.md`). Em relação ao Gabriel, mudam o gênero, a idade, o cabelo, os óculos e o lugar.
 - **[PENDENTE, dono]** Gerar a música, baixar só a escolhida, gerar o rosto M04 e mandar tudo.
+
+## 28/11/2026 · ep05 v1 (especial de Natal)
+
+- **[DONO]** Perguntou se a Kiro faz o rosto. **[FATO]** Não: aqui não há ferramenta que gere foto realista. Ele preferiu criar: "deixa eu mesmo crio". Mandou a música (3:22, em duas partes, com o print do corte) e 2 fotos da mãe, que batem com a receita (fios grisalhos, óculos vermelhos, pérola, presilha, blusa de florzinha, cozinha).
+- **[TESTADO]** `juntar_partes.py`: 1130 amostras (23,5 ms) repetidas no corte, tiradas. O resultado tem 202,400 s, igual ao print.
+- **[TESTADO]** **O BPM pegou a regra de novo:** o 1º cálculo deu 91,2 BPM. Medindo as candidatas, 68,4 marcou 1,26, contra 0,47 do 91,2. As linhas cantadas vêm a cada 3,5 s, que é um compasso a 68,5 e não fecha a 91. A análise foi refeita com `--bpm 60-75`. 276 de 278 palavras com tempo.
+- **[DECIDIDO]** **Com a subida de 1,2 s:** o arquivo do Suno pula para −13 dBFS em 0,2 s e tem 10,5 s de violão antes da voz. É a exceção do ep01 e do ep03. A música nasce no "já jantou? ❤️" de hoje, aos 0:09,5.
+- **[DECIDIDO]** **Modo C:**
+  - na introdução ele escreve "ainda não" e apaga;
+  - "já mãe" em "Eu respondo 'já, mãe'", e "miojo" escrito, apagado e trocado por "lasanha" na palavra;
+  - "fiz o pavê que vc gosta" em "volta pra casa", e "não jantei" escrito e apagado em "guardo a fome";
+  - "bastante" em "muito trabalho", "mãe a verdade é que" apagado em "sem nada", e a tia e o pai na palavra;
+  - as pistas: "guardei um prato pra vc", "o sinal aqui tá ruim filho" em "Ela pega a estrada", e ela fica offline;
+  - na ponte o relógio pula para 21:19 em "sumiu do online faz uma hora", e ele manda "mãe?" e "já jantou? ❤️" (agora quem pergunta é ele);
+  - a verdade é escrita em "Não, mãe" e enviada no "não" de "Então eu digo 'não'";
+  - ela volta e lê tudo no último "Já jantou?". Depois da música: "eu sei.", "abre a porta.", "trouxe a ceia 🎄", "MÃE???" e "e põe uma camisa, menino".
+- **[TESTADO]** O `conferir_leitura` pegou 5 erros e todos foram corrigidos. Três trechos sem nada novo passavam de 12 s (até 17,7 s) e ganharam o "digitando…" dela, o pavê e um rascunho dele. O maior agora tem 9,0 s.
+- **[TESTADO]** **ep05 v1:** 3:56,6, render em 161 s, −14,0 LUFS, pico real −1,8 dBTP, a música 4 ms atrás do original e sem deriva, nenhum quadro preto e nenhuma imagem parada por mais de 6 s. Só o 1080p. A entrega está em `entregas/ep05/`, com as legendas da letra. O protótipo continua idêntico.
+- **[PENDENTE, dono]** Assistir. As thumbnails e o pacote de publicação vêm depois da aprovação.

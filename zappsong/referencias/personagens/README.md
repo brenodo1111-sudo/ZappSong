@@ -36,7 +36,7 @@
 | 04 | ela | (sem rosto) | Carol | sim |
 | 04 | ele | H03 (`rostos/H03/H03_01` e `_02`) | Gabriel | não |
 | 05 | o filho | (sem rosto) | (sem nome: "filho", "menino") | sim |
-| 05 | a mãe | M04 (a gerar, `rostos/M04/`) | salva como "Mãe ❤️" | não |
+| 05 | a mãe | M04 (`rostos/M04/M04_01` e `_02`) | salva como "Mãe ❤️" | não |
 
 Nomes já usados (não repetir): Caio, Marina, Rafa, Bia, Júlia, Diego, Carol, Gabriel. Também Lu (citada no ep02), seu Antônio (porteiro no ep03) e Paçoca (o cachorro do ep03). Theo e Lívia eram só do protótipo e estão livres. O canal antigo (vídeos privados) usava Caio e Lara: a Lara também fica fora.
 

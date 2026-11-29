@@ -34,8 +34,8 @@ As mesmas dos outros episódios: v6 Pro, Avançado, Auto, Modo máximo e Persona
 
 | Campo | Valor |
 |---|---|
-| data da geração | |
-| versão escolhida | |
-| download | |
-| duração, BPM e seções medidos | |
-| letra cantada | |
+| data da geração | 29/11/2026, 01:27 UTC (gravado no WAV) |
+| versão escolhida | id `44cce7e5-f2a7-4fff-b56e-eebd564eeed3`, 3:22 |
+| download | WAV, em duas partes cortadas em 1:38,878 (`captura_corte_losslesscut.png`) |
+| duração, BPM e seções medidos | 3:22,400 · 68,5 BPM (o 1º cálculo deu 91, que não bate com as linhas; 68,5 dá uma linha por compasso de 3,5 s) · introdução de 10,5 s · voz até 3:11 · 10 s de instrumental no fim |
+| letra cantada | igual à ficha. 276 de 278 palavras reconhecidas |

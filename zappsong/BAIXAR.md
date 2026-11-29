@@ -1,16 +1,15 @@
 # ZappSong · o que baixar e ver
 
-## Agora: a música do episódio 5, especial de Natal (sai quarta, 23/12, às 20h)
+## Agora: o episódio 5, especial de Natal, para assistir (sai quarta, 23/12, às 20h)
 
-**Comece por aqui:** [1_LEIA_PRIMEIRO.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep05/1_LEIA_PRIMEIRO.txt) (o passo a passo no Suno)
+**O vídeo:** [ep05_v1.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep05/ep05_v1.mp4) (1080p, 41 MB, 3:57)
 
 | O quê | Link |
 |---|---|
-| Letra (cole em "Letra da música") | [2_letra.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep05/2_letra.txt) |
-| Estilos (cole em "Estilos") | [3_estilos.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep05/3_estilos.txt) |
-| Excluir estilos | [4_excluir_estilos.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/musicas/ep05/4_excluir_estilos.txt) |
-| Rosto da mãe (receita "M04 · Mãe") | [personagens/README.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/referencias/personagens/README.md#m04--m%C3%A3e-ep05-especial-de-natal) |
-| A história e o porquê | [IDEIAS.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep05/IDEIAS.md) |
+| O que acontece em cada palavra da música | [ROTEIRO.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep05/ROTEIRO.md) |
+| A conferência do arquivo | [ep05_v1_conferencia.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/entregas/ep05/ep05_v1_conferencia.txt) |
+
+As thumbnails e o pacote de publicação vêm depois da sua aprovação.
 
 ## O episódio 4 para publicar (quarta, 16/12, às 20h)
 
