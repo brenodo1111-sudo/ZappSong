@@ -1,0 +1,49 @@
+ZAPPSONG · EPISÓDIO 1 · "AINDA É ESSE NÚMERO?"
+Passo a passo no Suno (suno.com/create)
+
+ARQUIVOS DESTA PASTA
+  1_LEIA_PRIMEIRO.txt     este passo a passo
+  2_letra.txt             copie tudo e cole em "Letra da música"
+  3_estilos.txt           copie tudo e cole em "Estilos"
+  4_excluir_estilos.txt   copie tudo e cole em "Excluir estilos"
+Para copiar: abra o arquivo, Ctrl+A (seleciona tudo), Ctrl+C (copia), e no Suno, Ctrl+V (cola).
+
+ANTES (uma vez só)
+  [ ] No painel da direita: "+ Novo espaço de trabalho", com o nome ZappSong.
+
+NA TELA CRIAR, DE CIMA PARA BAIXO
+  [ ] Aba: Músicas
+  [ ] Modo: Avançado
+  [ ] Modelo: v6 (o v6 Pro, com o ✓)
+  [ ] Não use + Áudio, + Voz nem + Inspiração
+  [ ] Letra da música: cole o 2_letra.txt
+  [ ] Estilos: cole o 3_estilos.txt
+  [ ] Não use a varinha ✦ (nem na letra, nem nos estilos)
+  [ ] Abra "Mais opções":
+        Excluir estilos ....... cole o 4_excluir_estilos.txt
+        Gênero Vocal .......... Macho
+        Duração ............... Auto
+        Modo máximo ........... Desligado
+        Estranheza ............ no meio (se mexeu, aperte o ↺)
+        Influência de estilo .. no meio
+        Variedade ............. Normal
+        Personalizar .......... DESLIGADO (o "Meu gosto" é o do Bovonel)
+  [ ] Título da música: Ainda É Esse Número?
+  [ ] Salvar em: ZappSong
+  [ ] Criar
+
+COMO ESCOLHER A VERSÃO (ouça no fone, no celular)
+  [ ] Todas as palavras claras, principalmente "Ainda é esse número?" e "feliz aniversário"
+  [ ] Uns 5 segundos ou mais de introdução antes da voz
+  [ ] Duração entre 2:40 e 3:30
+  [ ] Final limpo, sem cortar no meio de uma palavra
+  [ ] O refrão que mais aperta. Na dúvida entre duas, mande o link das duas.
+  Se o Suno cantar a palavra "Bridge", me avise.
+  Se depois de 3 vezes no Criar nenhuma servir, não mude nada: me diga o que saiu errado.
+
+DEPOIS: BAIXAR SÓ A ESCOLHIDA, UMA VEZ
+  [ ] "…" > Download. Tire uma captura da janela antes de clicar. Se tiver WAV, escolha WAV; se não, MP3.
+  [ ] "…" > Editar > Get stems. Tire uma captura dessa janela também.
+  [ ] Envie os arquivos para a pasta zappsong/musicas/ep01/ no GitHub
+      (Add file > Upload files, na branch zappsong-diagnostico).
+      O GitHub pelo navegador só aceita até 25 MB por arquivo. Se passar, mande um link do Google Drive.

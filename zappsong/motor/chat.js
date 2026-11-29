@@ -36,10 +36,12 @@ class Conversa {
   async preparar() {
     for (const [id, p] of Object.entries(this.r.pessoas)) if (p.foto) this.fotos[id] = await loadImage(p.foto);
   }
-  // relógio na tela: a hora de início mais o tempo do vídeo (a história pode pular horas com eventos 'relogio')
+  // relógio na tela: a hora de início mais o tempo do vídeo. Eventos { tipo: 'relogio', t, hora: '00:00' } acertam o
+  // relógio no instante t (a história anda mais rápido que o vídeo); depois dele, o relógio volta a contar normal.
   hora(t) {
-    const [h, m] = this.r.inicio.split(':').map(Number);
-    const tot = h * 60 + m + Math.floor(t / 60);
+    const ac = this.r.eventos.filter((e) => e.tipo === 'relogio' && e.t <= t).sort((a, b) => a.t - b.t).pop();
+    const [h, m] = (ac ? ac.hora : this.r.inicio).split(':').map(Number);
+    const tot = h * 60 + m + Math.floor((t - (ac ? ac.t : 0)) / 60);
     return `${String(Math.floor(tot / 60) % 24).padStart(2, '0')}:${String(tot % 60).padStart(2, '0')}`;
   }
 
@@ -66,7 +68,7 @@ class Conversa {
       const horaW = g.measureText(m.hora || '00:00').width + (m.de === this.r.pov ? 40 : 0) + 18;
       const ultima = g.measureText ? (g.font = FONTE(420, F.msg), g.measureText(linhas[linhas.length - 1]).width) : 0;
       const cabeNaLinha = ultima + horaW <= maxTxt;
-      w = Math.max(larg, cabeNaLinha ? ultima + horaW : larg, horaW) + 56;
+      w = Math.max(larg, cabeNaLinha ? ultima + horaW : larg, horaW) + 56 + (m.tipo === 'apagada' ? 52 : 0); // ícone 🚫 + texto em itálico
       h = linhas.length * F.linha + 30 + (cabeNaLinha ? 0 : 30);
     }
     m._med = { w, h, linhas };
@@ -77,7 +79,9 @@ class Conversa {
   itens(t) {
     const todos = [...(this.r.historico || []).map((m, i) => ({ ...m, tipo: m.tipo || 'msg', t: -100 + i, id: m.id || 'h' + i })),
       ...this.r.eventos.filter((e) => ['msg', 'audio', 'apagada', 'data'].includes(e.tipo))];
-    return todos.filter((m) => m.t <= t).sort((a, b) => a.t - b.t);
+    // msg com apagadaEm (ep02): chega com o texto e, nesse instante, vira "Mensagem apagada" no mesmo lugar
+    const vis = todos.map((m) => (m.apagadaEm !== undefined && t >= m.apagadaEm ? (m._apagada || (m._apagada = { ...m, tipo: 'apagada', _med: undefined })) : m));
+    return vis.filter((m) => m.t <= t).sort((a, b) => a.t - b.t);
   }
   digitando(t) { return this.r.eventos.filter((e) => e.tipo === 'digita').map((e) => clamp(Math.min(fr(t, e.ini, e.ini + 0.18), 1 - fr(t, e.fim, e.fim + 0.15)))).reduce((a, b) => Math.max(a, b), 0); }
   status(t) {
@@ -86,20 +90,44 @@ class Conversa {
     if (this.digitando(t) > 0.5) return { txt: 'digitando…', t: 0, destaque: true };
     return base;
   }
-  campo(t) { // o texto no campo do pov: interpola entre estados (escrevendo letra a letra ou apagando)
+  // O texto no campo do pov: interpola entre estados (escrevendo letra a letra ou apagando).
+  // Um evento { tipo: 'rascunho', t, escrita } é o que ele escreve e apaga sem mandar: o campo mostra, a lista não.
+  // Conta por caractere de verdade (emoji = 1), para nunca desenhar meio emoji.
+  // Digitação humana (roteiro.digitacao = 'humana', ep01 v2): as letras saem num ritmo irregular, com pausa maior depois de
+  // espaço e pontuação; apagar (segurar o botão) continua regular. teclas(e) dá os mesmos instantes para a imagem e o som.
+  teclas(e) {
+    if (e._teclas) return e._teclas;
+    const k = e.escrita, out = [];
+    for (let i = 1; i < k.length; i++) {
+      const a = [...k[i - 1][1]], b = [...k[i][1]], t0 = k[i - 1][0] + (k[i][2] || 0), t1 = k[i][0];
+      let c0 = 0; while (c0 < a.length && c0 < b.length && a[c0] === b[c0]) c0++;
+      const nA = a.length - c0, nB = b.length - c0, tot = nA + nB; if (!tot) continue;
+      const tm = t0 + (t1 - t0) * (nA / tot);
+      for (let j = 1; j <= nA; j++) out.push({ t: t0 + (tm - t0) * (j / nA), txt: a.slice(0, a.length - j).join(''), tipo: 'apaga' });
+      if (nB) {
+        const pesos = []; for (let j = 0; j < nB; j++) { const ant = j ? b[c0 + j - 1] : ''; pesos.push((0.6 + 0.9 * hash(j * 7.3 + i * 31 + nB)) * (ant === ' ' ? 1.9 : /[.,!?]/.test(ant) ? 2.6 : 1)); }
+        const soma = pesos.reduce((x, y) => x + y, 0); let acc = 0;
+        for (let j = 0; j < nB; j++) { acc += pesos[j]; out.push({ t: tm + (t1 - tm) * (acc / soma), txt: b.slice(0, c0 + j + 1).join(''), tipo: 'escreve' }); }
+      }
+    }
+    return (e._teclas = out);
+  }
+  campo(t) {
     for (const e of this.r.eventos) {
       if (!e.escrita || t < e.escrita[0][0] || t >= e.t) continue;
+      if (this.r.digitacao === 'humana') { let txt = e.escrita[0][1]; for (const q of this.teclas(e)) { if (q.t > t) break; txt = q.txt; } return txt; }
       const k = e.escrita; let i = 0;
       while (i < k.length - 1 && t >= k[i + 1][0]) i++;
-      const [t0, a] = k[i], prox = k[i + 1];
-      if (!prox) return a;
-      const [t1, b] = prox;
+      const a = [...k[i][1]], t0 = k[i][0], prox = k[i + 1];
+      if (!prox) return a.join('');
+      const t1 = prox[0], b = [...prox[1]], j = (x) => x.join('');
+      const comeca = (x, y) => y.every((c, n) => x[n] === c);
       const q = fr(t, t0 + (prox[2] || 0), t1); // prox[2]: pausa antes de começar a mudar (pensando)
-      if (b.startsWith(a)) return b.slice(0, a.length + Math.round((b.length - a.length) * q));
-      if (a.startsWith(b)) return a.slice(0, a.length - Math.round((a.length - b.length) * q));
-      const comum = [...a].findIndex((c, j) => b[j] !== c), c0 = comum < 0 ? Math.min(a.length, b.length) : comum; // apaga até o comum e escreve o resto
+      if (comeca(b, a)) return j(b.slice(0, a.length + Math.round((b.length - a.length) * q)));
+      if (comeca(a, b)) return j(a.slice(0, a.length - Math.round((a.length - b.length) * q)));
+      const comum = a.findIndex((c, n) => b[n] !== c), c0 = comum < 0 ? Math.min(a.length, b.length) : comum; // apaga até o comum e escreve o resto
       const total = (a.length - c0) + (b.length - c0), n = Math.round(total * q);
-      return n <= a.length - c0 ? a.slice(0, a.length - n) : b.slice(0, c0 + n - (a.length - c0));
+      return n <= a.length - c0 ? j(a.slice(0, a.length - n)) : j(b.slice(0, c0 + n - (a.length - c0)));
     }
     return '';
   }
@@ -110,7 +138,7 @@ class Conversa {
     g.save();
     rr(g, L.x0, L.topo - 40, L.w, L.base - L.topo + 80, 44); g.clip();
     g.fillStyle = TEMA.tela; g.fillRect(L.x0, L.topo, L.w, L.base - L.topo);
-    const yCab = L.topo + 168, yCampo = L.base - 128;
+    const yCab = L.topo + 168, yCampo = L.base - 128 - this.extraCampo(g, t);
     this.lista(g, t, yCab, yCampo);
     this.cabecalho(g, t);
     this.barraCampo(g, t, yCampo);
@@ -245,10 +273,22 @@ class Conversa {
     for (let i = 0; i < 3; i++) { const f = 0.5 + 0.5 * Math.sin(t * 7.5 - i * 0.9); g.fillStyle = `rgba(200,207,218,${0.35 + 0.6 * f})`; g.beginPath(); g.arc(x + 38 + i * 28, y + 36 - 5 * f, 8, 0, Math.PI * 2); g.fill(); }
     g.restore();
   }
+  // roteiro.campoLinhas > 1: o campo cresce até esse número de linhas (como nos apps), e a conversa sobe junto.
+  linhasCampo(g, t) {
+    const max = this.r.campoLinhas || 1, txt = this.campo(t);
+    if (max <= 1 || !txt) return null;
+    g.font = FONTE(420, F.campo); const lim = this.L.w - 28 - 120 - 64, ls = []; let l = '';
+    for (const p of txt.split(' ')) { const c = l ? l + ' ' + p : p; if (g.measureText(c).width > lim && l) { ls.push(l); l = p; } else l = c; }
+    ls.push(l);
+    return ls.length > 1 ? ls.slice(-max) : null;
+  }
+  extraCampo(g, t) { const ls = this.linhasCampo(g, t); return ls ? (ls.length - 1) * 50 : 0; }
   barraCampo(g, t, y) {
     const L = this.L;
     g.fillStyle = TEMA.cabecalho; g.fillRect(L.x0, y, L.w, L.base - y);
     g.fillStyle = TEMA.linha; g.fillRect(L.x0, y, L.w, 1.5);
+    const ls = this.linhasCampo(g, t);
+    if (ls) return this.campoMulti(g, t, y, ls);
     const txt = this.campo(t), fx = L.x0 + 28, fw = L.w - 28 - 120;
     g.fillStyle = TEMA.campo; rr(g, fx, y + 22, fw, 80, 40); g.fill();
     g.font = FONTE(420, F.campo); g.textBaseline = 'middle';
@@ -264,6 +304,17 @@ class Conversa {
     g.fillStyle = '#fff'; g.strokeStyle = '#fff'; g.lineWidth = 4; g.lineCap = 'round';
     if (txt) { g.beginPath(); g.moveTo(bx - 14, by - 15); g.lineTo(bx + 17, by); g.lineTo(bx - 14, by + 15); g.lineTo(bx - 8, by); g.closePath(); g.fill(); }
     else { rr(g, bx - 8, by - 20, 16, 28, 8); g.fill(); g.beginPath(); g.arc(bx, by + 2, 15, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke(); g.beginPath(); g.moveTo(bx, by + 17); g.lineTo(bx, by + 24); g.stroke(); }
+  }
+  campoMulti(g, t, y, ls) {
+    const L = this.L, fx = L.x0 + 28, fw = L.w - 28 - 120, h = 80 + (ls.length - 1) * 50;
+    g.fillStyle = TEMA.campo; rr(g, fx, y + 22, fw, h, 40); g.fill();
+    g.font = FONTE(420, F.campo); g.textBaseline = 'middle'; g.fillStyle = TEMA.campoTexto;
+    ls.forEach((l, i) => g.fillText(l, fx + 32, y + 63 + i * 50));
+    const digitandoEu = this.r.eventos.some((e) => e.escrita && t >= e.escrita[0][0] && t < e.t);
+    if (digitandoEu && Math.floor(t * 2.2) % 2 === 0) { g.fillStyle = TEMA.destaque; g.fillRect(fx + 34 + g.measureText(ls[ls.length - 1]).width, y + 40 + (ls.length - 1) * 50, 3, 46); }
+    const bx = L.x1 - 70, by = y + 62 + (ls.length - 1) * 50; // o botão fica embaixo, alinhado à última linha
+    g.fillStyle = TEMA.botao; g.beginPath(); g.arc(bx, by, 40, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#fff'; g.beginPath(); g.moveTo(bx - 14, by - 15); g.lineTo(bx + 17, by); g.lineTo(bx - 14, by + 15); g.lineTo(bx - 8, by); g.closePath(); g.fill();
   }
 }
 module.exports = { Conversa, TEMA, FONTE };

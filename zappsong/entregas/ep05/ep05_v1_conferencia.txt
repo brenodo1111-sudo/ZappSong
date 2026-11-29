@@ -1,0 +1,11 @@
+ZappSong · ep05 "Já jantou?" (especial de Natal) · v1 · conferência do arquivo exportado (28/11/2026)
+
+arquivo: ep05_v1.mp4 · 1920x1080 · 30 qps · H.264 CRF 18 · AAC 320k · 3:56,60 · 40,9 MB
+som (medido no mp4): -14,0 LUFS · pico real -1,8 dBTP · música 4 ms atrás do original aos 0:24, 1:49 e 3:14 (sem deriva)
+imagem: nenhum quadro preto; nenhuma imagem parada por mais de 6 s; maior trecho sem nada novo na conversa: 9,0 s
+música: versão de 3:22 do dono (id 44cce7e5-f2a7-4fff-b56e-eebd564eeed3), duas partes juntadas por testes/juntar_partes.py
+  (1130 amostras = 23,5 ms repetidas no corte tiradas; resultado 202,400 s, igual ao print do LosslessCut)
+  68,5 BPM (a 1ª medida deu 91, que não bate com as linhas; 68,5 dá uma linha por compasso); introdução de 10,5 s;
+  voz até 3:11; 276 de 278 palavras com tempo
+leitura: conferir_leitura ep05: 29 ok · 0 aviso(s) · 0 erro(s)
+protótipo: idêntico byte a byte (SHA-256 99eab352d07eb690…)

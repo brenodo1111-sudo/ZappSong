@@ -1,0 +1,20 @@
+ZappSong · ep01 "Ainda é esse número?" · v1 · conferência do arquivo exportado (24/11/2026)
+
+arquivo: ep01_v1.mp4 · 1920x1080 · 30 qps · H.264 CRF 18 · AAC 320k estéreo 48 kHz · 3:23,00 · 33,5 MB
+cópia para revisão: ep01_v1_720p.mp4 · 10,9 MB
+
+som (medido no mp4):
+  loudness integrada  -14,0 LUFS (alvo -14)
+  pico real           -1,7 dBTP (limite -1,5)
+  somado em mono      -17,4 LUFS
+  ganho aplicado      +2,0 dB na música e nos sons da interface, limitador a 192 kHz com teto -2 dBFS
+  sincronia           a música no mp4 está 4 ms atrás do original, igual aos 0:14, 1:34 e 2:49 (sem deriva)
+
+música:
+  versão escolhida pelo dono no Suno (v6 Pro), id 7ef2201e-d357-4058-9c68-11c34b7afcbd, criada 24/11/2026 22:48 UTC
+  duas partes juntadas por testes/juntar_partes.py: 1654 amostras (34,5 ms) repetidas no corte foram tiradas;
+  resultado 172,360 s, igual ao total da captura do LosslessCut; salto na junção 20 (típico em volta 875)
+  72,5 BPM; voz de 15,1 s a 161 s; 237 de 246 palavras cantadas com tempo (96%); 38 de 43 linhas completas. A 1ª linha ("Onze e cinquenta e oito") saiu como "11h58" e entra pelo início da linha
+
+leitura: conferir_leitura ep01: 15 ok · 0 aviso(s) · 0 erro(s)
+quadros conferidos: 17 instantes renderizados e 5 tirados do próprio mp4

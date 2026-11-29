@@ -1,0 +1,6 @@
+ZappSong · ep01 "Ainda é esse número?" · v3 · conferência do arquivo exportado (25/11/2026)
+
+v3 = v2 com o logo novo do canal (o balão com a nota) no canto, no cartão "tocando agora" e na tela final.
+arquivo: ep01_v3.mp4 · 1920x1080 · 30 qps · H.264 CRF 18 · AAC 320k · 3:25,60 · 33 MB (este é o que vai para o YouTube)
+som: idêntico ao da v2 (diferença máxima 0,0 amostra a amostra) · -14,0 LUFS · pico real -1,6 dBTP
+leitura: conferir_leitura ep01: 15 ok · 0 aviso(s) · 0 erro(s)

@@ -1,0 +1,59 @@
+ZAPPSONG · EPISÓDIO 3 · "E O PAÇOCA?"
+Passo a passo no Suno (suno.com/create). Sai na quarta, 09/12, às 20h.
+
+ARQUIVOS DESTA PASTA
+  1_LEIA_PRIMEIRO.txt     este passo a passo
+  2_letra.txt             copie tudo e cole em "Letra da música"
+  3_estilos.txt           copie tudo e cole em "Estilos"
+  4_excluir_estilos.txt   copie tudo e cole em "Excluir estilos"
+Para copiar: abra o arquivo no GitHub e clique no ícone de copiar (os dois quadradinhos), e no Suno, Ctrl+V (cola).
+
+O QUE MUDA DOS OUTROS EPISÓDIOS
+  - VOZ DE HOMEM de novo (Gênero Vocal: Macho), mas o som é outro: violão de aço, vassourinha na bateria,
+    tarde de domingo. Nem o piano triste do ep01, nem o nylon do ep02.
+  - Música mais andada (~96 BPM). É triste, mas não é lenta.
+
+NA TELA CRIAR, DE CIMA PARA BAIXO
+  [ ] Aba: Músicas
+  [ ] Modo: Avançado
+  [ ] Modelo: v6 (o v6 Pro, com o ✓)
+  [ ] Não use + Áudio, + Voz nem + Inspiração
+  [ ] Letra da música: cole o 2_letra.txt
+  [ ] Estilos: cole o 3_estilos.txt
+  [ ] Não use a varinha ✦ (nem na letra, nem nos estilos)
+  [ ] Abra "Mais opções":
+        Excluir estilos ....... cole o 4_excluir_estilos.txt
+        Gênero Vocal .......... Macho
+        Duração ............... Auto
+        Modo máximo ........... Desligado
+        Estranheza ............ no meio (se mexeu, aperte o ↺)
+        Influência de estilo .. no meio
+        Variedade ............. Normal
+        Personalizar .......... DESLIGADO
+  [ ] Título da música: E o Paçoca?
+  [ ] Salvar em: ZappSong
+  [ ] Criar
+
+COMO ESCOLHER A VERSÃO (ouça no fone)
+  [ ] "Paçoca" bem cantado: pa-ÇO-ca, com o "ç". Se sair "pacóca" ou "paçóca", prefira a outra versão.
+  [ ] As palavras claras, principalmente:
+        "seu Antônio" e "caixa na portaria"
+        "a chave", "a internet", "dia dez"
+        "e o Paçoca?" (no refrão)
+        "Escrevo 'e você?' e apago três vezes / Na quarta eu mando"
+        "Se você disser 'fica'"
+  [ ] A voz é calma e próxima, de quem está triste mas segurando. Não pode ser gritada nem de show.
+  [ ] Duração entre 2:30 e 3:20. A introdução pode ser curta ou não existir: tanto faz neste episódio.
+  [ ] Termina em "E o Paçoca?" (pode ter um instrumental curto depois)
+  [ ] Na dúvida entre duas, mande o link das duas ou me diga qual tem o meio mais bonito, como no ep02.
+  Se depois de 3 vezes no Criar nenhuma servir, não mude nada: me diga o que saiu errado.
+
+DEPOIS: BAIXAR SÓ A ESCOLHIDA, UMA VEZ
+  [ ] "…" > Download > WAV > Desbloquear e baixar.
+  [ ] Envie como nos outros: Add file > Upload files, na branch zappsong-proposta.
+      Se passar de 25 MB, corte em duas partes e mande o print do corte.
+
+O ROSTO DO DIEGO (o contato; quem segura o celular é a Júlia, sem rosto)
+  [ ] Gere a foto com a receita do arquivo "referencias/personagens/README.md", no item "H02 · Diego".
+      1 foto de frente (a foto de perfil) e, se der, mais 2 da mesma pessoa.
+  [ ] Envie junto com a música.

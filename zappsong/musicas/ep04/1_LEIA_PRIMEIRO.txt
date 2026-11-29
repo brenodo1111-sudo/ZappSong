@@ -1,0 +1,61 @@
+ZAPPSONG · EPISÓDIO 4 · "O GUARDA-CHUVA TÁ COMIGO"
+Passo a passo no Suno (suno.com/create). Sai na quarta, 16/12, às 20h.
+
+ARQUIVOS DESTA PASTA
+  1_LEIA_PRIMEIRO.txt     este passo a passo
+  2_letra.txt             copie tudo e cole em "Letra da música"
+  3_estilos.txt           copie tudo e cole em "Estilos"
+  4_excluir_estilos.txt   copie tudo e cole em "Excluir estilos"
+Para copiar: abra o arquivo no GitHub e clique no ícone de copiar (os dois quadradinhos), e no Suno, Ctrl+V (cola).
+
+O QUE MUDA DOS OUTROS EPISÓDIOS
+  - VOZ DE MULHER (Gênero Vocal: Fêmea).
+  - É A PRIMEIRA MÚSICA ALEGRE DO CANAL. Pop animado, com guitarra limpa, baixo saltado e palmas.
+    As três primeiras saíram lentas. Esta tem que dar vontade de balançar a cabeça.
+
+NA TELA CRIAR, DE CIMA PARA BAIXO
+  [ ] Aba: Músicas
+  [ ] Modo: Avançado
+  [ ] Modelo: v6 (o v6 Pro, com o ✓)
+  [ ] Não use + Áudio, + Voz nem + Inspiração
+  [ ] Letra da música: cole o 2_letra.txt
+  [ ] Estilos: cole o 3_estilos.txt
+  [ ] Não use a varinha ✦ (nem na letra, nem nos estilos)
+  [ ] Abra "Mais opções":
+        Excluir estilos ....... cole o 4_excluir_estilos.txt
+        Gênero Vocal .......... Fêmea
+        Duração ............... Auto
+        Modo máximo ........... Desligado
+        Estranheza ............ no meio (se mexeu, aperte o ↺)
+        Influência de estilo .. no meio
+        Variedade ............. Normal
+        Personalizar .......... DESLIGADO
+  [ ] Título da música: O guarda-chuva tá comigo
+  [ ] Salvar em: ZappSong
+  [ ] Criar
+
+COMO ESCOLHER A VERSÃO (ouça no fone)
+  [ ] É ALEGRE E ANDADA. Se uma versão saiu lenta ou triste, descarte, mesmo que a voz seja bonita.
+  [ ] As palavras claras, principalmente as que viram mensagem na tela:
+        "adorei hoje", "foi legal", "kkk", "apago tudo"
+        "o guarda-chuva tá comigo" (no refrão)
+        "Digitando, parou, voltou de novo"
+        "quarenta segundos"
+        "Um, dois, três" (precisa dar para ouvir os três números)
+        "Você me deixou na porta e pergunta se eu cheguei"
+        "Não precisa trazer outro"
+  [ ] A voz sorri: é uma moça boba de feliz, rindo de si mesma. Não pode ser voz de show nem gritada.
+  [ ] Duração entre 2:30 e 3:20.
+  [ ] Termina em "Vem buscar" (pode ter um instrumental curto depois: é onde entram as últimas mensagens).
+  [ ] Na dúvida entre duas, mande o link das duas ou me diga qual tem o refrão mais grudento.
+  Se depois de 3 vezes no Criar nenhuma servir, não mude nada: me diga o que saiu errado.
+
+DEPOIS: BAIXAR SÓ A ESCOLHIDA, UMA VEZ
+  [ ] "…" > Download > WAV > Desbloquear e baixar.
+  [ ] Envie como nos outros: Add file > Upload files, na branch zappsong-proposta.
+      Se passar de 25 MB, corte em duas partes e mande o print do corte.
+
+O ROSTO DO GABRIEL (o contato; quem segura o celular é a Carol, sem rosto)
+  [ ] Gere a foto com a receita do arquivo "referencias/personagens/README.md", no item "H03 · Gabriel".
+      1 foto de frente (a foto de perfil) e, se der, mais 2 da mesma pessoa.
+  [ ] Envie junto com a música.

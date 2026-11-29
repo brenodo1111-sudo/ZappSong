@@ -1,0 +1,187 @@
+1
+00:00:20,160 --> 00:00:27,640
+♪ Lembra da garagem do seu pai, do ventilador quebrado ♪
+
+2
+00:00:27,690 --> 00:00:32,760
+♪ Duas guitarras velhas e um caderno cheio de "um dia" ♪
+
+3
+00:00:33,020 --> 00:00:39,720
+♪ A gente tinha dezessete e uma música pela metade ♪
+
+4
+00:00:39,890 --> 00:00:46,400
+♪ E jurou que terminava antes do ano virar ♪
+
+5
+00:00:46,700 --> 00:00:50,330
+♪ Na laje da sua mãe, o céu estourando de cor ♪
+
+6
+00:00:50,380 --> 00:00:53,230
+♪ Você disse "ano que vem a gente grava" ♪
+
+7
+00:00:53,280 --> 00:00:58,340
+♪ E o ano veio, veio outro, e mais outro depois ♪
+
+8
+00:00:59,940 --> 00:01:06,220
+♪ E a nossa música parou no meio do refrão ♪
+
+9
+00:01:08,180 --> 00:01:12,430
+♪ Pra mim não era só uma banda ♪
+
+10
+00:01:12,480 --> 00:01:21,640
+♪ Era você do meu lado num palco que não existiu ♪
+
+11
+00:01:21,910 --> 00:01:26,150
+♪ Pra mim não era só uma banda ♪
+
+12
+00:01:26,200 --> 00:01:33,010
+♪ Era o único lugar onde eu nunca fui sozinho ♪
+
+13
+00:01:33,060 --> 00:01:36,430
+♪ Eu terminei a nossa música ♪
+
+14
+00:01:36,480 --> 00:01:39,660
+♪ Do jeito que deu, sem você ♪
+
+15
+00:01:39,710 --> 00:01:43,390
+♪ Mas toda vez que eu canto o refrão ♪
+
+16
+00:01:43,440 --> 00:01:47,940
+♪ Ainda falta a sua voz pra responder ♪
+
+17
+00:01:51,140 --> 00:01:56,970
+♪ Você arrumou emprego de crachá, eu fiquei tocando em bar ♪
+
+18
+00:01:57,020 --> 00:02:03,210
+♪ Você falou "é só uma banda", e eu fingi que entendi ♪
+
+19
+00:02:03,260 --> 00:02:07,490
+♪ Dois anos sem um "e aí", sem um "parabéns" sequer ♪
+
+20
+00:02:07,540 --> 00:02:10,870
+♪ E eu tocando a nossa música pra quem nunca te viu ♪
+
+21
+00:02:10,920 --> 00:02:14,290
+♪ Eu sei que eu também fui duro, eu sei que eu também sumi ♪
+
+22
+00:02:14,340 --> 00:02:17,560
+♪ Orgulho é um instrumento que eu toco bem demais ♪
+
+23
+00:02:17,610 --> 00:02:21,290
+♪ Guardei uma coisa sua que você deixou pra trás ♪
+
+24
+00:02:21,340 --> 00:02:25,320
+♪ Tá aqui do meu lado enquanto eu canto pra você ♪
+
+25
+00:02:28,750 --> 00:02:32,970
+♪ Pra mim não era só uma banda ♪
+
+26
+00:02:33,020 --> 00:02:41,520
+♪ Era você do meu lado num palco que não existiu ♪
+
+27
+00:02:41,570 --> 00:02:46,640
+♪ Pra mim não era só uma banda ♪
+
+28
+00:02:46,690 --> 00:02:53,470
+♪ Era o único lugar onde eu nunca fui sozinho ♪
+
+29
+00:02:53,520 --> 00:02:56,890
+♪ Eu terminei a nossa música ♪
+
+30
+00:02:56,940 --> 00:03:00,240
+♪ Do jeito que deu, sem você ♪
+
+31
+00:03:00,780 --> 00:03:03,870
+♪ Mas toda vez que eu canto o refrão ♪
+
+32
+00:03:03,920 --> 00:03:08,320
+♪ Ainda falta a sua voz pra responder ♪
+
+33
+00:03:11,500 --> 00:03:13,950
+♪ Daqui a pouco o ano vira ♪
+
+34
+00:03:14,000 --> 00:03:17,350
+♪ O céu vai estourar de novo ♪
+
+35
+00:03:17,400 --> 00:03:22,540
+♪ Eu tô na mesma laje, com o celular na mão ♪
+
+36
+00:03:23,780 --> 00:03:27,720
+♪ Se você ouviu até aqui ♪
+
+37
+00:03:28,060 --> 00:03:31,260
+♪ Me responde antes da virada ♪
+
+38
+00:03:31,860 --> 00:03:36,130
+♪ Pra mim não era só uma banda ♪
+
+39
+00:03:36,180 --> 00:03:38,700
+♪ E o ano tá virando agora ♪
+
+40
+00:03:38,750 --> 00:03:42,150
+♪ Pra mim nunca foi só uma banda ♪
+
+41
+00:03:42,200 --> 00:03:45,790
+♪ Feliz ano novo, irmão, onde você estiver ♪
+
+42
+00:03:45,840 --> 00:03:47,930
+♪ Eu terminei a nossa música ♪
+
+43
+00:03:47,980 --> 00:03:51,340
+♪ Mas ela só acaba com você ♪
+
+44
+00:03:51,640 --> 00:03:55,010
+♪ Então canta comigo o refrão ♪
+
+45
+00:03:55,060 --> 00:03:58,180
+♪ Que o ano que vem chegou ♪
+
+46
+00:03:59,330 --> 00:04:01,800
+♪ Pra mim não era ♪
+
+47
+00:04:05,290 --> 00:04:15,400
+♪ Pra mim nunca foi ♪

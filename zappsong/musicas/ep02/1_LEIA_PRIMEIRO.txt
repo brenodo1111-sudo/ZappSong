@@ -1,0 +1,62 @@
+ZAPPSONG · EPISÓDIO 2 · "ESCUTA ATÉ O FIM"
+Passo a passo no Suno (suno.com/create). Sai na quarta, 02/12, às 20h.
+
+ARQUIVOS DESTA PASTA
+  1_LEIA_PRIMEIRO.txt     este passo a passo
+  2_letra.txt             copie tudo e cole em "Letra da música"
+  3_estilos.txt           copie tudo e cole em "Estilos"
+  4_excluir_estilos.txt   copie tudo e cole em "Excluir estilos"
+Para copiar: abra o arquivo, Ctrl+A (seleciona tudo), Ctrl+C (copia), e no Suno, Ctrl+V (cola).
+
+O QUE MUDA DO EPISÓDIO 1
+  - Agora é VOZ DE MULHER (Gênero Vocal: Fêmea).
+  - A música é mais leve: violão de nylon, nervosa e esperançosa, e não triste.
+  - Não precisa de stems. No ep01 eu prendi as mensagens à voz sem eles.
+
+NA TELA CRIAR, DE CIMA PARA BAIXO
+  [ ] Aba: Músicas
+  [ ] Modo: Avançado
+  [ ] Modelo: v6 (o v6 Pro, com o ✓)
+  [ ] Não use + Áudio, + Voz nem + Inspiração
+  [ ] Letra da música: cole o 2_letra.txt
+  [ ] Estilos: cole o 3_estilos.txt
+  [ ] Não use a varinha ✦ (nem na letra, nem nos estilos)
+  [ ] Abra "Mais opções":
+        Excluir estilos ....... cole o 4_excluir_estilos.txt
+        Gênero Vocal .......... Fêmea
+        Duração ............... Auto
+        Modo máximo ........... Desligado
+        Estranheza ............ no meio (se mexeu, aperte o ↺)
+        Influência de estilo .. no meio
+        Variedade ............. Normal
+        Personalizar .......... DESLIGADO (o "Meu gosto" é o do Bovonel)
+  [ ] Título da música: Escuta Até o Fim
+  [ ] Salvar em: ZappSong
+  [ ] Criar
+
+COMO ESCOLHER A VERSÃO (ouça no fone, no celular)
+  [ ] Todas as palavras claras, principalmente:
+        "Rafa" (o nome dele, na ponte)
+        "sétima série"
+        "azul ou preta?"
+        "Vai de azul" e, no último refrão, "Vem de azul"
+        "Escutou até o fim? Então agora é com você" (o final)
+  [ ] A voz soa como uma moça cantando em casa para alguém: perto, meio tímida. Não pode soar como show.
+  [ ] De 4 a 15 segundos de violão antes da voz
+  [ ] Duração entre 2:20 e 3:30
+  [ ] O final é a voz dizendo "então agora é com você", com pouco ou nenhum instrumental depois.
+      Se a música continuar mais de 15 s depois disso, prefira outra versão.
+  [ ] Na dúvida entre duas, mande o link das duas.
+  Se depois de 3 vezes no Criar nenhuma servir, não mude nada: me diga o que saiu errado
+  (voz, ritmo, pronúncia, final).
+
+DEPOIS: BAIXAR SÓ A ESCOLHIDA, UMA VEZ
+  [ ] "…" > Download > WAV > Desbloquear e baixar.
+  [ ] Envie para o GitHub, como no ep01: Add file > Upload files, na branch zappsong-proposta.
+      Se passar de 25 MB, corte em duas partes no LosslessCut, como você fez,
+      e mande o print do corte. Eu junto e tiro a repetição.
+
+O ROSTO DA BIA (a moça que manda a música)
+  [ ] Gere a foto com a receita do arquivo "referencias/personagens/README.md", no item "M03 · Bia".
+      Preciso de 1 foto de frente (a foto de perfil). Se der, mais 2 da mesma pessoa.
+  [ ] Envie junto com a música.
