@@ -40,7 +40,7 @@
 | 06 | ele | (sem rosto) | Pedro | sim |
 | 06 | o amigo | H04 (`rostos/H04/H04_01` e `_02`) | Juninho (salvo como "Juninho 🎸") | não |
 | 07 | a neta | (sem rosto) | Duda | sim |
-| 07 | o avô | H05 (a gerar, `rostos/H05/`) | Benedito (salvo como "Vô Bené 👴🏾") | não |
+| 07 | o avô | H05 (`rostos/H05/H05_01` e `_02`) | Benedito (salvo como "Vô Bené 👴🏾") | não |
 
 Nomes já usados (não repetir): Caio, Marina, Rafa, Bia, Júlia, Diego, Carol, Gabriel, Pedro, Juninho, Duda, Benedito (Bené). Também Lu (citada no ep02), seu Antônio (porteiro no ep03) e Paçoca (o cachorro do ep03). Theo e Lívia eram só do protótipo e estão livres. O canal antigo (vídeos privados) usava Caio e Lara: a Lara também fica fora.
 

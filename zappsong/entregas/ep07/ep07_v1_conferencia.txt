@@ -1,0 +1,16 @@
+ZappSong · ep07 "Aqui é o vô" (o primeiro dueto) · v1 · conferência do arquivo exportado (29/11/2026)
+
+arquivo: ep07_v1.mp4 · 1920x1080 · 30 qps · H.264 CRF 18 · AAC 320k · 3:07,90 · 35,2 MB
+som (medido no mp4): -14,0 LUFS · pico real -1,4 dBTP · música 4 ms atrás do original aos 0:20, 1:20 e 2:20 (sem deriva)
+  o arquivo do Suno começa do silêncio (-66 dBFS): só 50 ms contra o clique; acaba ainda soando (-37 dBFS), então sai em 0,4 s
+imagem: nenhum quadro preto; nenhuma imagem parada por mais de 6 s; maior trecho sem nada novo na conversa: 6,4 s
+  (na 1ª montagem a abertura ficava 6 s parada; agora a Duda escreve "aprendeu, vô? 😄" e apaga antes da música)
+música: versão de 2:44 do dono (id 0ed53073-6239-4f72-850c-77d750233090), duas partes juntadas por testes/juntar_partes.py
+  (291 amostras = 6,1 ms repetidas no corte tiradas; resultado 164,40 s, igual ao print do LosslessCut)
+  96,5 BPM (pedido 96; conferido contra 48,25 e 193); voz de 0:05,5 a 2:36,5;
+  291 de 291 palavras com tempo (27 pela 2ª passada do Whisper, que ouve "vô" como "vou")
+dueto: testes/quem_canta.py ep07: 29 de 35 linhas claramente na voz pedida; 6 linhas dele ficam no meio (provavelmente
+  a voz dela junto no refrão), para o dono conferir ouvindo: 0:46, 1:01, 1:05, 1:34, 2:03 e 2:37 do vídeo
+leitura: conferir_leitura ep07: 38 ok · 0 aviso(s) · 0 erro(s)
+protótipo: idêntico byte a byte (SHA-256 99eab352d07eb690…)
+juntar_partes.py (janela de busca de 10 ms para 1 ms): ep01 a ep06 saem idênticos byte a byte ao script antigo

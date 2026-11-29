@@ -45,9 +45,11 @@ As mesmas dos outros episódios: v6 Pro, Avançado, Auto, Modo máximo e Persona
 
 | Campo | Valor |
 |---|---|
-| data da geração | |
-| versão escolhida | |
-| download | |
-| duração, BPM e seções medidos | |
-| letra cantada | |
-| quem canta cada linha | |
+| data da geração | 29/11/2026, 18:49 UTC (gravado no WAV) |
+| versão escolhida | id `0ed53073-6239-4f72-850c-77d750233090`, 2:44 |
+| download | WAV, em duas partes cortadas em 1:28,9 (`captura_corte_losslesscut.png`); o corte repetiu 291 amostras (6,1 ms), tiradas pelo `testes/juntar_partes.py` |
+| duração, BPM e seções medidos | 2:44,40 · 96,5 BPM (pedido 96; conferido contra 48,25 e 193) · introdução de cavaquinho de 5,5 s · voz até 2:36,5 · instrumental de 10 s entre "escrevo devagar" (2:06,7) e "Tô com saudade" (2:16,9) · 8 s de saída, que acaba ainda soando (−37 dBFS) |
+| letra cantada | igual à ficha. 291 de 291 palavras com tempo (264 na 1ª passada, 27 na 2ª, só nos trechos; o Whisper ouve "vô" como "vou") |
+| quem canta cada linha | medido pela altura da voz (`testes/quem_canta.py ep07`): 29 de 35 linhas saem claramente na voz pedida (ele de 145 a 186 Hz, ela de 208 a 327 Hz). Em 6 linhas dele a medição fica no meio (195 a 211 Hz, com trechos graves e agudos), provavelmente a voz dela junto no refrão: "É que a casa ficou grande" (as duas vezes), "Domingo é longe, neta" (1ª vez), "Mandei uma carinha", "Eu aprendo o que for preciso" e "Hoje é perto, neta". A medição não decide; o dono confere ouvindo |
+
+**O que saiu diferente da ficha:** a música tem 2:44, dentro dos 2:40–3:30 pedidos, e o andamento ficou em 96,5 BPM (pedido 96). O vídeo ficou com 3:07.
