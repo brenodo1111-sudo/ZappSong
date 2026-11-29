@@ -35,6 +35,7 @@
 
 - Interface de mensagens **própria**: sem logotipo, cores, ícones ou papel de parede do WhatsApp ou do iMessage.
 - Sincronia: toda mensagem é presa a um acontecimento da música (palavra cantada, batida, seção, silêncio). Tempo de leitura de até 14 caracteres por segundo, mais 0,8 s. O silêncio da conversa também é uma escolha.
+- **Formato dos Shorts = o do short_v2, e é identidade do canal** (dono, 29/11/2026): escurecimento curto no começo, player "tocando agora", cartela "Vídeo completo no canal" no fim e a conversa presa à letra desde o 1º segundo. Uma análise de desempenho pode orientar **a escolha do trecho**. Mudança de formato só entra depois de o dono aprovar uma proposta.
 - Variar o modo narrativo e a situação a cada vídeo: o YouTube não monetiza conteúdo que "parece feito com um modelo pronto".
 - As descrições (longos e Shorts) **não levam hashtags**: as palavras-chave vão no campo Tags (decisão do dono, 25/11/2026).
 - Na publicação, "Uso de IA" = **Sim** (música gerada por IA como foco do vídeo). Nunca use "fake" nem "conversa falsa" no título.
