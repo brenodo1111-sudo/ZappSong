@@ -27,7 +27,7 @@ As mesmas dos outros episódios: v6 Pro, Avançado, Auto, Modo máximo e Persona
 2. Não virou rock pesado nem sertanejo, e a voz canta sem gritar.
 3. As palavras claras, principalmente as que viram mensagem: "Pra mim não era só uma banda", "ano que vem a gente grava", "é só uma banda", "e aí", "Guardei uma coisa sua", "Daqui a pouco o ano vira", "Me responde antes da virada" e "E o ano tá virando agora".
 4. Entre 2:40 e 3:30.
-5. Termina em "Pra mim nunca foi". Um instrumental curto depois é bom: ali a mensagem fica travada.
+5. Termina em "Pra mim nunca foi". Um instrumental curto depois é bom: ali a mensagem fica sem resposta.
 
 ## Registro
 

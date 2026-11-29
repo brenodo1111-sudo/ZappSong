@@ -34,6 +34,8 @@
 
 - Interface de mensagens **própria**: sem logotipo, cores, ícones ou papel de parede do WhatsApp ou do iMessage.
 - Sincronia: toda mensagem é presa a um acontecimento da música (palavra cantada, batida, seção, silêncio). Tempo de leitura de até 14 caracteres por segundo, mais 0,8 s. O silêncio da conversa também é uma escolha.
+- **A identidade do canal não muda sem o dono aprovar uma proposta** (29/11/2026): a interface própria, a conversa presa à letra, o cartão "tocando agora" com a logo, a marca e a tela final. A criatividade vai na história, na música e no ritmo; um elemento novo na tela só entra como proposta.
+- **As descrições (longos e Shorts) não levam hashtags.** As palavras-chave vão no campo Tags (dono, 25/11/2026).
 - Variar o modo narrativo e a situação a cada vídeo: o YouTube não monetiza conteúdo que "parece feito com um modelo pronto".
 - Na publicação, "Uso de IA" = **Sim** (música gerada por IA como foco do vídeo). Nunca use "fake" nem "conversa falsa" no título.
 - Sem o pacote de edição (as pastas `1/` a `7/` e os sons e músicas da raiz) sem verificar a licença: há músicas e sons protegidos, com risco de Content ID.

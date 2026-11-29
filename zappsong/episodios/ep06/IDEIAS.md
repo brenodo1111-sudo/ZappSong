@@ -20,7 +20,7 @@ Sai na quarta, **30/12, às 20h**, véspera do Ano-Novo. A regra do `PLANEJAMENT
 
 - **"Ano que vem a gente faz" é a promessa mais brasileira da virada.** A promessa dos dois foi feita numa laje, na virada de 2016: terminar a música que a banda nunca terminou.
 - **"É só uma banda" é a frase que todo mundo já ouviu**, ou disse, sobre o sonho de alguém. A resposta que ficou sem resposta, "pra mim não era", é o nome da música e do vídeo.
-- **Um detalhe real da virada:** à meia-noite a rede congestiona, e a mensagem fica com o reloginho, sem sair. A mensagem mais importante do Pedro trava exatamente na hora em que o amigo pediu resposta. Isso puxa a tensão nos últimos segundos da música.
+- **A tensão do fim:** a mensagem mais importante do Pedro sai exatamente na virada, como o amigo pediu, mas o Juninho já ficou offline. Ela fica sem ler (os tiques cinzas) até depois da música.
 - **O final que vira comentário:** a mensagem finalmente entra, e o Pedro confessa que vendeu a guitarra. O Juninho responde "**eu sei. quem comprou fui eu**". A pista está na primeira mensagem do histórico e no 2º verso ("guardei uma coisa sua que você deixou pra trás").
 - **O nome:** "Pra mim não era" é uma frase de conversa (a regra do nome). Não achei nenhuma música com esse nome. A frase só aparece no meio de outras letras.
 
@@ -51,11 +51,11 @@ O roteiro exato, preso às palavras cantadas, só sai com a música pronta, como
 - "Dois anos sem um 'e aí'": ele escreve "e aí" e apaga;
 - "Guardei uma coisa sua que você deixou pra trás": o Juninho começa a digitar e para (a pista);
 - **ponte**, "Daqui a pouco o ano vira": o relógio vai para 23:59. Em "Me responde antes da virada", o Pedro escreve "feliz ano novo, irmão. desculpa";
-- **último refrão**, "E o ano tá virando agora": o relógio vira **00:00**, e ele manda. **A mensagem trava com o reloginho** (rede congestionada). O Juninho fica offline.
+- **último refrão**, "E o ano tá virando agora": o relógio vira **00:00**, e ele manda. **O Juninho já está offline, e a mensagem fica sem ler.**
 
 **Depois da música, em silêncio:**
-- o reloginho continua. 00:02. 00:03;
-- a mensagem finalmente sai: dois tiques, e depois lilás. O Juninho fica online;
+- os tiques continuam cinzas. 00:02. 00:03;
+- o Juninho fica online, e os tiques ficam lilás;
 - Juninho: "achei que vc não ia responder"
 - Pedro: "a música ficou linda, ju"
 - Pedro escreve "eu vendi a minha guitarra", apaga e manda "só que eu não tenho mais guitarra"
@@ -66,7 +66,7 @@ O roteiro exato, preso às palavras cantadas, só sai com a música pronta, como
 
 **Por que o final funciona:** a primeira mensagem do vídeo, "vc vendeu a guitarra?", ganha outro sentido. Quem prestou atenção no "guardei uma coisa sua" ganha o final.
 
-**Motor:** o reloginho da mensagem travada é um estado novo e opcional da mensagem (antes de `entregueEm`). Os outros episódios não mudam.
+**Identidade do canal:** a mesma interface, a mesma sincronia com a letra, o cartão "tocando agora", a logo e a tela final dos outros episódios. Nada novo na tela: a tensão do fim usa o que o app já mostra (online, offline, tiques cinzas e lilás).
 
 ## O rosto do Juninho (H04)
 
@@ -75,4 +75,4 @@ Precisa ser bem diferente da mãe (M04), a anterior: mudam o gênero, a idade e 
 ## Título e thumbnail (ideias, só com o vídeo pronto)
 
 - **Título:** o nome da música e a premissa, como nos outros. Por exemplo: "Pra mim não era (o amigo da banda, na virada do ano)".
-- **Thumbnail:** o "é só uma banda, ju" / "pra mim não era" do histórico, ou a mensagem travada com o reloginho às 00:00.
+- **Thumbnail:** o "é só uma banda, ju" / "pra mim não era" do histórico, ou o "feliz ano novo, irmão. desculpa" às 00:00, ainda sem ler.
