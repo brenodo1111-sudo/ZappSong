@@ -1,15 +1,18 @@
 # ZappSong · o que baixar e ver
 
-## Agora: o episódio 6, especial da virada, para ver e aprovar (sai quarta, 30/12, às 20h)
+## Agora: o episódio 6, especial da virada, para publicar (quarta, 30/12, às 20h)
 
-**O vídeo:** [ep06_v1.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep06/ep06_v1.mp4) (1080p, 48 MB, 5:12)
+**O vídeo que vai para o YouTube:** [ep06_v1.mp4](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep06/ep06_v1.mp4) (1080p, 48 MB, um arquivo só)
 
 | O quê | Link |
 |---|---|
-| O que acontece em cada palavra da música | [ROTEIRO.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep06/ROTEIRO.md) |
-| As conferências do arquivo | [ep06_v1_conferencia.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/entregas/ep06/ep06_v1_conferencia.txt) |
+| **Passo a passo da publicação** (título, tags, configurações, tela final) | [PUBLICACAO.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep06/PUBLICACAO.md) |
+| **Descrição** (para copiar) | [DESCRICAO.txt](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep06/DESCRICAO.txt) |
+| Thumbnail A (a principal) | [ep06_thumb_A_3840x2160.jpg](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/ep06_thumb_A_3840x2160.jpg) |
+| Thumbnail B | [ep06_thumb_B_3840x2160.jpg](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/ep06_thumb_B_3840x2160.jpg) |
+| Thumbnail C | [ep06_thumb_C_3840x2160.jpg](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/canal/ep06_thumb_C_3840x2160.jpg) |
 | Legendas da letra (.srt) | [ep06_legendas_letra.srt](https://github.com/tinaluciano/ZappSong/raw/zappsong-diagnostico/zappsong/entregas/ep06/ep06_legendas_letra.srt) |
-| A história e o porquê | [IDEIAS.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep06/IDEIAS.md) |
+| O que acontece em cada palavra da música | [ROTEIRO.md](https://github.com/tinaluciano/ZappSong/blob/zappsong-diagnostico/zappsong/episodios/ep06/ROTEIRO.md) |
 
 ## O episódio 5, especial de Natal, para publicar (quarta, 23/12, às 20h)
 

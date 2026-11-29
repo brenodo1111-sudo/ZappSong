@@ -464,4 +464,23 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[DECIDIDO]** **O fim:** depois de "tá aqui. o refrão ainda é seu", o Pedro escreve "afina ela que eu tô chegando" e o vídeo acaba antes de ele mandar ("ela" é a guitarra).
 - **[FATO]** A música tem 4:03 (a ficha pedia até 3:30) e o vídeo ficou com 5:12, o mais longo até agora. Não pedi outra versão: a letra está inteira e clara.
 - **[TESTADO]** ep06 v1: −14,1 LUFS, pico real −2,7 dBTP, música 4 ms atrás em três pontos, sem quadro preto nem imagem parada, maior trecho sem nada novo 9,6 s, `conferir_leitura` 24 ok e 0 erro, protótipo idêntico (99eab352d07eb690…).
-- **[PENDENTE, dono]** Ver o `entregas/ep06/ep06_v1.mp4` e aprovar ou pedir ajustes. Depois da aprovação: thumbnails, títulos, `PUBLICACAO.md` e `DESCRICAO.txt` (sem hashtags).
+- **[FEITO]** O dono viu a v1 (a seguir).
+
+## 29/11/2026 · ep06, o pacote de publicação
+
+- **[DONO]** "agr as outras coias": li como aprovação da v1, como no "ta aprovado" do ep04 e do ep05. O vídeo não mudou.
+- **[DECIDIDO]** **Thumbnails do ep06** (`canal/thumbs_ep06.js`), no formato aprovado:
+  - **A**: a virada na conversa, com "terminei.", a música, o separador "1 DE JAN." e o "feliz ano novo, irmão. desculpa" das 00:00 com tique cinza;
+  - **B**: "DOIS ANOS DEPOIS" e o Pedro escrevendo "desculpa por aquilo";
+  - **C**: o Juninho na laje com o violão (H04_02), "é só uma banda, ju" e "pra mim não era".
+
+  A reviravolta ("quem comprou fui eu.") fica fora. Na primeira versão, a A tinha também o separador "31 DE DEZ." e os balões ficavam pequenos a 168×94; ficou sem ele, com balões maiores.
+- **[DECIDIDO]** **Títulos:**
+  1. "Pra mim não era (o amigo da banda, na virada)" (45);
+  2. "Ele terminou sozinho a música da banda e mandou pro amigo" (57);
+  3. "O amigo que ele largou mandou uma música à meia-noite" (53).
+
+  A descrição está em `episodios/ep06/DESCRICAO.txt`, com a letra exata (47 linhas, conferida por script), sem hashtags, sem citar o Suno e sem "fictício". Tags com 287 caracteres. Uso de IA = Sim, categoria Música, 47 linhas de legenda.
+- **[DECIDIDO]** **Tela final** de 5:05,2 a 5:12,4, com "Inscrever-se" e a playlist. Depois de publicar, a tela final do ep05 troca a playlist pelo ep06.
+- **[PENDENTE, dono]** Programar o ep06 para quarta, 30/12, às 20h, com o `episodios/ep06/PUBLICACAO.md`.
+- **[PENDENTE]** Nada planejado depois do ep06. O `PLANEJAMENTO.md` manda rever dia e hora depois de uns 6 episódios.
