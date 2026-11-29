@@ -1,6 +1,6 @@
 // CORTE VERTICAL (Shorts, 1080x1920) do ZappSong. Usado por motor/render.js com --vertical.
 // Reaproveita a conversa e a sincronia do episódio: só muda o layout (a coluna do celular ocupa a tela) e põe uma
-// cartela "vídeo completo no canal" no fim. Não altera nada do vídeo longo: o layout vertical só é aplicado
+// cartela "vídeo completo no canal" no fim (v1 e v2; o v3 não tem cartela e termina em loop). Não altera nada do vídeo longo: o layout vertical só é aplicado
 // dentro do processo que renderiza o Short.
 //   janelas: episodios/shorts.json (tempos em segundos de MÚSICA; o vídeo soma E.MUS)
 const fs = require('fs');
@@ -22,6 +22,14 @@ const W = 1080, H = 1920;
 //            pontinha, campo e botão de enviar terminam em x ≤ 926); "tocando agora", logo e cartela entre y 1494 e
 //            1660, à esquerda de x 920. A logo sai do topo (ficava embaixo da barra do app) e vai para o lado do
 //            "tocando agora".
+//   short_v3 (29/11/2026, ep04 em diante): o mesmo layout do v2 (as mesmas zonas do app), no MODO LOOP, tirado da
+//            referência de desempenho (desempenho/shorts/REFERENCIA.md, P1 e T1):
+//            - sem o escurecimento do começo: o quadro 0 já mostra a conversa inteira, acesa; o "tocando agora" e a logo
+//              ficam acesos do primeiro ao último quadro;
+//            - sem a cartela "Vídeo completo no canal" e sem escurecer no fim: o fim emenda com o começo (loop). O link
+//              para o longo fica só no "Vídeo relacionado" do Studio;
+//            - áudio com fade de entrada de 20 ms (só para não estalar) e de saída de 150 ms. A janela de
+//              episodios/shorts.json tem um número inteiro de compassos, para o ritmo seguir no recomeço.
 const LAYOUTS = {
   short_v1: {
     coluna: { x0: 30, x1: 1050, topo: 190, base: 1500 },
@@ -36,6 +44,8 @@ const LAYOUTS = {
     cartela: { x: 40, y: 1494, w: 880, h: 166 },
   },
 };
+LAYOUTS.short_v3 = { ...LAYOUTS.short_v2, loop: true, fades: { entrada: 0.02, saida: 0.15 } };
+const FADES = { entrada: 0.25, saida: 1.2 }; // v1 e v2
 // zonas cobertas pelo app (short_v2), usadas na conferência (testes/conferir_zonas_short.js)
 const ZONAS_APP = [
   { nome: 'topo · barra do app', x0: 0, x1: 1080, y0: 75, y1: 170 },
@@ -68,12 +78,13 @@ function desenhar(g, t, E, J, { semFundo = false } = {}) {
   const e = 0.25 + 0.75 * clamp((E.energia(t) - 0.45) / 0.5);
   if (semFundo) { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); } // conferência das zonas: só o que é da história
   else M.fundo(g, t, t < E.MUS || t > E.FIM_MUSICA ? 0.15 : e, { W, H });
-  const cart = fr(t, J.ate - J.cartela_s, J.ate - J.cartela_s + 0.5);
-  const a = clamp(Math.min(fr(t, J.de, J.de + 0.6), 1 - fr(t, J.ate - J.cartela_s - 0.5, J.ate - J.cartela_s)));
+  const loop = !!A.loop; // short_v3: sem cartela e sem escurecer, o player e a logo acesos do começo ao fim
+  const cart = loop ? 0 : fr(t, J.ate - J.cartela_s, J.ate - J.cartela_s + 0.5);
+  const a = loop ? 1 : clamp(Math.min(fr(t, J.de, J.de + 0.6), 1 - fr(t, J.ate - J.cartela_s - 0.5, J.ate - J.cartela_s)));
   const lg = A.logo;
   if (!lg.comPlayer) { g.save(); g.globalAlpha = 0.9; M.logoN(g, lg.cx, lg.cy, 0.34); M.palavra(g, lg.x, lg.y, 40); g.restore(); }
   E.conversa.desenhar(g, t, { energia: e });
-  M.tocando(g, t, { x: A.tocando.x, y: A.tocando.y, titulo: J.titulo, ini: E.MUS, dur: E.FIM_MUSICA - E.MUS, energia: e, alfa: a, barras: 19, logo: M.logoN });
+  M.tocando(g, t, { x: A.tocando.x, y: A.tocando.y, titulo: J.titulo, ini: E.MUS, dur: E.FIM_MUSICA - E.MUS, energia: e, alfa: a, barras: 19, logo: M.logoN, ...(J.largura_player ? { largura: J.largura_player } : {}) });
   if (lg.comPlayer && a > 0) { g.save(); g.globalAlpha = 0.9 * a; M.logoN(g, lg.cx, lg.cy, 0.34); M.palavra(g, lg.x, lg.y, 40); g.restore(); }
   if (cart > 0) { // cartela final: leva ao vídeo completo, sem contar o desfecho
     const k = A.cartela;
@@ -85,15 +96,17 @@ function desenhar(g, t, E, J, { semFundo = false } = {}) {
     g.font = '500 32px Inter'; g.fillStyle = '#b9acff'; g.fillText('@zappsong · o final está lá', k.x + 190, k.y + 130);
     g.restore();
   }
+  if (loop) return;
   const f = fr(t, J.de, J.de + 0.3); if (f < 1) { g.fillStyle = `rgba(0,0,0,${1 - f})`; g.fillRect(0, 0, W, H); }
   const o = fr(t, J.ate - 0.5, J.ate); if (o > 0) { g.fillStyle = `rgba(0,0,0,${o})`; g.fillRect(0, 0, W, H); }
 }
 
-// Áudio do Short: corta o master do episódio (som.wav), fade de entrada curto e de saída de 1,2 s, e refaz o ganho
-// para −14 LUFS no próprio trecho (limitador a 192 kHz com teto −2 dBFS, como no master dos longos).
+// Áudio do Short: corta o master do episódio (som.wav), fade de entrada curto e de saída de 1,2 s (v1 e v2; no v3,
+// 20 ms e 150 ms), e refaz o ganho para −14 LUFS no próprio trecho (limitador a 192 kHz com teto −2 dBFS, como no
+// master dos longos).
 function audio(FF, wavEp, de, ate, saida, nome) {
-  const dur = ate - de, fim = path.join(saida, `${nome}_audio.wav`);
-  const cadeia = (G) => `afade=t=in:st=0:d=0.25,afade=t=out:st=${(dur - 1.2).toFixed(3)}:d=1.2,volume=${G.toFixed(2)}dB,aresample=192000,alimiter=limit=${Math.pow(10, -2 / 20).toFixed(4)}:attack=4:release=90:level=false:asc=1,aresample=48000`;
+  const dur = ate - de, fim = path.join(saida, `${nome}_audio.wav`), { entrada: fi, saida: fo } = A.fades || FADES;
+  const cadeia = (G) => `afade=t=in:st=0:d=${fi},afade=t=out:st=${(dur - fo).toFixed(3)}:d=${fo},volume=${G.toFixed(2)}dB,aresample=192000,alimiter=limit=${Math.pow(10, -2 / 20).toFixed(4)}:attack=4:release=90:level=false:asc=1,aresample=48000`;
   const base = ['-hide_banner', '-ss', String(de), '-t', String(dur), '-i', wavEp];
   const medir = (G) => { const r = spawnSync(FF, [...base, '-af', cadeia(G) + ',ebur128', '-f', 'null', '-'], { encoding: 'utf-8' }); return parseFloat(r.stderr.match(/I:\s+(-?[\d.]+) LUFS/g).pop().match(/-?[\d.]+/)[0]); };
   let G = -14 - medir(0);

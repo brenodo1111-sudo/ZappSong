@@ -6,7 +6,7 @@
 //      abaixo de y 1680. O fundo escuro da tela da conversa (#0b0e14 a #1e232d) não conta; balão, texto e botão contam.
 //      --passo N: confere 1 quadro a cada N (1 = todos os quadros).
 //   2. para olhar: a folha shorts/conferencia/<ep>_<versao>_zonas.jpg, um quadro a cada 3 s do mp4 entregue (mais um no
-//      último segundo, com a cartela), com as zonas cobertas pelo app em vermelho translúcido e os limites em amarelo.
+//      último segundo, com a cartela; no short_v3, em loop, mais o quadro 0 e o último quadro), com as zonas cobertas pelo app em vermelho translúcido e os limites em amarelo.
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
@@ -50,7 +50,8 @@ const { W, H, ZONAS_APP: Z, LIMITES: LIM } = V;
   if (!fs.existsSync(mp4)) { console.log(`sem ${mp4}: folha não gerada`); return; }
   const dur = J.ate - J.de, ts = [];
   for (let t = 1; t < dur - 1; t += 3) ts.push(t);
-  ts.push(dur - 1.0); // a cartela inteira, antes do fade final
+  if (J.modo === 'loop') { ts.unshift(0); ts.push(Math.round(dur * E.FPS - 1) / E.FPS); } // short_v3: o quadro 0 e o último (o loop)
+  else ts.push(dur - 1.0); // a cartela inteira, antes do fade final
   const tmp = path.join(RAIZ, 'saida', ep, 'zonas'); fs.mkdirSync(tmp, { recursive: true });
   const cols = 5, lw = 360, lh = 640, rot = 44, linhasF = Math.ceil(ts.length / cols);
   const F = createCanvas(cols * lw + (cols + 1) * 12, 90 + linhasF * (lh + rot + 12)), h = F.getContext('2d');

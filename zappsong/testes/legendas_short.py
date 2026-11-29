@@ -10,7 +10,8 @@ Lê entregas/<ep>/<ep>_legendas_letra.srt (a legenda aprovada do longo, presa ao
 episodios/shorts.json. O Short começa no instante MUS + musica_de do longo (o mesmo corte do áudio em motor/vertical.js),
 então cada legenda é deslocada por esse valor e cortada nos limites do Short. Sai entregas/<ep>/<ep>_short_legendas_letra.srt.
 Uma legenda que fica com menos de 0,4 s depois do corte é descartada. Nada termina depois de (duração − 0,5 s),
-porque o Short escurece no último meio segundo.
+porque o Short v1/v2 escurece no último meio segundo. No short_v3 (modo "loop" em shorts.json, ep04 em diante) não há
+escurecimento: o limite é a própria duração (29/11/2026).
 """
 import json
 import os
@@ -39,7 +40,8 @@ def mus(ep):
 
 def um(ep):
     j = json.load(open(os.path.join(RAIZ, 'episodios/shorts.json'), encoding='utf-8'))[ep]
-    de = mus(ep) + j['musica_de']; dur = j['musica_ate'] - j['musica_de']; teto = dur - 0.5
+    de = mus(ep) + j['musica_de']; dur = j['musica_ate'] - j['musica_de']
+    teto = dur if j.get('modo') == 'loop' else dur - 0.5   # v1/v2: o último meio segundo escurece
     blocos = open(os.path.join(RAIZ, f'entregas/{ep}/{ep}_legendas_letra.srt'), encoding='utf-8').read().strip().split('\n\n')
     out = []
     for b in blocos:
@@ -54,4 +56,4 @@ def um(ep):
 
 if __name__ == '__main__':
     if len(sys.argv) < 2: print(__doc__); sys.exit(2)
-    for ep in (['ep01', 'ep02', 'ep03'] if sys.argv[1] == 'todos' else [sys.argv[1]]): um(ep)
+    for ep in (['ep01', 'ep02', 'ep03', 'ep04', 'ep05'] if sys.argv[1] == 'todos' else [sys.argv[1]]): um(ep)

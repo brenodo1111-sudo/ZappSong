@@ -1,0 +1,4 @@
+ep05 short_v3: 1051 quadros conferidos (1 a cada 1)
+  topo     0 quadros com conteúdo fora do limite
+  direita  0 quadros com conteúdo fora do limite
+  base     0 quadros com conteúdo fora do limite
