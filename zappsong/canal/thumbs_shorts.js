@@ -19,6 +19,9 @@
 //          (19–22 s do Short). Nada do "chegou bem?" dos dois, do "adorei hoje" enviado nem do "não leva.".
 //   ep05 · "ELE QUASE CONTOU": "tá trabalhando muito?" / "bastante" e ele escrevendo "mãe a verdade é que" (13–19 s do
 //          Short, antes de apagar). Nada do sumiço dela, do "não jantei, mãe" enviado nem do "eu sei. abre a porta.".
+//   ep06 · "ELE VAI RESPONDER?" (short_v2, 30/11/2026): "lembra da virada de 2016? a gente prometeu terminar a nossa música" /
+//          "terminei." / o áudio tocando (0:56) e o Pedro escrevendo "eu sei que não era" (11–21 s do Short, antes de
+//          apagar). Nada da virada, do "feliz ano novo, irmão", do "ju?" nem da guitarra.
 const fs = require('fs');
 const path = require('path');
 const { createCanvas, loadImage, GlobalFonts } = require('@napi-rs/canvas');
@@ -38,6 +41,7 @@ const TITULOS = { // títulos dos Shorts (shorts/PUBLICACAO.md): o gancho não p
   ep03: 'Ele pergunta do cachorro, mas é dela que quer saber',
   ep04: 'Ela escreve "adorei hoje", acha demais e apaga',
   ep05: 'Ele escreve "mãe a verdade é que" e apaga, na noite de Natal',
+  ep06: '"Terminei." Ele manda a música que os dois prometeram na virada de 2016',
 };
 
 // quebra um texto em linhas que cabem em max (fonte já escolhida)
@@ -111,7 +115,7 @@ function tela(g, y0, y1, contato, blocos) {
 
 async function main() {
   const perfil = { ep01: 'episodios/ep01/marina_perfil.jpg', ep02: 'episodios/ep02/bia_perfil.jpg', ep03: 'episodios/ep03/diego_perfil.jpg',
-    ep04: 'episodios/ep04/gabriel_perfil.jpg', ep05: 'episodios/ep05/mae_perfil.jpg' };
+    ep04: 'episodios/ep04/gabriel_perfil.jpg', ep05: 'episodios/ep05/mae_perfil.jpg', ep06: 'episodios/ep06/juninho_perfil.jpg' };
   const foto = {}; for (const [k, f] of Object.entries(perfil)) foto[k] = await loadImage(path.join(RAIZ, f));
   const feitos = [], relatorio = [];
   const nova = () => { const c = createCanvas(2 * W, 2 * H), g = c.getContext('2d'); g.scale(2, 2); return [c, g]; };
@@ -186,6 +190,22 @@ async function main() {
     feitos.push(['ep05', c, B]);
   }
 
+  // ---------------------------------------------------------------- ep06 · ELE VAI RESPONDER? (short_v2)
+  {
+    const [c, g] = nova(), B = []; fundo(g); marca(g, B);
+    const y = gancho(g, 'ELE VAI', 'RESPONDER?', 250, B);
+    const T = tela(g, y + 40, 1430, { nome: 'Juninho 🎸', status: 'online', destaque: true, foto: foto.ep06 }, B);
+    g.save(); rr(g, T.x, T.topo, T.w, 1430 - T.topo, 56); g.clip();
+    let yy = T.topo + 22;
+    yy += balaoLinhas(g, T.x + 46, yy, 'lembra da virada de 2016? a gente prometeu terminar a nossa música', { tam: 42, hora: '23:55', max: 820 }).h + 10;
+    yy += balao(g, T.x + 46, yy, 'terminei.', { tam: 46, hora: '23:55' }).h + 10;
+    audio(g, T.x + 46, yy, { tam: 46, dur: '0:56', hora: '23:55', prog: 56 / 243, tocando: true });
+    g.fillStyle = TEMA.cabecalho; const yc = 1430 - 190; g.fillRect(T.x, yc, T.w, 1430 - yc); g.fillStyle = TEMA.linha; g.fillRect(T.x, yc, T.w, 2);
+    campo(g, T.x + 26, yc + 26, T.w - 26, ['eu sei que não era'], { tam: 54 });
+    g.restore();
+    feitos.push(['ep06', c, B]);
+  }
+
   // ---------------------------------------------------------------- conferência dos blocos: margem, sobreposição, zona
   for (const [ep, , B] of feitos) {
     const erros = [];
@@ -229,5 +249,6 @@ async function main() {
   };
   prateleira(feitos.filter(([ep]) => ['ep01', 'ep02', 'ep03'].includes(ep)), 'shorts_thumbs_prateleira.jpg');
   prateleira(feitos.filter(([ep]) => ['ep04', 'ep05'].includes(ep)), 'shorts_thumbs_prateleira_ep04_ep05.jpg');
+  prateleira(feitos.filter(([ep]) => ep === 'ep06'), 'shorts_thumbs_prateleira_ep06.jpg');
 }
 main();
