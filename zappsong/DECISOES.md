@@ -389,3 +389,131 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[DONO]** Achou as legendas dos longos, mas não as dos Shorts, e pediu os arquivos para baixar.
 - **[DECIDIDO]** `testes/legendas_short.py` corta a legenda aprovada de cada longo na janela do Short (`episodios/shorts.json`), a partir de MUS + musica_de (34,55 s, 38,20 s e 49,50 s), o mesmo ponto do corte do áudio. Nada termina no último 0,5 s (o escurecimento). Saem `entregas/epNN/epNN_short_legendas_letra.srt`: 12, 12 e 11 linhas.
 - **[TESTADO]** A 1ª linha do ep01 ("Escrevo "oi", apago o "oi"") começa em 0,09 s, igual ao canto (28,09 s da música). Todas terminam antes de 38,8 s. A última de cada Short é a última frase cantada do trecho.
+## 27/11/2026 · Analytics do canal antigo e do ep01
+
+- **[DONO]** Contou a linha do tempo: os 3 vídeos antigos foram feitos num dia só e agendados com os Shorts, e depois o canal ficou abandonado. Em **21/11** ele deixou tudo privado, em **25/11** publicou o ep01, em **26/11 apagou de vez o conteúdo antigo** e em **27/11** viu um movimento no histórico. Pediu uma análise imparcial, sem mudar a estratégia. Mandou o export de 7 dias e 4 prints (106 a 109).
+- **[FATO]** **Os vídeos antigos não existem mais.** Isso substitui o "nunca apagar" de 24/11, e a regra do steering foi atualizada para dizer o que aconteceu.
+- **[FATO]** Material guardado em `analytics/2026-11-27/`. Os 3 CSVs são o export de **7 dias** (sem série diária). Os de 365, 90 e 28 dias não chegaram.
+- **[TESTADO]** A leitura completa está em `ANALYTICS.md`. O principal:
+  - o painel e o modo avançado batem, e a diferença é o filtro (Vídeos × todo o conteúdo);
+  - "ligado ao ep01" é o total com o conteúdo apagado, mais a única linha que sobrou. O ep01 tem 1 visualização e 0 impressões;
+  - o total de 365 dias (1.197) é a soma das visualizações públicas antigas (1.196) mais a 1 do ep01, e 92% veio dos Shorts. Em 28 dias, os Shorts fizeram 3 visualizações;
+  - **11 das 19 visualizações dos 28 dias caíram em 21/11, o dia da privatização**, 9 delas pela página do canal e com 2:56 de média;
+  - fora esse dia, houve cerca de 1 visualização a cada 3 dias, quase só pela pesquisa e curta (0:45). A página inicial e os sugeridos deram 4 impressões em 28 dias.
+- **[HIPÓTESE]** O pico de 21/11 foi a visita do próprio dono (falta ele confirmar). Os dados não mostram um vídeo antigo encontrando público. Mostram também que ainda não havia dado para julgar o formato.
+- **[DECIDIDO]** Nada muda na estratégia, na identidade, no calendário, na estrutura nem na produção. Entraram no steering regras de leitura: não julgar um episódio antes de 28 dias e de umas 500 impressões, e não propor privatizar ou apagar um vídeo em avaliação.
+- **[PENDENTE, dono]** Responder as 3 perguntas do fim de `ANALYTICS.md`. A primeira é se ele assistiu aos vídeos antigos em 21/11.
+
+## 27/11/2026 · ep04, a ficha do Suno
+
+- **[DONO]** "esquece tudo isso lembra so do que ta no canal agr e vamos para o video 4". O canal antigo e a análise dele saem das decisões (regra no steering). O `ANALYTICS.md` fica guardado, sem uso.
+- **[DECIDIDO]** **ep04 = "O guarda-chuva tá comigo"**: o primeiro encontro, modo B (a música é o que a Carol pensa), voz feminina e o primeiro final feliz e engraçado do canal. Às 18h52, depois de um temporal, ela não sabe se manda mensagem primeiro, e os dois mandam "chegou bem?" no mesmo segundo. A tabela do que muda e o porquê estão em `episodios/ep04/IDEIAS.md`.
+- **[TESTADO]** **"Chegou bem?" foi descartado como nome:** já existe uma música com esse nome e o mesmo tema (Davi Shamá). Não achei nenhuma música chamada "O guarda-chuva tá comigo".
+- **[DECIDIDO]** **A primeira música alegre:** pop animado com guitarra limpa, baixo saltado e palmas, 104 BPM pedido. As três primeiras saíram mais lentas que o pedido, então o estilo diz "upbeat" e "slow ballad" e "sad" entram em Excluir estilos. A ficha está em `musicas/ep04/`.
+- **[DECIDIDO]** Elenco: Carol segura o celular (sem rosto), e Gabriel é o contato, com o rosto **H03** (receita em `referencias/personagens/README.md`). Mudam a pele, o cabelo, a barba e a idade em relação ao Diego.
+- **[PENDENTE, dono]** Gerar a música, baixar só a escolhida, gerar o rosto H03 e mandar tudo na `zappsong-proposta`.
+
+## 27/11/2026 · ep04 v1
+
+- **[DONO]** Mandou a música (2:34, em duas partes, com o print do corte) e 2 fotos do Gabriel. "te enviei, pode começar". Desta vez os arquivos vieram na `zappsong-diagnostico`.
+- **[TESTADO]** `juntar_partes.py`: o corte repetiu 2668 amostras (55,6 ms), que foram tiradas. O resultado tem 154,400 s, igual ao print.
+- **[TESTADO]** **A música saiu alegre, como a ficha pedia.**
+  - **Andamento:** 106 BPM, conferido contra as outras candidatas. 53 BPM marcou mais (2,40 contra 2,06), mas é a metade: as linhas cabem uma por compasso a 106, cantadas a umas 4,5 sílabas por segundo, e 212 (1,66) são as colcheias.
+  - **Sem introdução:** a voz entra aos 0,7 s.
+  - **Letra:** cantada igual à ficha. O "kkk" saiu "cacacá".
+- **[TESTADO]** O Whisper não achou o "Um, dois, três", que é a âncora principal do vídeo.
+  - Uma 2ª passada só no trecho achou "Um" em 80,40, "dois" em 81,06 e "três" em 82,76 s. Esses tempos caem em cima das batidas 80,49, 81,06 e 82,76.
+  - Os 7 tempos foram gravados no `musica.json`, marcados com a fonte. O resultado é 339 de 340 palavras com tempo.
+- **[TESTADO]** O H03 (Gabriel) é a mesma pessoa nas 2 fotos e é bem diferente do Diego. A foto de frente virou o perfil (`episodios/ep04/gabriel_perfil.jpg`).
+- **[DECIDIDO]** **Sem a subida de 1,2 s:**
+  - a exceção do ep01 e do ep03 comeria a primeira palavra, porque a voz entra aos 0,7 s;
+  - a música nasce no instante em que a Carol apaga o primeiro "chegou bem?", aos 0:07,9;
+  - leva só um anti-estalo de 50 ms.
+- **[DECIDIDO]** **Modo B, como na ficha:**
+  - "adorei hoje", "foi legal" e "kkk" aparecem e somem na palavra cantada;
+  - no 1º refrão ela escreve "o guarda-chuva tá comigo, se quiser buscar" e apaga em "a desculpa";
+  - o "digitando…" dele aparece e some em "Digitando, parou, voltou de novo";
+  - o relógio vira o minuto em "quarenta segundos";
+  - **no "três", os dois mandam "chegou bem?"**;
+  - na ponte, "vc me deixou NA PORTA" cai em "porta";
+  - no último refrão ela manda "adorei hoje" e a frase do título;
+  - no fim vem "não leva.".
+- **[TESTADO]** O `conferir_leitura` pegou 6 erros na primeira versão e todos foram corrigidos:
+  - dois rascunhos encostados;
+  - mensagens dele trocadas cedo demais;
+  - o "adorei hoje" completo só 0,5 s;
+  - duas mensagens dela com pouco tempo no campo.
+
+  O maior trecho sem nada novo na conversa tem 9,4 s.
+- **[DECIDIDO]** **Motor:** o cartão "tocando agora" ganhou a opção `largura`, porque o título deste episódio passava da borda. O padrão continua 400, então o ep01, o ep02 e o ep03 não mudam, e o protótipo continua idêntico byte a byte (`99eab352…`).
+- **[TESTADO]** **ep04 v1:** 3:03,5, render em 140 s, −14,0 LUFS, pico real −1,9 dBTP, a música 4 ms atrás do original e sem deriva, nenhum quadro preto e nenhuma imagem parada por mais de 6 s. Só o 1080p. A entrega está em `entregas/ep04/`, com as legendas da letra (52 linhas).
+- **[PENDENTE, dono]** Assistir. As thumbnails e o pacote de publicação vêm depois da aprovação.
+
+## 27/11/2026 · ep04 aprovado e pacote de publicação
+
+- **[DONO]** "ta aprovado".
+- **[DECIDIDO]** **Thumbnails do ep04** (`canal/thumbs_ep04.js`), no formato aprovado:
+  - **A**: os dois "chegou bem?" no mesmo minuto e o "kkkkkkkk" dele;
+  - **B**: "MANDO PRIMEIRO?" e ela escrevendo "adorei hoje";
+  - **C**: o Gabriel rindo, "vc me deixou NA PORTA" e "cheguei, aliás. ensopado".
+
+  As mensagens seguem a ordem do vídeo, e o "não leva." ficou de fora porque é o final. Na primeira versão da C, a mensagem dele estava partida em dois balões, que no vídeo é um só; foi corrigido. As thumbnails do ep01 ao ep03 não mudaram.
+- **[DECIDIDO]** **Títulos:**
+  1. "O guarda-chuva tá comigo (depois do primeiro encontro)" (54);
+  2. "Ela apagou "adorei hoje" duas vezes antes de mandar" (51);
+  3. "Ele deixou ela na porta e perguntou se ela chegou bem" (53).
+
+  O 2 trocou "Depois do primeiro encontro, quem manda mensagem primeiro?", que repetia o "PRIMEIRO?" da thumbnail B. A descrição tem a letra exata (52 linhas, conferida por script), sem citar o Suno e sem "fictício". Tags com 278 caracteres. Uso de IA = Sim, categoria Música, 52 linhas de legenda.
+- **[DECIDIDO]** **Tela final** de 2:56,3 a 3:03,5, com "Inscrever-se" e a playlist. Depois de publicar, a tela final do ep03 troca a playlist pelo ep04, e a corrente fica ep01 → ep02 → ep03 → ep04 → playlist.
+- **[PENDENTE, dono]** Programar o ep04 para quarta, 16/12, às 20h, com o `episodios/ep04/PUBLICACAO.md`.
+- **[PENDENTE, Kiro]** Ficha do ep05, o especial de Natal (23/12): mãe e filho, "Já jantou?".
+
+- **[DONO]** "nos proximo quero que mande alem dos trem que vc me mando isso ai viu tmb". **Regra nova (steering):** no pacote de publicação, a descrição inteira vai colada na resposta do chat, além dos links.
+- **[DONO]** "nao chat vc entendeu errado so o link da descricao ja ta bom". A regra foi corrigida: a descrição vai num `DESCRICAO.txt` próprio, e a resposta leva só o link.
+
+## 27/11/2026 · ep05, especial de Natal, a ficha do Suno
+
+- **[DONO]** "agora vamos para o proximo".
+- **[DECIDIDO]** **ep05 = "Já jantou?"** (a ideia guardada desde o ep03): mãe e filho, modo C (a música é tudo o que ele não conta), voz masculina jovem, na noite de 24/12. Ele mente "já, mãe" todo dia, e a música e a tela seguem a mentira. No último refrão ele finalmente manda "não jantei, mãe. tô com saudade". Depois da música, ela responde "eu sei." e "abre a porta.": ela veio com a ceia. É a primeira história sem romance. A tabela do que muda e o porquê estão em `episodios/ep05/IDEIAS.md`.
+- **[TESTADO]** Não achei nenhuma música brasileira chamada "Já jantou?". A frase aparece, em chinês, numa letra do Jackson Wang, com outra história.
+- **[DECIDIDO]** **Som:** MPB com violão, sanfona suave e celesta, 88 BPM pedido. "forró", "sertanejo" e "piseiro" vão em Excluir estilos, para a sanfona não puxar para dança, e "children choir" e "jingle bells" evitam o Natal de propaganda. A ficha está em `musicas/ep05/`.
+- **[DECIDIDO]** Elenco: o filho segura o celular, sem rosto e sem nome. A mãe é o contato "Mãe ❤️", com o rosto **M04** (receita em `referencias/personagens/README.md`). Em relação ao Gabriel, mudam o gênero, a idade, o cabelo, os óculos e o lugar.
+- **[PENDENTE, dono]** Gerar a música, baixar só a escolhida, gerar o rosto M04 e mandar tudo.
+
+## 28/11/2026 · ep05 v1 (especial de Natal)
+
+- **[DONO]** Perguntou se a Kiro faz o rosto. **[FATO]** Não: aqui não há ferramenta que gere foto realista. Ele preferiu criar: "deixa eu mesmo crio". Mandou a música (3:22, em duas partes, com o print do corte) e 2 fotos da mãe, que batem com a receita (fios grisalhos, óculos vermelhos, pérola, presilha, blusa de florzinha, cozinha).
+- **[TESTADO]** `juntar_partes.py`: 1130 amostras (23,5 ms) repetidas no corte, tiradas. O resultado tem 202,400 s, igual ao print.
+- **[TESTADO]** **O BPM pegou a regra de novo:** o 1º cálculo deu 91,2 BPM. Medindo as candidatas, 68,4 marcou 1,26, contra 0,47 do 91,2. As linhas cantadas vêm a cada 3,5 s, que é um compasso a 68,5 e não fecha a 91. A análise foi refeita com `--bpm 60-75`. 276 de 278 palavras com tempo.
+- **[DECIDIDO]** **Com a subida de 1,2 s:** o arquivo do Suno pula para −13 dBFS em 0,2 s e tem 10,5 s de violão antes da voz. É a exceção do ep01 e do ep03. A música nasce no "já jantou? ❤️" de hoje, aos 0:09,5.
+- **[DECIDIDO]** **Modo C:**
+  - na introdução ele escreve "ainda não" e apaga;
+  - "já mãe" em "Eu respondo 'já, mãe'", e "miojo" escrito, apagado e trocado por "lasanha" na palavra;
+  - "fiz o pavê que vc gosta" em "volta pra casa", e "não jantei" escrito e apagado em "guardo a fome";
+  - "bastante" em "muito trabalho", "mãe a verdade é que" apagado em "sem nada", e a tia e o pai na palavra;
+  - as pistas: "guardei um prato pra vc", "o sinal aqui tá ruim filho" em "Ela pega a estrada", e ela fica offline;
+  - na ponte o relógio pula para 21:19 em "sumiu do online faz uma hora", e ele manda "mãe?" e "já jantou? ❤️" (agora quem pergunta é ele);
+  - a verdade é escrita em "Não, mãe" e enviada no "não" de "Então eu digo 'não'";
+  - ela volta e lê tudo no último "Já jantou?". Depois da música: "eu sei.", "abre a porta.", "trouxe a ceia 🎄", "MÃE???" e "e põe uma camisa, menino".
+- **[TESTADO]** O `conferir_leitura` pegou 5 erros e todos foram corrigidos. Três trechos sem nada novo passavam de 12 s (até 17,7 s) e ganharam o "digitando…" dela, o pavê e um rascunho dele. O maior agora tem 9,0 s.
+- **[TESTADO]** **ep05 v1:** 3:56,6, render em 161 s, −14,0 LUFS, pico real −1,8 dBTP, a música 4 ms atrás do original e sem deriva, nenhum quadro preto e nenhuma imagem parada por mais de 6 s. Só o 1080p. A entrega está em `entregas/ep05/`, com as legendas da letra. O protótipo continua idêntico.
+- **[PENDENTE, dono]** Assistir. As thumbnails e o pacote de publicação vêm depois da aprovação.
+
+## 28/11/2026 · ep05 aprovado e pacote de publicação
+
+- **[DONO]** "ta aprovado".
+- **[DECIDIDO]** **Thumbnails do ep05** (`canal/thumbs_ep05.js`), no formato aprovado:
+  - **A**: "já jantou? ❤️" e "já mãe" de ontem, e o de hoje sem resposta;
+  - **B**: "PELA PRIMEIRA VEZ" e ele escrevendo "não jantei, mãe.";
+  - **C**: a mãe na cozinha, "já jantou? ❤️" e "já mãe".
+
+  A surpresa do fim fica fora. Na primeira versão, a A tinha três dias e os balões ficavam pequenos no feed; ficou com dois, maiores.
+- **[DECIDIDO]** **Títulos:**
+  1. "Já jantou? (a mãe na noite de Natal)" (36);
+  2. "Todo dia ela pergunta se ele jantou. Todo dia ele mente" (55);
+  3. "No Natal, ele finalmente contou a verdade pra mãe" (49).
+
+  A descrição está em `episodios/ep05/DESCRICAO.txt` (regra nova), com a letra exata (46 linhas, conferida por script), sem citar o Suno e sem "fictício". Tags com 261 caracteres. Uso de IA = Sim, categoria Música, 46 linhas de legenda.
+- **[DECIDIDO]** **Tela final** de 3:49,4 a 3:56,6, com "Inscrever-se" e a playlist. Depois de publicar, a tela final do ep04 troca a playlist pelo ep05.
+- **[PENDENTE, dono]** Programar o ep05 para quarta, 23/12, às 20h, com o `episodios/ep05/PUBLICACAO.md`.
+- **[PENDENTE, Kiro]** Ficha do ep06, o especial da virada (30/12). Não pode ser outro "ex à meia-noite".

@@ -97,9 +97,9 @@ function fundo(g, t, energia = 0, { W = 1920, H = 1080, paleta = [COR.violeta, C
 function hexA(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
 
 // cartão "tocando agora": liga a conversa à música (nome da faixa, onda e tempo)
-function tocando(g, t, { x = 60, y = 900, titulo = '', ini = 0, dur = 1, energia = 0, alfa = 1, barras = 22, logo = logoA } = {}) { // barras: 19 cabem com tempo de 3 dígitos (2:17)
-  if (alfa <= 0) return;
-  const w = 400, h = 116, q = clamp((t - ini) / dur);
+function tocando(g, t, { x = 60, y = 900, titulo = '', ini = 0, dur = 1, energia = 0, alfa = 1, barras = 22, logo = logoA, largura = 400 } = {}) { // barras: 19 cabem com tempo de 3 dígitos (2:17)
+  if (alfa <= 0) return;  // largura: 400 nos ep01 a ep03; o título longo do ep04 pede mais (27/11/2026)
+  const w = largura, h = 116, q = clamp((t - ini) / dur);
   g.save(); g.globalAlpha = alfa;
   g.fillStyle = 'rgba(17,21,29,0.78)'; rr(g, x, y, w, h, 26); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.07)'; g.lineWidth = 2; g.stroke();
   logo(g, x + 58, y + 58, 0.3);
