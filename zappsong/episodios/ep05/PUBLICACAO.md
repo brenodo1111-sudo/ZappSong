@@ -114,14 +114,13 @@ Pela primeira vez
 
 Já jantou?
 Não, mãe
-
-#musica #natal #mae
 ```
 
 - As 2 primeiras linhas aparecem antes do "mais".
 - A letra é exatamente a cantada (conferida por script: 46 linhas iguais).
 - Não cita o Suno nem tem "fictício".
-- 1695 de 5.000 caracteres.
+- 1674 de 5.000 caracteres.
+- Sem hashtags: as palavras-chave vão no campo Tags.
 
 ## 4. Tags (Studio → Mostrar mais → Tags; 261 de 500 caracteres)
 

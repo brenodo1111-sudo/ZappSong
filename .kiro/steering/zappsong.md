@@ -38,6 +38,9 @@
 - **Formato dos Shorts = o do short_v2, e é identidade do canal** (dono, 29/11/2026): escurecimento curto no começo, player "tocando agora", cartela "Vídeo completo no canal" no fim e a conversa presa à letra desde o 1º segundo. Uma análise de desempenho pode orientar **a escolha do trecho**. Mudança de formato só entra depois de o dono aprovar uma proposta.
 - Variar o modo narrativo e a situação a cada vídeo: o YouTube não monetiza conteúdo que "parece feito com um modelo pronto".
 - As descrições (longos e Shorts) **não levam hashtags**: as palavras-chave vão no campo Tags (decisão do dono, 25/11/2026).
+- **A identidade do canal não muda sem o dono aprovar uma proposta** (29/11/2026): a interface própria, a conversa presa à letra, o cartão "tocando agora" com a logo, a marca e a tela final. A criatividade vai na história, na música e no ritmo; um elemento novo na tela só entra como proposta.
+- **As descrições (longos e Shorts) não levam hashtags.** As palavras-chave vão no campo Tags (dono, 25/11/2026).
+- **Antes de cada ficha nova, confira o §5 do `zappsong/RUMO_DO_CANAL.md`** (29/11/2026). O final, o tom, a voz, o andamento e a hora não repetem os dos episódios anteriores, e a música tem de 2:20 a 3:30. A tabela do `IDEIAS.md` mostra isso.
 - Na publicação, "Uso de IA" = **Sim** (música gerada por IA como foco do vídeo). Nunca use "fake" nem "conversa falsa" no título.
 - Sem o pacote de edição (as pastas `1/` a `7/` e os sons e músicas da raiz) sem verificar a licença: há músicas e sons protegidos, com risco de Content ID.
 

@@ -1,0 +1,13 @@
+ZappSong · ep06 "Pra mim não era" (especial da virada) · v1 · conferência do arquivo exportado (29/11/2026)
+
+arquivo: ep06_v1.mp4 · 1920x1080 · 30 qps · H.264 CRF 18 · AAC 320k · 5:12,40 · 47,6 MB
+som (medido no mp4): -14,1 LUFS · pico real -2,7 dBTP · música 4 ms atrás do original aos 0:50, 2:10 e 3:30 (sem deriva)
+  sem subida no começo (a voz entra em 0,16 s; só 50 ms contra o clique, como no ep04); o arquivo do Suno acaba ainda
+  soando (-22 dBFS), então sai em 1,5 s no fim
+imagem: nenhum quadro preto; nenhuma imagem parada por mais de 6 s; maior trecho sem nada novo na conversa: 9,6 s
+música: versão de 4:03 do dono (id d271c1ae-2cf5-4d4e-a5fe-d518e2a3fa06), duas partes juntadas por testes/juntar_partes.py
+  (667 amostras = 13,9 ms repetidas no corte tiradas; resultado 243,120 s, igual ao print do LosslessCut)
+  70,25 BPM (pedido 84; conferido contra 84, 105 e 140,5: 0,57 contra 0,21, 0,38 e 0,47); voz de 0:00,2 a 3:54,8;
+  363 de 363 palavras com tempo (7 pela 2ª passada do Whisper: "dezessete", "a", "e aí", "era", "você estiver")
+leitura: conferir_leitura ep06: 24 ok · 0 aviso(s) · 0 erro(s)
+protótipo: idêntico byte a byte (SHA-256 99eab352d07eb690…)

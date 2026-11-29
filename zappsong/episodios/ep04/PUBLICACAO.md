@@ -122,14 +122,13 @@ A gente divide, como hoje
 
 O guarda-chuva tá comigo
 Vem buscar
-
-#musica #musicaromantica #primeiroencontro
 ```
 
 - As 2 primeiras linhas aparecem antes do "mais".
 - A letra é exatamente a cantada (conferida por script contra `musicas/ep04/letra_cantada.txt`: 52 linhas iguais).
 - Não cita o Suno nem tem "fictício".
-- 2117 de 5.000 caracteres.
+- 2073 de 5.000 caracteres.
+- Sem hashtags: as palavras-chave vão no campo Tags.
 
 ## 4. Tags (Studio → Mostrar mais → Tags; 278 de 500 caracteres)
 

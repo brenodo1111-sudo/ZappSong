@@ -31,7 +31,9 @@ def main():
     for p in partes[1:]:
         b, f2 = ler(p)
         if f2 != fmt: raise SystemExit(f'{p}: formato diferente {f2} de {fmt}')
-        sr = fmt[2]; janela = b[:sr // 100]                          # 10 ms do começo da parte seguinte
+        # 1 ms do começo da parte seguinte. Era 10 ms; no ep07 (29/11/2026) o corte repetiu só 291 amostras (6,1 ms), menos
+        # que a janela, e o script parava com erro. A igualdade exata de toda a sobra continua obrigatória (linha abaixo).
+        sr = fmt[2]; janela = b[:sr // 1000]
         busca = tudo[-sr // 5 - len(janela):]
         achou = None
         for k in range(len(busca) - len(janela), -1, -1):

@@ -681,3 +681,103 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[DONO]** "prefiro clicar no link e ir até a página, você deixou tudo certinho, só faltou o da publicação e faltou ajeitar para o jeito que eu falei que vai ser o definitivo".
 - **[DECIDIDO]** Do ep04 em diante, cada Short tem o pacote no mesmo formato dos longos: `shorts/ep04/PUBLICACAO.md` + `shorts/ep04/DESCRICAO.txt`, e o mesmo para o ep05. Os pacotes apontam só para o short_v2. O `shorts/PUBLICACAO.md` virou o calendário e o índice, e as seções 5b e 5c agora são links para essas páginas. Os textos (título, descrição, tags, pergunta do comentário) não mudaram. A 2ª frase opcional do comentário, com o link, saiu, e a pergunta vai sozinha. Regra no steering.
 - **[PENDENTE, dono]** As descrições dos longos do ep04 e do ep05 (`episodios/ep04/DESCRICAO.txt` e `ep05`) ainda terminam com hashtags, feitas antes da regra "sem hashtags". Não mexi: perguntar.
+
+## 29/11/2026 · ep06, especial da virada, a ficha do Suno
+
+- **[DONO]** "pode começar".
+- **[FATO]** Chegaram também, nesta branch, 14 prints e um PDF de análise do primeiro Short (`analisar o primeiro shorts imagens/` e `analise do youtube studio do shorts/`). Essa análise já foi feita na branch `zappsong-shorts`, que cuida dos Shorts (commit `97b4838`). Os arquivos ficaram onde o dono pôs.
+- **[DECIDIDO]** **ep06 = "Pra mim não era"**: dois amigos de uma banda de escola, brigados desde março de 2025 ("é só uma banda, ju" / "pra mim não era"). Na virada, o Juninho manda a música que os dois prometeram terminar em 2016. É o modo A (a música enviada), com voz masculina. À meia-noite a mensagem do Pedro trava com o reloginho, porque a rede congestiona. Depois da música, ele confessa que vendeu a guitarra, e o Juninho responde "eu sei. quem comprou fui eu". É a primeira amizade entre dois homens e a primeira música com banda. Não é "ex à meia-noite". A tabela do que muda e o porquê estão em `episodios/ep06/IDEIAS.md`.
+- **[TESTADO]** Não achei nenhuma música chamada "Pra mim não era". A frase só aparece no meio de outras letras.
+- **[DECIDIDO]** **Som:** pop rock de garagem que cresce até um último refrão de banda inteira, 84 BPM pedido. "heavy metal", "screaming vocals", "accordion" e "piano ballad" vão em Excluir estilos. A ficha está em `musicas/ep06/`.
+- **[DECIDIDO]** Elenco: o Pedro segura o celular, sem rosto. O Juninho é o contato "Juninho 🎸", com o rosto **H04** (receita em `referencias/personagens/README.md`).
+- **[DECIDIDO]** A descrição do ep06 vai sem hashtags, pela regra de 25/11 registrada na branch `zappsong-shorts`.
+- **[PENDENTE, dono]** Gerar a música, baixar só a escolhida, gerar o rosto H04 e mandar tudo. Decidir se tira as hashtags das descrições do ep04 e do ep05.
+- **[DONO]** "viu tmb que falei pra nao mecher na inteendidade do canl , e isso de # sim pode tirar".
+- **[DECIDIDO]** **O ep06 fica sem nada novo na tela.** A mensagem "travada com o reloginho" seria um elemento novo da interface, e o dono pediu para não mexer na identidade do canal. A tensão do fim passa a usar o que o app já mostra: o Juninho fica offline na virada, e a mensagem do Pedro fica sem ler (tiques cinzas) até depois da música. A história, a letra e o estilo não mudaram. A regra foi para o steering: a identidade do canal (interface, conversa presa à letra, "tocando agora", marca e tela final) só muda com proposta aprovada.
+- **[DECIDIDO]** **As hashtags saíram das descrições do ep04 e do ep05** (`DESCRICAO.txt` e a caixa do `PUBLICACAO.md`). Nada mais mudou nos textos. A regra "sem hashtags" foi para o steering desta branch também.
+
+## 29/11/2026 · ep06 v1, "Pra mim não era"
+
+- **[DONO]** "te enviei agr pode começar": a música em duas partes, o print do corte e duas fotos do H04.
+- **[FATO]** Os arquivos estavam na raiz do repositório e foram para `musicas/ep06/` (`parte_01_suno.wav`, `parte_02_suno.wav`, `captura_corte_losslesscut.png`) e `referencias/personagens/rostos/H04/` (`H04_01.png`, `H04_02.png`).
+- **[TESTADO]** **O H04 confere com a receita** nas duas fotos: a mesma pessoa, cabelo cacheado preso num coque, cavanhaque, argola na orelha, camiseta preta, laje à noite com luzinhas e violão. A foto de perfil (`episodios/ep06/juninho_perfil.jpg`) sai da selfie, com o coque inteiro.
+- **[TESTADO]** `juntar_partes.py`: o corte repetiu 667 amostras (13,9 ms), que foram tiradas. O resultado tem 243,120 s, igual ao print (2:03,805 + 1:59,315).
+- **[TESTADO]** **BPM conferido contra as outras candidatas** (a regra do ep02): 70,25 marcou 0,57, contra 0,21 do 84 pedido, 0,38 do 105 e 0,47 do 140,5 (o dobro). As linhas caem a cada um ou dois compassos de 3,4 s. Saiu mais lento que o pedido, como nas baladas.
+- **[TESTADO]** 356 de 363 palavras na 1ª passada. As 7 que faltavam ("dezessete", "a", "e aí", "era", "você estiver") saíram de uma 2ª passada do Whisper só nos trechos e foram gravadas no `musica.json` com a nota `fonte`. O "e aí" é âncora de um rascunho.
+- **[DECIDIDO]** **Som:** a voz entra em 0,16 s, então não tem subida longa (só 50 ms contra o clique, como no ep04); o play do áudio é a causa na tela, como no ep02. O arquivo do Suno acaba ainda soando (−22 dBFS): a música sai em 1,5 s no fim, para não cortar seco.
+- **[DECIDIDO]** **Mais tempo para o histórico:** a briga de 2025 fica sozinha na tela até os 0:07, e a 1ª mensagem nova chega aos 0:11. O "vc vendeu a guitarra?" é a pista do final e precisa ser lido.
+- **[DECIDIDO]** **A virada usa só o que o app já tem:** o relógio (23:59 em "Daqui a pouco o ano vira", 00:00 em "virando"), o status ("visto por último hoje às 23:59", que vira "ontem às 23:59" à meia-noite), o separador de data "1 DE JAN." antes da mensagem dele, os tiques cinzas e o ❤ no áudio, que já existia no ep02. Nada novo na tela.
+- **[DECIDIDO]** **O fim:** depois de "tá aqui. o refrão ainda é seu", o Pedro escreve "afina ela que eu tô chegando" e o vídeo acaba antes de ele mandar ("ela" é a guitarra).
+- **[FATO]** A música tem 4:03 (a ficha pedia até 3:30) e o vídeo ficou com 5:12, o mais longo até agora. Não pedi outra versão: a letra está inteira e clara.
+- **[TESTADO]** ep06 v1: −14,1 LUFS, pico real −2,7 dBTP, música 4 ms atrás em três pontos, sem quadro preto nem imagem parada, maior trecho sem nada novo 9,6 s, `conferir_leitura` 24 ok e 0 erro, protótipo idêntico (99eab352d07eb690…).
+- **[FEITO]** O dono viu a v1 (a seguir).
+
+## 29/11/2026 · ep06, o pacote de publicação
+
+- **[DONO]** "agr as outras coias": li como aprovação da v1, como no "ta aprovado" do ep04 e do ep05. O vídeo não mudou.
+- **[DECIDIDO]** **Thumbnails do ep06** (`canal/thumbs_ep06.js`), no formato aprovado:
+  - **A**: a virada na conversa, com "terminei.", a música, o separador "1 DE JAN." e o "feliz ano novo, irmão. desculpa" das 00:00 com tique cinza;
+  - **B**: "DOIS ANOS DEPOIS" e o Pedro escrevendo "desculpa por aquilo";
+  - **C**: o Juninho na laje com o violão (H04_02), "é só uma banda, ju" e "pra mim não era".
+
+  A reviravolta ("quem comprou fui eu.") fica fora. Na primeira versão, a A tinha também o separador "31 DE DEZ." e os balões ficavam pequenos a 168×94; ficou sem ele, com balões maiores.
+- **[DECIDIDO]** **Títulos:**
+  1. "Pra mim não era (o amigo da banda, na virada)" (45);
+  2. "Ele terminou sozinho a música da banda e mandou pro amigo" (57);
+  3. "O amigo que ele largou mandou uma música à meia-noite" (53).
+
+  A descrição está em `episodios/ep06/DESCRICAO.txt`, com a letra exata (47 linhas, conferida por script), sem hashtags, sem citar o Suno e sem "fictício". Tags com 287 caracteres. Uso de IA = Sim, categoria Música, 47 linhas de legenda.
+- **[DECIDIDO]** **Tela final** de 5:05,2 a 5:12,4, com "Inscrever-se" e a playlist. Depois de publicar, a tela final do ep05 troca a playlist pelo ep06.
+- **[PENDENTE, dono]** Programar o ep06 para quarta, 30/12, às 20h, com o `episodios/ep06/PUBLICACAO.md`.
+- **[PENDENTE]** Nada planejado depois do ep06. O `PLANEJAMENTO.md` manda rever dia e hora depois de uns 6 episódios.
+
+## 29/11/2026 · o rumo do canal e a ficha do ep07
+
+- **[DONO]** "pode pesquisar sem pressa e observa o rumo que o canal tá tomando, não quero que você se perca, e você tem total liberdade para isso, e então seguimos para o próximo vídeo".
+- **[FATO]** A leitura está em `RUMO_DO_CANAL.md`. Olhei os 6 episódios em sequência, a página oficial de monetização do YouTube (29/11/2026) e guias de dueto no Suno v6. Os números do Studio ficaram de fora: o ep01 ainda não tem 28 dias.
+- **[TESTADO]** A página oficial cita, como conteúdo que não monetiza, "personagens na mesma situação com o mesmo desfecho" e, desde julho de 2026, "fórmulas emocionais repetidas". O revisor olha os vídeos mais novos.
+- **[DECIDIDO]** **Onde o canal começa a se repetir:**
+  - o ep05 e o ep06 têm o mesmo final (o segredo revelado no silêncio, com "eu sei.");
+  - em 3 dos 6 finais alguém vai até o outro;
+  - a mensagem fica sem ler duas vezes seguidas;
+  - 5 de 6 músicas são lentas, e só o ep04 é leve;
+  - os dois últimos têm voz de homem;
+  - o ep06 tem 5:12;
+  - o modo D nunca foi usado.
+
+  As regras para as próximas fichas estão no §5 do `RUMO_DO_CANAL.md`, e uma linha no steering manda conferir.
+- **[FATO]** A partir de 1º/02/2027, um canal novo vai precisar de 8.000 horas de exibição (hoje são 4.000) e 1.000 inscritos para entrar no Programa de Parcerias.
+- **[DECIDIDO]** **ep07 = "Aqui é o vô"**, que sai em 06/01/2027. O Vô Bené ganhou o celular no Natal e manda a primeira mensagem para a neta, a Duda, tudo em maiúscula. É o primeiro dueto (modo D) e o primeiro episódio engraçado. É um samba com cavaquinho, de tarde. A virada é a primeira mensagem dele em letra pequena e com acento ("tô com saudade, neta"). O final é uma risada: "COMO VOLTA AS LETRA GRANDE". Não tem segredo revelado nem visita. A história está em `episodios/ep07/IDEIAS.md`.
+- **[TESTADO]** Não achei nenhuma música chamada "Aqui é o vô". O emoji 👴🏾 do nome do contato e o 😡 aparecem inteiros na fonte do vídeo.
+- **[DECIDIDO]** **Dueto no Suno:** o Gênero Vocal fica sem nada marcado. A letra troca de voz a cada 2 linhas no máximo, e cada parte diz quem canta (`[Verse 1: Male Vocal, Grandpa]`). A 1ª linha avisa que é um dueto. A 1ª coisa a conferir na versão é se cada linha saiu na voz certa. A ficha está em `musicas/ep07/`.
+- **[DECIDIDO]** Elenco: a Duda segura o celular, sem rosto. O Vô Bené (Benedito) é o contato "Vô Bené 👴🏾", com o rosto **H05**. É o primeiro rosto de dia: a primeira selfie torta dele, com os óculos na testa. A receita está em `referencias/personagens/README.md`.
+- **[PENDENTE, dono]** Gerar a música (pode precisar de mais tentativas, por ser dueto), baixar só a escolhida, gerar o rosto H05 e mandar tudo.
+
+## 29/11/2026 · ep07 "Aqui é o vô", v1
+
+- **[DONO]** "te enviei, pode começar": a música do Suno em duas partes (WAV), o print do corte no LosslessCut e as duas fotos do H05.
+- **[FATO]** A música é a versão `0ed53073-6239-4f72-850c-77d750233090`, de 2:44 (pedido: 2:40–3:30). O andamento medido é 96,5 BPM (pedido 96), conferido contra 48,25 e 193. A letra saiu igual à ficha, e as 291 palavras têm tempo. 27 delas vieram da 2ª passada do Whisper, porque ele ouve "vô" como "vou".
+- **[DECIDIDO]** **`testes/juntar_partes.py`:** a janela de busca no começo da 2ª parte caiu de 10 ms para 1 ms. O corte do ep07 repetiu só 291 amostras (6,1 ms), menos que a janela antiga, e o script parava com erro. A igualdade exata de toda a sobra continua obrigatória.
+- **[TESTADO]** Com o script novo, ep01 a ep06 saem idênticos byte a byte ao script antigo.
+- **[FATO]** As fotos do H05 vieram com os nomes trocados: a de perto (a que vira foto de perfil) era a `_02`. Troquei os nomes, e agora a `H05_01.png` é a de perto, e a `H05_02.png` é a selfie de longe, rindo, no sofá de crochê. A foto de perfil (`episodios/ep07/vo_perfil.jpg`) sai da `H05_01` (conferido pixel a pixel).
+- **[TESTADO]** **Quem canta cada linha:** medi a altura da voz linha por linha (`testes/quem_canta.py ep07`). 29 de 35 linhas saem claramente na voz pedida. Em 6 linhas dele, a medição fica no meio, provavelmente porque a voz dela entra junto no refrão. A medição não decide, e o dono confere ouvindo (os tempos estão na conferência).
+- **[DECIDIDO]** **Na tela:** ele escreve em MAIÚSCULA e sem acento, e ela digita mais rápido (9 letras por segundo, contra 7). A música começa quando ele fica online pela primeira vez (0:06,5). No instrumental, ele fica "digitando…" e ela quase pergunta "vô?". A primeira mensagem dele em letra pequena e com acento chega em "Tô com saudade, neta" (2:23,4), e ela põe um ❤ nela em "acento". Depois da música vêm "COMO VOLTA AS LETRA GRANDE" e "kkkkkkkkk VÔ", e ele volta a digitar. Tudo usa só o que a interface já tem.
+- **[TESTADO]** Na 1ª montagem, a abertura ficava 6 s parada (a conferência de imagem parada acusou de 0,5 s a 6,5 s). Agora a Duda escreve "aprendeu, vô? 😄" e apaga antes da música. O maior trecho sem nada novo caiu para 6,4 s.
+- **[TESTADO]** O mp4 tem 3:07,9, −14,0 LUFS e pico real de −1,4 dBTP. A música fica 4 ms atrás do original, sem deriva. A leitura dá 38 ok e 0 erro. O protótipo continua idêntico byte a byte. Tudo está em `entregas/ep07/ep07_v1_conferencia.txt`.
+- **[PENDENTE, dono]** Ver a v1, ouvir as 6 linhas marcadas e aprovar. Depois vem o pacote de publicação (thumbs, títulos, descrição, tags, tela final).
+
+## 29/11/2026 · ep07, pacote de publicação
+
+- **[DONO]** "ta aprovado" (a v1 do ep07).
+- **[DECIDIDO]** **Thumbnails** (`canal/thumbs_ep07.js`):
+  - A: o "O" sozinho, o "AQUI E O VO TA CHEGANDO AI" e o "tá chegando vô kkkkk";
+  - B: "VÔ NO ZAP" e a piada da carinha (😡, "TO FELIZ", "vô essa carinha é de bravo kkkkk");
+  - C: a selfie `H05_02` no sofá, com "vô eu ligo domingo, prometo" / "DOMINGO E LONGE".
+
+  As mensagens seguem a ordem do vídeo, e a virada (a primeira mensagem em letra pequena) ficou de fora.
+- **[DECIDIDO]** **Títulos:** "Aqui é o vô (a primeira mensagem do avô)" (40), "O avô ganhou um celular no Natal e só escreve em maiúscula" (58) e "A neta prometeu ligar no domingo e o avô respondeu" (50).
+- **[TESTADO]** **Descrição** em `episodios/ep07/DESCRICAO.txt`, sem hashtags e sem citar o Suno. A letra é igual à cantada (35 linhas, conferidas por script contra o `musica.json`). Ficaram de fora a linha que avisa o Suno do dueto e os nomes das partes. Tem 1794 caracteres.
+- **[DECIDIDO]** Tags com 291 caracteres. Comentário fixado: "Qual foi a primeira mensagem que seu avô ou sua avó te mandou? A do Vô Bené foi "O" 😂👴🏾".
+- **[DECIDIDO]** **Tela final** de 3:00,7 a 3:07,9, com "Inscrever-se" e a playlist. Depois de publicar, a tela final do ep06 troca a playlist pelo ep07.
+- **[PENDENTE, dono]** Programar o ep07 para quarta, 06/01/2027, às 20h, com o `episodios/ep07/PUBLICACAO.md`.
+- **[PENDENTE]** Nada planejado depois do ep07. A próxima ficha segue o §5 do `RUMO_DO_CANAL.md`: depois de um dueto engraçado à tarde, vem outra voz, outro andamento e outro horário, e o final não pode repetir o do ep06 nem o do ep07.
