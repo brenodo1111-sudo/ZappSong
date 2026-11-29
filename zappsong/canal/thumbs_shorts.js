@@ -22,6 +22,9 @@
 //   ep06 · "ELE VAI RESPONDER?" (short_v2, 30/11/2026): "lembra da virada de 2016? a gente prometeu terminar a nossa música" /
 //          "terminei." / o áudio tocando (0:56) e o Pedro escrevendo "eu sei que não era" (11–21 s do Short, antes de
 //          apagar). Nada da virada, do "feliz ano novo, irmão", do "ju?" nem da guitarra.
+//   ep07 · "NÃO É BRONCA!" (short_v2, dueto): a Duda "tá chegando vô kkkkk", o vô "NAO E BRONCA E ESSE
+//          APARELHO" / "ELE NAO DEIXA A LETRA PEQUENA" e a Duda escrevendo "aperta a setinha do c" (2–6 s do Short).
+//          Nada da letra pequena dele, do "tô com saudade, neta" nem do ❤ dela.
 const fs = require('fs');
 const path = require('path');
 const { createCanvas, loadImage, GlobalFonts } = require('@napi-rs/canvas');
@@ -42,6 +45,7 @@ const TITULOS = { // títulos dos Shorts (shorts/PUBLICACAO.md): o gancho não p
   ep04: 'Ela escreve "adorei hoje", acha demais e apaga',
   ep05: 'Ele escreve "mãe a verdade é que" e apaga, na noite de Natal',
   ep06: '"Terminei." Ele manda a música que os dois prometeram na virada de 2016',
+  ep07: 'O vô só escreve em letra grande e a neta acha que ele está brigando',
 };
 
 // quebra um texto em linhas que cabem em max (fonte já escolhida)
@@ -115,7 +119,7 @@ function tela(g, y0, y1, contato, blocos) {
 
 async function main() {
   const perfil = { ep01: 'episodios/ep01/marina_perfil.jpg', ep02: 'episodios/ep02/bia_perfil.jpg', ep03: 'episodios/ep03/diego_perfil.jpg',
-    ep04: 'episodios/ep04/gabriel_perfil.jpg', ep05: 'episodios/ep05/mae_perfil.jpg', ep06: 'episodios/ep06/juninho_perfil.jpg' };
+    ep04: 'episodios/ep04/gabriel_perfil.jpg', ep05: 'episodios/ep05/mae_perfil.jpg', ep06: 'episodios/ep06/juninho_perfil.jpg', ep07: 'episodios/ep07/vo_perfil.jpg' };
   const foto = {}; for (const [k, f] of Object.entries(perfil)) foto[k] = await loadImage(path.join(RAIZ, f));
   const feitos = [], relatorio = [];
   const nova = () => { const c = createCanvas(2 * W, 2 * H), g = c.getContext('2d'); g.scale(2, 2); return [c, g]; };
@@ -206,6 +210,22 @@ async function main() {
     feitos.push(['ep06', c, B]);
   }
 
+  // ---------------------------------------------------------------- ep07 · NÃO É BRONCA! (short_v2, dueto)
+  {
+    const [c, g] = nova(), B = []; fundo(g); marca(g, B);
+    const y = gancho(g, 'NÃO É', 'BRONCA!', 250, B);
+    const T = tela(g, y + 40, 1430, { nome: 'Vô Bené 👴🏾', status: 'online', destaque: true, foto: foto.ep07 }, B);
+    g.save(); rr(g, T.x, T.topo, T.w, 1430 - T.topo, 56); g.clip();
+    let yy = T.topo + 30;
+    balao(g, T.x + T.w - 46, yy, 'tá chegando vô kkkkk', { meu: true, tam: 46, hora: '15:12', lida: true }); yy += 46 * 1.9 + 14;
+    yy += balaoLinhas(g, T.x + 46, yy, 'NAO E BRONCA E ESSE APARELHO', { tam: 46, hora: '15:12', max: 760 }).h + 14;
+    yy += balaoLinhas(g, T.x + 46, yy, 'ELE NAO DEIXA A LETRA PEQUENA', { tam: 46, hora: '15:12', max: 760 }).h + 14;
+    g.fillStyle = TEMA.cabecalho; const yc = 1430 - 190; g.fillRect(T.x, yc, T.w, 1430 - yc); g.fillStyle = TEMA.linha; g.fillRect(T.x, yc, T.w, 2);
+    campo(g, T.x + 26, yc + 26, T.w - 26, ['aperta a setinha do c'], { tam: 54 });
+    g.restore();
+    feitos.push(['ep07', c, B]);
+  }
+
   // ---------------------------------------------------------------- conferência dos blocos: margem, sobreposição, zona
   for (const [ep, , B] of feitos) {
     const erros = [];
@@ -250,5 +270,6 @@ async function main() {
   prateleira(feitos.filter(([ep]) => ['ep01', 'ep02', 'ep03'].includes(ep)), 'shorts_thumbs_prateleira.jpg');
   prateleira(feitos.filter(([ep]) => ['ep04', 'ep05'].includes(ep)), 'shorts_thumbs_prateleira_ep04_ep05.jpg');
   prateleira(feitos.filter(([ep]) => ep === 'ep06'), 'shorts_thumbs_prateleira_ep06.jpg');
+  prateleira(feitos.filter(([ep]) => ep === 'ep07'), 'shorts_thumbs_prateleira_ep07.jpg');
 }
 main();
