@@ -37,8 +37,10 @@
 | 04 | ele | H03 (`rostos/H03/H03_01` e `_02`) | Gabriel | não |
 | 05 | o filho | (sem rosto) | (sem nome: "filho", "menino") | sim |
 | 05 | a mãe | M04 (`rostos/M04/M04_01` e `_02`) | salva como "Mãe ❤️" | não |
+| 06 | ele | (sem rosto) | Pedro | sim |
+| 06 | o amigo | H04 (a gerar, `rostos/H04/`) | Juninho (salvo como "Juninho 🎸") | não |
 
-Nomes já usados (não repetir): Caio, Marina, Rafa, Bia, Júlia, Diego, Carol, Gabriel. Também Lu (citada no ep02), seu Antônio (porteiro no ep03) e Paçoca (o cachorro do ep03). Theo e Lívia eram só do protótipo e estão livres. O canal antigo (vídeos privados) usava Caio e Lara: a Lara também fica fora.
+Nomes já usados (não repetir): Caio, Marina, Rafa, Bia, Júlia, Diego, Carol, Gabriel, Pedro, Juninho. Também Lu (citada no ep02), seu Antônio (porteiro no ep03) e Paçoca (o cachorro do ep03). Theo e Lívia eram só do protótipo e estão livres. O canal antigo (vídeos privados) usava Caio e Lara: a Lara também fica fora.
 
 ## Receita para gerar um rosto novo
 
@@ -100,3 +102,15 @@ Cole na ferramenta de IA:
 - **1 foto de frente,** que vira a foto de perfil. Se der, **mais 2 da mesma pessoa** (rindo e mexendo numa panela), para a thumbnail.
 - **Por que esses detalhes:** a cozinha é de onde vem o "já jantou?" e o "guardei um prato pra vc". Os óculos vermelhos, os fios grisalhos e a blusa de florzinha fazem ela ser reconhecida como mãe até na foto pequena de 76 px.
 - Envie para `rostos/M04/` (ou junto com a música, que eu organizo).
+
+## H04 · Juninho (ep06, especial da virada)
+
+**Ele precisa ser bem diferente da mãe (M04),** a anterior, e também não pode parecer o Caio (H01, cabelo curto cacheado, barba curta, quarto à noite). Mudam o gênero, a idade, o cabelo e o lugar.
+
+Cole na ferramenta de IA:
+
+> Foto de celular realista, tipo selfie, de um brasileiro fictício de 30 anos, músico. Pele parda, cabelo castanho-escuro ondulado até os ombros, preso num coque meio solto, cavanhaque, uma argola pequena na orelha. Sorriso de canto, olhando para a câmera. Camiseta preta lisa, sem estampa. Numa laje à noite, com um varal de luzinhas amarelas e a cidade desfocada ao fundo, um violão encostado na mureta. Do peito para cima, rosto no centro, formato quadrado. Não deve se parecer com nenhuma pessoa famosa.
+
+- **1 foto de frente,** que vira a foto de perfil. Se der, **mais 2 da mesma pessoa** (rindo e segurando o violão), para a thumbnail.
+- **Por que esses detalhes:** a laje é de onde ele canta ("Eu tô na mesma laje, com o celular na mão"). O cabelo comprido preso, o cavanhaque e a argola fazem ele se distinguir do Caio até na foto pequena de 76 px.
+- Envie para `rostos/H04/` (ou junto com a música, que eu organizo).

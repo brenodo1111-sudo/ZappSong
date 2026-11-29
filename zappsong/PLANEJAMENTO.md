@@ -51,7 +51,7 @@ No ep02, a ficha sai hoje (quarta, 25/11), um dia antes do normal, para dar temp
 | 09/12 | ep03 "E o Paçoca?" | pronto; o dono programa |
 | 16/12 | ep04 "O guarda-chuva tá comigo" | pronto; o dono programa |
 | 23/12 | ep05, **especial de Natal** "Já jantou?" | pronto; o dono programa |
-| 30/12 | ep06, **especial da virada** | a história se passa na meia-noite do Ano-Novo |
+| 30/12 | ep06, **especial da virada** "Pra mim não era" | ficha entregue em 29/11; falta a música e o rosto (dono) |
 
 - **Natal e Ano-Novo** são as datas em que mais gente pensa em mandar mensagem para alguém. A Ajuda do YouTube também sugere usar feriados na programação.
 - **A virada não pode ser outro "ex à meia-noite".** O ep01 já é aniversário, meia-noite e ex. Lá vai ser outra relação e outro modo de contar.

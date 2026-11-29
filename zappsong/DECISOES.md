@@ -435,3 +435,14 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[DECIDIDO]** **Tela final** de 3:49,4 a 3:56,6, com "Inscrever-se" e a playlist. Depois de publicar, a tela final do ep04 troca a playlist pelo ep05.
 - **[PENDENTE, dono]** Programar o ep05 para quarta, 23/12, às 20h, com o `episodios/ep05/PUBLICACAO.md`.
 - **[PENDENTE, Kiro]** Ficha do ep06, o especial da virada (30/12). Não pode ser outro "ex à meia-noite".
+
+## 29/11/2026 · ep06, especial da virada, a ficha do Suno
+
+- **[DONO]** "pode começar".
+- **[FATO]** Chegaram também, nesta branch, 14 prints e um PDF de análise do primeiro Short (`analisar o primeiro shorts imagens/` e `analise do youtube studio do shorts/`). Essa análise já foi feita na branch `zappsong-shorts`, que cuida dos Shorts (commit `97b4838`). Os arquivos ficaram onde o dono pôs.
+- **[DECIDIDO]** **ep06 = "Pra mim não era"**: dois amigos de uma banda de escola, brigados desde março de 2025 ("é só uma banda, ju" / "pra mim não era"). Na virada, o Juninho manda a música que os dois prometeram terminar em 2016. É o modo A (a música enviada), com voz masculina. À meia-noite a mensagem do Pedro trava com o reloginho, porque a rede congestiona. Depois da música, ele confessa que vendeu a guitarra, e o Juninho responde "eu sei. quem comprou fui eu". É a primeira amizade entre dois homens e a primeira música com banda. Não é "ex à meia-noite". A tabela do que muda e o porquê estão em `episodios/ep06/IDEIAS.md`.
+- **[TESTADO]** Não achei nenhuma música chamada "Pra mim não era". A frase só aparece no meio de outras letras.
+- **[DECIDIDO]** **Som:** pop rock de garagem que cresce até um último refrão de banda inteira, 84 BPM pedido. "heavy metal", "screaming vocals", "accordion" e "piano ballad" vão em Excluir estilos. A ficha está em `musicas/ep06/`.
+- **[DECIDIDO]** Elenco: o Pedro segura o celular, sem rosto. O Juninho é o contato "Juninho 🎸", com o rosto **H04** (receita em `referencias/personagens/README.md`).
+- **[DECIDIDO]** A descrição do ep06 vai sem hashtags, pela regra de 25/11 registrada na branch `zappsong-shorts`.
+- **[PENDENTE, dono]** Gerar a música, baixar só a escolhida, gerar o rosto H04 e mandar tudo. Decidir se tira as hashtags das descrições do ep04 e do ep05.

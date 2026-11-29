@@ -1,0 +1,61 @@
+ZAPPSONG · EPISÓDIO 6 · ESPECIAL DA VIRADA · "PRA MIM NÃO ERA"
+Passo a passo no Suno (suno.com/create). Sai na quarta, 30/12, às 20h.
+
+ARQUIVOS DESTA PASTA
+  1_LEIA_PRIMEIRO.txt     este passo a passo
+  2_letra.txt             copie tudo e cole em "Letra da música"
+  3_estilos.txt           copie tudo e cole em "Estilos"
+  4_excluir_estilos.txt   copie tudo e cole em "Excluir estilos"
+Para copiar: abra o arquivo no GitHub e clique no ícone de copiar (os dois quadradinhos), e no Suno, Ctrl+V (cola).
+
+O QUE MUDA DOS OUTROS EPISÓDIOS
+  - VOZ DE HOMEM (Gênero Vocal: Macho), com um pouco de rouquidão: é um músico de bar cantando para o amigo.
+  - É A PRIMEIRA MÚSICA COM BANDA: começa só com guitarra limpa e violão, e no último refrão entra
+    tudo (bateria, baixo e guitarra distorcida). Tem que crescer até a virada.
+
+NA TELA CRIAR, DE CIMA PARA BAIXO
+  [ ] Aba: Músicas
+  [ ] Modo: Avançado
+  [ ] Modelo: v6 (o v6 Pro, com o ✓)
+  [ ] Não use + Áudio, + Voz nem + Inspiração
+  [ ] Letra da música: cole o 2_letra.txt
+  [ ] Estilos: cole o 3_estilos.txt
+  [ ] Não use a varinha ✦ (nem na letra, nem nos estilos)
+  [ ] Abra "Mais opções":
+        Excluir estilos ....... cole o 4_excluir_estilos.txt
+        Gênero Vocal .......... Macho
+        Duração ............... Auto
+        Modo máximo ........... Desligado
+        Estranheza ............ no meio (se mexeu, aperte o ↺)
+        Influência de estilo .. no meio
+        Variedade ............. Normal
+        Personalizar .......... DESLIGADO
+  [ ] Título da música: Pra mim não era
+  [ ] Salvar em: ZappSong
+  [ ] Criar
+
+COMO ESCOLHER A VERSÃO (ouça no fone)
+  [ ] O último refrão é bem maior que o resto (a banda inteira entra). Se a música ficou igual do começo ao fim, prefira outra.
+  [ ] Não virou rock pesado nem sertanejo. A voz canta, não grita.
+  [ ] As palavras claras, principalmente as que viram mensagem na tela:
+        "Pra mim não era só uma banda" (no refrão)
+        "Você disse 'ano que vem a gente grava'"
+        "Você falou 'é só uma banda'"
+        "Dois anos sem um 'e aí'"
+        "Guardei uma coisa sua que você deixou pra trás"
+        "Daqui a pouco o ano vira" e "Me responde antes da virada"
+        "E o ano tá virando agora"
+  [ ] Duração entre 2:40 e 3:30.
+  [ ] Termina em "Pra mim nunca foi" (pode ter um instrumental curto depois: é ali que a mensagem fica travada).
+  [ ] Na dúvida entre duas, mande o link das duas ou me diga qual tem o último refrão mais forte.
+  Se depois de 3 vezes no Criar nenhuma servir, não mude nada: me diga o que saiu errado.
+
+DEPOIS: BAIXAR SÓ A ESCOLHIDA, UMA VEZ
+  [ ] "…" > Download > WAV > Desbloquear e baixar.
+  [ ] Envie como nos outros: Add file > Upload files.
+      Se passar de 25 MB, corte em duas partes e mande o print do corte.
+
+O ROSTO DO JUNINHO (o contato; quem segura o celular é o Pedro, sem rosto)
+  [ ] Gere a foto com a receita do arquivo "referencias/personagens/README.md", no item "H04 · Juninho".
+      1 foto de frente (a foto de perfil) e, se der, mais 2 da mesma pessoa.
+  [ ] Envie junto com a música.

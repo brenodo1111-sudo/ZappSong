@@ -2,7 +2,7 @@
 
 Canal do YouTube que une músicas originais (criadas pelo dono no Suno) e histórias contadas por conversas de mensagens realistas, sincronizadas com a música.
 
-**Estado (27/11/2026): ep01 publicado em 25/11, 20h. ep02 (02/12) e ep03 (09/12) prontos para programar. ep04 (16/12) pronto para programar. ep05, especial de Natal (23/12), pronto para programar. Próximo: ep06, o especial da virada (30/12). Um vídeo por semana, às quartas, 20h ([`PLANEJAMENTO.md`](PLANEJAMENTO.md)). Links em [`BAIXAR.md`](BAIXAR.md).** Comece por [`DIAGNOSTICO.md`](DIAGNOSTICO.md), depois [`PROPOSTA.md`](PROPOSTA.md). A pesquisa está em [`PESQUISA.md`](PESQUISA.md), e o diário de decisões em [`DECISOES.md`](DECISOES.md).
+**Estado (27/11/2026): ep01 publicado em 25/11, 20h. ep02 (02/12) e ep03 (09/12) prontos para programar. ep04 (16/12) pronto para programar. ep05, especial de Natal (23/12), pronto para programar. ep06, especial da virada (30/12): ficha do Suno entregue, falta a música. Um vídeo por semana, às quartas, 20h ([`PLANEJAMENTO.md`](PLANEJAMENTO.md)). Links em [`BAIXAR.md`](BAIXAR.md).** Comece por [`DIAGNOSTICO.md`](DIAGNOSTICO.md), depois [`PROPOSTA.md`](PROPOSTA.md). A pesquisa está em [`PESQUISA.md`](PESQUISA.md), e o diário de decisões em [`DECISOES.md`](DECISOES.md).
 
 **Decisões permanentes do dono:**
 - o canal é o `@zappsong` antigo, reutilizado;
