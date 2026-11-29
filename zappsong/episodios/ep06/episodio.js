@@ -222,4 +222,4 @@ function audio(saida) {
   fs.writeFileSync(path.join(saida, 'ep06_master.txt'), `ganho da música e da interface: ${G.toFixed(2)} dB\n`);
   return fim;
 }
-module.exports = { FPS, duracao, preparar, desenhar, audio, roteiro, MUS, FIM_MUSICA, FIM_HISTORIA };
+module.exports = { FPS, duracao, preparar, desenhar, audio, roteiro, MUS, FIM_MUSICA, FIM_HISTORIA, conversa, energia }; // conversa e energia: usados só pelo corte vertical (motor/vertical.js)

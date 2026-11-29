@@ -1,0 +1,13 @@
+ZappSong · ep05 "Já jantou?" · Short v2 · conferência do arquivo exportado (29/11/2026)
+
+arquivo: ep05_short_v2.mp4 · 1080x1920 (vertical) · 30 qps · H.264 CRF 18 · AAC 320k · 37,85 s (1136 quadros) · 4,4 MB
+formato: o mesmo dos Shorts do ep01 ao ep03 (short_v2, motor/vertical.js sem nenhuma mudança): escurecimento curto no começo, "tocando agora" com a logo, cartela "Vídeo completo no canal" nos últimos 3 s, fades de áudio de 0,25 s e 1,2 s. O dono recusou o short_v3 (loop) em 29/11/2026: o ep05_short_v3.mp4 fica na pasta só como registro e NÃO deve ser subido
+layout: conversa em x 30–944 e y 360–1430; "tocando agora" em x 40, y 1530; logo ao lado dele; cartela em x 40–920, y 1494–1660
+trecho: 69,85 s a 107,7 s da música (1:19,35 a 1:57,2 do vídeo longo); de "Esse ano eu disse que não dava pra ir" (a mãe está digitando; "tá trabalhando muito?" chega em 0,95 s, no "ano") até "É o jeito dela de dizer saudade", no 2º refrão, quando ele manda "obrigado mãe ❤" no "saudade". O áudio acaba em 107,7 s, antes do "Já jantou?" seguinte (107,77 s); nenhuma palavra é cortada. Tem o "bastante" em "muito trabalho", "mãe a verdade é que" escrito em "A verdade é que a passagem tá cara" e apagado, a tia, o pai e "guardei um prato pra vc" em "E a mãe guarda um prato no forno pra mim". Para antes do "o sinal aqui tá ruim", de ela sumir do online, da verdade enviada e do "eu sei." / "abre a porta."
+cartela: entra em 34,85 s do Short (104,7 s da música), depois de "obrigado mãe ❤" ser enviado (104,44 s) e durante a última palavra, "saudade" (104,44–105,58 s)
+som (medido no mp4): -14,1 LUFS · pico real -2,3 dBTP · LRA 3,9 LU · fade de entrada de 0,25 s e de saída de 1,2 s
+imagem: quadro preto só dentro do fade de entrada (os primeiros 0,1 s); nenhuma imagem parada por mais de 6 s (freezedetect padrão: maior 2,2 s; com n=0,003: maior 4,1 s)
+ritmo (testes/ritmo_short.py ep05 --versao short_v2): 14 de 38 s sem nada novo na conversa (37 %); maior trecho 3 s. Tabela: desempenho/shorts/ep05_short/ritmo_antes_de_publicar_v2.md
+zonas do app: 0 quadros com conteúdo da história acima de y 340, à direita de x 930 (de y 1060 para baixo) ou abaixo de y 1680, conferidos todos os 1136 quadros (testes/conferir_zonas_short.js); folha para olhar em shorts/conferencia/ep05_short_v2_zonas.jpg
+longos e Shorts antigos: quadros 30, 90 e 150 s de ep01 a ep05 iguais bit a bit aos de antes (15 de 15, sha256); 3 quadros de cada short_v2 do ep01 a ep03 iguais bit a bit (9 de 9)
+sem legenda queimada além da própria conversa; música do dono, mesma sincronia do vídeo longo; legenda em entregas/ep05/ep05_short_legendas_letra.srt (10 linhas, nenhuma termina nos últimos 0,5 s)

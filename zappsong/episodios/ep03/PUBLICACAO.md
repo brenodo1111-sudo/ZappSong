@@ -112,8 +112,6 @@ Eu subo agora, antes de escurecer
 
 Antes de escurecer
 E o Paçoca?
-
-#musica #musicatriste #termino
 ```
 
 - As 2 primeiras linhas aparecem antes do "mais".

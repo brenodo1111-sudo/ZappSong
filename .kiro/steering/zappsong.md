@@ -8,7 +8,8 @@
 
 - **O canal é o `@zappsong` antigo dele**, reutilizado. Não crie nem proponha outro canal.
 - **Os vídeos antigos foram apagados pelo próprio dono em 26/11/2026** (ficaram privados de 21/11 a 26/11). O que sobrou deles está em `zappsong/PESQUISA.md` §1, `zappsong/propostas/canal_antigo_thumbs.jpg` e `zappsong/ANALYTICS.md`.
-- **Shorts ficam para o futuro.** Produza só os vídeos principais (16:9) até o dono pedir Shorts.
+- **Shorts:** o dono pediu em 25/11/2026 um Short por episódio, vertical, depois do vídeo longo (sexta, 18h). Pacote em `zappsong/shorts/PUBLICACAO.md`.
+- **Desempenho dos Shorts:** a referência viva está em `zappsong/desempenho/shorts/REFERENCIA.md`, e cada Short analisado tem a sua pasta em `zappsong/desempenho/shorts/`. A cada Short novo, compare com a referência, diga se melhorou ou repetiu o problema e atualize a referência. Shorts e longos ficam separados (`desempenho/longos/`). Os Shorts servem de contexto para os longos, mas nunca de conclusão sobre eles.
 - **Antologia: personagens diferentes a cada vídeo, sem casal fixo** ("diferentes mesmo e nao casal"). Nunca proponha dupla fixa nem temporada com o mesmo casal.
 - **As decisões de criação são da Kiro** ("quem vai decidir e vc"): rostos, nomes, histórias, logo. Gastos, publicação e contas continuam com o dono.
 - **Rostos:** cada rosto de IA é um personagem de **um** episódio e não volta em outro papel. De um episódio para o seguinte, mudam pelo menos dois traços. As fotos do dono estão autorizadas, mas como um personagem qualquer, não fixo. Registro e receita: `zappsong/referencias/personagens/README.md`. Os rostos usados e os nomes ficam na tabela de lá, e os nomes nunca se repetem.
@@ -34,9 +35,11 @@
 
 - Interface de mensagens **própria**: sem logotipo, cores, ícones ou papel de parede do WhatsApp ou do iMessage.
 - Sincronia: toda mensagem é presa a um acontecimento da música (palavra cantada, batida, seção, silêncio). Tempo de leitura de até 14 caracteres por segundo, mais 0,8 s. O silêncio da conversa também é uma escolha.
+- **Formato dos Shorts = o do short_v2, e é identidade do canal** (dono, 29/11/2026): escurecimento curto no começo, player "tocando agora", cartela "Vídeo completo no canal" no fim e a conversa presa à letra desde o 1º segundo. Uma análise de desempenho pode orientar **a escolha do trecho**. Mudança de formato só entra depois de o dono aprovar uma proposta.
+- Variar o modo narrativo e a situação a cada vídeo: o YouTube não monetiza conteúdo que "parece feito com um modelo pronto".
+- As descrições (longos e Shorts) **não levam hashtags**: as palavras-chave vão no campo Tags (decisão do dono, 25/11/2026).
 - **A identidade do canal não muda sem o dono aprovar uma proposta** (29/11/2026): a interface própria, a conversa presa à letra, o cartão "tocando agora" com a logo, a marca e a tela final. A criatividade vai na história, na música e no ritmo; um elemento novo na tela só entra como proposta.
 - **As descrições (longos e Shorts) não levam hashtags.** As palavras-chave vão no campo Tags (dono, 25/11/2026).
-- Variar o modo narrativo e a situação a cada vídeo: o YouTube não monetiza conteúdo que "parece feito com um modelo pronto".
 - **Antes de cada ficha nova, confira o §5 do `zappsong/RUMO_DO_CANAL.md`** (29/11/2026). O final, o tom, a voz, o andamento e a hora não repetem os dos episódios anteriores, e a música tem de 2:20 a 3:30. A tabela do `IDEIAS.md` mostra isso.
 - Na publicação, "Uso de IA" = **Sim** (música gerada por IA como foco do vídeo). Nunca use "fake" nem "conversa falsa" no título.
 - Sem o pacote de edição (as pastas `1/` a `7/` e os sons e músicas da raiz) sem verificar a licença: há músicas e sons protegidos, com risco de Content ID.
@@ -46,6 +49,7 @@
 - **Mexa só no que ele pediu.** Quando ele pede para conferir ou melhorar uma coisa (por exemplo, as thumbnails), não mude outras (títulos, logo, vídeo) por conta própria. Aponte o que achar e espere a resposta. Ele reclamou disso em 25/11/2026.
 - **Depois que ele baixa um arquivo para publicar, não troque mais esse arquivo.**
 - **Nas thumbnails, as mensagens aparecem na mesma ordem do vídeo** (nada de juntar mensagens que não vêm uma depois da outra).
+- **Os Shorts seguem o mesmo pacote dos longos** (29/11/2026): cada Short tem `zappsong/shorts/<ep>/PUBLICACAO.md` e `zappsong/shorts/<ep>/DESCRICAO.txt`. Na resposta, mande só links clicáveis: o pacote e a descrição como página do GitHub (`/blob/`), e o vídeo, a miniatura e a legenda para baixar (`/raw/`). Não mande tabelas nem detalhes técnicos que o dono não pediu.
 - **No pacote de publicação, a descrição também vai num arquivo próprio**, `zappsong/episodios/<ep>/DESCRICAO.txt`, e o link dele entra na resposta, junto com os links de sempre (vídeo, thumbnails, legenda, `PUBLICACAO.md`). Não cole a descrição no chat: o dono só quer o link (27/11/2026).
 - **Entregue só o vídeo em 1080p.** O dono assiste no PC, e a cópia em 720p não é usada (25/11/2026). Faça a 720p só se ele pedir.
 - Nos textos públicos (títulos, descrição do canal e dos vídeos) não use "fake", "falso" nem "fictício", e não cite o Suno (o plano pago não exige crédito). O aviso de IA vai só no campo "Uso de IA" do envio.

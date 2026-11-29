@@ -1,0 +1,47 @@
+1
+00:00:00,090 --> 00:00:03,200
+♪ Escrevo "oi", apago o "oi" ♪
+
+2
+00:00:03,800 --> 00:00:06,620
+♪ Escrevo um texto e apago depois ♪
+
+3
+00:00:06,720 --> 00:00:09,160
+♪ Você online do outro lado ♪
+
+4
+00:00:09,210 --> 00:00:13,140
+♪ E eu aqui com medo de nós dois ♪
+
+5
+00:00:13,260 --> 00:00:16,160
+♪ Ainda é esse número? ♪
+
+6
+00:00:16,420 --> 00:00:18,650
+♪ Ainda é a tua voz? ♪
+
+7
+00:00:18,700 --> 00:00:21,670
+♪ Se eu mandar só "parabéns" ♪
+
+8
+00:00:21,720 --> 00:00:25,960
+♪ Será que você lê o resto entre nós? ♪
+
+9
+00:00:26,520 --> 00:00:29,060
+♪ Ainda é esse número? ♪
+
+10
+00:00:29,110 --> 00:00:32,370
+♪ Fui eu quem disse adeus ♪
+
+11
+00:00:32,420 --> 00:00:35,230
+♪ E já deu meia-noite ♪
+
+12
+00:00:35,280 --> 00:00:38,780
+♪ E eu ainda sou um pouco seu ♪

@@ -307,6 +307,88 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[PENDENTE, dono]** Programar o ep03 para quarta, 09/12, às 20h, com o `episodios/ep03/PUBLICACAO.md`.
 - **[PENDENTE, Kiro]** Ficha do ep04 (16/12). Usar os números do ep01 assim que o dono mandar.
 
+## 25/11/2026 · Shorts dos ep01, ep02 e ep03
+
+- **[DONO]** Aprovou a proposta: um Short por episódio, com o trecho mais forte da música (30 a 50 s), vertical 1080×1920, com o mesmo roteiro e a mesma sincronia, terminando antes do desfecho para levar ao vídeo completo. Pediu também as datas dos Shorts. Trabalho na branch `zappsong-shorts`, criada de `origin/zappsong-diagnostico`.
+- **[DECIDIDO]** **Como foi feito:** `node motor/render.js <ep> --vertical --versao short_v1` (`motor/vertical.js`). A coluna do celular ocupa a tela (fora das zonas do app: topo e base), o "tocando agora" fica embaixo e, nos últimos 3 s, entra a cartela "Vídeo completo no canal". O áudio é cortado do master do longo, com fade de entrada de 0,25 s e de saída de 1,2 s, e o ganho é refeito para −14 LUFS no trecho. Sem a flag, o render dos longos é o mesmo de antes. Nos episódios só foram acrescentados `conversa` e `energia` ao `module.exports`.
+- **[DECIDIDO]** **Trechos** (`episodios/shorts.json`, tempos de música):
+  - **ep01**, 28,0 a 69,0 s (41,0 s): de "Escrevo oi, apago o oi" até o fim do 1º refrão. O gancho é ele escrever e apagar, e a frase mais forte é "E eu ainda sou um pouco seu". Para antes do envio e da resposta dela;
+  - **ep02**, 16,8 a 50,5 s (33,7 s): de "Você me liga pra contar das outras" até o fim do 1º "Vai de azul". Tem o "azul ou preta?" e o áudio dela começando. Para antes do "eu te amo";
+  - **ep03**, 33,4 a 74,0 s (40,6 s): da caixa do correio ao 1º refrão. Tem o "ok.", o "e o paçoca?" e o "fica". Para antes do moletom, do "e você?" e do "cuido.".
+- **[TESTADO]** Medido nos mp4: os três em 1080×1920, 30 qps; ep01 41,0 s, ep02 33,7 s, ep03 40,6 s; −14,0 LUFS nos três; pico real −2,0, −2,4 e −1,9 dBTP; nenhum quadro preto e nenhuma imagem parada por mais de 6 s. Os quadros de 30, 90 e 150 s dos três longos ficaram iguais bit a bit (sha256) antes e depois da mudança, e `entregas/ep01/ep01_v3.mp4`, `ep02_v2.mp4`, `ep03_v1.mp4` e o protótipo não foram tocados.
+- **[DECIDIDO]** **Datas** (horário de Brasília): Short do ep01 na sexta, 27/11, do ep02 na sexta, 04/12 e do ep03 na sexta, 11/12, sempre às 18h, dois dias depois de cada longo (25/11, 02/12 e 09/12, às 20h). Títulos, descrições, tags e comentários fixados em `shorts/PUBLICACAO.md`: sem "fake", sem citar o Suno, "Uso de IA" = Sim.
+- **[PENDENTE, dono]** Assistir aos Shorts, programar nas datas acima e colar o link do vídeo longo no comentário fixado depois de publicar.
+
+## 25/11/2026 · Shorts v2 (fora dos botões do app) e miniaturas dos Shorts
+
+- **[DONO]** Mandou prints do app do YouTube no celular (tela 1152×2048; o vídeo ocupa x 37–1114 e y 0–1910, quase 1:1 com 1080×1920). No v1, três coisas ficavam embaixo dos botões do app:
+  - o cabeçalho da conversa (nome e "online"/"visto por último"/"digitando…", que fazem parte da história) ficava embaixo da 2ª linha de botões do topo;
+  - as mensagens da direita e o botão de enviar ficavam embaixo da coluna de botões;
+  - a cartela "Vídeo completo no canal" ficava embaixo do @canal e do título.
+
+  Pediu também uma miniatura para cada Short.
+- **[TESTADO]** **Medidas das zonas do app**, no quadro 1080×1920:
+  - topo: a barra do app em y 75–170 e, às vezes, a 2ª linha ("Inscrições", "Live", "Trends") em y 195–315;
+  - direita: os botões em x 950–1080, de y 1080 até o fim;
+  - base: avatar, @canal e "Inscrever-se" em y 1700–1800, o título em y 1815–1875 e a barra de progresso em y 1905–1920.
+- **[DECIDIDO]** **Layout do short_v2** (`motor/vertical.js`, `LAYOUTS.short_v2`):
+
+  | | v1 | v2 |
+  |---|---|---|
+  | coluna da conversa | x 30–1050, y 190–1500 | x 30–944, y 360–1430 |
+  | cabeçalho (nome e status) | y 190–358 | y 360–528 |
+  | ponta das mensagens da direita | até x 1032 | até x 926 |
+  | botão de enviar | até x 1020 | até x 914 |
+  | "tocando agora" | x 340, y 1590–1706 | x 40, y 1530–1646 |
+  | logo ZappSong | no topo (y ≈ 70–115, embaixo da barra do app) | ao lado do "tocando agora" (x 511–810, y ≈ 1560–1620) |
+  | cartela final | x 60–1020, y 1570–1740 | x 40–920, y 1494–1660 |
+
+  - A coluna foi estreitada inteira, de cima a baixo, e não só embaixo: a tela da conversa continua um retângulo só. O texto das mensagens ficou no mesmo tamanho (42 px). As frases longas quebram um pouco antes.
+  - A coluna ficou 240 px mais baixa. Ela perdeu altura no espaço vazio que havia entre o cabeçalho e as primeiras mensagens: a lista gruda no fim, então o que se lê não mudou. No ep02 e no ep03, uma mensagem antiga a mais sai por cima.
+  - **A logo saiu do topo.** No topo, ela ficaria sempre embaixo da barra do app, e entre a 2ª linha (y 315) e o cabeçalho (y 360) não cabe. Ela foi para o lado do "tocando agora", que é um lugar livre e à vista, e some junto com ele quando entra a cartela (a cartela tem a própria logo).
+  - O v1 continua com o layout dele (`LAYOUTS.short_v1`): `--versao short_v1` refaz quadros iguais bit a bit aos do v1 (conferido em 3 quadros do ep01).
+- **[DECIDIDO]** **O início do ep01 ficou como estava** (`musica_de` 28,0 s). O primeiro "nada se mexe" não vem do corte:
+  - o "oi" é escrito de 0,1 a 0,9 s, junto com o "Escrevo 'oi'" cantado (a linha vai de 28,09 a 30,60 s da música), e é apagado em 1,7 s;
+  - a parada vai de 1,7 a 3,8 s, quando começa "eu sei que é tarde";
+  - depois de 28,0 s, o único lugar entre frases é de 30,60 a 31,80 s. Começar ali tiraria o "Escrevo 'oi', apago o 'oi'", que é o gancho escolhido para esse Short (a letra diz o que a tela faz). Seria trocar 2 s de pausa pela melhor imagem do começo.
+- **[TESTADO]** **Os três short_v2** (`entregas/<ep>/<ep>_short_v2.mp4`, medido nos mp4):
+
+  | Short | duração | som | pico real |
+  |---|---|---|---|
+  | ep01 | 41,0 s | −14,0 LUFS | −2,0 dBTP |
+  | ep02 | 33,7 s | −14,0 LUFS | −2,4 dBTP |
+  | ep03 | 40,6 s | −14,0 LUFS | −1,9 dBTP |
+
+  - Todos em 1080×1920, 30 qps. O som é o mesmo do v1.
+  - Quadro preto só dentro dos fades: os primeiros 0,1 s e, no ep01, os últimos 0,07 s.
+  - Nenhuma imagem parada por mais de 6 s com o `freezedetect` padrão. Com uma tolerância mais frouxa (n=0,003), o v2 tem 1 trecho de pouco mais de 6 s por episódio (ep01 e ep02; ep03 nenhum), contra 4, 2 e 2 trechos no v1, porque a conversa sobe menos.
+  - As entregas e os quadros dos longos não mudaram: o mesmo trecho, o mesmo roteiro, a mesma sincronia e o mesmo fim.
+- **[TESTADO]** **Conferência das zonas** (`testes/conferir_zonas_short.js`). O script desenha todos os quadros sem o fundo e conta os pixels claros fora dos limites com folga: acima de y 340, à direita de x 930 a partir de y 1060 e abaixo de y 1680.
+  - Resultado: 0 quadros nos três short_v2 (1230, 1011 e 1218 quadros conferidos).
+  - No v1, o mesmo teste acusa 122 de 123 quadros no topo e na direita.
+  - As folhas `shorts/conferencia/<ep>_short_v2_zonas.jpg` têm um quadro a cada 3 s, mais um com a cartela, e mostram as zonas em vermelho. Conferidas olhando: nada da história fica embaixo do vermelho em nenhum quadro, nem nos últimos 3 s. A folha do v1 (`ep01_short_v1_zonas.jpg`) ficou para comparar.
+- **[TESTADO]** **Os longos não mudaram.** Os quadros 30, 90 e 150 s do ep01, do ep02 e do ep03, renderizados agora, têm o mesmo sha256 dos de antes dos Shorts (9 de 9). As entregas dos longos não foram regravadas.
+- **[DECIDIDO]** **Miniaturas dos Shorts** (`canal/thumbs_shorts.js`, `canal/<ep>_short_thumb_2160x3840.jpg`). Seguem o formato aprovado dos longos: a tela da conversa com o contato e uma frase grande. Só entra o que aparece dentro do Short, na ordem do vídeo:
+  - **ep01 · "ELA ESTÁ ONLINE"**: "desculpa", "tá.", a Marina online e o texto longo que ele escreve no 1º refrão, antes de apagar;
+  - **ep02 · "ELA MANDOU UMA MÚSICA"**: "fiz uma coisa.", "escuta até o fim, sem responder no meio. por favor", o áudio tocando (0:48) e ele começando "bia, eu";
+  - **ep03 · "ELA NÃO MANDOU"**: "ok.", "e o paçoca?" e ela escrevendo "ele chora na porta. eu também" (ela apaga dentro do Short). Não aparecem o "fica" apagado, o "e você?" nem o "cuido.".
+
+  As frases não repetem os títulos dos Shorts e não usam "fake". O texto importante fica entre y 250 e 1430 de 1920 (13% a 74%), com pelo menos 70 px de margem. O script confere margem, sobreposição e zona, e o resultado deu "ok" nos três. Conferidas olhando, também em 180×320 e na prateleira com o título por cima (`canal/previa/shorts_thumbs_prateleira.jpg`). Corrigido no caminho: a quebra automática deixava "eu" sozinho no fim da linha do campo, e agora as linhas são quebradas à mão.
+- **[DECIDIDO]** `shorts/PUBLICACAO.md` aponta para o short_v2 e ganhou a seção da miniatura. O v1 não deve ser subido.
+- **[PENDENTE, dono]** Se o Short do ep01 (v1) já foi enviado como privado: excluir esse rascunho privado no Studio (não dá para trocar o arquivo) e subir o `ep01_short_v2.mp4` com a miniatura. Uso de IA = Sim.
+
+## 25/11/2026 · descrições sem hashtags
+
+- **[DONO]** Gostou dos títulos, das descrições e das miniaturas dos Shorts. Não gostou das hashtags no fim das descrições ("já tem o campo tags pra isso, que fica oculto"). Pediu a análise e depois confirmou: "pode nos dois" (Shorts e longos).
+- **[TESTADO]** Pela Ajuda do YouTube, as tags (campo oculto) "têm papel mínimo na descoberta" (support.google.com/youtube/answer/146402). As hashtags ficam visíveis e levam a uma página com todos os vídeos que usam a mesma hashtag (support.google.com/youtube/answer/6390658). Vídeo vertical de até 3 min vira Short sozinho, então `#Shorts` não é preciso. `#musica` e `#musicatriste` têm milhões de vídeos, e um canal pequeno não aparece nessas páginas.
+- **[DECIDIDO]** As hashtags saíram das 6 descrições: os 3 Shorts (`shorts/PUBLICACAO.md`) e os 3 longos (`episodios/ep01..ep03/PUBLICACAO.md`). Nada mais mudou nos textos, nas tags nem nos comentários. **Regra: as descrições do ZappSong não levam hashtags.** As palavras-chave vão no campo Tags.
+- **[PENDENTE, dono]** O ep01 já está publicado: no Studio, abrir o vídeo → Detalhes → apagar a última linha da descrição (`#musica #musicatriste #conversa`) → Salvar. O ep02 e o ep03 estão programados: fazer o mesmo antes de 02/12 e 09/12 (as linhas são `#musica #declaracao #melhoramigo` e `#musica #musicatriste #termino`). Editar a descrição não muda o vídeo nem a data.
+
+## 25/11/2026 · legendas dos Shorts
+
+- **[DONO]** Achou as legendas dos longos, mas não as dos Shorts, e pediu os arquivos para baixar.
+- **[DECIDIDO]** `testes/legendas_short.py` corta a legenda aprovada de cada longo na janela do Short (`episodios/shorts.json`), a partir de MUS + musica_de (34,55 s, 38,20 s e 49,50 s), o mesmo ponto do corte do áudio. Nada termina no último 0,5 s (o escurecimento). Saem `entregas/epNN/epNN_short_legendas_letra.srt`: 12, 12 e 11 linhas.
+- **[TESTADO]** A 1ª linha do ep01 ("Escrevo "oi", apago o "oi"") começa em 0,09 s, igual ao canto (28,09 s da música). Todas terminam antes de 38,8 s. A última de cada Short é a última frase cantada do trecho.
 ## 27/11/2026 · Analytics do canal antigo e do ep01
 
 - **[DONO]** Contou a linha do tempo: os 3 vídeos antigos foram feitos num dia só e agendados com os Shorts, e depois o canal ficou abandonado. Em **21/11** ele deixou tudo privado, em **25/11** publicou o ep01, em **26/11 apagou de vez o conteúdo antigo** e em **27/11** viu um movimento no histórico. Pediu uma análise imparcial, sem mudar a estratégia. Mandou o export de 7 dias e 4 prints (106 a 109).
@@ -436,6 +518,170 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[PENDENTE, dono]** Programar o ep05 para quarta, 23/12, às 20h, com o `episodios/ep05/PUBLICACAO.md`.
 - **[PENDENTE, Kiro]** Ficha do ep06, o especial da virada (30/12). Não pode ser outro "ex à meia-noite".
 
+## 29/11/2026 · primeira análise de desempenho dos Shorts (referência)
+
+- **[DONO]** Mandou 14 prints do Studio do Short do ep01 e uma análise em PDF (`analise do youtube studio do shorts/`). Pediu que isso vire a referência de desempenho dos Shorts, separada dos longos e usada como contexto para eles. Não quer conclusões sobre os longos ainda. Quer recomendações tiradas dos dados de cada vídeo e a comparação de cada Short novo com essa referência.
+- **[DECIDIDO]** A pasta nova é `desempenho/`, com `shorts/` e `longos/` separados. O método está em `desempenho/README.md`. A referência viva é `desempenho/shorts/REFERENCIA.md` (v1), o histórico fica em `desempenho/shorts/HISTORICO.csv`, e a análise do ep01 em `desempenho/shorts/ep01_short/`, com os prints e o PDF. A regra também foi para o steering.
+- **[DECIDIDO]** Duas ferramentas novas:
+  - `testes/curva_retencao_print.py` lê a curva de retenção do print, porque o Studio não a exporta. Conferida contra os 5 pontos do PDF, deu no máximo 0,5 ponto de erro;
+  - `testes/ritmo_short.py` junta, segundo a segundo, a curva com o que muda na tela, com os acontecimentos do roteiro e com a letra.
+- **[TESTADO]** O principal do ep01 (~31 h, 355 pessoas, 54,3 % continuaram):
+  - com a tela parada, a perda foi de **5,9 % por segundo**; com a tela mudando, de **3,1 %** (de 10 s até 3 s antes do fim);
+  - a escrita da mensagem longa (16–26 s) teve a menor perda (2,8 % por segundo);
+  - os 7 s parados (9–16 s) e os 6 s parados (27–34 s) perderam o dobro disso;
+  - a cartela final perdeu 22 % por segundo;
+  - **o primeiro quadro do Short é preto**, por causa dos 0,3 s de escurecimento.
+- **[TESTADO]** O PDF disse "gancho forte", e isso não se confirma. 45,7 % passaram para o próximo vídeo no início, abaixo dos 60 % de um estudo de fora com 3,3 bilhões de visualizações. O "desfecho esticado" do PDF, na verdade, é a mensagem parada e a cartela, porque o Short não tem desfecho. A tabela do que se confirma está na `ANALISE.md` §5.
+- **[TESTADO]** `ritmo_short.py` antes de publicar:
+  - **ep02:** 71 % dos segundos sem nada novo e um trecho de 7 s parado;
+  - **ep03:** 54 % sem nada novo e 6 s parado.
+
+  Os dois também começam com o quadro preto.
+- **[PROPOSTA]** Para o ep04 em diante:
+  - quadro 0 aceso;
+  - nenhum trecho de mais de 3 s sem nada novo;
+  - testes T1 a T5 (`REFERENCIA.md` §4): loop no lugar da cartela, pergunta no comentário fixado, "digitando…" sozinho, abertura mais legível e duração de ~30 a 35 s.
+- **[PENDENTE, dono]**
+  - O comentário fixado e o "Vídeo relacionado" do Short do ep01 foram publicados?
+  - Os Shorts do ep02 e do ep03 já foram enviados ou programados?
+
+## 29/11/2026 · Shorts do ep04 e do ep05 (short_v3, em loop)
+
+- **[DONO]** Pediu os Shorts do ep04 e do ep05 com o que a referência de desempenho propôs (P1, P2, T1, T2, T4 e T5), sem mudar nada dos Shorts do ep01 ao ep03 nem dos longos. Datas: ep04 na sexta, 18/12, às 18h; ep05 na **quinta, 24/12, às 18h**. Contou que o Short do ep01 ficou **sem comentário fixado** (o comentário só pode ser publicado depois que o vídeo sai).
+- **[DECIDIDO]** **Modo novo `short_v3`** (`motor/vertical.js`, `LAYOUTS.short_v3`): o mesmo layout do v2 (as mesmas zonas do app), em loop:
+  - sem o escurecimento do começo: o quadro 0 já mostra a conversa acesa, com o "tocando agora" e a logo;
+  - sem a cartela e sem escurecer no fim. O link para o longo fica no "Vídeo relacionado" e no comentário;
+  - áudio com fade de entrada de 20 ms e de saída de 150 ms (no v1 e no v2: 0,25 s e 1,2 s);
+  - a janela tem um número inteiro de compassos, para o ritmo seguir no recomeço.
+
+  O v1 e o v2 não mudaram. No ep04 e no ep05, só foram acrescentados `conversa` e `energia` ao `module.exports`, como no ep01 ao ep03.
+- **[DECIDIDO]** **As janelas** (`episodios/shorts.json`). Medi, quadro a quadro, o que muda na coluna da conversa nos dois longos inteiros e comparei todas as janelas entre frases cantadas, de 20 a 40 s, antes do desfecho. Não inventei nenhum acontecimento: o Short é o mesmo roteiro do longo.
+  - **ep04, de 21,06 a 48,23 s da música** (0:28,96 a 0:56,13 do longo), 27,2 s, 48 batidas (12 compassos):
+    - começa com ela escrevendo "obrigada pelo guarda-chuva", em "Com o celular na mão";
+    - tem o "adorei hoje" trocado por "foi legal kkk" e apagado, cada um na palavra cantada;
+    - no refrão, ela escreve devagar "o guarda-chuva tá comigo, se quiser buscar" (o M2);
+    - termina com o rascunho no campo, no fim do 2º "O guarda-chuva tá comigo";
+    - ela não manda nenhuma mensagem, então a lista é a mesma no começo e no fim.
+  - **Por que 27,2 s e não 30:** logo depois, o rascunho fica parado 7,6 s (45,5 a 53,2 s da música) e, antes, o campo fica vazio até 20,3 s. Esticar para 29,0 s dá 4 s parado. Começar em 18,6 s dá 29,2 s, mas o 1º segundo fica sem nada (contra o T4). Fiquei com o P2 e o T4, e o T5 ficou 2,8 s abaixo.
+  - **ep05, de 63,88 a 98,916 s da música** (1:13,38 a 1:48,42 do longo), 35,0 s, 10 compassos:
+    - começa com "não jantei" no campo, apagado em "E guardo a fome";
+    - tem "tá trabalhando muito?" / "bastante";
+    - tem "mãe a verdade é que", escrito devagar em "A verdade é que a passagem tá cara" e apagado em "sem nada" (o M2);
+    - termina com a tia, o pai e "guardei um prato pra vc", no fim de "E a mãe guarda um prato no forno pra mim".
+  - Os dois param antes do desfecho: no ep04, antes do "chegou bem?" dos dois, do "adorei hoje" enviado e do "não leva."; no ep05, antes de ela sumir do online, da verdade enviada e do "eu sei. abre a porta.".
+- **[TESTADO]** **Medido nos mp4** (`entregas/<ep>/<ep>_short_v3_conferencia.txt`):
+
+  | Short | duração | som | pico real | sem nada novo | maior trecho | zonas |
+  |---|---|---|---|---|---|---|
+  | ep04 | 27,17 s (815 quadros) | −14,0 LUFS | −2,0 dBTP | 9 de 28 s (32 %) | 3 s | 0 de 815 quadros |
+  | ep05 | 35,03 s (1051 quadros) | −14,0 LUFS | −2,0 dBTP | 13 de 36 s (36 %) | 3 s | 0 de 1051 quadros |
+
+  - Os dois em 1080×1920, 30 qps.
+  - Nenhum quadro preto (blackdetect: 0). O quadro 0 tem a mesma luz do resto (luma média 28,5 e 29,0).
+  - Nenhuma imagem parada por mais de 6 s (freezedetect padrão).
+  - Para comparar, na mesma medida: ep01 44 % e 7 s, ep02 71 % e 7 s, ep03 54 % e 6 s.
+- **[TESTADO]** **O loop** (último quadro × quadro 0, pixels com diferença acima de 20 de 255):
+  - **ep04:** 0,52 % da coluna da conversa e 2,52 % do quadro. A lista, o cabeçalho ("visto por último hoje às 18:52") e o relógio (18:52) são os mesmos. Mudam o campo ("o guarda-chuva tá comigo" × "obriga"), o tempo do player (0:48 × 0:21) e o fundo animado. O áudio termina no 2º tempo do compasso, 0,4 s depois de "comigo", e volta no mesmo tempo do compasso, 40 ms antes de "Com";
+  - **ep05:** 33,5 % da conversa e 21,7 % do quadro. O cabeçalho ("Mãe ❤ online") e o relógio (20:01) são os mesmos. A lista subiu com as 5 mensagens do trecho, e o campo passa de vazio para "não jantei". Toda janela do longo com ação acumula mensagens, e chegar mais perto exigiria inventar. O áudio termina 0,7 s depois de "pra mim", 0,1 s antes do compasso, e volta no "E" de "E guardo", na mesma posição do compasso.
+- **[TESTADO]** **O que não podia mudar não mudou** (sha256):
+  - os quadros 30, 90 e 150 s do ep01 ao ep05 longos, antes e depois: 15 de 15 iguais;
+  - 3 quadros de cada `short_v1` e `short_v2` do ep01 ao ep03: 18 de 18 iguais. A cadeia de áudio do v1 e do v2 gera o mesmo texto de filtro de antes;
+  - as miniaturas dos Shorts do ep01 ao ep03 e a prateleira `canal/previa/shorts_thumbs_prateleira.jpg`: iguais;
+  - as legendas dos Shorts do ep01 ao ep03, refeitas com o script novo: iguais;
+  - o `ritmo_antes_de_publicar.md` do ep02 e do ep03, refeito: igual;
+  - nenhum mp4 entregue antes foi regravado.
+- **[DECIDIDO]** **Ferramentas:**
+  - `legendas_short.py` não corta o último meio segundo no modo loop: 12 linhas no ep04 e 9 no ep05;
+  - `conferir_zonas_short.js` põe o quadro 0 e o último na folha do v3;
+  - o `ritmo_short.py` não precisou mudar, porque a coluna do v3 é a do v2.
+- **[DECIDIDO]** **Miniaturas** (`canal/thumbs_shorts.js`, conferência "ok" nas duas, olhadas também em 180×320, `canal/previa/shorts_thumbs_prateleira_ep04_ep05.jpg`):
+  - **ep04 · "ELA VAI MANDAR?"**: "trouxe guarda-chuva. vai cair um temporal", "exagerado", o Gabriel "visto por último hoje às 18:52" e o rascunho "o guarda-chuva tá comigo, se quiser buscar";
+  - **ep05 · "ELE QUASE CONTOU"**: "tá trabalhando muito?", "bastante" e ele escrevendo "mãe a verdade é que".
+- **[DECIDIDO]** **Pacote** (`shorts/PUBLICACAO.md` §5b e §5c, calendário atualizado):
+  - títulos: "Ela escreve "adorei hoje", acha demais e apaga" (46) e "Ele escreve "mãe a verdade é que" e apaga, na noite de Natal" (60). Sem "fake", sem citar o Suno, descrições sem hashtags, Uso de IA = Sim;
+  - **comentário fixado (T2):** ep04 "Qual mensagem você já escreveu e apagou depois de um encontro?"; ep05 "Na sua casa, quem pergunta "já jantou?" todo dia?". O link vai numa 2ª frase opcional. O aviso "publicar e fixar logo depois que o Short sair, às 18h" foi para as seções do ep02 ao ep05, sem mudar os textos aprovados;
+  - no ep03, o comentário aprovado não é pergunta: ficou uma **sugestão** ("Num término, quem ficou com o cachorro: você ou a outra pessoa?") para o dono escolher.
+- **[DECIDIDO]** **Exceção de data:** o Short do ep05 sai na **quinta, 24/12, às 18h**, um dia depois do longo. A história se passa na noite de 24/12, e a sexta seria o dia 25.
+- **[DECIDIDO]** `desempenho/shorts/REFERENCIA.md` v1.1:
+  - o que entra no ep04 e no ep05 (P1, P2, T1, T2, T4 e T5);
+  - o ep02 e o ep03 ficam como estão: eles testam o P2 e o T3 com a tela parada;
+  - o ep01 ficou sem comentário fixado, então os 0 comentários não testam o texto;
+  - **[LIMITE]** o ep04 e o ep05 mudam várias coisas ao mesmo tempo, então a comparação vai ser "pacote de mudanças × base ep01–03".
+
+  No `HISTORICO.csv`, a obs do ep01 virou "sem comentário fixado".
+- **[PENDENTE, dono]**
+  - Assistir aos dois Shorts.
+  - Programar o ep04 para 18/12 e o ep05 para 24/12, às 18h, com o Vídeo relacionado.
+  - Publicar e fixar as perguntas logo que cada um sair.
+  - Escolher se troca o comentário do ep03 pela sugestão.
+- **[PENDENTE, Kiro]** Analisar os dois com 28 dias e comparar o pacote com o ep01 ao ep03.
+
+## 29/11/2026 · Shorts do ep04 e do ep05 de volta ao formato do canal (short_v2)
+
+- **[DONO]** Sobre os short_v3 do ep04 e do ep05: "não sei o que fez aí, mas aí acabou com a identidade do canal, que já fica tudo sincronizado. Do jeito antigo tá melhor pra mim. Só falta escolher o melhor momento direito e deixa como tava mesmo." Disse também que o jeito novo "tinha falas que nem estavam na tela", e pediu para usar a criatividade sem atrapalhar a identidade do canal.
+- **[DONO]** **O formato dos Shorts é o do short_v2 e é identidade do canal:** escurecimento curto no começo, "tocando agora" com a logo, cartela "Vídeo completo no canal" nos últimos 3 s, fades de áudio de 0,25 s e 1,2 s e a conversa presa à letra desde o 1º segundo. Uma análise de desempenho pode orientar a escolha do trecho. Mudança de formato só entra com proposta aprovada por ele. A regra foi para o steering (Produção).
+- **[DECIDIDO]** **Os `ep04_short_v3.mp4` e `ep05_short_v3.mp4` ficam na pasta, mas não devem ser usados.** O `shorts/PUBLICACAO.md` avisa isso nas seções 2, 5b e 5c. O código do v3 continua em `motor/vertical.js`, sem uso. Nada foi apagado.
+- **[DECIDIDO]** **Como a janela foi escolhida** (o mesmo critério do ep01 ao ep03): começa no início de uma frase cantada, com a conversa reagindo a ela; termina no fim de uma frase forte, de preferência no fim do 1º refrão, com a cartela depois; nenhuma palavra cortada no começo nem no fim; para antes do desfecho; ~33 a 42 s. Entre as janelas boas, o desempate foi o `testes/ritmo_short.py --versao short_v2` (menos segundos sem nada novo). Cada candidata foi renderizada e medida. Nenhum acontecimento foi inventado.
+  - **ep04, candidatas** (tempos de música; todas terminam em 57,4 s, no fim do 1º refrão):
+
+    | começo | duração | sem nada novo · maior | por que sim ou não |
+    |---|---|---|---|
+    | **18,4 s, "Tirei o tênis molhado e sentei no chão"** | **39,0 s** | **36 % · 7 s** | **escolhida.** Campo vazio, nada pela metade; ela começa a escrever em "sentei" (1,9 s) |
+    | 13,5 s, "Vendo você virar a esquina" | 43,9 s | 36 % · 7 s | acima da faixa, mais 4 s parado no começo, e "boba" emenda em "Vendo" (o corte pegaria o fim da palavra) |
+    | 25,15 s, "E esse minuto aqui, olhando a tela" | 32,2 s | 36 % · 7 s | começa com o rascunho já escrito, no meio da ação |
+    | 18,4 s até 48,5 s (2º "O guarda-chuva tá comigo") | 30,1 s | 29 % · 4 s | corta o 1º refrão no meio, a cartela entra durante a frase e termina com o rascunho no campo (no meio da mensagem) |
+
+    O trecho de 7 s parado é o rascunho "o guarda-chuva tá comigo" seguro no campo enquanto a música canta "O guarda-chuva tá comigo / Encostado aqui na porta / É só um guarda-chuva, eu sei". Ele é a própria letra, e ela apaga em "a desculpa pra você voltar". Para tirá-lo, seria preciso cortar o refrão.
+  - **ep05, candidatas:**
+
+    | janela | duração | sem nada novo · maior | por que sim ou não |
+    |---|---|---|---|
+    | **69,85 a 107,7 s, "Esse ano eu disse que não dava pra ir" → "É o jeito dela de dizer saudade"** | **37,85 s** | **37 % · 3 s** | **escolhida.** Toda frase tem a conversa na tela: "tá trabalhando muito?" no "ano", "bastante" em "muito trabalho", "mãe a verdade é que" em "A verdade é que", a tia em "A tia pergunta", o pai em "O pai finge", o prato em "a mãe guarda um prato", "obrigado mãe ❤" em "saudade" |
+    | 69,85 a 100,45 s (até "E a mãe guarda um prato no forno pra mim") | 30,6 s | 35 % · 3 s | abaixo da faixa |
+    | 63,7 a 100,45 s (de "E guardo a fome e o medo") | 36,75 s | 43 % · 4 s | começa com "não jantei" já escrito, no meio da ação, e tem mais tela parada |
+    | 31,0 a 69,6 s ("Ela pergunta o quê?" → fim do 1º refrão) | 38,6 s | 59 % · 8 s | o 1º refrão tem 9 s com "não jantei" parado no campo, e o fim cai no "digitando…" da mãe (no meio de uma mensagem) |
+
+    No ep05, o fim do 1º refrão ficou de fora por isso. A janela escolhida termina no fim da primeira frase do 2º refrão, que é a frase do título ("É o jeito dela de dizer saudade"), e ele manda "obrigado mãe ❤" nela. O "obrigado" não é o desfecho: o desfecho é ela sumir e chegar com a ceia.
+- **[DECIDIDO]** **As janelas** (`episodios/shorts.json`, `cartela_s` 3, sem `versao` nem `modo`; o ep04 mantém `largura_player` 450, a do longo, por causa do título):
+  - **ep04: 18,4 a 57,4 s da música (0:26,3 a 1:05,3 do longo), 39,0 s.** Começa em "Tirei o tênis molhado e sentei no chão" e termina em "Mas é a desculpa pra você voltar". O áudio acaba quando começa "Você tá online" (57,4 s). A cartela entra em 36,0 s, na última palavra ("voltar"). Para antes de ele ficar online, do "chegou bem?" dos dois, do "adorei hoje" enviado e do "não leva.".
+  - **ep05: 69,85 a 107,7 s da música (1:19,35 a 1:57,2 do longo), 37,85 s.** Começa em "Esse ano eu disse que não dava pra ir", com a mãe digitando ("tá trabalhando muito?" chega em 0,95 s, como o "cancelo a internet" no começo do ep03), e termina em "É o jeito dela de dizer saudade". O áudio acaba antes do "Já jantou?" seguinte (107,77 s). A cartela entra em 34,85 s, depois do "obrigado mãe ❤" enviado. Para antes do "o sinal aqui tá ruim", de ela sumir do online, da verdade enviada e do "eu sei. abre a porta.".
+  - Nos dois, a cartela entra durante a última palavra da frase final (1,0 s e 0,9 s antes do fim dela), como no ep01 (0,2 s) e no ep03 (0,6 s). Com a cartela de 3 s, entrar depois da frase faria o áudio pegar a frase seguinte.
+- **[TESTADO]** **Medido nos mp4** (`node motor/render.js ep0X --vertical --versao short_v2`; `entregas/<ep>/<ep>_short_v2_conferencia.txt`):
+
+  | Short | duração | som | pico real | sem nada novo | maior trecho | zonas |
+  |---|---|---|---|---|---|---|
+  | ep04 | 39,00 s (1170 quadros) | −14,0 LUFS | −2,0 dBTP | 14 de 39 s (36 %) | 7 s | 0 de 1170 quadros |
+  | ep05 | 37,85 s (1136 quadros) | −14,1 LUFS | −2,3 dBTP | 14 de 38 s (37 %) | 3 s | 0 de 1136 quadros |
+
+  - Os dois em 1080×1920, 30 qps.
+  - Quadro preto só dentro dos fades: os primeiros 0,1 s e, no ep04, o último quadro.
+  - Nenhuma imagem parada por mais de 6 s (freezedetect padrão).
+  - Para comparar, na mesma medida: ep01 44 % e 7 s, ep02 71 % e 7 s, ep03 54 % e 6 s.
+  - Folhas `shorts/conferencia/ep04_short_v2_zonas.jpg` e `ep05_short_v2_zonas.jpg`, conferidas olhando: nada embaixo das zonas do app; no ep04, o campo vazio em 1 s e "obrigada pelo |" em 4 s; no ep05, "tá trabalhando muito?" chegando em 1 s; a cartela no fim dos dois.
+- **[TESTADO]** **O que não podia mudar não mudou** (sha256, antes e depois):
+  - `motor/vertical.js`, `motor/render.js`, os episódios e os testes: sem nenhuma mudança;
+  - quadros 30, 90 e 150 s do ep01 ao ep05 longos: 15 de 15 iguais;
+  - 3 quadros de cada `short_v2` do ep01 ao ep03: 9 de 9 iguais;
+  - as legendas dos Shorts do ep01 ao ep03, refeitas: iguais;
+  - as 5 miniaturas dos Shorts e as 2 prateleiras: iguais. Nenhum mp4 entregue antes foi regravado.
+- **[DECIDIDO]** **Legendas:** `entregas/ep04/ep04_short_legendas_letra.srt` (16 linhas) e `entregas/ep05/ep05_short_legendas_letra.srt` (10 linhas), refeitas com `testes/legendas_short.py` no comportamento do v2: nada termina nos últimos 0,5 s.
+- **[DECIDIDO]** **Miniaturas sem mudança.** Tudo o que elas mostram está dentro das janelas novas, na ordem do vídeo:
+  - ep04 "ELA VAI MANDAR?": "trouxe guarda-chuva…" e "exagerado" (na lista desde o 1º quadro), Gabriel "visto por último hoje às 18:52" (desde o 1º quadro) e o rascunho "o guarda-chuva tá comigo, se quiser buscar" (de 20,3 a 24,9 s);
+  - ep05 "ELE QUASE CONTOU": "tá trabalhando muito?" (0,95 s), "bastante" (5,3 s) e "mãe a verdade é que" sendo escrito (7,6 s).
+- **[DECIDIDO]** **Pacote** (`shorts/PUBLICACAO.md`): o calendário, a seção 2, as seções 5b e 5c e a lista final apontam para o `ep0X_short_v2.mp4`, com o aviso de não subir o v3. A duração, o som e a descrição do trecho foram ajustados. **Títulos, descrições, tags e perguntas do comentário ficaram iguais**, porque continuam dentro do trecho novo: o "adorei hoje" apagado no ep04 e o "mãe a verdade é que" no ep05. Datas iguais: ep04 sexta, 18/12, e ep05 quinta, 24/12, às 18h.
+- **[DECIDIDO]** `desempenho/shorts/REFERENCIA.md` v1.2: o formato não muda (seção 0); saem o T1, o P1, o T4 e o T5; continuam a janela com menos tela parada e o T2; a comparação passa a ser "janela escolhida com menos tela parada × base ep01–03". O ritmo novo está em `desempenho/shorts/ep0X_short/ritmo_antes_de_publicar_v2.md` (o do v3 ficou como registro).
+- **[PENDENTE, dono]**
+  - Assistir aos dois Shorts novos.
+  - Programar o `ep04_short_v2.mp4` para 18/12 e o `ep05_short_v2.mp4` para 24/12, às 18h, com o Vídeo relacionado. Se algum v3 já foi enviado como rascunho, excluir esse rascunho e subir o v2.
+  - Publicar e fixar as perguntas logo que cada um sair.
+- **[PENDENTE, Kiro]** Analisar os dois com 28 dias e comparar com o ep01 ao ep03.
+
+## 29/11/2026 · pacote dos Shorts no formato definitivo
+
+- **[DONO]** "prefiro clicar no link e ir até a página, você deixou tudo certinho, só faltou o da publicação e faltou ajeitar para o jeito que eu falei que vai ser o definitivo".
+- **[DECIDIDO]** Do ep04 em diante, cada Short tem o pacote no mesmo formato dos longos: `shorts/ep04/PUBLICACAO.md` + `shorts/ep04/DESCRICAO.txt`, e o mesmo para o ep05. Os pacotes apontam só para o short_v2. O `shorts/PUBLICACAO.md` virou o calendário e o índice, e as seções 5b e 5c agora são links para essas páginas. Os textos (título, descrição, tags, pergunta do comentário) não mudaram. A 2ª frase opcional do comentário, com o link, saiu, e a pergunta vai sozinha. Regra no steering.
+- **[PENDENTE, dono]** As descrições dos longos do ep04 e do ep05 (`episodios/ep04/DESCRICAO.txt` e `ep05`) ainda terminam com hashtags, feitas antes da regra "sem hashtags". Não mexi: perguntar.
+
 ## 29/11/2026 · ep06, especial da virada, a ficha do Suno
 
 - **[DONO]** "pode começar".
@@ -535,3 +781,20 @@ O repositório passou a ser `tinaluciano/ZappSong` (antes, `Kerleyteodoro/Canal-
 - **[DECIDIDO]** **Tela final** de 3:00,7 a 3:07,9, com "Inscrever-se" e a playlist. Depois de publicar, a tela final do ep06 troca a playlist pelo ep07.
 - **[PENDENTE, dono]** Programar o ep07 para quarta, 06/01/2027, às 20h, com o `episodios/ep07/PUBLICACAO.md`.
 - **[PENDENTE]** Nada planejado depois do ep07. A próxima ficha segue o §5 do `RUMO_DO_CANAL.md`: depois de um dueto engraçado à tarde, vem outra voz, outro andamento e outro horário, e o final não pode repetir o do ep06 nem o do ep07.
+
+## 29/11/2026 · Shorts do ep06 e do ep07
+
+- **[DONO]** O formato dos Shorts (escurecimento no começo, cartela no fim, player e sincronia com a letra) continua o short_v2, sem mudança.
+- **[DECIDIDO]** **ep06 "Pra mim não era":** janela B, música de 39,94 a 73,05 s (longo 0:59,9 a 1:33,1), 33,1 s, de "E a nossa música parou no meio do refrão" a "Era o único lugar onde eu nunca fui sozinho". Não inclui a virada nem o desfecho. Candidatas (sem nada novo · maior trecho): A 48,18–87,94, 39,8 s, 24 de 40 (60 %) · 6 s; **B** 39,94–73,05, 33,1 s, **22 de 34 (65 %)** · 6 s; C 26,70–61,70, 35,0 s, 23 de 35 (66 %) · 6 s; D 39,94–79,70, 39,8 s, 29 de 40 (72 %) · 7 s; F 33,28–73,05, 39,8 s, 25 de 40 (62 %) · 5 s. Escolhi a B pelo desempate (menos segundos sem nada novo, 22).
+- **[DECIDIDO]** A janela escolhida do ep06 **não termina no fim do 1º refrão**. A alternativa **A** termina nele e é a melhor em percentual (60 %), mas abre com 3 s sem nada novo e tem 24 s parados. Para trocar: `musica_de` 48.18 e `musica_ate` 87.94 em `episodios/shorts.json`, e rodar de novo o render, `legendas_short.py`, `ritmo_short.py`, as miniaturas e as conferências.
+- **[TESTADO]** ep06: 1080×1920, 30 qps, 33,1 s, −14,1 LUFS, pico real −3,7 dBTP, 0 quadros fora das zonas em 993. A música é uma balada de 70 BPM e o ritmo geral fica em 65 % de segundos sem nada novo (ep05: 37 %). Com a sensibilidade padrão do freezedetect não há parada; com n=0,003 o maior trecho é de 7,5 s, e todas as candidatas passam de 6 s nessa sensibilidade.
+- **[DECIDIDO]** ep06: título "Terminei." Ele manda a música que os dois prometeram na virada de 2016; miniatura "ELE VAI RESPONDER?"; comentário "Com qual amigo você prometeu terminar alguma coisa e nunca terminou?". Data: **quinta, 31/12/2026, às 18h**, exceção igual à do ep05 (a história é na virada 31/12 para 01/01, e a sexta seria 01/01). Longo na quarta, 30/12, às 20h.
+- **[DECIDIDO]** **ep07 "Aqui é o vô":** janela B, música de 19,6 a 59,05 s (longo 0:26,1 a 1:05,55), 39,4 s, de "Bronca eu não tô dando, é esse aparelho" ao fim do 1º refrão ("aqui é o vô"). Não inclui a virada (2:23 do longo). Candidatas (sem nada novo · maior trecho): A 12,04–46,66, 34,6 s, 8 de 35 (23 %) · 2 s; **B** 26,10–65,55 (tempos do longo), 39,4 s, **10 de 40 (25 %)** · 3 s; C 29,00–65,55, 36,6 s, 10 de 37 (27 %) · 3 s; D 31,92–65,55, 33,6 s, 10 de 34 (29 %) · 3 s; G 12,04–51,32, 39,3 s, 10 de 40 (25 %) · 2 s.
+- **[DECIDIDO]** No ep07 o desempate literal daria a A (8 s, 23 %), mas ela termina antes do refrão. Escolhi a B (diferença de 2 s e 2 pontos), que termina no fim do 1º refrão e fecha com o título "aqui é o vô". Alternativa **A**: `musica_de` 5.54 e `musica_ate` 40.16 em `episodios/shorts.json`, e repetir render, legenda, ritmo e conferências.
+- **[TESTADO]** ep07: 1080×1920, 30 qps, 39,4 s, −14,0 LUFS, pico real −2,0 dBTP, 0 quadros fora das zonas em 1183, nenhuma imagem parada com a sensibilidade padrão (maior 4,9 s com n=0,003).
+- **[DECIDIDO]** ep07: a legenda do longo não identifica as vozes, e a do Short mantém "♪ linha ♪" (10 linhas). Título "O vô só escreve em letra grande e a neta acha que ele está brigando"; miniatura "NÃO É BRONCA!"; comentário "Seu avô ou sua avó já te mandou mensagem só em letra grande?". Data: **sexta, 08/01/2027, às 18h**, sem exceção (cena às 15h12, sem dia marcado).
+- **[DECIDIDO]** Para exportar a conversa no vertical, `episodios/ep06/episodio.js` e `episodios/ep07/episodio.js` passaram a exportar `conversa` e `energia`, como os do ep01 ao ep05. Os longos seguem iguais (quadros conferidos). `ref/conferir_nao_mudou.sh`: tudo igual.
+- **[FATO]** Não foi verificado: a aparência no app do YouTube no celular, a retenção real, a faixa "Com sincronização" no Studio.
+- **[PENDENTE, dono]** Programar os Shorts (ep06 na quinta, 31/12, às 18h; ep07 na sexta, 08/01/2027, às 18h) e publicar e fixar os comentários só depois das 18h, com o Short já no ar. Dizer se prefere a alternativa A em algum dos dois.
+- **[TESTADO]** (29/11/2026) Miniatura do Short do ep07 conferida nos quadros de `entregas/ep07/ep07_short_v2.mp4`: a ordem real é "tá chegando vô kkkkk" e "mas tá tudo gritando, parece bronca 😂" (dela, já na tela ao abrir), "NAO E BRONCA E ESSE APARELHO", "ELE NAO DEIXA A LETRA PEQUENA" e o campo "aperta a setinha do c". A miniatura pulava o "mas tá tudo gritando". Miniatura do ep06 conferida (lembra da virada, terminei., áudio, campo): ordem certa, não mudou. ep01 a ep06 iguais bit a bit (sem diferença no git).
+- **[DECIDIDO]** (29/11/2026) ep07: o 1º balão da miniatura passou de "tá chegando vô kkkkk" para "mas tá tudo gritando, parece bronca 😂" (dela), seguido dos dois balões em maiúscula e do campo. Os quatro balões não cabem acima do campo sem encostar nele, então o "tá chegando" sai; o que fica é uma sequência contínua do vídeo. `balaoLinhas` ganhou a opção `meu` (balão roxo à direita). `shorts/ep07/PUBLICACAO.md` não cita as mensagens da miniatura, não mudou.

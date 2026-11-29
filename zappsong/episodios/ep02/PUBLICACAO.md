@@ -118,8 +118,6 @@ Que eu quero ver chegar
 
 Escutou até o fim?
 Então agora é com você
-
-#musica #declaracao #melhoramigo
 ```
 
 - As 2 primeiras linhas aparecem antes do "mais".

@@ -120,8 +120,6 @@ E o resto ficou aqui em mim
 Ficou aqui em mim
 Ainda é esse número?
 Ainda é esse número?
-
-#musica #musicatriste #conversa
 ```
 
 **Sobre a descrição:**

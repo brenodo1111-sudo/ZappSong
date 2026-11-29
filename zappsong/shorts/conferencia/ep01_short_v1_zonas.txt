@@ -1,0 +1,4 @@
+ep01 short_v1: 123 quadros conferidos (1 a cada 10)
+  topo     122 quadros com conteúdo fora do limite (pior: 15718 px em 0.33 s)
+  direita  122 quadros com conteúdo fora do limite (pior: 19181 px em 0.33 s)
+  base     121 quadros com conteúdo fora do limite (pior: 4691 px em 38.67 s)

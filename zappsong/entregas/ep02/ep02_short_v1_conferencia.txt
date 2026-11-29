@@ -1,0 +1,9 @@
+ZappSong · ep02 "Escuta até o fim" · Short v1 · conferência do arquivo exportado (25/11/2026)
+
+arquivo: ep02_short_v1.mp4 · 1080x1920 (vertical) · 30 qps · H.264 CRF 18 · AAC 320k · 33.70 s · 3.4 MB
+trecho: 16,8 s a 50,5 s da música (0:38,2 a 1:11,9 do vídeo longo); o que mostra: azul ou preta, o áudio da Bia tocando; para antes de "eu te amo"
+som (medido no mp4): -14,0 LUFS · pico real -2,4 dBTP · fade de entrada de 0,25 s e de saída de 1,2 s
+imagem: nenhum quadro preto (blackdetect); nenhuma imagem parada por mais de 6 s
+cartela final: "Vídeo completo no canal" nos últimos 3 s
+longos: quadros 30, 90 e 150 s de ep01, ep02 e ep03 iguais bit a bit aos de antes da mudança (sha256)
+sem legenda queimada além da própria conversa; música do dono, mesma sincronia do vídeo longo
