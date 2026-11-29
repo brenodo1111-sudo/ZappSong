@@ -1,4 +1,4 @@
-# Shorts dos episódios 1 a 5 · pacote de publicação
+# Shorts dos episódios 1 a 7 · pacote de publicação
 
 Pacote dos Shorts. Do ep04 em diante, cada Short tem a sua página, no mesmo formato dos vídeos longos: `shorts/<ep>/PUBLICACAO.md` e a descrição em `shorts/<ep>/DESCRICAO.txt`. O formato de todos é o **short_v2**. Os textos para copiar estão em caixas cinza.
 
@@ -18,10 +18,18 @@ Pacote dos Shorts. Do ep04 em diante, cada Short tem a sua página, no mesmo for
 | 8 | sexta, 18/12/2026 | 18h | **Short do ep04** | `entregas/ep04/ep04_short_v2.mp4` |
 | 9 | quarta, 23/12/2026 | 20h | ep05 longo "Já jantou?" (especial de Natal) | `entregas/ep05/ep05_v1.mp4` |
 | 10 | **quinta, 24/12/2026** | 18h | **Short do ep05** | `entregas/ep05/ep05_short_v2.mp4` |
+| 11 | quarta, 30/12/2026 | 20h | ep06 longo "Pra mim não era" (especial da virada) | `entregas/ep06/ep06_v1.mp4` |
+| 12 | **quinta, 31/12/2026** | 18h | **Short do ep06** | `entregas/ep06/ep06_short_v2.mp4` |
+| 13 | quarta, 06/01/2027 | 20h | ep07 longo "Aqui é o vô" | `entregas/ep07/ep07_v1.mp4` |
+| 14 | sexta, 08/01/2027 | 18h | **Short do ep07** | `entregas/ep07/ep07_short_v2.mp4` |
 
-Os Shorts saem 2 dias depois de cada longo, às sextas, às 18h. Programe em Visibilidade → Programar.
+Os Shorts saem 2 dias depois de cada longo, às sextas, às 18h (menos o ep05 e o ep06, abaixo). Programe em Visibilidade → Programar.
 
 **Exceção do ep05:** o Short sai na **quinta, 24/12, às 18h**, um dia depois do longo. A história se passa na noite de Natal (24/12, 20h), e a sexta seria o dia 25, depois da noite em que ela acontece. Na véspera, a hora do Short bate com a hora da história.
+
+**Exceção do ep06:** o Short sai na **quinta, 31/12, às 18h**, um dia depois do longo (quarta, 30/12, 20h). A história se passa na virada de 31/12 para 01/01, perto da meia-noite, e a sexta seria 01/01/2027, o dia depois da virada. A quinta 31/12 às 18h cai poucas horas antes da hora da história.
+
+**ep07:** sexta, 08/01/2027, às 18h, o dia padrão. A conversa acontece num dia comum, às 15h12, e o roteiro não prende o episódio a nenhuma data. Sem exceção.
 
 ## 2. Os arquivos
 
@@ -34,10 +42,12 @@ Os Shorts saem 2 dias depois de cada longo, às sextas, às 18h. Programe em Vis
 | ep03 | `entregas/ep03/ep03_short_v2.mp4` | 1080×1920, 30 qps | 40,6 s | −14,0 LUFS, pico −1,9 dBTP |
 | ep04 | `entregas/ep04/ep04_short_v2.mp4` | 1080×1920, 30 qps | 39,0 s | −14,0 LUFS, pico −2,0 dBTP |
 | ep05 | `entregas/ep05/ep05_short_v2.mp4` | 1080×1920, 30 qps | 37,9 s | −14,1 LUFS, pico −2,3 dBTP |
+| ep06 | `entregas/ep06/ep06_short_v2.mp4` | 1080×1920, 30 qps | 33,1 s | −14,1 LUFS, pico −3,7 dBTP |
+| ep07 | `entregas/ep07/ep07_short_v2.mp4` | 1080×1920, 30 qps | 39,4 s | −14,0 LUFS, pico −2,0 dBTP |
 
-Links para baixar: [ep01](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep01/ep01_short_v2.mp4) · [ep02](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep02/ep02_short_v2.mp4) · [ep03](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep03/ep03_short_v2.mp4) · [ep04](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep04/ep04_short_v2.mp4) · [ep05](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep05/ep05_short_v2.mp4)
+Links para baixar: [ep01](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep01/ep01_short_v2.mp4) · [ep02](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep02/ep02_short_v2.mp4) · [ep03](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep03/ep03_short_v2.mp4) · [ep04](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep04/ep04_short_v2.mp4) · [ep05](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep05/ep05_short_v2.mp4) · [ep06](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep06/ep06_short_v2.mp4) · [ep07](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep07/ep07_short_v2.mp4)
 
-Os cinco Shorts (short_v2) começam com um escurecimento curto, têm o "tocando agora" embaixo e terminam com a cartela "Vídeo completo no canal" nos últimos 3 s. A conferência de cada um está em `entregas/<ep>/<ep>_short_v2_conferencia.txt`, e a folha com as zonas do app desenhadas em vermelho está em `shorts/conferencia/<ep>_short_v2_zonas.jpg`.
+Os sete Shorts (short_v2) começam com um escurecimento curto, têm o "tocando agora" embaixo e terminam com a cartela "Vídeo completo no canal" nos últimos 3 s. A conferência de cada um está em `entregas/<ep>/<ep>_short_v2_conferencia.txt`, e a folha com as zonas do app desenhadas em vermelho está em `shorts/conferencia/<ep>_short_v2_zonas.jpg`.
 
 ### Se você já enviou o Short do ep01 (v1) como privado
 
@@ -149,6 +159,42 @@ O pacote tem página própria: [`shorts/ep04/PUBLICACAO.md`](https://github.com/
 
 O pacote tem página própria: [`shorts/ep05/PUBLICACAO.md`](https://github.com/tinaluciano/ZappSong/blob/zappsong-shorts/zappsong/shorts/ep05/PUBLICACAO.md). A descrição fica em [`shorts/ep05/DESCRICAO.txt`](https://github.com/tinaluciano/ZappSong/blob/zappsong-shorts/zappsong/shorts/ep05/DESCRICAO.txt).
 
+## 5d. Short do ep06 · "Pra mim não era" (especial da virada)
+
+O pacote tem página própria: [`shorts/ep06/PUBLICACAO.md`](https://github.com/tinaluciano/ZappSong/blob/zappsong-shorts/zappsong/shorts/ep06/PUBLICACAO.md). A descrição fica em [`shorts/ep06/DESCRICAO.txt`](https://github.com/tinaluciano/ZappSong/blob/zappsong-shorts/zappsong/shorts/ep06/DESCRICAO.txt).
+
+**O trecho:** de "E a nossa música parou no meio do refrão" a "Era o único lugar onde eu nunca fui sozinho". Para antes da virada e do final. A janela não termina no fim do 1º refrão: a alternativa que termina nele (A, 39,8 s) está em `DECISOES.md`.
+
+**Título** (71 caracteres):
+
+```text
+"Terminei." Ele manda a música que os dois prometeram na virada de 2016
+```
+
+**Comentário fixado:**
+
+```text
+Com qual amigo você prometeu terminar alguma coisa e nunca terminou?
+```
+
+## 5e. Short do ep07 · "Aqui é o vô"
+
+O pacote tem página própria: [`shorts/ep07/PUBLICACAO.md`](https://github.com/tinaluciano/ZappSong/blob/zappsong-shorts/zappsong/shorts/ep07/PUBLICACAO.md). A descrição fica em [`shorts/ep07/DESCRICAO.txt`](https://github.com/tinaluciano/ZappSong/blob/zappsong-shorts/zappsong/shorts/ep07/DESCRICAO.txt).
+
+**O trecho:** de "Bronca eu não tô dando, é esse aparelho" ao fim do 1º refrão ("aqui é o vô"). Não mostra a virada do final. É um dueto, mas a legenda do longo não identifica as vozes, e a do Short segue o mesmo padrão ("♪ linha ♪").
+
+**Título** (67 caracteres):
+
+```text
+O vô só escreve em letra grande e a neta acha que ele está brigando
+```
+
+**Comentário fixado:**
+
+```text
+Seu avô ou sua avó já te mandou mensagem só em letra grande?
+```
+
 ## 6. Configurações do envio (iguais em todos)
 
 | Campo | Valor |
@@ -173,10 +219,12 @@ O Studio aceita miniatura de Short em 9:16, até 2160×3840, JPG ou PNG, com men
 | ep03 | [`canal/ep03_short_thumb_2160x3840.jpg`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/canal/ep03_short_thumb_2160x3840.jpg) | ELA NÃO MANDOU |
 | ep04 | [`canal/ep04_short_thumb_2160x3840.jpg`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/canal/ep04_short_thumb_2160x3840.jpg) | ELA VAI MANDAR? |
 | ep05 | [`canal/ep05_short_thumb_2160x3840.jpg`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/canal/ep05_short_thumb_2160x3840.jpg) | ELE QUASE CONTOU |
+| ep06 | [`canal/ep06_short_thumb_2160x3840.jpg`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/canal/ep06_short_thumb_2160x3840.jpg) | ELE VAI RESPONDER? |
+| ep07 | [`canal/ep07_short_thumb_2160x3840.jpg`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/canal/ep07_short_thumb_2160x3840.jpg) | NÃO É BRONCA! |
 
 Como pôr: no envio (ou depois, no Studio, abrindo o Short), em **Detalhes** → **Miniatura** → **Enviar arquivo** → escolha o JPG do mesmo episódio.
 
-Tudo o que aparece na miniatura está dentro do próprio Short, na mesma ordem, e nenhuma delas mostra o final. Como ela fica na prateleira de Shorts e bem pequena: `canal/previa/shorts_thumbs_prateleira.jpg` (ep01 a ep03) e `canal/previa/shorts_thumbs_prateleira_ep04_ep05.jpg`.
+Tudo o que aparece na miniatura está dentro do próprio Short, na mesma ordem, e nenhuma delas mostra o final. Como ela fica na prateleira de Shorts e bem pequena: `canal/previa/shorts_thumbs_prateleira.jpg` (ep01 a ep03) e `canal/previa/shorts_thumbs_prateleira_ep04_ep05.jpg`, `canal/previa/shorts_thumbs_prateleira_ep06.jpg` e `canal/previa/shorts_thumbs_prateleira_ep07.jpg`.
 
 Lembrete: em "Atributos", **Uso de IA = Sim**.
 
@@ -191,12 +239,14 @@ São as linhas cantadas, com ♪, cortadas da legenda aprovada do vídeo longo e
 | ep03 | [`entregas/ep03/ep03_short_legendas_letra.srt`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep03/ep03_short_legendas_letra.srt) | 11 |
 | ep04 | [`entregas/ep04/ep04_short_legendas_letra.srt`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep04/ep04_short_legendas_letra.srt) | 16 |
 | ep05 | [`entregas/ep05/ep05_short_legendas_letra.srt`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep05/ep05_short_legendas_letra.srt) | 10 |
+| ep06 | [`entregas/ep06/ep06_short_legendas_letra.srt`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep06/ep06_short_legendas_letra.srt) | 5 |
+| ep07 | [`entregas/ep07/ep07_short_legendas_letra.srt`](https://github.com/tinaluciano/ZappSong/raw/zappsong-shorts/zappsong/entregas/ep07/ep07_short_legendas_letra.srt) | 10 |
 
 Como pôr: no Studio, abra o Short → **Legendas** → **Adicionar idioma** → Português → **Enviar arquivo** → **Com sincronização** → escolha o `.srt` do mesmo episódio. Use o `_short_`: o `.srt` do longo tem outros tempos e fica fora de sincronia no Short.
 
 ## 8. Depois de publicar
 
-1. **Publique e fixe o comentário logo depois que o Short sair, às 18h.** Antes disso não dá: o comentário só pode ser publicado com o vídeo no ar. No ep02 e no ep03, cole o link do vídeo longo no lugar do texto entre colchetes. No ep04 e no ep05, a pergunta vai sozinha, e a frase com o link é opcional.
+1. **Publique e fixe o comentário logo depois que o Short sair, às 18h.** Antes disso não dá: o comentário só pode ser publicado com o vídeo no ar. No ep02 e no ep03, cole o link do vídeo longo no lugar do texto entre colchetes. No ep04 ao ep07, a pergunta vai sozinha, e a frase com o link é opcional.
 2. Confira o "Vídeo relacionado".
 3. Se o vídeo longo ainda não estiver publicado, não publique o Short.
 
@@ -211,5 +261,5 @@ Como pôr: no Studio, abra o Short → **Legendas** → **Adicionar idioma** →
 - [ ] Uso de IA: **Sim**
 - [ ] Categoria: Música
 - [ ] Vídeo relacionado: o longo do mesmo episódio
-- [ ] Programar para as 18h: sexta 27/11, 04/12, 11/12 ou 18/12; o ep05 na **quinta, 24/12**
-- [ ] Logo depois que sair, às 18h: publicar e fixar o comentário
+- [ ] Programar para as 18h: sexta 27/11, 04/12, 11/12, 18/12 ou 08/01/2027; o ep05 na **quinta, 24/12** e o ep06 na **quinta, 31/12**
+- [ ] Logo depois que sair, às 18h: publicar e fixar o comentário (só dá depois que o Short está no ar)

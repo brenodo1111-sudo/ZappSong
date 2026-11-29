@@ -68,10 +68,14 @@ Cada teste muda **uma coisa** e diz com qual número vai ser julgado. Um teste n
 | ep03 (programado 11/12) | short_v2 | caixa do correio → fim do 1º refrão | 40,6 s | 54 % · 6 s | não (sugestão em pergunta para o dono) |
 | **ep04 (18/12)** | **short_v2** | "Tirei o tênis molhado e sentei no chão" → fim do 1º refrão | 39,0 s | **36 % · 7 s** | **sim** |
 | **ep05 (24/12)** | **short_v2** | "Esse ano eu disse que não dava pra ir" → "É o jeito dela de dizer saudade" | 37,9 s | **37 % · 3 s** | **sim** |
+| **ep06 (31/12)** | **short_v2** | "E a nossa música parou no meio do refrão" → "Era o único lugar onde eu nunca fui sozinho" | 33,1 s | **65 % · 6 s** | **sim** |
+| **ep07 (08/01/2027)** | **short_v2** | "Bronca eu não tô dando, é esse aparelho" → "aqui é o vô" (fim do 1º refrão) | 39,4 s | **25 % · 3 s** | **sim** |
 
 - **[DECIDIDO]** **O ep02 e o ep03 ficam como estão:** já estão programados e não mudam. Eles testam o P2 e o T3 com a tela parada: 71 % e 54 % dos segundos sem nada novo, e o ep02 com 6 s só com o "digitando…".
 - **[LIMITE]** No ep04 e no ep05 mudam duas coisas em relação ao ep01: a janela com menos tela parada e a pergunta no comentário fixado (T2). A comparação vai ser **"janela escolhida com menos tela parada × base ep01–03"**, com o T2 lido à parte, nos comentários.
 - **[LIMITE]** O ep04 ainda tem um trecho de 7 s com o rascunho parado no campo (o fim do 1º refrão). Ele foi mantido porque é a própria letra ("O guarda-chuva tá comigo / Encostado aqui na porta"), e terminar antes cortaria o refrão no meio.
+- **[LIMITE]** O ep06 é uma balada de 70 BPM e tem 65 % dos segundos sem nada novo, o pior valor depois do ep02. Todas as janelas candidatas ficaram entre 60 % e 72 %. A janela escolhida não termina no fim do 1º refrão (a alternativa A, 39,8 s e 60 %, termina). O ep07 é um samba e tem só 25 %.
+- **[LIMITE]** O ep06 sai numa quinta, 31/12, e não numa sexta, como o ep05. O ep07 sai na sexta, 08/01/2027.
 - **[LIMITE]** O ep05 sai numa quinta, véspera de Natal, e não numa sexta (`shorts/PUBLICACAO.md` §1). O dia diferente também entra na comparação.
 
 ## 5. Como saber se estamos evoluindo
@@ -98,3 +102,4 @@ Para comparar, use a **mesma idade** (~31 h) e o mesmo período ("Desde a public
 - **v1 · 29/11/2026:** criada com o Short do ep01.
 - **v1.1 · 29/11/2026:** o que entra no ep04 e no ep05 (short_v3), o ep02 e o ep03 como estão, e o ep01 sem comentário fixado. Sem dado novo.
 - **v1.2 · 29/11/2026:** **[DONO]** o formato dos Shorts (escurecimento no começo, cartela no fim, player e sincronia com a letra desde o 1º segundo) é identidade do canal e não muda. Saem o T1 (loop), o P1 (quadro aceso), o T4 (ação no quadro 0) e o T5 (duração). Continuam a escolha da janela com menos trechos parados, dentro do formato, e o T2. O ep04 e o ep05 voltam ao short_v2, com janelas novas. Sem dado novo.
+- **v1.3 · 29/11/2026:** o que entra no ep06 e no ep07 (short_v2, janela com menos tela parada e T2). Mantida a decisão do dono sobre o formato. Sem dado novo.
