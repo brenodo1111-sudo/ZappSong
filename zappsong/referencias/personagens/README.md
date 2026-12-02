@@ -41,10 +41,10 @@
 | 06 | o amigo | H04 (`rostos/H04/H04_01` e `_02`) | Juninho (salvo como "Juninho 🎸") | não |
 | 07 | a neta | (sem rosto) | Duda | sim |
 | 07 | o avô | H05 (`rostos/H05/H05_01` e `_02`) | Benedito (salvo como "Vô Bené 👴🏾") | não |
-| 08 | a irmã | (sem rosto) | Natália (salva como "Nat") | sim |
-| 08 | o irmão | H06 (`rostos/H06/H06_01` e `_02`) | Teodoro (salvo como "Téo 🧡") | não |
+| 08 | a filha | (sem rosto) | Cami (Camila) | sim |
+| 08 | o pai | H06 (`rostos/H06/H06_01` e `_02`) | Roberto (salvo como "Pai ❤️") | não |
 
-Nomes já usados (não repetir): Caio, Marina, Rafa, Bia, Júlia, Diego, Carol, Gabriel, Pedro, Juninho, Duda, Benedito (Bené), Natália (Nat), Teodoro (Téo). Também Lu (citada no ep02), seu Antônio (porteiro no ep03) e Paçoca (o cachorro do ep03). Theo e Lívia eram só do protótipo e estão livres. O canal antigo (vídeos privados) usava Caio e Lara: a Lara também fica fora.
+Nomes já usados (não repetir): Caio, Marina, Rafa, Bia, Júlia, Diego, Carol, Gabriel, Pedro, Juninho, Duda, Benedito (Bené), Cami (Camila), Roberto. Também Lu (citada no ep02), seu Antônio (porteiro no ep03) e Paçoca (o cachorro do ep03). Theo e Lívia eram só do protótipo e estão livres. O canal antigo (vídeos privados) usava Caio e Lara: a Lara também fica fora.
 
 ## Receita para gerar um rosto novo
 
@@ -131,18 +131,17 @@ Cole na ferramenta de IA:
 - **Por que esses detalhes:** os óculos na testa estão na letra ("põe os óculos, vô, que eles tão na sua testa"). A selfie torta é a foto de perfil que um avô põe sozinho, e já conta a história no cabeçalho. O bigode branco e os óculos fazem ele se distinguir na foto pequena de 76 px.
 - Envie para `rostos/H05/` (ou junto com a música, que eu organizo).
 
-## H06 · Téo (ep08)
+## H06 · Roberto (ep08)
 
-**Ele precisa ser bem diferente do Vô Bené (H05),** o anterior: mudam a idade, a pele, o cabelo, a barba e o lugar. O Vô Bené tem 74 anos, pele negra, cabelo branco muito curto, bigode branco cheio, óculos dourados na testa, camisa azul e está numa sala de casa à tarde. No Téo mudam a idade (jovem adulto), a pele (clara), o cabelo (crespo e ruivo — raro no Brasil, fácil de reconhecer), a barba (sem), o lugar (quarto de manhã cedo) e a expressão (ainda meio sonolento, não está pronto para o dia).
+**Ele precisa ser bem diferente do Vô Bené (H05),** o anterior. O Vô Bené tem 74 anos, pele negra, cabelo branco muito curto, bigode branco cheio, óculos dourados na testa, camisa azul e está numa sala de casa à tarde. No Roberto mudam a idade (56 anos vs 74), a pele (morena vs negra), o cabelo (castanho com fios grisalhos nas têmporas vs branco completamente), o bigode (nenhum vs branco cheio), os óculos (nenhum), o lugar e a luz (varanda de manhã com luz natural vs sala à tarde).
 
 Cole na ferramenta de IA:
 
-> Foto de celular realista, tipo selfie, de um brasileiro fictício de 28 anos. Pele clara. Cabelo crespo ruivo-avermelhado, médio, um pouco amassado de dormir. Rosto sem barba, olhos castanhos, levemente sonolento. Meio sorriso tranquilo, olhando para a câmera. Camiseta branca simples, amassada. No quarto de manhã cedo, cortina fechada com luz suave vazando pela borda, cama com lençol amassado desfocada ao fundo. Do peito para cima, rosto no centro, formato quadrado. Não deve se parecer com nenhuma pessoa famosa.
+> Foto de celular realista, tipo selfie, de um brasileiro fictício de 56 anos. Pele morena, rosto de expressão tranquila com ruguinhas nos cantos dos olhos. Cabelo castanho-escuro com fios grisalhos naturais nas têmporas, curto e bem arrumado. Rosto sem barba ou com barba curtíssima de 2 dias. Sem óculos. Meio sorriso relaxado de fim de semana, olhando para a câmera. Camiseta polo cinza ou azul-marinho, simples. Numa varanda ou quintal de casa, de manhã, luz natural suave de sol baixo, plantas ou gradil desfocados ao fundo. Do peito para cima, rosto no centro, formato quadrado. Não deve se parecer com nenhuma pessoa famosa.
 
-- **1 foto de frente,** que vira a foto de perfil. Se der, **mais 1 ou 2 da mesma pessoa** (rindo com o olho meio fechado de sono, ou olhando para o lado), para a thumbnail.
+- **1 foto de frente** (foto de perfil). Se der, **mais 1 ou 2 da mesma pessoa** (sorrindo, olhando para o lado) para a thumbnail.
+- Envie para `rostos/H06/`.
 - **Por que esses detalhes:**
-  - o cabelo crespo ruivo é incomum no Brasil e faz o rosto ser reconhecido imediatamente, mesmo na foto pequena de 76 px;
-  - o quarto de manhã cedo e a camiseta amassada combinam com 8h03 — ele acabou de acordar, talvez tenha dormido mal também;
-  - o meio sorriso sonolento é de quem ainda não sabe o que a irmã está prestes a mandar;
-  - sem barba e jovem adulto separam ele do Vô Bené (74 anos, bigode cheio) até no tamanho de 76 px.
-- Envie para `rostos/H06/` (ou junto com a música, que eu organizo).
+  - o meio sorriso relaxado de fim de semana é de quem ainda não sabe que a filha está prestes a mandar a mensagem que ficava apagando;
+  - a camiseta polo e a varanda de manhã combinam com o sábado — ele está em casa, sem pressa;
+  - cabelo grisalho nas têmporas, sem barba e sem óculos fazem ele se distinguir do Vô Bené (H05, 74 anos, bigode e óculos dourados) até na foto pequena de 76 px.
