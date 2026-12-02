@@ -44,7 +44,7 @@
 | 08 | a filha | (sem rosto) | Cami (Camila) | sim |
 | 08 | o pai | H06 (`rostos/H06/H06_01` e `_02`) | Roberto (salvo como "Pai ❤️") | não |
 
-Nomes já usados (não repetir): Caio, Marina, Rafa, Bia, Júlia, Diego, Carol, Gabriel, Pedro, Juninho, Duda, Benedito (Bené), Cami (Camila), Roberto. Também Lu (citada no ep02), seu Antônio (porteiro no ep03) e Paçoca (o cachorro do ep03). Theo e Lívia eram só do protótipo e estão livres. O canal antigo (vídeos privados) usava Caio e Lara: a Lara também fica fora.
+Nomes já usados (não repetir): Caio, Marina, Rafa, Bia, Júlia, Diego, Carol, Gabriel, Pedro, Juninho, Duda, Benedito (Bené), Cami (Camila), Roberto. Também Natália (Nat) e Teodoro (Téo) — personagens do ep08 descartado que nunca saíram, mas os nomes ficam reservados. Também Lu (citada no ep02), seu Antônio (porteiro no ep03) e Paçoca (o cachorro do ep03). Theo e Lívia eram só do protótipo e estão livres. O canal antigo (vídeos privados) usava Caio e Lara: a Lara também fica fora.
 
 ## Receita para gerar um rosto novo
 
