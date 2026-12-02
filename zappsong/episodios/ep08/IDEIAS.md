@@ -62,14 +62,14 @@ A letra inteira fica no cabeçalho — ela está ouvindo a própria cabeça, nã
 - **"Mas travo antes de falar":** ela recomeça do zero com "parabéns";
 - **"O café da manhã de casa é diferente":** ela acrescenta um emoji e apaga o emoji;
 - **"E eu tô aqui sem conseguir te contar":** ela apaga tudo;
-- **[Ponte] "Você voltou, ficou um momento":** ele volta online. Ela para de digitar;
+- **[Ponte] "Você voltou, ficou um momento":** o status dele muda para online. Ela para de digitar;
 - **"Vi que você foi digitar":** ela fica com o cursor piscando — ela vê o "digitando..." dele;
 - **"Fiquei esperando":** ela não escreve nada. Espera;
 - **"E nenhum dos dois falou":** o "digitando..." do pai some. Os dois continuam parados;
 - **[Último refrão] "Feliz aniversário, pai":** devagar, ela escreve: "feliz aniversário, pai.";
 - **"Tô com saudade":** ela acrescenta: "tô com saudade.";
 - **"É só isso, mas é verdade":** ela não apaga. Ela manda;
-- **"Feliz aniversário, pai"** (repete): a mensagem aparece na tela com dois tiques cinzas. A música termina. Fim.
+- **"Feliz aniversário, pai" (repete):** a mensagem aparece com dois tiques cinzas. A música termina. Fim.
 
 **Depois da música:**
 Nenhum: o vídeo acaba ali. Os tiques continuam cinzas. Ele ainda não respondeu. Mas ela mandou.
