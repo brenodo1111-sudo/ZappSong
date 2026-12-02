@@ -15,7 +15,7 @@ As mesmas dos outros episódios: v6 Pro, Avançado, Auto, Modo máximo e Persona
 - **"O café da manhã de casa é diferente"** é o detalhe que ancora a história — não é saudade genérica, é uma memória específica. A filha não diz que sente falta do pai; diz que o café não é o mesmo. É mais verdadeiro assim.
 - **"Você me ensinou a ter saudade das coisas certas"** é a linha que ela fica olhando mais tempo antes de apagar, no verso 2. Não é acusação; é reconhecimento. O pai que a ensinou a valorizar o que tem não pode ser cobrado pelo vazio que ela sente longe.
 - **A ponte existe porque ele volta online e começa a digitar.** Os dois ficam parados ao mesmo tempo — ela sem saber o que mandar, ele sem saber o que mandar. A música desacelera ali e dá espaço para a decisão.
-- **As duas últimas linhas do último refrão ("feliz aniversário, pai. / tô com saudade.")** são as únicas que ela manda, e dizem tudo. Não tem emoji, não tem desculpa, não tem explicação. É o que cabia.
+- **"Feliz aniversário, pai / Tô com saudade / É só isso, mas é verdade"** — as únicas linhas que ela manda, e dizem tudo. Não tem emoji, não tem desculpa, não tem explicação. É o que cabia.
 - **Nada repete os outros episódios:** sem ex, sem meia-noite, sem revelação pós-música, sem alguém indo até o outro, sem humor de tecnologia, sem "eu sei.", sem letras grandes, sem o tom da mudança de casa.
 
 **Estilos:**
@@ -51,16 +51,16 @@ O café da manhã de casa é diferente
 E eu tô aqui sem conseguir te contar
 
 [Bridge]
-Ele voltou online
-Ficou lá um momento
-Começou a digitar
-E parou
+Você voltou, ficou um momento
+Vi que você foi digitar
+Fiquei esperando
+E nenhum dos dois falou
 
 [Final Chorus]
 Feliz aniversário, pai
 Tô com saudade
-É pouco, mas é verdade
-Os dois tiques ficam cinzas
+É só isso, mas é verdade
+Feliz aniversário, pai
 ```
 
 ## O que conferir antes de escolher a versão
