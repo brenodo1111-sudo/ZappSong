@@ -57,7 +57,7 @@ Vou ligar na sexta
 Sei que a saudade aperta
 Mas a gente se acha
 
-[Outro]
+[Final Chorus]
 Vai com calma que eu chego
 É longe mas não é adeus
 Guardei o seu moletom
@@ -70,7 +70,7 @@ Pra lembrar que sou tua
 2. É soul ou R&B brasileiro, com piano Rhodes reconhecível e contrabaixo acústico — não virou sertanejo nem samba.
 3. As palavras claras, especialmente as que viram mensagem na tela: "vai com calma que eu chego", "é longe mas não é adeus", "guardei o seu moletom", "pra lembrar que sou tua", "mas você me ensinou a ir".
 4. Tem uma pausa instrumental antes do último refrão (a ponte desacelera).
-5. O último refrão ([Outro]) soa como chegada — ela decidiu, não está mais hesitando.
+5. O último refrão ([Final Chorus]) soa como chegada — ela decidiu, não está mais hesitando.
 6. **Entre 2:20 e 3:30.**
 
 ## Registro
